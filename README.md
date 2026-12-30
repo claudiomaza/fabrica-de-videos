@@ -1,5 +1,10 @@
 # Fábrica de videos
 
+Arma reels verticales (1080×1920) desde un texto en español. Replica la receta del
+Reel de Instagram **@realgrowth.pro** (Alek | Marketing y Ventas con IA,
+https://www.instagram.com/reel/DhbcECixfZg/ , 26/12/2026): “Google prácticamente
+está regalando una fábrica de videos animados, y la montas hablándole en español”.
+
 > Este documento es **autosuficiente**: con los pasos de abajo podés recrear el
 > proyecto desde cero en otra máquina (sandbox, VM1 u otra), con los mismos
 > resultados verificados. No depende de rutas ni secretos de una sola máquina.
@@ -441,6 +446,7 @@ en pantalla (`yt-dlp` + frames con FFmpeg), no con Whisper.
 | 2026-12-29 | HyperFrames init+check+render en VM1 (`videos/20261229-prueba-hyperframes`) | CLI 0.10.82; check passed; MP4 animado 1080×1920, 5,77 s, 313.902 bytes (SHA `9769a233…`), 1m31s de render |
 | 2026-12-29 | Render corregido sin watermark + fondo animado (CSS/GSAP) | MP4 1080×1920, 5,77 s, 1.856.807 bytes (SHA `d9de0c00…`), 4m24s; frame 3 s verificado sin marca |
 | 2026-12-29 | Workflow Actions `render-telegram.yml` escrito (render en Actions → Telegram, sin VM1) | Revisado a mano; falta publicar repo + cargar secrets para probarlo en vivo |
+| 2026-12-30 | Actions → Telegram en vivo (corrida 52764518878) | Render ~1 min en Actions; `sendVideo` ok (message_id 217, 1.871.260 bytes). Fix previo: ffmpeg no viene en `ubuntu-latest` (`41bb065`) |
 | 2026-12-29 | Whisper/faster-whisper local | ❌ no instalado (espacio/RAM); ver §7 |
 
 
@@ -529,6 +535,12 @@ con el bot, con caption. VM1 no se entera (cero disco, cero RAM).
 - Workflow escrito y revisado a mano; **repo publicado** 2026-12-30:
   https://github.com/claudiomaza/fabrica-de-videos (público, `main` = `535425f`).
   Falta cargar los dos secrets (ver tabla arriba) para probarlo en vivo.
+- **PROBADO EN VIVO 2026-12-30** (corrida 52764518878): con los dos secrets
+  cargados, Actions renderizó en ~1 min (vs 4m24s en VM1) y Telegram aceptó
+  el `sendVideo` (`{"ok":true}`, message_id 217, archivo
+  `20261229-prueba-hyperframes_2026-12-30_13-57-11_a71fa3d6ca6c.mp4`,
+  1.871.260 bytes, 1080×1920). Trampa encontrada: `ubuntu-latest` **no trae
+  ffmpeg** — el workflow instala ffmpeg antes del render (commit `41bb065`).
 - Comparación de fondo: en VM1 el clip de prueba con fondo animado tardó
   **4m24s** con 956 MB de RAM; en Actions el runner tiene 8–16 GB, así que el
   render debería bajar a 30–90 s (más ~1–3 min de arranque). Repo público =
