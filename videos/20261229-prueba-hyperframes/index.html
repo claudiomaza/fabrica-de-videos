@@ -74,7 +74,7 @@
         color: #ffffff; box-shadow: 0 14px 44px rgba(0,0,0,.55);
       }
       #subs .pill .hl { color: var(--accent); }
-      #subs .pill .w { display: inline-block; transition: none; }
+      #subs .pill .w { display: inline-block; transform-origin: 50% 60%; }
       #subs .pill .w.on {
         color: var(--accent); font-size: 1.22em; font-weight: 900;
         text-shadow: 0 0 18px rgba(255,176,32,.45);
@@ -126,32 +126,32 @@
       tl.set("#subpill", { innerHTML: SUB1 }, 0.1);
       tl.set("#subpill", { innerHTML: SUB2 }, 2.23);
       tl.fromTo("#subpill", { opacity: 0, y: 26, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "power2.out" }, 0.1);
-      tl.set("#w0", { className: "w on" }, 0.098);
-      tl.set("#w0", { className: "w" }, 0.371);
-      tl.set("#w1", { className: "w on" }, 0.371);
-      tl.set("#w1", { className: "w" }, 0.812);
-      tl.set("#w2", { className: "w on" }, 0.824);
-      tl.set("#w2", { className: "w" }, 0.919);
-      tl.set("#w3", { className: "w on" }, 0.943);
-      tl.set("#w3", { className: "w" }, 1.324);
-      tl.set("#w4", { className: "w on" }, 2.274);
-      tl.set("#w4", { className: "w" }, 2.417);
-      tl.set("#w5", { className: "w on" }, 2.476);
-      tl.set("#w5", { className: "w" }, 2.929);
-      tl.set("#w6", { className: "w on" }, 3.262);
-      tl.set("#w6", { className: "w" }, 3.393);
-      tl.set("#w7", { className: "w on" }, 3.440);
-      tl.set("#w7", { className: "w" }, 3.726);
-      tl.set("#w8", { className: "w on" }, 3.726);
-      tl.set("#w8", { className: "w" }, 3.833);
-      tl.set("#w9", { className: "w on" }, 3.905);
-      tl.set("#w9", { className: "w" }, 4.167);
-      tl.set("#w10", { className: "w on" }, 4.214);
-      tl.set("#w10", { className: "w" }, 4.262);
-      tl.set("#w11", { className: "w on" }, 4.310);
-      tl.set("#w11", { className: "w" }, 4.476);
-      tl.set("#w12", { className: "w on" }, 4.512);
-      tl.set("#w12", { className: "w" }, 4.869);
+      tl.fromTo("#w0", { color: "#ffffff", scale: 1 }, { color: "#ffb020", scale: 1.22, duration: 0.01, ease: "none" }, 0.098);
+      tl.fromTo("#w0", { color: "#ffb020", scale: 1.22 }, { color: "#ffffff", scale: 1, duration: 0.01, ease: "none" }, 0.371);
+      tl.fromTo("#w1", { color: "#ffffff", scale: 1 }, { color: "#ffb020", scale: 1.22, duration: 0.01, ease: "none" }, 0.371);
+      tl.fromTo("#w1", { color: "#ffb020", scale: 1.22 }, { color: "#ffffff", scale: 1, duration: 0.01, ease: "none" }, 0.812);
+      tl.fromTo("#w2", { color: "#ffffff", scale: 1 }, { color: "#ffb020", scale: 1.22, duration: 0.01, ease: "none" }, 0.824);
+      tl.fromTo("#w2", { color: "#ffb020", scale: 1.22 }, { color: "#ffffff", scale: 1, duration: 0.01, ease: "none" }, 0.919);
+      tl.fromTo("#w3", { color: "#ffffff", scale: 1 }, { color: "#ffb020", scale: 1.22, duration: 0.01, ease: "none" }, 0.943);
+      tl.fromTo("#w3", { color: "#ffb020", scale: 1.22 }, { color: "#ffffff", scale: 1, duration: 0.01, ease: "none" }, 1.324);
+      tl.fromTo("#w4", { color: "#ffffff", scale: 1 }, { color: "#ffb020", scale: 1.22, duration: 0.01, ease: "none" }, 2.274);
+      tl.fromTo("#w4", { color: "#ffb020", scale: 1.22 }, { color: "#ffffff", scale: 1, duration: 0.01, ease: "none" }, 2.417);
+      tl.fromTo("#w5", { color: "#ffffff", scale: 1 }, { color: "#ffb020", scale: 1.22, duration: 0.01, ease: "none" }, 2.476);
+      tl.fromTo("#w5", { color: "#ffb020", scale: 1.22 }, { color: "#ffffff", scale: 1, duration: 0.01, ease: "none" }, 2.929);
+      tl.fromTo("#w6", { color: "#ffffff", scale: 1 }, { color: "#ffb020", scale: 1.22, duration: 0.01, ease: "none" }, 3.262);
+      tl.fromTo("#w6", { color: "#ffb020", scale: 1.22 }, { color: "#ffffff", scale: 1, duration: 0.01, ease: "none" }, 3.393);
+      tl.fromTo("#w7", { color: "#ffffff", scale: 1 }, { color: "#ffb020", scale: 1.22, duration: 0.01, ease: "none" }, 3.440);
+      tl.fromTo("#w7", { color: "#ffb020", scale: 1.22 }, { color: "#ffffff", scale: 1, duration: 0.01, ease: "none" }, 3.726);
+      tl.fromTo("#w8", { color: "#ffffff", scale: 1 }, { color: "#ffb020", scale: 1.22, duration: 0.01, ease: "none" }, 3.726);
+      tl.fromTo("#w8", { color: "#ffb020", scale: 1.22 }, { color: "#ffffff", scale: 1, duration: 0.01, ease: "none" }, 3.833);
+      tl.fromTo("#w9", { color: "#ffffff", scale: 1 }, { color: "#ffb020", scale: 1.22, duration: 0.01, ease: "none" }, 3.905);
+      tl.fromTo("#w9", { color: "#ffb020", scale: 1.22 }, { color: "#ffffff", scale: 1, duration: 0.01, ease: "none" }, 4.167);
+      tl.fromTo("#w10", { color: "#ffffff", scale: 1 }, { color: "#ffb020", scale: 1.22, duration: 0.01, ease: "none" }, 4.214);
+      tl.fromTo("#w10", { color: "#ffb020", scale: 1.22 }, { color: "#ffffff", scale: 1, duration: 0.01, ease: "none" }, 4.262);
+      tl.fromTo("#w11", { color: "#ffffff", scale: 1 }, { color: "#ffb020", scale: 1.22, duration: 0.01, ease: "none" }, 4.310);
+      tl.fromTo("#w11", { color: "#ffb020", scale: 1.22 }, { color: "#ffffff", scale: 1, duration: 0.01, ease: "none" }, 4.476);
+      tl.fromTo("#w12", { color: "#ffffff", scale: 1 }, { color: "#ffb020", scale: 1.22, duration: 0.01, ease: "none" }, 4.512);
+      tl.fromTo("#w12", { color: "#ffb020", scale: 1.22 }, { color: "#ffffff", scale: 1, duration: 0.01, ease: "none" }, 4.869);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>
