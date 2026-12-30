@@ -1,0 +1,6 @@
+# Salidas y renders: no se versionan (el MP4 vive en Telegram / artefacto de Actions)
+videos/*/renders/
+videos/*/salida/
+salidas/
+.hyperframes/
+node_modules/

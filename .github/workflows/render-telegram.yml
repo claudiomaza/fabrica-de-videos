@@ -1,0 +1,125 @@
+name: Render + Telegram
+
+# Renderiza en GitHub Actions (sin tocar VM1) y envia el MP4 a Telegram.
+# Requiere dos secrets del repo (Settings > Secrets and variables > Actions):
+#   TELEGRAM_BOT_TOKEN   token del bot @vm1_oracle_bot (de @BotFather)
+#   TELEGRAM_CHAT_ID     tu chat id numerico (963787724) — NO tu @username
+# Si falta alguno, el workflow falla con mensaje claro y NO envia nada.
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Carpeta del video: videos/<slug> (ej. 20261229-prueba-hyperframes)"
+        required: true
+        type: string
+      caption:
+        description: "Texto que acompana el video (opcional)"
+        required: false
+        default: "Video renderizado en GitHub Actions — fabrica-de-videos"
+        type: string
+
+concurrency:
+  group: render-telegram-${{ inputs.slug }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Validar secrets
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          missing=""
+          [ -z "$TELEGRAM_BOT_TOKEN" ] && missing="$missing TELEGRAM_BOT_TOKEN"
+          [ -z "$TELEGRAM_CHAT_ID" ] && missing="$missing TELEGRAM_CHAT_ID"
+          if [ -n "$missing" ]; then
+            echo "::error::Faltan secrets:$missing — cargalos en Settings > Secrets and variables > Actions y volve a disparar."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - name: Resolver carpeta del video
+        id: video
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          d="videos/$SLUG"
+          if [ ! -f "$d/index.html" ]; then
+            echo "::error::No existe $d/index.html — revisa el slug (videos/<slug>/)."
+            ls -R videos 2>/dev/null | head -40
+            exit 1
+          fi
+          echo "dir=$d" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Dependencias del video
+        working-directory: ${{ steps.video.outputs.dir }}
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund
+          else npm install --no-audit --no-fund; fi
+
+      - name: Check (HyperFrames)
+        working-directory: ${{ steps.video.outputs.dir }}
+        run: npm run check
+
+      - name: Render
+        working-directory: ${{ steps.video.outputs.dir }}
+        run: npm run render
+
+      - name: Validar MP4 (ffprobe)
+        id: mp4
+        working-directory: ${{ steps.video.outputs.dir }}
+        run: |
+          f=$(ls -t renders/*.mp4 | head -1)
+          test -n "$f" && test -s "$f"
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$f"
+          dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+          size=$(stat -c%s "$f")
+          echo "path=$f" >> "$GITHUB_OUTPUT"
+          echo "duration=$dur" >> "$GITHUB_OUTPUT"
+          echo "size=$size" >> "$GITHUB_OUTPUT"
+          # Limite Bot API: 50 MB por archivo (sendVideo). Avisar antes de fallar.
+          if [ "$size" -gt 52428800 ]; then
+            echo "::error::El MP4 pesa $size bytes (> 50 MB). Recomprimi o subilo como documento por otro medio; Telegram no lo acepta por este flujo."
+            exit 1
+          fi
+
+      # Subirlo como artefacto es respaldo, NO el canal principal:
+      # el video vive en Telegram. El artefacto se borra solo a los 90 dias.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ inputs.slug }}
+          path: ${{ steps.video.outputs.dir }}/${{ steps.mp4.outputs.path }}
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: Enviar a Telegram (@vm1_oracle_bot)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MP4: ${{ steps.video.outputs.dir }}/${{ steps.mp4.outputs.path }}
+          CAPTION: ${{ inputs.caption }}
+          SLUG: ${{ inputs.slug }}
+          DUR: ${{ steps.mp4.outputs.duration }}
+        run: |
+          curl -sS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendVideo" \
+            -F "chat_id=${TELEGRAM_CHAT_ID}" \
+            -F "video=@${MP4}" \
+            -F "caption=${CAPTION}" \
+            -F "parse_mode=Markdown" \
+            -o /tmp/tg-resp.json -w "HTTP %{http_code}\n"
+          cat /tmp/tg-resp.json
+          grep -q '"ok":true' /tmp/tg-resp.json || { echo "::error::Telegram rechazo el envio (revisa chat_id/token)."; exit 1; }
+          echo "OK: video enviado a chat $TELEGRAM_CHAT_ID (slug=$SLUG, dur=${DUR}s)"

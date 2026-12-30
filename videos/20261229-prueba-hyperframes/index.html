@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0f1115;
+        --ink: #ffffff;
+        --accent: #ffb020;
+        --accent2: #ff7847;
+        --font-display: system-ui, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        color: var(--ink); font-family: var(--font-display);
+      }
+      #root {
+        width: 100%; height: 100%; position: relative; overflow: hidden;
+        background:
+          radial-gradient(1200px 900px at 85% -10%, rgba(255,176,32,.28) 0%, rgba(255,176,32,0) 55%),
+          radial-gradient(1000px 800px at -15% 110%, rgba(255,120,71,.20) 0%, rgba(255,120,71,0) 55%),
+          linear-gradient(165deg, #171b22 0%, var(--ground) 45%, #0a0c10 100%);
+      }
+      /* Fondo visual animado (orbes de acento con deriva lenta) — sin watermark, sin video externo */
+      .orb { position: absolute; border-radius: 50%; filter: blur(2px); }
+      #orb1 { width: 520px; height: 520px; left: -160px; top: 180px;
+        background: radial-gradient(circle, rgba(255,176,32,.55) 0%, rgba(255,176,32,0) 70%); }
+      #orb2 { width: 640px; height: 640px; right: -220px; top: 980px;
+        background: radial-gradient(circle, rgba(255,120,71,.45) 0%, rgba(255,120,71,0) 70%); }
+      #orb3 { width: 380px; height: 380px; left: 420px; top: 1450px;
+        background: radial-gradient(circle, rgba(255,176,32,.35) 0%, rgba(255,176,32,0) 70%); }
+      #rings { position: absolute; left: 50%; top: 50%; width: 900px; height: 900px;
+        margin: -450px 0 0 -450px; border-radius: 50%;
+        border: 2px solid rgba(255,176,32,.20); }
+      #rings2 { position: absolute; left: 50%; top: 50%; width: 640px; height: 640px;
+        margin: -320px 0 0 -320px; border-radius: 50%;
+        border: 2px dashed rgba(255,255,255,.14); }
+      #grid {
+        position: absolute; inset: 0; opacity: .10;
+        background-image:
+          linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px);
+        background-size: 108px 108px;
+        mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
+        -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
+      }
+      #shade { position: absolute; inset: 0;
+        background: linear-gradient(to bottom, rgba(0,0,0,.18) 0%, transparent 28%, transparent 70%, rgba(0,0,0,.35) 100%); }
+      .line {
+        position: absolute; left: 90px; right: 90px; text-align: center;
+        font-weight: 800; line-height: 1.12; letter-spacing: -0.02em;
+        text-shadow: 0 6px 32px rgba(0,0,0,.55);
+      }
+      #l1 { top: 560px; font-size: 92px; }
+      #l2 { top: 790px; font-size: 92px; color: var(--accent); }
+      #l3 { top: 1020px; font-size: 64px; font-weight: 600; color: #d7dbe2; }
+      #bar {
+        position: absolute; left: 90px; right: 90px; top: 470px; height: 10px;
+        background: var(--accent); border-radius: 5px;
+        box-shadow: 0 0 24px rgba(255,176,32,.65);
+      }
+      #num {
+        position: absolute; left: 50%; top: 250px; transform: translateX(-50%);
+        font-size: 150px; font-weight: 900; color: rgba(255,190,70,.55);
+        letter-spacing: -0.04em; line-height: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0"
+         data-duration="5.76" data-width="1080" data-height="1920">
+      <div id="grid" class="clip" data-start="0" data-duration="5.76" data-track-index="10"></div>
+      <div id="rings" class="clip" data-start="0" data-duration="5.76" data-track-index="11"></div>
+      <div id="rings2" class="clip" data-start="0" data-duration="5.76" data-track-index="12"></div>
+      <div id="orb1" class="orb clip" data-start="0" data-duration="5.76" data-track-index="13"></div>
+      <div id="orb2" class="orb clip" data-start="0" data-duration="5.76" data-track-index="14"></div>
+      <div id="orb3" class="orb clip" data-start="0" data-duration="5.76" data-track-index="15"></div>
+      <div id="shade" class="clip" data-start="0" data-duration="5.76" data-track-index="16"></div>
+      <div id="num" class="clip" data-start="0" data-duration="5.76" data-track-index="2">03</div>
+      <div id="bar" class="clip" data-start="0" data-duration="5.76" data-track-index="3"></div>
+      <div id="l1" class="line clip" data-start="0" data-duration="5.76" data-track-index="0">Tres errores<br/>al cobrar</div>
+      <div id="l2" class="line clip" data-start="0" data-duration="5.76" data-track-index="1">El primero:</div>
+      <div id="l3" class="line clip" data-start="0" data-duration="5.76" data-track-index="2">no decir el precio<br/>de una vez</div>
+      <audio id="voice" class="clip" data-start="0" data-duration="5.76" data-track-index="5" src="assets/voz.mp3" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Fondo: deriva lenta y continua de orbes/anillos (todo seekable)
+      tl.fromTo("#orb1", { x: -60, y: -30 }, { x: 90, y: 70, duration: 5.76, ease: "none" }, 0);
+      tl.fromTo("#orb2", { x: 70, y: 40 }, { x: -80, y: -60, duration: 5.76, ease: "none" }, 0);
+      tl.fromTo("#orb3", { x: 0, y: 30 }, { x: -50, y: -40, duration: 5.76, ease: "none" }, 0);
+      tl.fromTo("#rings", { scale: 0.96, rotation: 0 }, { scale: 1.05, rotation: 8, duration: 5.76, ease: "none" }, 0);
+      tl.fromTo("#rings2", { rotation: 0 }, { rotation: -14, duration: 5.76, ease: "none" }, 0);
+      tl.fromTo("#grid", { opacity: 0.06 }, { opacity: 0.13, duration: 5.76, ease: "none" }, 0);
+      tl.fromTo("#num", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0);
+      tl.fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 0);
+      tl.fromTo("#l1", { opacity: 0, y: 60, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 0.1);
+      tl.fromTo("#l2", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.2);
+      tl.fromTo("#l3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.2);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

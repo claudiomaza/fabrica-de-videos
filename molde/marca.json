@@ -1,0 +1,25 @@
+{
+  "marca": "Claudio Maza",
+  "color_fondo": "#0f1115",
+  "color_texto": "#ffffff",
+  "color_acento": "#ffb020",
+  "fuente_titulos": "system-ui, sans-serif",
+  "fuente_cuerpo": "system-ui, sans-serif",
+  "voz_edge_tts": "es-AR-ElenaNeural",
+  "ritmo": {
+    "rate": "+5%",
+    "volumen": "+0%",
+    "pitch": "+0Hz"
+  },
+  "formato": {
+    "ancho": 1080,
+    "alto": 1920,
+    "fps": 30
+  },
+  "watermark": "",
+  "cta_final": "",
+  "fondo_visual": {
+    "tipo": "gradiente-acentos",
+    "descripcion": "Fondo animado por CSS/GSAP en la composicion: gradiente oscuro + orbes de acento con deriva lenta + grano sutil. Sin video externo ni imagenes."
+  }
+}
