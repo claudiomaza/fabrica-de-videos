@@ -1,0 +1,400 @@
+{
+ "voz": "es-AR-TomasNeural",
+ "palabras": [
+  {
+   "text": "Tu",
+   "start": 0.099,
+   "dur": 0.134
+  },
+  {
+   "text": "celular",
+   "start": 0.256,
+   "dur": 0.388
+  },
+  {
+   "text": "Android",
+   "start": 0.669,
+   "dur": 0.303
+  },
+  {
+   "text": "en",
+   "start": 0.984,
+   "dur": 0.049
+  },
+  {
+   "text": "la",
+   "start": 1.033,
+   "dur": 0.097
+  },
+  {
+   "text": "pantalla",
+   "start": 1.191,
+   "dur": 0.401
+  },
+  {
+   "text": "de",
+   "start": 1.628,
+   "dur": 0.061
+  },
+  {
+   "text": "la",
+   "start": 1.713,
+   "dur": 0.085
+  },
+  {
+   "text": "PC",
+   "start": 1.87,
+   "dur": 0.267
+  },
+  {
+   "text": "y",
+   "start": 2.15,
+   "dur": 0.049
+  },
+  {
+   "text": "manejarlo",
+   "start": 2.222,
+   "dur": 0.461
+  },
+  {
+   "text": "con",
+   "start": 2.744,
+   "dur": 0.097
+  },
+  {
+   "text": "el",
+   "start": 2.866,
+   "dur": 0.073
+  },
+  {
+   "text": "mouse",
+   "start": 2.963,
+   "dur": 0.425
+  },
+  {
+   "text": "Una",
+   "start": 4.272,
+   "dur": 0.255
+  },
+  {
+   "text": "sola",
+   "start": 4.539,
+   "dur": 0.231
+  },
+  {
+   "text": "palabra",
+   "start": 4.83,
+   "dur": 0.303
+  },
+  {
+   "text": "lo",
+   "start": 5.17,
+   "dur": 0.073
+  },
+  {
+   "text": "explica",
+   "start": 5.255,
+   "dur": 0.546
+  },
+  {
+   "text": "scrcpy",
+   "start": 6.153,
+   "dur": 1.286
+  },
+  {
+   "text": "Copiás",
+   "start": 8.35,
+   "dur": 0.376
+  },
+  {
+   "text": "la",
+   "start": 8.762,
+   "dur": 0.109
+  },
+  {
+   "text": "pantalla",
+   "start": 8.932,
+   "dur": 0.401
+  },
+  {
+   "text": "por",
+   "start": 9.405,
+   "dur": 0.097
+  },
+  {
+   "text": "cable",
+   "start": 9.563,
+   "dur": 0.255
+  },
+  {
+   "text": "USB",
+   "start": 9.867,
+   "dur": 0.473
+  },
+  {
+   "text": "y",
+   "start": 10.352,
+   "dur": 0.049
+  },
+  {
+   "text": "la",
+   "start": 10.425,
+   "dur": 0.085
+  },
+  {
+   "text": "manejás",
+   "start": 10.546,
+   "dur": 0.401
+  },
+  {
+   "text": "con",
+   "start": 10.995,
+   "dur": 0.121
+  },
+  {
+   "text": "teclado",
+   "start": 11.165,
+   "dur": 0.352
+  },
+  {
+   "text": "y",
+   "start": 11.566,
+   "dur": 0.036
+  },
+  {
+   "text": "mouse",
+   "start": 11.626,
+   "dur": 0.401
+  },
+  {
+   "text": "sin",
+   "start": 12.294,
+   "dur": 0.182
+  },
+  {
+   "text": "instalar",
+   "start": 12.488,
+   "dur": 0.413
+  },
+  {
+   "text": "nada",
+   "start": 12.937,
+   "dur": 0.279
+  },
+  {
+   "text": "en",
+   "start": 13.216,
+   "dur": 0.049
+  },
+  {
+   "text": "el",
+   "start": 13.289,
+   "dur": 0.109
+  },
+  {
+   "text": "celular",
+   "start": 13.41,
+   "dur": 0.413
+  },
+  {
+   "text": "Podés",
+   "start": 14.721,
+   "dur": 0.328
+  },
+  {
+   "text": "grabarla",
+   "start": 15.085,
+   "dur": 0.534
+  },
+  {
+   "text": "transmitirla",
+   "start": 15.801,
+   "dur": 0.716
+  },
+  {
+   "text": "o",
+   "start": 16.566,
+   "dur": 0.061
+  },
+  {
+   "text": "apagarla",
+   "start": 16.638,
+   "dur": 0.522
+  },
+  {
+   "text": "desde",
+   "start": 17.209,
+   "dur": 0.206
+  },
+  {
+   "text": "la",
+   "start": 17.439,
+   "dur": 0.073
+  },
+  {
+   "text": "terminal",
+   "start": 17.573,
+   "dur": 0.485
+  },
+  {
+   "text": "Y",
+   "start": 18.944,
+   "dur": 0.109
+  },
+  {
+   "text": "con",
+   "start": 19.114,
+   "dur": 0.109
+  },
+  {
+   "text": "un",
+   "start": 19.248,
+   "dur": 0.121
+  },
+  {
+   "text": "simple",
+   "start": 19.381,
+   "dur": 0.328
+  },
+  {
+   "text": "comando",
+   "start": 19.769,
+   "dur": 0.461
+  },
+  {
+   "text": "llega",
+   "start": 20.473,
+   "dur": 0.267
+  },
+  {
+   "text": "a",
+   "start": 20.74,
+   "dur": 0.036
+  },
+  {
+   "text": "ciento",
+   "start": 20.801,
+   "dur": 0.328
+  },
+  {
+   "text": "veinte",
+   "start": 21.153,
+   "dur": 0.267
+  },
+  {
+   "text": "cuadros",
+   "start": 21.481,
+   "dur": 0.279
+  },
+  {
+   "text": "por",
+   "start": 21.833,
+   "dur": 0.085
+  },
+  {
+   "text": "segundo",
+   "start": 21.942,
+   "dur": 0.461
+  },
+  {
+   "text": "El",
+   "start": 23.302,
+   "dur": 0.085
+  },
+  {
+   "text": "detalle",
+   "start": 23.423,
+   "dur": 0.376
+  },
+  {
+   "text": "clave",
+   "start": 23.86,
+   "dur": 0.316
+  },
+  {
+   "text": "Funciona",
+   "start": 25.061,
+   "dur": 0.522
+  },
+  {
+   "text": "igual",
+   "start": 25.607,
+   "dur": 0.231
+  },
+  {
+   "text": "en",
+   "start": 25.849,
+   "dur": 0.085
+  },
+  {
+   "text": "Windows",
+   "start": 25.983,
+   "dur": 0.51
+  },
+  {
+   "text": "Linux",
+   "start": 26.735,
+   "dur": 0.413
+  },
+  {
+   "text": "y",
+   "start": 27.172,
+   "dur": 0.049
+  },
+  {
+   "text": "Mac",
+   "start": 27.257,
+   "dur": 0.291
+  },
+  {
+   "text": "Buscalo",
+   "start": 28.459,
+   "dur": 0.437
+  },
+  {
+   "text": "como",
+   "start": 28.968,
+   "dur": 0.194
+  },
+  {
+   "text": "Genymobile",
+   "start": 29.175,
+   "dur": 0.583
+  },
+  {
+   "text": "/",
+   "start": 29.782,
+   "dur": 0.68
+  },
+  {
+   "text": "scrcpy",
+   "start": 30.473,
+   "dur": 1.238
+  },
+  {
+   "text": "libre",
+   "start": 31.869,
+   "dur": 0.388
+  },
+  {
+   "text": "seguro",
+   "start": 32.476,
+   "dur": 0.437
+  },
+  {
+   "text": "y",
+   "start": 32.961,
+   "dur": 0.049
+  },
+  {
+   "text": "sin",
+   "start": 33.022,
+   "dur": 0.182
+  },
+  {
+   "text": "cuenta",
+   "start": 33.252,
+   "dur": 0.364
+  }
+ ]
+}

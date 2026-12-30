@@ -570,3 +570,64 @@ con el bot, con caption. VM1 no se entera (cero disco, cero RAM).
   `/home/ubuntu/inbox/telegram/files/fabrica-20261229-prueba-hyperframes.mp4`
   (1,8 MB ≤ 50 MiB) y enviado con `/send` al `@vm1_oracle_bot` desde
   `telegram-cli`; el bot respondió con el documento + “Envié 1 archivo(s)”.
+
+## 13. Pipeline extendido: captura real -> modelo animado (sin Blender, 2026-12-30)
+
+Decisión del usuario: **sin persona en cámara**. Formato objetivo: comparativa antes/después con captura real animada (ejemplo de referencia: “tablas en mobile”: a la izquierda la tabla de escritorio ilegible, a la derecha tarjetas mobile legibles).
+
+Ruta en GitHub Actions (`ubuntu-latest` público: 4 CPU / 16 GB / 14 GB disco, gratis):
+
+1. Capturas reales aportadas por el usuario (antes/después), guardadas como assets del video en `videos/<fecha>-<slug>/assets/`.
+2. **Three.js** (npm, dentro de la composición HyperFrames): teléfono 3D con la captura como textura de pantalla; rotación, inclinación y zoom seekable con GSAP. Pantalla plana y legible = ideal para comparativas.
+3. **Sculta** (opcional): modela teléfono/cuarto isométrico y exporta GLB para Three.js. No renderiza.
+4. **Blender excluido** por decisión del usuario: no instalar ni usar en la fábrica. (Si algún acabado fotográfico lo exigiera, se avisa antes y se decide aparte.)
+5. HyperFrames compone carteles, comparativa lado a lado, subtítulo por palabra (karaoke) y voz (Edge TTS) alrededor del modelo.
+
+Molde reusable a crear: “comparativa de capturas” (teléfono Three.js inclinado + tarjeta antes/después + karaoke). Sirve para tablas mobile, app genérica vs pulida, Nginx y Homepage.
+
+## 14. Stack ampliado evaluado (2026-12-30): yt-dlp, faster-whisper, ComfyUI, explainroo
+
+Piezas propuestas por Claudio para sumar a la fábrica. Evaluación honesta, pieza por pieza:
+
+| Pieza | Qué suma de verdad | Dónde corre | Veredicto |
+|---|---|---|---|
+| yt-dlp | Bajar reels/Shorts que funcionan y estudiar cada plano (copiar formato, no contenido protegido) | PC / VM1 / Actions (no meter videos ajenos al repo) | SUMAR ya: es la herramienta de estudio |
+| faster-whisper | Voz->texto con timestamps por palabra (`word_timestamps=True`, modelo small CPU int8) para karaoke y para transcribir audios ajenos | CPU: PC, VM1 o Actions. En VM1 entra con modelo tiny/small (antes explotaba por RAM/disco con whisper completo) | SUMAR: cierra el karaoke y el subtítulo desde audio real |
+| ComfyUI | Fotos/fondos con IA (modelos locales) para ilustraciones por escena | **NO_MAXIMO**: la única PC del usuario es un Celeron N4020 con Intel UHD 600 integrada (~128 MB reportados, memoria compartida): sin GPU útil. NO en VM1 (956 MB) ni en Actions (sin GPU) | **NO registrar como dependencia necesaria** (decisión 2026-12-30). Queda como fuente externa opcional/futura si hubiera GPU; hoy la fábrica debe funcionar sin ComfyUI |
+| explainroo | Kit completo script->escenas->voz->timing->MP4 (Kokoro + Whisper + Chrome/Rough.js + ffmpeg), con `record` de la app real y check/verify de videos ajenos | PC con Node+Chrome (~100 MB primera vez); también usable en Actions con más setup | SUMAR como molde/rival: su look de “grabación de la app real con puntero y zoom a la narración” calza con el formato comparativa/captura; HyperFrames sigue siendo el motor principal de la fábrica |
+| FFmpeg | Amarre final, cortes, extracción de frames/audio | Ya está (Actions lo instala; VM1 4.4.2) | Ya incluido |
+
+Notas:
+- faster-whisper `word_timestamps` son estimaciones: para karaoke ajustado, el timing de Edge TTS (WordBoundary) es más exacto cuando la voz es sintética nuestra; faster-whisper brilla con voz humana/ajena.
+- ComfyUI **no** es dependencia de la fábrica: la PC del usuario (N4020/UHD 600) no puede correr difusión en tiempo razonable y VM1/Actions no tienen GPU. Si alguna vez hay GPU, ComfyUI podrá generar assets locales; mientras tanto los assets visuales vienen de: SVG/CSS/Sprites en HyperFrames, capturas reales, ilustraciones generadas por servicios en la nube (p.ej. el generador de imágenes de Zapia, que corre del lado del servicio) y se versionan en `assets/`.
+- Requisitos duros de la fábrica (sin GPU): Node + HyperFrames/Three.js + FFmpeg + Edge TTS. yt-dlp = herramienta de estudio; faster-whisper = opcional para karaoke desde audio ajeno; explainroo = auxiliar opcional.
+- explainroo y HyperFrames se solapan: explainroo = estudio rápido dibujado a mano/record-app; HyperFrames = molde de marca con captura->Three.js. No migrar la fábrica; tomar de explainroo el `record`/`check`/`cut` como herramientas auxiliares.
+
+## 15. ¿Correr todo en GitHub Actions? Estrategia de forks y pinning (2026-12-30)
+
+Pregunta de Claudio: ¿puede correr todo el stack en Actions? ¿qué pasa si enlaces/repos caen? ¿forkear y actualizar cada tanto?
+
+### Qué puede correr en Actions hoy (runner público 4 CPU/16 GB/14 GB, sin GPU)
+
+| Pieza | ¿En Actions? | Cómo |
+|---|---|---|
+| HyperFrames + Three.js + FFmpeg | SI (ya probado) | npm ci + step ffmpeg |
+| Edge TTS (voz+timmings) | SI | pip install edge-tts |
+| yt-dlp | SI | pip/yt-dlp release; sin versionar videos ajenos |
+| faster-whisper small CPU | SI, con cache | pip install faster-whisper; modelo small int8 se cachea con actions/cache (descarga ~500 MB la primera vez) |
+| explainroo | SI con setup extra | npx explainroo; instala runtime npm + modelos HF (~100 MB+) y usa Chrome headless; viable pero suma minutos por corrida |
+| ComfyUI | **NO** | Sin GPU: modo --cpu es impracticable para imagen; y los modelos pesan GB. Corre solo en la PC del usuario con GPU; los PNGs resultantes se versionan como assets |
+
+### Riesgo “se cae un repo/enlace” y mitigación
+
+- Un workflow que hace `pip install yt-dlp` o `npx explainroo` sin versión fija depende de PyPI/npm/HuggingFace en cada corrida: si cae el registro o sale una versión rota, la corrida falla sin que toquemos nada.
+- Mitigación estándar (sin forks): **pinear versiones exactas** en requirements/package-lock y cachear modelos/descargas con `actions/cache`. El workflow queda reproducible aunque mañana cambie el upstream.
+- Forkear todo SOLO protege contra repo borrado/renombrado, no contra API caída. Y cada fork suma mantenimiento (sync por release, como ya hacemos con fork-release-sync).
+
+### Recomendación
+
+1. **No forkear el stack entero.** Pinear versiones + cache en Actions ya da el 90% de la robustez.
+2. **Forkear solo si una pieza es crítica y su repo es chico/inestable** (ej. un molde o una plantilla propia), o si necesitás parchear algo. Para tools maduras (yt-dlp, faster-whisper, ffmpeg, HyperFrames) el pin+cache alcanza.
+3. **ComfyUI nunca en Actions ni como dependencia necesaria**: sin GPU disponible (PC N4020/UHD 600, VM1 y Actions sin GPU). Los assets por IA, si se usan, se generan en la nube y se versionan; la fábrica consume PNGs, no genera difusión localmente.
+4. Si mañana un enlace cae, el plan B es cambiar el pin a una versión anterior en cache o espejar ese binario/modelo puntual en el repo (binario chico sí; modelos de GB no, van a cache/releases).
+
