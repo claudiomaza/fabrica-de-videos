@@ -53,7 +53,7 @@
       #searchbar .cur { display:inline-block; width:10px; height:56px; background:#0a7a3d; vertical-align:-10px; margin-left:8px; }
       /* SUBTITULO ABAJO (pedido del usuario) */
       #subs { position:absolute; left:60px; right:60px; bottom:250px; z-index:50; display:flex; justify-content:center; pointer-events:none; }
-      #subs .pill { background:#05080f; border:2px solid rgba(56,225,255,.55); border-radius:24px; padding:22px 36px; max-width:940px;
+      #subs .pill { position:absolute; left:50%; transform:translateX(-50%); bottom:0; background:#05080f; border:2px solid rgba(56,225,255,.55); border-radius:24px; padding:22px 36px; max-width:940px;
         font-size:54px; font-weight:700; line-height:1.22; text-align:center; color:#fff; box-shadow:0 16px 48px rgba(0,0,0,.55); display:flex; flex-wrap:wrap; justify-content:center; gap:2px 10px; }
       #subs .w { display:inline-block; position:relative; z-index:2; padding:2px 10px; border-radius:12px; color:#fff; background:transparent; transform-origin:50% 60%; }
     </style>
@@ -135,25 +135,25 @@
       tl.set("#subpill0", {display:"flex"}, 0.1);
       tl.fromTo("#subpill0", {opacity:0,y:24}, {opacity:1,y:0,duration:0.22,ease:"power2.out"}, 0.1);
       tl.set("#subpill1", {display:"flex"}, 4.23);
-      tl.set("#subpill0", {display:"none"}, 4.23);
+      tl.set("#subpill0", {display:"none"}, 3.98);
       tl.fromTo("#subpill1", {opacity:0,y:24}, {opacity:1,y:0,duration:0.22,ease:"power2.out"}, 4.23);
       tl.set("#subpill2", {display:"flex"}, 8.35);
-      tl.set("#subpill1", {display:"none"}, 8.35);
+      tl.set("#subpill1", {display:"none"}, 8.10);
       tl.fromTo("#subpill2", {opacity:0,y:24}, {opacity:1,y:0,duration:0.22,ease:"power2.out"}, 8.35);
       tl.set("#subpill3", {display:"flex"}, 14.72);
-      tl.set("#subpill2", {display:"none"}, 14.72);
+      tl.set("#subpill2", {display:"none"}, 14.47);
       tl.fromTo("#subpill3", {opacity:0,y:24}, {opacity:1,y:0,duration:0.22,ease:"power2.out"}, 14.72);
       tl.set("#subpill4", {display:"flex"}, 18.94);
-      tl.set("#subpill3", {display:"none"}, 18.94);
+      tl.set("#subpill3", {display:"none"}, 18.69);
       tl.fromTo("#subpill4", {opacity:0,y:24}, {opacity:1,y:0,duration:0.22,ease:"power2.out"}, 18.94);
       tl.set("#subpill5", {display:"flex"}, 23.3);
-      tl.set("#subpill4", {display:"none"}, 23.3);
+      tl.set("#subpill4", {display:"none"}, 23.05);
       tl.fromTo("#subpill5", {opacity:0,y:24}, {opacity:1,y:0,duration:0.22,ease:"power2.out"}, 23.3);
       tl.set("#subpill6", {display:"flex"}, 25.06);
-      tl.set("#subpill5", {display:"none"}, 25.06);
+      tl.set("#subpill5", {display:"none"}, 24.81);
       tl.fromTo("#subpill6", {opacity:0,y:24}, {opacity:1,y:0,duration:0.22,ease:"power2.out"}, 25.06);
       tl.set("#subpill7", {display:"flex"}, 28.46);
-      tl.set("#subpill6", {display:"none"}, 28.46);
+      tl.set("#subpill6", {display:"none"}, 28.21);
       tl.fromTo("#subpill7", {opacity:0,y:24}, {opacity:1,y:0,duration:0.22,ease:"power2.out"}, 28.46);
       tl.fromTo("#w0", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",scale:1}, {color:"#06121f",backgroundColor:"#38e1ff",scale:1.16,duration:0.03,ease:"power2.out"}, 0.099);
       tl.fromTo("#w0", {color:"#06121f",backgroundColor:"#38e1ff",scale:1.16}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",scale:1,duration:0.03,ease:"power2.out"}, 0.233);
