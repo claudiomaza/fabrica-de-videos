@@ -436,6 +436,26 @@ en pantalla (`yt-dlp` + frames con FFmpeg), no con Whisper.
 
 ---
 
+### Subtítulos quemados: SIEMPRE (regla desde 2026-12-30)
+
+Pedido de Claudio tras ver el primer render de Actions sin subtítulos
+(message_id 217): **todo video lleva subtítulos quemados por frase**. Los
+títulos grandes de la composición no reemplazan al subtítulo.
+
+- Fuente de verdad: el **VTT de la voz** (`assets/voz.vtt`, lo genera Edge TTS
+  desde el guión). Cada bloque VTT = una frase = un cambio de subtítulo.
+- Implementación en HyperFrames: contenedor `#subs` (track propio, ej. 20)
+  con una *pill* inferior centrada (`bottom: 230px`, fondo oscuro con borde
+  de acento, máx. 2 líneas, 52 px). El timeline hace `tl.set("#subpill",
+  {innerHTML: ...}, t_start)` en cada tiempo de inicio del VTT, con la
+  **palabra clave de la frase en `<span class="hl">`** (color acento).
+- Verificado en vivo (corrida 52765331976, commit `e19d411`): check passed,
+  render ~1 min, `sendVideo` ok (message_id 218, 1.877.137 bytes,
+  1080×1920). Frame a los 3,5 s mirado: subtítulo visible abajo con
+  “primero” y “precio” en acento, sin recortes.
+- La ruta liviana (FFmpeg) ya quema subtítulo desde el `.srt` derivado del
+  VTT (§4): mismo criterio, dos motores.
+
 ## 10. Historial de verificación
 
 | Fecha | Qué se probó | Resultado |
@@ -447,6 +467,7 @@ en pantalla (`yt-dlp` + frames con FFmpeg), no con Whisper.
 | 2026-12-29 | Render corregido sin watermark + fondo animado (CSS/GSAP) | MP4 1080×1920, 5,77 s, 1.856.807 bytes (SHA `d9de0c00…`), 4m24s; frame 3 s verificado sin marca |
 | 2026-12-29 | Workflow Actions `render-telegram.yml` escrito (render en Actions → Telegram, sin VM1) | Revisado a mano; falta publicar repo + cargar secrets para probarlo en vivo |
 | 2026-12-30 | Actions → Telegram en vivo (corrida 52764518878) | Render ~1 min en Actions; `sendVideo` ok (message_id 217, 1.871.260 bytes). Fix previo: ffmpeg no viene en `ubuntu-latest` (`41bb065`) |
+| 2026-12-30 | Subtítulos quemados por frase en HyperFrames (corrida 52765331976) | Pill inferior desde el VTT; `sendVideo` ok (message_id 218, 1.877.137 bytes); frame 3,5 s verificado |
 | 2026-12-29 | Whisper/faster-whisper local | ❌ no instalado (espacio/RAM); ver §7 |
 
 
