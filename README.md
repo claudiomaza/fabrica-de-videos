@@ -1,10 +1,5 @@
 # Fábrica de videos
 
-Arma reels verticales (1080×1920) desde un texto en español. Replica la receta del
-Reel de Instagram **@realgrowth.pro** (Alek | Marketing y Ventas con IA,
-https://www.instagram.com/reel/DhbcECixfZg/ , 26/12/2026): “Google prácticamente
-está regalando una fábrica de videos animados, y la montas hablándole en español”.
-
 > Este documento es **autosuficiente**: con los pasos de abajo podés recrear el
 > proyecto desde cero en otra máquina (sandbox, VM1 u otra), con los mismos
 > resultados verificados. No depende de rutas ni secretos de una sola máquina.
