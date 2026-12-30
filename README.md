@@ -531,8 +531,9 @@ con el bot, con caption. VM1 no se entera (cero disco, cero RAM).
 
 ### Estado
 
-- Workflow escrito y revisado a mano (§12, 2026-12-29); **sin probar en vivo
-  todavía**: falta publicar el repo en GitHub y cargar los dos secrets.
+- Workflow escrito y revisado a mano; **repo publicado** 2026-12-30:
+  https://github.com/claudiomaza/fabrica-de-videos (público, `main` = `535425f`).
+  Falta cargar los dos secrets (ver tabla arriba) para probarlo en vivo.
 - Comparación de fondo: en VM1 el clip de prueba con fondo animado tardó
   **4m24s** con 956 MB de RAM; en Actions el runner tiene 8–16 GB, así que el
   render debería bajar a 30–90 s (más ~1–3 min de arranque). Repo público =
