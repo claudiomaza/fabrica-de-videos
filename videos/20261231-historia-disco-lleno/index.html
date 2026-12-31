@@ -14,7 +14,9 @@
       #orb1 { width:560px; height:560px; left:-180px; top:120px; background:radial-gradient(circle, rgba(255,194,71,.45) 0%, rgba(255,194,71,0) 70%); }
       #orb2 { width:620px; height:620px; right:-220px; top:900px; background:radial-gradient(circle, rgba(56,225,255,.42) 0%, rgba(56,225,255,0) 70%); }
       .ring { position:absolute; border-radius:50%; border:3px solid rgba(255,255,255,.25); }
-      .scene { position:absolute; left:60px; right:60px; top:120px; z-index:10; }
+      .sceneimg { position:absolute; left:60px; right:60px; top:110px; z-index:10; }
+      .sceneimg .banner { display:inline-block; background:#ffc247; color:#1b1440; font-size:30px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; padding:10px 22px; border-radius:10px; box-shadow:8px 8px 0 rgba(0,0,0,.45); margin-bottom:22px; }
+      .sceneimg img { width:960px; height:1150px; object-fit:cover; border-radius:36px; border:3px solid rgba(255,255,255,.18); display:block; }
       .scene .banner { display:inline-block; background:#ffc247; color:#1b1440; font-size:30px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; padding:10px 22px; border-radius:10px; box-shadow:8px 8px 0 rgba(0,0,0,.45); margin-bottom:26px; }
       .scene .stage { position:relative; height:980px; border-radius:40px; overflow:hidden; border:3px solid rgba(255,255,255,.18); }
       .scene .floor { position:absolute; left:0; right:0; bottom:0; height:170px; }
@@ -49,72 +51,22 @@
       <div id="ring1" class="ring clip" data-start="0" data-duration="28.6" data-track-index="12" style="width:420px;height:420px;left:-120px;top:1180px"></div>
       <div id="ring2" class="ring clip" data-start="0" data-duration="28.6" data-track-index="13" style="width:300px;height:300px;right:-90px;top:250px"></div>
 
-      <div id="scene1" data-layout-allow-overlap="true" class="scene clip" data-start="0" data-duration="6.9" data-track-index="4">
+      <div id="scene1" data-layout-allow-overlap="true" class="sceneimg clip" data-start="0" data-duration="6.9" data-track-index="4">
         <div class="banner">De noche, solo</div>
-        <div class="stage" style="background:linear-gradient(180deg,#101a3d 0%,#1a2a57 70%,#22335f 100%)">
-          <div class="moon"></div><div class="windowlight"></div>
-          <div class="floor" style="background:#152242"></div>
-          <div class="desk"></div>
-          <div class="monitor"><div class="screenbar"></div><div class="dot" style="left:16px;background:#ff5f57"></div><div class="dot" style="left:44px;background:#ffc247"></div><div class="dot" style="left:72px;background:#3ddc84"></div></div>
-          <div class="stand"></div><div class="base"></div>
-          <div class="stickwrap" style="left:83%"><svg viewBox="0 0 340 420" width="340" height="420" fill="none">
-  <circle cx="170" cy="52" r="40" fill="#ffd9a8" stroke="#111827" stroke-width="7"/>
-  <path d="M170 92 V230" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
-  <path class="armL" d="M170 120 L105 165" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/>
-  <path class="armR" d="M170 120 L235 100" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/>
-  <path d="M170 230 L115 330" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
-  <path d="M170 230 L228 322" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
-  <path d="M150 44 q8 8 16 0" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
-  <path d="M178 44 q8 8 16 0" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="158" cy="34" r="5" fill="#111827"/><circle cx="186" cy="34" r="5" fill="#111827"/>
-</svg></div>
-          <div class="pilelabel">la computadora quedó encendida, sin nadie mirando</div>
-        </div>
+        <img src="assets/escena1.png" alt="" />
       </div>
-
-      <div id="scene2" data-layout-allow-overlap="true" class="scene clip" data-start="3.77" data-duration="9.08" data-track-index="4">
+      <div id="scene2" data-layout-allow-overlap="true" class="sceneimg clip" data-start="3.77" data-duration="9.08" data-track-index="4">
         <div class="banner">El problema</div>
-        <div class="stage" style="background:linear-gradient(180deg,#241033 0%,#3a1845 70%,#2a1233 100%)">
-          <div class="floor" style="background:#1d0c26"></div>
-          <div class="shelf"></div>
-          <div class="drive" style="left:60px">copia<br/>001</div><div class="drive" style="left:195px">copia<br/>001</div><div class="drive" style="left:330px">copia<br/>001</div><div class="drive" style="left:465px">copia<br/>001</div><div class="drive" style="left:600px">copia<br/>001</div>
-          <div class="stickwrap" style="left:76%"><svg viewBox="0 0 340 420" width="340" height="420" fill="none">
-  <circle cx="170" cy="52" r="40" fill="#ffd9a8" stroke="#111827" stroke-width="7"/>
-  <path d="M170 92 V230" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
-  <path class="armL" d="M170 120 L105 165" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/>
-  <path class="armR" d="M170 120 L235 100" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/>
-  <path d="M170 230 L115 330" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
-  <path d="M170 230 L228 322" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
-  <path d="M150 44 q8 8 16 0" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
-  <path d="M178 44 q8 8 16 0" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="158" cy="34" r="5" fill="#111827"/><circle cx="186" cy="34" r="5" fill="#111827"/>
-</svg></div>
-          <div class="pilelabel">miles de archivos repetidos que nadie tocaba</div>
-        </div>
+        <img src="assets/escena2.png" alt="" />
       </div>
-
-      <div id="scene3" data-layout-allow-overlap="true" class="scene clip" data-start="12.85" data-duration="10.01" data-track-index="4">
+      <div id="scene3" data-layout-allow-overlap="true" class="sceneimg clip" data-start="12.85" data-duration="10.01" data-track-index="4">
         <div class="banner">La idea simple</div>
-        <div class="stage" style="background:linear-gradient(180deg,#0e2a3a 0%,#14425c 70%,#0f3449 100%)">
-          <div class="floor" style="background:#0b2436"></div>
-          <div class="desk"></div>
-          <div class="monitor"><div class="screenbar"></div><div class="dot" style="left:16px;background:#ff5f57"></div><div class="dot" style="left:44px;background:#ffc247"></div><div class="dot" style="left:72px;background:#3ddc84"></div><div style="position:absolute;top:90px;left:40px;font-size:88px;font-weight:900;color:#38e1ff">120 GB</div></div>
-          <div class="stand"></div><div class="base"></div>
-          <div class="stickwrap" style="left:83%"><svg viewBox="0 0 340 420" width="340" height="420" fill="none">
-  <circle cx="170" cy="52" r="40" fill="#ffd9a8" stroke="#111827" stroke-width="7"/>
-  <path d="M170 92 V230" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
-  <path class="armL" d="M170 120 L105 165" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/>
-  <path class="armR" d="M170 120 L235 100" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/>
-  <path d="M170 230 L115 330" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
-  <path d="M170 230 L228 322" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
-  <path d="M150 44 q8 8 16 0" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
-  <path d="M178 44 q8 8 16 0" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="158" cy="34" r="5" fill="#111827"/><circle cx="186" cy="34" r="5" fill="#111827"/>
-</svg></div>
-          <div class="pilelabel">buscar por tamaño y por fecha — el número apareció en pantalla</div>
-        </div>
+        <img src="assets/escena3.png" alt="" />
       </div>
-
+      <div id="scene4" data-layout-allow-overlap="true" class="sceneimg clip" data-start="22.86" data-duration="5.75" data-track-index="4">
+        <div class="banner">Sin tocar lo importante</div>
+        <img src="assets/escena4.png" alt="" />
+      </div>
       <div id="bignum" data-layout-allow-overlap="true" class="bignum clip" data-start="17.75" data-duration="5.11" data-track-index="5">
         <div class="n">120 GB</div><div class="u">liberados en un minuto</div>
       </div>
@@ -150,6 +102,7 @@
       tl.fromTo("#scene1", {opacity:0,y:40}, {opacity:1,y:0,duration:0.5,ease:"power3.out"}, 0.92);
       tl.fromTo("#scene2", {opacity:0,y:40}, {opacity:1,y:0,duration:0.5,ease:"power3.out"}, 4.71);
       tl.fromTo("#scene3", {opacity:0,y:40}, {opacity:1,y:0,duration:0.5,ease:"power3.out"}, 13.45);
+      tl.fromTo("#scene4", {opacity:0,y:40}, {opacity:1,y:0,duration:0.5,ease:"power3.out"}, 22.86);
       tl.fromTo("#bignum .n", {opacity:0,scale:0.7}, {opacity:1,scale:1,duration:0.5,ease:"back.out(1.6)"}, 19.68);
       tl.fromTo("#bignum .u", {opacity:0,y:30}, {opacity:1,y:0,duration:0.4,ease:"power3.out"}, 21.16);
       tl.fromTo("#cta", {opacity:0,y:50}, {opacity:1,y:0,duration:0.5,ease:"power3.out"}, 26.45);
