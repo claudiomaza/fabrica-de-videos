@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#0b0f16;font-family:Georgia,"Times New Roman",serif}
+#root{position:relative;width:720px;height:900px;margin:0 auto;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,#1c2739 0%,#0b0f16 78%);color:#f2ead8}
+.scene{position:absolute;inset:0}
+.phwrap{position:absolute;inset:0;text-align:center}
+.phrase{position:absolute;left:56px;right:56px;font-weight:700;color:#8d99ac}
+.phrase .w{color:#8d99ac}
+.st-title .phrase{top:110px;font-size:72px;line-height:1.22}
+.st-neg .phrase{top:180px;font-size:62px;line-height:1.25}
+.st-mantra .phrase{top:170px;font-size:56px;line-height:1.3}
+.st-proof .phrase{top:140px;font-size:52px;line-height:1.3}
+.st-wrong .phrase{top:190px;font-size:56px;line-height:1.3}
+.st-flow .phrase{top:190px;font-size:58px;line-height:1.3}
+.st-stage .phrase{top:150px;font-size:50px;line-height:1.32}
+.st-path .phrase{top:170px;font-size:54px;line-height:1.3}
+.st-cta .phrase{top:180px;font-size:56px;line-height:1.32}
+.st-arch .phrase{top:150px;font-size:52px;line-height:1.32}
+.artwrap{position:absolute;left:0;right:0;bottom:0;height:430px}
+.artwrap svg.art{width:720px;height:430px;display:block}
+.bignum{position:absolute;top:330px;left:0;right:0;text-align:center;font-size:150px;font-weight:800;color:#e8b94a;letter-spacing:.04em;line-height:1}
+.crowd{position:absolute;bottom:26px;left:40px;right:40px;height:90px}
+.crowd:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 8% 70%,#22314a 0 16px,transparent 17px),radial-gradient(circle at 22% 55%,#2b3a52 0 18px,transparent 19px),radial-gradient(circle at 38% 72%,#22314a 0 16px,transparent 17px),radial-gradient(circle at 55% 58%,#2b3a52 0 18px,transparent 19px),radial-gradient(circle at 72% 70%,#22314a 0 16px,transparent 17px),radial-gradient(circle at 88% 56%,#2b3a52 0 18px,transparent 19px)}
+#gl3d{position:absolute;left:0;right:0;bottom:0;height:430px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="32.40" data-width="720" data-height="900" data-fps="30">
+  <div class="board" style="position:absolute;inset:24px;border:2px solid rgba(232,185,74,.16);border-radius:18px;pointer-events:none"></div>
+  <section class="scene clip" data-start="0.08" data-duration="2.01" data-track-index="11">
+    <div class="phwrap st-title"><div class="phrase"><span class="w" id="sw0">Para</span> <span class="kw" id="sw1">dominar</span> <span class="w" id="sw2">algo</span> <span class="w" id="sw3">de</span> <span class="w" id="sw4">verdad</span></div></div>
+    <div class="artwrap"><svg class="art" viewBox="0 0 720 430"><g class="fig">
+    <path d="M300 130 C290 180 285 230 300 300 L330 300 C335 240 335 180 330 130 Z" fill="#2b3a52"/>
+    <circle cx="315" cy="105" r="26" fill="#d9c9a8"/>
+    <path d="M300 95 C310 80 335 80 340 100 C330 92 310 92 300 95Z" fill="#1d2a3f"/>
+    <path d="M335 120 C380 90 430 95 450 130 C445 165 400 175 365 160 C340 150 330 135 335 120Z" fill="#7a4a1e"/>
+    <path d="M365 160 C390 185 385 215 360 225 C335 235 315 210 325 185 C330 170 350 155 365 160Z" fill="#96602a"/>
+    <path d="M360 165 L470 105" stroke="#e8b94a" stroke-width="5" stroke-linecap="round"/>
+    <path class="drawp" d="M200 340 L520 340" stroke="#d9c9a8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M250 340 L250 300 M470 340 L470 300" stroke="#8fa3bd" stroke-width="5"/>
+    <circle cx="250" cy="295" r="7" fill="#e8b94a"/><circle cx="470" cy="295" r="7" fill="#e8b94a"/>
+    <g class="flame"><path d="M170 320 C160 300 175 285 170 265 C190 285 195 305 185 320 C180 328 175 328 170 320Z" fill="#ff9d2e"/><circle cx="178" cy="312" r="6" fill="#ffd23c"/></g>
+    <rect x="160" y="320" width="36" height="22" rx="4" fill="#5a3d1e"/>
+    </g></svg></div>
+  </section>
+  <section class="scene clip" data-start="2.17" data-duration="1.73" data-track-index="12">
+    <div class="phwrap st-neg"><div class="phrase"><span class="w" id="sw5">no</span> <span class="w" id="sw6">hace</span> <span class="w" id="sw7">falta</span> <span class="kw" id="sw8">talento</span></div></div>
+    <div class="artwrap"><svg class="art" viewBox="0 0 720 430"><g class="fig">
+    <path d="M240 200 C230 250 235 300 260 330 L300 330 C325 300 330 250 320 200 C310 160 250 160 240 200Z" fill="#6b4423"/>
+    <path d="M280 200 L315 295" stroke="#0b0f16" stroke-width="7"/>
+    <path class="drawp" d="M255 185 L300 240 M300 185 L255 240" stroke="#0b0f16" stroke-width="6"/>
+    <path d="M300 330 L420 240" stroke="#8fa3bd" stroke-width="4"/>
+    <path d="M235 240 C260 210 300 210 325 240" fill="none" stroke="#d9c9a8" stroke-width="4"/>
+    <circle cx="470" cy="275" r="52" fill="#8a8f98"/>
+    <circle cx="470" cy="275" r="42" fill="#9aa0a8"/>
+    <path d="M450 255 L470 290 L495 255" fill="none" stroke="#6f757e" stroke-width="7"/>
+    <path d="M445 230 L470 200 L495 230" fill="none" stroke="#5b636e" stroke-width="8"/>
+    <g fill="#c9ced6"><circle cx="440" cy="250" r="4"/><circle cx="485" cy="262" r="5"/><circle cx="465" cy="300" r="4"/><circle cx="500" cy="292" r="3"/></g>
+    </g></svg></div>
+  </section>
+  <section class="scene clip" data-start="3.98" data-duration="3.35" data-track-index="13">
+    <div class="phwrap st-mantra"><div class="phrase"><span class="w" id="sw9">hace</span> <span class="w" id="sw10">falta</span> <span class="kw" id="sw11">repetir</span> <span class="w" id="sw12">la</span> <span class="w" id="sw13">misma</span> <span class="w" id="sw14">forma</span> <span class="w" id="sw15">todos</span> <span class="w" id="sw16">los</span> <span class="w" id="sw17">días</span></div></div>
+    <div class="artwrap"><svg class="art" viewBox="0 0 720 430"><g class="fig"><circle class="sun0" cx="170" cy="105" r="16" fill="#ff9d2e"/><g stroke="#ffb347" stroke-width="3"><line x1="192" y1="105" x2="200" y2="105"/><line x1="186" y1="121" x2="191" y2="126"/><line x1="170" y1="127" x2="170" y2="135"/><line x1="154" y1="121" x2="149" y2="126"/><line x1="148" y1="105" x2="140" y2="105"/><line x1="154" y1="89" x2="149" y2="84"/><line x1="170" y1="83" x2="170" y2="75"/><line x1="186" y1="89" x2="191" y2="84"/></g><circle class="sun1" cx="234" cy="105" r="16" fill="#ff9d2e"/><g stroke="#ffb347" stroke-width="3"><line x1="256" y1="105" x2="264" y2="105"/><line x1="250" y1="121" x2="255" y2="126"/><line x1="234" y1="127" x2="234" y2="135"/><line x1="218" y1="121" x2="213" y2="126"/><line x1="212" y1="105" x2="204" y2="105"/><line x1="218" y1="89" x2="213" y2="84"/><line x1="234" y1="83" x2="234" y2="75"/><line x1="250" y1="89" x2="255" y2="84"/></g><circle class="sun2" cx="298" cy="105" r="16" fill="#ff9d2e"/><g stroke="#ffb347" stroke-width="3"><line x1="320" y1="105" x2="328" y2="105"/><line x1="314" y1="121" x2="319" y2="126"/><line x1="298" y1="127" x2="298" y2="135"/><line x1="282" y1="121" x2="277" y2="126"/><line x1="276" y1="105" x2="268" y2="105"/><line x1="282" y1="89" x2="277" y2="84"/><line x1="298" y1="83" x2="298" y2="75"/><line x1="314" y1="89" x2="319" y2="84"/></g><circle class="sun3" cx="362" cy="105" r="16" fill="#ff9d2e"/><g stroke="#ffb347" stroke-width="3"><line x1="384" y1="105" x2="392" y2="105"/><line x1="378" y1="121" x2="383" y2="126"/><line x1="362" y1="127" x2="362" y2="135"/><line x1="346" y1="121" x2="341" y2="126"/><line x1="340" y1="105" x2="332" y2="105"/><line x1="346" y1="89" x2="341" y2="84"/><line x1="362" y1="83" x2="362" y2="75"/><line x1="378" y1="89" x2="383" y2="84"/></g><circle class="sun4" cx="426" cy="105" r="16" fill="#ff9d2e"/><g stroke="#ffb347" stroke-width="3"><line x1="448" y1="105" x2="456" y2="105"/><line x1="442" y1="121" x2="447" y2="126"/><line x1="426" y1="127" x2="426" y2="135"/><line x1="410" y1="121" x2="405" y2="126"/><line x1="404" y1="105" x2="396" y2="105"/><line x1="410" y1="89" x2="405" y2="84"/><line x1="426" y1="83" x2="426" y2="75"/><line x1="442" y1="89" x2="447" y2="84"/></g><circle class="sun5" cx="490" cy="105" r="16" fill="#ff9d2e"/><g stroke="#ffb347" stroke-width="3"><line x1="512" y1="105" x2="520" y2="105"/><line x1="506" y1="121" x2="511" y2="126"/><line x1="490" y1="127" x2="490" y2="135"/><line x1="474" y1="121" x2="469" y2="126"/><line x1="468" y1="105" x2="460" y2="105"/><line x1="474" y1="89" x2="469" y2="84"/><line x1="490" y1="83" x2="490" y2="75"/><line x1="506" y1="89" x2="511" y2="84"/></g><circle class="sun6" cx="554" cy="105" r="16" fill="#ff9d2e"/><g stroke="#ffb347" stroke-width="3"><line x1="576" y1="105" x2="584" y2="105"/><line x1="570" y1="121" x2="575" y2="126"/><line x1="554" y1="127" x2="554" y2="135"/><line x1="538" y1="121" x2="533" y2="126"/><line x1="532" y1="105" x2="524" y2="105"/><line x1="538" y1="89" x2="533" y2="84"/><line x1="554" y1="83" x2="554" y2="75"/><line x1="570" y1="89" x2="575" y2="84"/></g><rect x="150" y="150" width="62" height="48" rx="8" fill="#e8b94a" stroke="#3a4d6e" stroke-width="2"/><path class="drawp" d="M166 176 L178 188 L198 162" fill="none" stroke="#14100a" stroke-width="6" stroke-linecap="round"/><rect x="228" y="150" width="62" height="48" rx="8" fill="#22314a" stroke="#3a4d6e" stroke-width="2"/><rect x="306" y="150" width="62" height="48" rx="8" fill="#22314a" stroke="#3a4d6e" stroke-width="2"/><rect x="384" y="150" width="62" height="48" rx="8" fill="#22314a" stroke="#3a4d6e" stroke-width="2"/><rect x="462" y="150" width="62" height="48" rx="8" fill="#22314a" stroke="#3a4d6e" stroke-width="2"/><rect x="540" y="150" width="62" height="48" rx="8" fill="#22314a" stroke="#3a4d6e" stroke-width="2"/><rect x="150" y="212" width="62" height="48" rx="8" fill="#e8b94a" stroke="#3a4d6e" stroke-width="2"/><path class="drawp" d="M166 238 L178 250 L198 224" fill="none" stroke="#14100a" stroke-width="6" stroke-linecap="round"/><rect x="228" y="212" width="62" height="48" rx="8" fill="#22314a" stroke="#3a4d6e" stroke-width="2"/><rect x="306" y="212" width="62" height="48" rx="8" fill="#22314a" stroke="#3a4d6e" stroke-width="2"/><rect x="384" y="212" width="62" height="48" rx="8" fill="#22314a" stroke="#3a4d6e" stroke-width="2"/><rect x="462" y="212" width="62" height="48" rx="8" fill="#22314a" stroke="#3a4d6e" stroke-width="2"/><rect x="540" y="212" width="62" height="48" rx="8" fill="#22314a" stroke="#3a4d6e" stroke-width="2"/><rect x="150" y="274" width="62" height="48" rx="8" fill="#e8b94a" stroke="#3a4d6e" stroke-width="2"/><path class="drawp" d="M166 300 L178 312 L198 286" fill="none" stroke="#14100a" stroke-width="6" stroke-linecap="round"/><rect x="228" y="274" width="62" height="48" rx="8" fill="#22314a" stroke="#3a4d6e" stroke-width="2"/><rect x="306" y="274" width="62" height="48" rx="8" fill="#22314a" stroke="#3a4d6e" stroke-width="2"/><rect x="384" y="274" width="62" height="48" rx="8" fill="#22314a" stroke="#3a4d6e" stroke-width="2"/><rect x="462" y="274" width="62" height="48" rx="8" fill="#22314a" stroke="#3a4d6e" stroke-width="2"/><rect x="540" y="274" width="62" height="48" rx="8" fill="#22314a" stroke="#3a4d6e" stroke-width="2"/><path d="M120 350 L600 350" stroke="#3a4d6e" stroke-width="5"/></g></svg></div>
+  </section>
+  <section class="scene clip" data-start="7.41" data-duration="3.94" data-track-index="14">
+    <div class="phwrap st-proof"><div class="phrase"><span class="w" id="sw18">un</span> <span class="w" id="sw19">violinista</span> <span class="w" id="sw20">practicó</span> <span class="kw" id="sw21">ocho</span> <span class="w" id="sw22">horas</span> <span class="w" id="sw23">diarias</span> <span class="w" id="sw24">durante</span> <span class="kw" id="sw25">diez</span> <span class="w" id="sw26">años</span></div></div>
+    <div class="artwrap"><svg class="art" viewBox="0 0 720 430"><g class="fig">
+    <circle cx="520" cy="170" r="95" fill="#1a2739" stroke="#e8b94a" stroke-width="6"/>
+    <g id="clockhands"><path d="M520 170 L520 105" stroke="#f2ead8" stroke-width="8" stroke-linecap="round"/><path d="M520 170 L565 195" stroke="#e8b94a" stroke-width="8" stroke-linecap="round"/></g>
+    <circle cx="520" cy="170" r="10" fill="#e8b94a"/>
+    <path d="M180 300 C170 250 175 200 190 160 L215 160 C225 200 225 250 215 300Z" fill="#2b3a52"/>
+    <circle cx="200" cy="135" r="24" fill="#d9c9a8"/>
+    <path d="M215 150 C260 120 310 125 330 160 C325 195 280 205 245 190 C220 180 210 165 215 150Z" fill="#7a4a1e"/>
+    <path d="M245 190 C268 214 262 242 240 252 C218 262 198 238 208 214 C213 200 232 185 245 190Z" fill="#96602a"/>
+    <path class="drawp" d="M240 195 L350 135" stroke="#e8b94a" stroke-width="5" stroke-linecap="round"/>
+    </g></svg></div>
+  </section>
+  <section class="scene clip" data-start="11.43" data-duration="2.98" data-track-index="15">
+    <div class="phwrap st-wrong"><div class="phrase"><span class="w" id="sw27">al</span> <span class="w" id="sw28">principio</span> <span class="w" id="sw29">cada</span> <span class="w" id="sw30">nota</span> <span class="w" id="sw31">salía</span> <span class="kw" id="sw32">torcida</span> <span class="w" id="sw33">y</span> <span class="w" id="sw34">lenta</span></div></div>
+    <div class="artwrap"><svg class="art" viewBox="0 0 720 430"><g class="fig">
+    <path class="drawp" d="M90 260 C180 180 260 320 350 240 C430 170 520 270 630 210" fill="none" stroke="#f2ead8" stroke-width="8" stroke-linecap="round"/>
+    <path d="M90 300 C200 230 300 350 420 280 C500 235 570 300 630 255" fill="none" stroke="#5b6b82" stroke-width="4"/>
+    <g id="bowstumble"><path d="M250 200 L430 120" stroke="#e8b94a" stroke-width="7" stroke-linecap="round"/><path d="M265 215 L415 140" stroke="#d9c9a8" stroke-width="3"/></g>
+    <path d="M390 170 L430 210 M430 170 L390 210" stroke="#ff6b4a" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="300" cy="255" r="14" fill="none" stroke="#ff9d2e" stroke-width="5"/>
+    </g></svg></div>
+  </section>
+  <section class="scene clip" data-start="14.49" data-duration="2.35" data-track-index="16">
+    <div class="phwrap st-flow"><div class="phrase"><span class="w" id="sw35">después</span> <span class="w" id="sw36">el</span> <span class="w" id="sw37">arco</span> <span class="kw" id="sw38">obedeció</span> <span class="w" id="sw39">sin</span> <span class="w" id="sw40">pensar</span></div></div>
+    <div class="artwrap"><svg class="art" viewBox="0 0 720 430"><g class="fig">
+    <path d="M110 250 L610 170" stroke="#f2ead8" stroke-width="9" stroke-linecap="round"/>
+    <path d="M110 275 L610 195" stroke="#5b6b82" stroke-width="4"/>
+    <g id="bowglide"><path d="M180 230 L450 185" stroke="#e8b94a" stroke-width="8" stroke-linecap="round"/><path d="M195 245 L435 205" stroke="#ffd23c" stroke-width="3"/></g>
+    <path class="drawp" d="M170 300 C280 260 420 285 540 240" fill="none" stroke="#ffb347" stroke-width="5" stroke-dasharray="14 10"/>
+    <path class="drawp" d="M150 325 C280 285 430 310 560 262" fill="none" stroke="#e8b94a" stroke-width="4" stroke-dasharray="10 12"/>
+    <circle cx="360" cy="215" r="26" fill="none" stroke="#e8b94a" stroke-width="4" opacity=".8"/>
+    </g></svg></div>
+  </section>
+  <section class="scene clip" data-start="16.92" data-duration="4.62" data-track-index="17">
+    <div class="phwrap st-stage"><div class="phrase"><span class="w" id="sw41">en</span> <span class="w" id="sw42">mil</span> <span class="w" id="sw43">novecientos</span> <span class="w" id="sw44">sesenta</span> <span class="w" id="sw45">y</span> <span class="w" id="sw46">dos</span> <span class="w" id="sw47">ya</span> <span class="w" id="sw48">tocaba</span> <span class="w" id="sw49">de</span> <span class="kw" id="sw50">memoria</span> <span class="w" id="sw51">frente</span> <span class="w" id="sw52">a</span> <span class="w" id="sw53">mil</span> <span class="w" id="sw54">personas</span></div></div>
+    <div class="artwrap"><div class="bignum" id="bignum1962">1962</div><div class="crowd" id="crowd"></div></div>
+  </section>
+  <section class="scene clip" data-start="21.62" data-duration="3.30" data-track-index="18">
+    <div class="phwrap st-path"><div class="phrase"><span class="w" id="sw55">la</span> <span class="w" id="sw56">clave</span> <span class="w" id="sw57">nunca</span> <span class="w" id="sw58">fue</span> <span class="w" id="sw59">un</span> <span class="w" id="sw60">truco</span> <span class="w" id="sw61">fue</span> <span class="kw" id="sw62">constancia</span> <span class="w" id="sw63">aburrida</span></div></div>
+    <div class="artwrap"><svg class="art" viewBox="0 0 720 430"><g class="fig">
+    <path d="M80 360 L260 200 L380 260 L520 140 L640 220 L640 380 L80 380Z" fill="#16223a"/>
+    <path d="M520 140 L560 90 L600 150Z" fill="#22314f"/>
+    <circle cx="585" cy="95" r="26" fill="#ff9d2e"/>
+    <path class="stone" d="M110 330 L162 322 L168 344 L116 352 Z" fill="#5b6b82"/><path class="stone" d="M172 304 L224 296 L230 318 L178 326 Z" fill="#5b6b82"/><path class="stone" d="M234 278 L286 270 L292 292 L240 300 Z" fill="#5b6b82"/><path class="stone" d="M296 252 L348 244 L354 266 L302 274 Z" fill="#5b6b82"/><path class="stone" d="M358 226 L410 218 L416 240 L364 248 Z" fill="#5b6b82"/><path class="stone" d="M420 200 L472 192 L478 214 L426 222 Z" fill="#5b6b82"/><path class="stone" d="M482 174 L534 166 L540 188 L488 196 Z" fill="#5b6b82"/><path class="stone" d="M544 148 L596 140 L602 162 L550 170 Z" fill="#5b6b82"/><path class="stone" d="M606 122 L658 114 L664 136 L612 144 Z" fill="#e8b94a"/>
+    <g id="climber"><circle cx="300" cy="205" r="13" fill="#f2ead8"/><path d="M300 218 L298 248 M298 230 L282 244 M298 230 L314 240 M298 248 L286 272 M298 248 L312 268" stroke="#f2ead8" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+    </g></svg></div>
+  </section>
+  <section class="scene clip" data-start="25.00" data-duration="2.99" data-track-index="19">
+    <div class="phwrap st-cta"><div class="phrase"><span class="kw" id="sw64">guardalo</span> <span class="w" id="sw65">para</span> <span class="w" id="sw66">el</span> <span class="w" id="sw67">día</span> <span class="w" id="sw68">que</span> <span class="w" id="sw69">sientas</span> <span class="w" id="sw70">que</span> <span class="w" id="sw71">ya</span> <span class="w" id="sw72">sabes</span></div></div>
+    <div class="artwrap"><svg class="art" viewBox="0 0 720 430"><g class="fig">
+    <rect x="180" y="240" width="360" height="130" rx="8" fill="#3a2a18"/>
+    <rect x="200" y="260" width="320" height="90" rx="6" fill="#14100a"/>
+    <path d="M300 345 L340 280 L380 330 L420 285 L445 345Z" fill="#e8b94a"/>
+    <path d="M372 285 L372 345" stroke="#14100a" stroke-width="5"/>
+    <circle cx="360" cy="250" r="14" fill="#96602a" stroke="#e8b94a" stroke-width="4"/>
+    <path d="M360 264 L360 290" stroke="#96602a" stroke-width="8"/>
+    <path class="drawp" d="M210 380 L510 380" stroke="#8fa3bd" stroke-width="4"/>
+    </g></svg></div>
+  </section>
+  <section class="scene clip" data-start="28.07" data-duration="4.33" data-track-index="20">
+    <div class="phwrap st-arch"><div class="phrase"><span class="w" id="sw73">porque</span> <span class="w" id="sw74">la</span> <span class="w" id="sw75">forma</span> <span class="w" id="sw76">que</span> <span class="kw" id="sw77">repetís</span> <span class="w" id="sw78">hoy</span> <span class="w" id="sw79">es</span> <span class="w" id="sw80">la</span> <span class="w" id="sw81">que</span> <span class="w" id="sw82">te</span> <span class="w" id="sw83">va</span> <span class="w" id="sw84">a</span> <span class="kw" id="sw85">sostener</span> <span class="w" id="sw86">mañana</span></div></div>
+    <div class="artwrap"><svg class="art" viewBox="0 0 720 430"><g class="fig">
+    <path d="M140 370 L140 240 L250 240 L250 370Z" fill="#5b6b82"/>
+    <path d="M470 370 L470 240 L580 240 L580 370Z" fill="#5b6b82"/>
+    <path d="M140 240 C240 150 480 150 580 240 L580 290 C480 205 240 205 140 290Z" fill="#7d8ea6"/>
+    <rect id="keystone" x="340" y="168" width="40" height="52" fill="#e8b94a"/>
+    <path d="M80 380 L640 380" stroke="#3a4d6e" stroke-width="6"/>
+    <path class="drawp" d="M120 395 C260 375 460 375 600 395" fill="none" stroke="#38b6d3" stroke-width="4"/>
+    </g></svg></div>
+  </section>
+  <div id="gl3d" class="clip" data-start="28.99" data-duration="3.41" data-track-index="25"></div>
+  <audio id="voice" class="clip" data-start="0" data-duration="32.40" data-track-index="30" src="assets/voz.mp3" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({paused:true});
+const state3proxy = {t:0};
+  tl.set("#sw1",{color:"#e8b94a",textDecoration:"underline",textDecorationColor:"#e8b94a",textUnderlineOffset:"7px",textDecorationThickness:"5px"}, 0.382);
+  tl.set("#sw1",{color:"#f5efdd",textDecoration:"none"}, 1.690);
+  tl.fromTo("#root .scene[data-track-index="11"] .flame",{scale:1,transformOrigin:"50% 90%"},{scale:1.12,duration:0.12,yoyo:true,repeat:5,ease:"sine.inOut"}, 0.382);
+  tl.set("#sw8",{color:"#e8b94a",textDecoration:"underline",textDecorationColor:"#e8b94a",textUnderlineOffset:"7px",textDecorationThickness:"5px"}, 3.027);
+  tl.set("#sw8",{color:"#f5efdd",textDecoration:"none"}, 4.428);
+  tl.set("#sw11",{color:"#e8b94a",textDecoration:"underline",textDecorationColor:"#e8b94a",textUnderlineOffset:"7px",textDecorationThickness:"5px"}, 4.601);
+  tl.set("#sw11",{color:"#f5efdd",textDecoration:"none"}, 5.960);
+  tl.set("#sw21",{color:"#e8b94a",textDecoration:"underline",textDecorationColor:"#e8b94a",textUnderlineOffset:"7px",textDecorationThickness:"5px"}, 8.681);
+  tl.set("#sw21",{color:"#f5efdd",textDecoration:"none"}, 9.947);
+  tl.set("#sw25",{color:"#e8b94a",textDecoration:"underline",textDecorationColor:"#e8b94a",textUnderlineOffset:"7px",textDecorationThickness:"5px"}, 10.145);
+  tl.set("#sw25",{color:"#f5efdd",textDecoration:"none"}, 11.373);
+  tl.fromTo("#clockhands",{rotation:0,transformOrigin:"520px 170px"},{rotation:180,duration:2.2,ease:"none"}, 8.681);
+  tl.fromTo("#root .scene[data-track-index="14"] .drawp",{strokeDashoffset:0},{strokeDashoffset:0,duration:0.01}, 8.150);
+  tl.set("#sw32",{color:"#e8b94a",textDecoration:"underline",textDecorationColor:"#e8b94a",textUnderlineOffset:"7px",textDecorationThickness:"5px"}, 13.088);
+  tl.set("#sw32",{color:"#f5efdd",textDecoration:"none"}, 14.400);
+  tl.set("#sw38",{color:"#e8b94a",textDecoration:"underline",textDecorationColor:"#e8b94a",textUnderlineOffset:"7px",textDecorationThickness:"5px"}, 15.341);
+  tl.set("#sw38",{color:"#f5efdd",textDecoration:"none"}, 16.728);
+  tl.set("#sw50",{color:"#e8b94a",textDecoration:"underline",textDecorationColor:"#e8b94a",textUnderlineOffset:"7px",textDecorationThickness:"5px"}, 19.390);
+  tl.set("#sw50",{color:"#f5efdd",textDecoration:"none"}, 20.720);
+  tl.fromTo("#bignum1962",{opacity:0,scale:0.82},{opacity:1,scale:1,duration:0.5,ease:"expo.out"}, 17.906);
+  tl.fromTo("#crowd",{opacity:0},{opacity:1,duration:0.6}, 20.536);
+  tl.set("#sw62",{color:"#e8b94a",textDecoration:"underline",textDecorationColor:"#e8b94a",textUnderlineOffset:"7px",textDecorationThickness:"5px"}, 23.378);
+  tl.set("#sw62",{color:"#f5efdd",textDecoration:"none"}, 24.940);
+  tl.set("#sw64",{color:"#e8b94a",textDecoration:"underline",textDecorationColor:"#e8b94a",textUnderlineOffset:"7px",textDecorationThickness:"5px"}, 25.020);
+  tl.set("#sw64",{color:"#f5efdd",textDecoration:"none"}, 26.476);
+  tl.set("#sw77",{color:"#e8b94a",textDecoration:"underline",textDecorationColor:"#e8b94a",textUnderlineOffset:"7px",textDecorationThickness:"5px"}, 28.991);
+  tl.set("#sw77",{color:"#f5efdd",textDecoration:"none"}, 30.424);
+  tl.set("#sw85",{color:"#e8b94a",textDecoration:"underline",textDecorationColor:"#e8b94a",textUnderlineOffset:"7px",textDecorationThickness:"5px"}, 30.475);
+  tl.set("#sw85",{color:"#f5efdd",textDecoration:"none"}, 31.831);
+document.querySelectorAll(".drawp").forEach(function(p){try{var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;tl.to(p,{strokeDashoffset:0,duration:1.0,ease:"none"},0);}catch(e){}});
+  tl.fromTo(state3proxy,{t:0},{t:32.40,duration:32.40,ease:"none",onUpdate:function(){if(window.__pose3)window.__pose3(state3proxy.t);}}, 0);
+window.__timelines["main"] = tl;
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+const holder=document.getElementById("gl3d");
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setSize(720,430); renderer.setClearColor(0x000000,0); holder.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(40,720/430,0.1,100);
+const stone=new THREE.MeshStandardMaterial({color:0x8fa3bd,roughness:.85});
+const gold=new THREE.MeshStandardMaterial({color:0xe8b94a,roughness:.45,emissive:0x442d00});
+scene.add(new THREE.HemisphereLight(0xcfe0ff,0x1a2432,1.2));
+const dl=new THREE.DirectionalLight(0xffffff,1.7); dl.position.set(3,6,4); scene.add(dl);
+// pillars
+[-2.2,2.2].forEach(x=>{const p=new THREE.Mesh(new THREE.BoxGeometry(1.0,1.6,1.0),stone); p.position.set(x,0.8,0); scene.add(p);});
+// arch segments along arc fading in by t
+const segs=[];
+for(let i=0;i<9;i++){const a=Math.PI*(i/8); const x=Math.cos(a)*2.2, y=1.6+Math.sin(a)*1.1; const m=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.42,0.9), i==4?gold:stone); m.position.set(x,y,0); m.rotation.z=a-Math.PI/2; scene.add(m); segs.push(m);}
+const key=segs[4];
+const water=new THREE.Mesh(new THREE.PlaneGeometry(9,3),new THREE.MeshStandardMaterial({color:0x14586e,roughness:.3,metalness:.1})); water.rotation.x=-Math.PI/2; water.position.y=-0.05; scene.add(water);
+const state3={t:0};
+const T0=28.991, T1=30.475;
+function pose3(t){
+  const p=Math.min(1,Math.max(0,(t-T0)/Math.max(0.4,(T1-T0))));
+  segs.forEach((m,i)=>{const local=Math.min(1,Math.max(0,p*1.4 - Math.abs(i-4)*0.10)); m.scale.setScalar(0.4+0.6*local);});
+  key.position.y=2.7 - 0.09*(1-p) + 0.15*Math.sin(Math.min(3.14,p*3.14));
+  camera.position.set(0,1.9,7.2-1.2*p); camera.lookAt(0,1.5,0);
+  renderer.render(scene,camera);
+}
+pose3(0);
+window.__pose3=pose3; window.__state3=state3;
+</script>
+</body></html>
