@@ -1,2 +1,2 @@
-Historia ilustrada (Showpinart) — prueba de mejoras 2026-12-31
-Titular cinético arriba palabra por palabra; personaje stickman reutilizable; escena por acto (noche/tensión/alivio); número físico 120 GB; subtítulo accesible.
+Historia ilustrada (Showpinart) — v3 correccion 2026-12-31
+SOLO subtitulo karaoke abajo (una activa). NO titular cinetico arriba (doble karaoke = rechazo usuario). Escenas ilustradas grandes SVG por acto, sin tarjetas UI.
