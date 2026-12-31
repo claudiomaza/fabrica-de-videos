@@ -154,3 +154,48 @@ solo captura instantes. Antes de renderizar un video completo:
 
 El check tecnico (HyperFrames) valida solapes/contraste; el gate visual
 valida sentido. Sin gate visual, una prueba no se da por cerrada.
+
+## Procedimiento real de QA visual (ejecutado en esta sesion)
+
+El sandbox NO tiene Node ni Chrome: todo corre en VM1 (Node 22) y en GitHub
+Actions. El procedimiento que se uso para las pruebas HUD y triangulo fue:
+
+1. **Check en VM1** (`scratch/check-*.py` -> `hyperframes check` sobre una
+   copia en `/tmp/histx/`): valida layout/contraste sin renderizar. Gate
+   tecnico, no visual.
+2. **Push a GitHub + dispatch** del workflow: Actions instala el
+   **chrome-headless-shell** de HyperFrames (`~/.cache/hyperframes/` en el
+   runner), corre `check` + `render` y entrega el MP4 por Telegram.
+3. **Frames del MP4 ya renderizado** (ffmpeg en sandbox): `ffmpeg -ss <t> -i
+   salida.mp4` en los instantes clave (HU D: 0,8/1,8/2,8/5,5 s; triangulo:
+   1,8/2,9/4,2/11 s). Esos JPG son los que se leyeron con `read` y los crops
+   ampliados (`read` con region) para los elementos chicos.
+4. **El Chrome headless NO se uso para mirar directamente**: en esta sesion
+   solo saco el check y el render. Mirar sin renderizar requeriria
+   `hyperframes snapshot --at <t>` en VM1 sobre una copia de la carpeta —
+   aun no ejecutado; queda como mejora del circuito (minutos en vez de
+   ~5 min por ciclo).
+
+## Snapshot directo con Chrome headless (probado en VM1, 2026-12-31)
+
+`hyperframes snapshot --at <t>` en VM1 saca PNGs del instante exacto usando el
+chrome-headless-shell de HyperFrames (`~/.cache/hyperframes/chrome/`, 283 MB
+en disco, linux-158.0.8127.107). Medido en VM1 (956 MB RAM, 2 vCPU):
+3 snapshots (1,8 / 4,2 / 11 s) en **~25 s** y sin tocar el swap; RAM libre
+quedo en ~578 MB disponibles. VM1 lo banca para QA de composiciones livianas;
+conviene correrlo de a una tanda y no en paralelo con otros procesos.
+
+Limites: el headless-shell NO es un navegador general (sin perfil, sin
+cookies persistentes, sin GPU real — SwiftShader por software, `--browser-gpu`
+es opt-in). Para navegar de verdad en VM1 ya existen Moli/Lightpanda/Obscura
+via Broker-Go. El shell de HyperFrames queda integrado solo para el pipeline
+de video (check/snapshot/render comparten el mismo binario): **eso es el QA
+visual que faltaba** — snapshots en segundos en vez de renders de minutos.
+Con `--zoom` saca el crop ampliado de una region o selector en la misma
+captura (deviceScaleFactor 3), que reemplaza los crops con ffmpeg.
+
+**Medicion fina (2026-12-31, muestreo cada 3 s durante la corrida):**
+3 snapshots en 34 s de pared; pico RSS sumado de procesos ~942 MB sobre
+956 MB totales; minimo de RAM libre durante la corrida: 71 MB. El binario
+ocupa 207 MB en disco (carpeta 283 MB). Va al limite de VM1: una tanda por
+vez, sin paralelizar con check/render.
