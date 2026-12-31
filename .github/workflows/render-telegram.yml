@@ -18,9 +18,19 @@ on:
         required: false
         default: "Video renderizado en GitHub Actions — fabrica-de-videos"
         type: string
+      mode:
+        description: "render = check+render+Telegram (default) | snapshot = solo QA visual en Actions (frames como artefacto, sin Telegram)"
+        required: false
+        default: "render"
+        type: string
+      at:
+        description: "Instantes para snapshot, separados por coma (ej. 2.2,4.2,11). Solo mode=snapshot."
+        required: false
+        default: "2"
+        type: string
 
 concurrency:
-  group: render-telegram-${{ inputs.slug }}
+  group: render-telegram-${{ inputs.mode }}-${{ inputs.slug }}-${{ inputs.at }}
   cancel-in-progress: false
 
 permissions:
@@ -31,7 +41,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Validar secrets
+      - name: Validar secrets (solo modo render)
+        if: inputs.mode == 'render'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -81,12 +92,33 @@ jobs:
         working-directory: ${{ steps.video.outputs.dir }}
         run: npm run check
 
+      # QA visual en Actions (sin tocar VM1): frames en los instantes pedidos, como artefacto.
+      - name: Snapshot QA (solo mode=snapshot)
+        if: inputs.mode == 'snapshot'
+        working-directory: ${{ steps.video.outputs.dir }}
+        env:
+          AT: ${{ inputs.at }}
+        run: |
+          rm -rf qa-snap && mkdir -p qa-snap
+          npx --yes hyperframes@0.10.82 snapshot --at "$AT" --output qa-snap
+          find qa-snap -type f | sort
+          ls -lh qa-snap
+      - uses: actions/upload-artifact@v4
+        if: inputs.mode == 'snapshot'
+        with:
+          name: snapshot-${{ inputs.slug }}
+          path: ${{ steps.video.outputs.dir }}/qa-snap
+          retention-days: 7
+          if-no-files-found: error
+
       - name: Render
+        if: inputs.mode == 'render'
         working-directory: ${{ steps.video.outputs.dir }}
         run: npm run render
 
       # Voz presente sin quemar el video: loudnorm a ~-16 LUFS, solo audio (copy el resto).
       - name: Normalizar audio (loudnorm)
+        if: inputs.mode == 'render'
         working-directory: ${{ steps.video.outputs.dir }}
         run: |
           f=$(ls -t renders/*.mp4 | head -1)
@@ -95,6 +127,7 @@ jobs:
           ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$f"
 
       - name: Validar MP4 (ffprobe)
+        if: inputs.mode == 'render'
         id: mp4
         working-directory: ${{ steps.video.outputs.dir }}
         run: |
@@ -115,7 +148,7 @@ jobs:
       # Subirlo como artefacto es respaldo, NO el canal principal:
       # el video vive en Telegram. El artefacto se borra solo a los 90 dias.
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && inputs.mode == 'render'
         with:
           name: ${{ inputs.slug }}
           path: ${{ steps.video.outputs.dir }}/${{ steps.mp4.outputs.path }}
@@ -123,6 +156,7 @@ jobs:
           if-no-files-found: error
 
       - name: Enviar a Telegram (@vm1_oracle_bot)
+        if: inputs.mode == 'render'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
