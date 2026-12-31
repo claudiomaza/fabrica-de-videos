@@ -10,11 +10,12 @@
       html,body { width:1080px; height:1920px; overflow:hidden; color:#ffffff; font-family:system-ui,sans-serif; }
       #root { width:100%; height:100%; position:relative; overflow:hidden;
         background: #101c2e; background-image: linear-gradient(rgba(120,170,240,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(120,170,240,.12) 1px, transparent 1px); background-size: 44px 44px; }
-      .panel { position:absolute; left:60px; right:60px; top:170px; height:1020px; background:#0d1c31; border:2px solid rgba(96,164,250,.35); border-radius:28px; box-shadow:0 18px 50px rgba(0,0,0,.45); }
+      .panel { position:absolute; left:60px; right:60px; top:170px; height:860px; background:#0d1c31; border:2px solid rgba(96,164,250,.35); border-radius:28px; box-shadow:0 18px 50px rgba(0,0,0,.45); }
       .panel .tag { position:absolute; top:-22px; left:28px; font-size:26px; font-weight:900; letter-spacing:.14em; padding:6px 18px; border-radius:999px; background:#0d1c31; border:2px solid rgba(96,164,250,.5); color:#8fb2dd; }
       .tri svg { width:100%; height:100%; display:block; }
       .sidlab { position:absolute; z-index:13; font-size:44px; font-weight:900; }
       .sidlab .n { color:#ffc247; }
+      .formula { position:absolute; left:60px; right:60px; top:1100px; text-align:center; font-size:76px; font-weight:900; letter-spacing:.04em; }
       #subs { position:absolute; left:60px; right:60px; bottom:250px; z-index:50; pointer-events:none; }
       #subs .pill { position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:960px; overflow:visible; background:#05080f; border:2px solid rgba(56,225,255,.62); border-radius:24px; padding:26px 44px;
         font-size:54px; font-weight:700; line-height:1.35; text-align:center; color:#fff; box-shadow:0 16px 48px rgba(0,0,0,.55); display:flex; flex-wrap:wrap; justify-content:center; gap:4px 12px; }
@@ -26,7 +27,7 @@
 
       <div class="panel tri" data-layout-allow-overlap="true">
         <div class="tag">TRIÁNGULO 3 · 4 · 5</div>
-        <svg viewBox="0 0 960 1020" preserveAspectRatio="xMidYMid meet">
+        <svg viewBox="120 160 560 560" preserveAspectRatio="xMidYMid meet">
           <path id="angfill" d="M200 640 L292 640 L200 548 Z" fill="#ffc247" opacity="0"/>
           <line id="sideBase" x1="200" y1="640" x2="620" y2="640" stroke="#38e1ff" stroke-width="10" stroke-linecap="round"/>
           <line id="sideAlt" x1="200" y1="640" x2="200" y2="240" stroke="#4ade80" stroke-width="10" stroke-linecap="round"/>
@@ -37,9 +38,11 @@
           <circle id="ptC" cx="200" cy="240" r="14" fill="#ffffff"/>
         </svg>
       </div>
-      <div id="labBase" class="sidlab" style="left:330px;top:1210px;color:#38e1ff">base <span class="n">3</span></div>
-      <div id="labAlt" class="sidlab" style="left:96px;top:700px;color:#4ade80">altura <span class="n">4</span></div>
-      <div id="labHip" class="sidlab" style="left:560px;top:760px;color:#c084fc">hipotenusa <span class="n">5</span></div>
+      <div id="labBase" class="sidlab" style="left:465px;top:935px;color:#38e1ff">base <span class="n">3</span></div>
+      <div id="labAlt" class="sidlab" style="left:252px;top:585px;color:#4ade80">altura <span class="n">4</span></div>
+      <div id="labHip" class="sidlab" style="left:620px;top:482px;color:#c084fc">hipotenusa <span class="n">5</span></div>
+
+      <div id="formula" class="formula"><span style="color:#38e1ff">3²</span> <span style="color:#ffffff">+</span> <span style="color:#4ade80">4²</span> <span style="color:#ffffff">=</span> <span style="color:#c084fc">5²</span></div>
 
       <div id="subs" class="clip" data-start="0" data-duration="12.2" data-track-index="20" data-track-kind="captions">
         <div class="pill" id="subpill0" style="display:none"><span class="w" id="w0">Dibujo</span> <span class="w" id="w1">un</span> <span class="w" id="w2">triángulo</span> <span class="w" id="w3">con</span> <span class="w" id="w4">base</span> <span class="w" id="w5">tres</span></div>
@@ -60,6 +63,7 @@
       tl.fromTo("#sideHip", {strokeDasharray:580, strokeDashoffset:580}, {strokeDashoffset:0, duration:1.66, ease:"none"}, 3.69);
       tl.fromTo("#labHip", {opacity:0,y:16}, {opacity:1,y:0,duration:0.3,ease:"power3.out"}, 4.38);
       tl.fromTo("#rightmark", {strokeDasharray:160, strokeDashoffset:160}, {strokeDashoffset:0, duration:0.5, ease:"none"}, 8.8);
+      tl.fromTo("#formula", {opacity:0,y:18}, {opacity:1,y:0,duration:0.45,ease:"power3.out"}, 9.81);
       tl.fromTo("#angfill", {attr:{opacity:0}}, {attr:{opacity:0.85}, duration:0.6, ease:"power2.out"}, 9.81);
       tl.set("#subpill0", {display:"flex"}, 0.05);
       tl.set("#subpill1", {display:"flex"}, 2.598);
