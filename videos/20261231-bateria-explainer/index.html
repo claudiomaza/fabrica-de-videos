@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --deep:#0a1626; --cyan:#38e1ff; --amber:#ffc247; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html,body { width:1080px; height:1920px; overflow:hidden; color:#ffffff; font-family:system-ui,sans-serif; }
+      #root { width:100%; height:100%; position:relative; overflow:hidden; background:#101c2e; background-image:linear-gradient(rgba(120,170,240,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(120,170,240,.12) 1px, transparent 1px); background-size:44px 44px; }
+
+      #subs { position:absolute; left:60px; right:60px; bottom:250px; z-index:50; pointer-events:none; }
+      #subs .pill { position:relative; width:960px; margin:0 auto; overflow:visible; background:#05080f; border:2px solid rgba(56,225,255,.62); border-radius:24px; padding:26px 44px;
+        font-size:54px; font-weight:700; line-height:1.35; text-align:center; color:#fff; box-shadow:0 16px 48px rgba(0,0,0,.55); display:flex; flex-wrap:wrap; justify-content:center; gap:4px 12px; }
+      #subs .w { display:inline-block; position:relative; z-index:2; padding:4px 12px; border-radius:12px; color:#fff; background:transparent; }
+      #subs .w.on { background:#38e1ff; color:#062838; }
+
+      .panel { position:absolute; left:60px; right:60px; top:210px; height:1010px; background:#0d1c31; border:2px solid rgba(96,164,250,.35); border-radius:28px; box-shadow:0 18px 50px rgba(0,0,0,.45); }
+      .panel .tag { position:absolute; top:-22px; left:28px; font-size:26px; font-weight:900; letter-spacing:.14em; padding:6px 18px; border-radius:999px; background:#0d1c31; border:2px solid rgba(96,164,250,.5); color:#8fb2dd; }
+      .barTop { position:absolute; top:26px; left:28px; right:28px; height:64px; border-radius:12px; background:#16263f; color:#8fb2dd; font-size:34px; font-weight:800; display:flex; align-items:center; padding:0 22px; }
+      .row { position:absolute; left:28px; right:28px; height:92px; border-radius:16px; background:#16263f; display:flex; align-items:center; padding:0 24px; font-size:38px; font-weight:800; color:#ffffff; }
+      .btn { position:absolute; height:92px; border-radius:16px; background:#24365; display:flex; align-items:center; padding:0 24px; font-size:38px; font-weight:900; color:#0a1626; background:#38e1ff; }
+      .chip { position:absolute; font-size:30px; font-weight:900; padding:8px 18px; border-radius:999px; background:#4ade80; color:#06281a; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29.69" data-width="1080" data-height="1920">
+
+      <div class="panel tri" data-layout-allow-overlap="true">
+        <div class="tag">TRIÁNGULO RECTÁNGULO</div>
+        <svg viewBox="120 160 560 560" preserveAspectRatio="xMidYMid meet">
+          <path id="angfill" d="M200 640 L296 640 L296 544 L200 544 Z" fill="#ffc247" opacity="0"/>
+          <line id="sideBase" x1="200" y1="640" x2="620" y2="640" stroke="#38e1ff" stroke-width="10" stroke-linecap="round"/>
+          <line id="sideAlt" x1="200" y1="640" x2="200" y2="240" stroke="#4ade80" stroke-width="10" stroke-linecap="round"/>
+          <line id="sideHip" x1="200" y1="240" x2="620" y2="640" stroke="#c084fc" stroke-width="10" stroke-linecap="round"/>
+          <path id="rightmark" d="M200 640 L252 640 L252 588 L200 588" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle id="ptA" cx="200" cy="640" r="14" fill="#ffffff"/>
+          <circle id="ptB" cx="620" cy="640" r="14" fill="#ffffff"/>
+          <circle id="ptC" cx="200" cy="240" r="14" fill="#ffffff"/>
+        </svg>
+      </div>
+      <div id="labBase" class="sidlab" style="left:465px;top:935px;color:#38e1ff;opacity:0">base <span style="color:#ffc247">3</span></div>
+      <div id="labAlt" class="sidlab" style="left:252px;top:585px;color:#4ade80;opacity:0">altura <span style="color:#ffc247">4</span></div>
+      <div id="labHip" class="sidlab" style="left:620px;top:482px;color:#c084fc;opacity:0">hipotenusa <span style="color:#ffc247">5</span></div>
+      <div id="formula" class="formula" style="opacity:0"><span style="color:#38e1ff">3²</span> <span style="color:#ffffff">+</span> <span style="color:#4ade80">4²</span> <span style="color:#ffffff">=</span> <span style="color:#c084fc">5²</span></div>
+      <div id="subs" data-track-kind="captions"><div class="pill" id="pill0" data-start="0.11" data-duration="2.64"><span class="w" id="w0">un</span><span class="w" id="w1">triángulo</span><span class="w" id="w2">rectángulo</span><span class="w" id="w3">tiene</span><span class="w" id="w4">un</span><span class="w" id="w5">ángulo</span></div>
+<div class="pill" id="pill6" data-start="2.54" data-duration="1.95"><span class="w" id="w6">de</span><span class="w" id="w7">noventa</span><span class="w" id="w8">grados</span><span class="w" id="w9">y</span><span class="w" id="w10">sus</span><span class="w" id="w11">lados</span></div>
+<div class="pill" id="pill12" data-start="4.18" data-duration="2.46"><span class="w" id="w12">se</span><span class="w" id="w13">llaman</span><span class="w" id="w14">base</span><span class="w" id="w15">altura</span><span class="w" id="w16">e</span><span class="w" id="w17">hipotenusa</span></div>
+<div class="pill" id="pill18" data-start="6.77" data-duration="1.98"><span class="w" id="w18">la</span><span class="w" id="w19">hipotenusa</span><span class="w" id="w20">es</span><span class="w" id="w21">el</span><span class="w" id="w22">lado</span><span class="w" id="w23">más</span></div>
+<div class="pill" id="pill24" data-start="8.47" data-duration="2.05"><span class="w" id="w24">largo</span><span class="w" id="w25">y</span><span class="w" id="w26">siempre</span><span class="w" id="w27">está</span><span class="w" id="w28">frente</span><span class="w" id="w29">al</span></div>
+<div class="pill" id="pill30" data-start="10.25" data-duration="2.79"><span class="w" id="w30">ángulo</span><span class="w" id="w31">recto</span><span class="w" id="w32">guardalo</span><span class="w" id="w33">para</span><span class="w" id="w34">cuando</span><span class="w" id="w35">te</span></div>
+<div class="pill" id="pill36" data-start="12.81" data-duration="4.09"><span class="w" id="w36">pregunte</span><span class="w" id="w37">tu</span><span class="w" id="w38">profe</span><span class="w" id="w39">un</span><span class="w" id="w40">triángulo</span><span class="w" id="w41">rectángulo</span></div>
+<div class="pill" id="pill42" data-start="16.68" data-duration="2.16"><span class="w" id="w42">tiene</span><span class="w" id="w43">un</span><span class="w" id="w44">ángulo</span><span class="w" id="w45">de</span><span class="w" id="w46">noventa</span><span class="w" id="w47">grados</span></div>
+<div class="pill" id="pill48" data-start="18.59" data-duration="1.72"><span class="w" id="w48">y</span><span class="w" id="w49">sus</span><span class="w" id="w50">lados</span><span class="w" id="w51">se</span><span class="w" id="w52">llaman</span><span class="w" id="w53">base</span></div>
+<div class="pill" id="pill54" data-start="20.01" data-duration="3.18"><span class="w" id="w54">altura</span><span class="w" id="w55">e</span><span class="w" id="w56">hipotenusa</span><span class="w" id="w57">la</span><span class="w" id="w58">hipotenusa</span><span class="w" id="w59">es</span></div>
+<div class="pill" id="pill60" data-start="22.89" data-duration="1.88"><span class="w" id="w60">el</span><span class="w" id="w61">lado</span><span class="w" id="w62">más</span><span class="w" id="w63">largo</span><span class="w" id="w64">y</span><span class="w" id="w65">siempre</span></div>
+<div class="pill" id="pill66" data-start="24.47" data-duration="2.87"><span class="w" id="w66">está</span><span class="w" id="w67">frente</span><span class="w" id="w68">al</span><span class="w" id="w69">ángulo</span><span class="w" id="w70">recto</span><span class="w" id="w71">guardalo</span></div>
+<div class="pill" id="pill72" data-start="27.11" data-duration="2.08"><span class="w" id="w72">para</span><span class="w" id="w73">cuando</span><span class="w" id="w74">te</span><span class="w" id="w75">pregunte</span><span class="w" id="w76">tu</span><span class="w" id="w77">profe</span></div></div>
+      
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+  tl.set("#pill0",{autoAlpha:1}, 0.11);
+  tl.set("#pill0",{autoAlpha:0}, 2.70);
+  tl.set("#pill6",{autoAlpha:1}, 2.54);
+  tl.set("#pill6",{autoAlpha:0}, 4.43);
+  tl.set("#pill0",{autoAlpha:0}, 2.54);
+  tl.set("#pill12",{autoAlpha:1}, 4.18);
+  tl.set("#pill12",{autoAlpha:0}, 6.59);
+  tl.set("#pill6",{autoAlpha:0}, 4.18);
+  tl.set("#pill18",{autoAlpha:1}, 6.77);
+  tl.set("#pill18",{autoAlpha:0}, 8.69);
+  tl.set("#pill12",{autoAlpha:0}, 6.77);
+  tl.set("#pill24",{autoAlpha:1}, 8.47);
+  tl.set("#pill24",{autoAlpha:0}, 10.47);
+  tl.set("#pill18",{autoAlpha:0}, 8.47);
+  tl.set("#pill30",{autoAlpha:1}, 10.25);
+  tl.set("#pill30",{autoAlpha:0}, 12.98);
+  tl.set("#pill24",{autoAlpha:0}, 10.25);
+  tl.set("#pill36",{autoAlpha:1}, 12.81);
+  tl.set("#pill36",{autoAlpha:0}, 16.85);
+  tl.set("#pill30",{autoAlpha:0}, 12.81);
+  tl.set("#pill42",{autoAlpha:1}, 16.68);
+  tl.set("#pill42",{autoAlpha:0}, 18.79);
+  tl.set("#pill36",{autoAlpha:0}, 16.68);
+  tl.set("#pill48",{autoAlpha:1}, 18.59);
+  tl.set("#pill48",{autoAlpha:0}, 20.26);
+  tl.set("#pill42",{autoAlpha:0}, 18.59);
+  tl.set("#pill54",{autoAlpha:1}, 20.01);
+  tl.set("#pill54",{autoAlpha:0}, 23.14);
+  tl.set("#pill48",{autoAlpha:0}, 20.01);
+  tl.set("#pill60",{autoAlpha:1}, 22.89);
+  tl.set("#pill60",{autoAlpha:0}, 24.72);
+  tl.set("#pill54",{autoAlpha:0}, 22.89);
+  tl.set("#pill66",{autoAlpha:1}, 24.47);
+  tl.set("#pill66",{autoAlpha:0}, 27.29);
+  tl.set("#pill60",{autoAlpha:0}, 24.47);
+  tl.set("#pill72",{autoAlpha:1}, 27.11);
+  tl.set("#pill72",{autoAlpha:0}, 29.14);
+  tl.set("#pill66",{autoAlpha:0}, 27.11);
+  tl.to("#w0",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 0.11);
+  tl.to("#w0",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 0.27);
+  tl.to("#w1",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 0.36);
+  tl.to("#w1",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 0.88);
+  tl.to("#w2",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 0.97);
+  tl.to("#w2",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 1.59);
+  tl.to("#w3",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 1.68);
+  tl.to("#w3",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 1.85);
+  tl.to("#w4",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 1.94);
+  tl.to("#w4",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 2.03);
+  tl.to("#w5",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 2.07);
+  tl.to("#w5",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 2.45);
+  tl.to("#w6",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 2.54);
+  tl.to("#w6",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 2.63);
+  tl.to("#w7",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 2.62);
+  tl.to("#w7",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 3.03);
+  tl.to("#w8",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 3.12);
+  tl.to("#w8",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 3.50);
+  tl.to("#w9",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 3.59);
+  tl.to("#w9",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 3.68);
+  tl.to("#w10",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 3.64);
+  tl.to("#w10",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 3.77);
+  tl.to("#w11",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 3.86);
+  tl.to("#w11",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 4.09);
+  tl.to("#w12",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 4.18);
+  tl.to("#w12",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 4.27);
+  tl.to("#w13",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 4.33);
+  tl.to("#w13",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 4.66);
+  tl.to("#w14",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 4.75);
+  tl.to("#w14",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 4.92);
+  tl.to("#w15",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 5.01);
+  tl.to("#w15",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 5.37);
+  tl.to("#w16",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 5.46);
+  tl.to("#w16",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 5.55);
+  tl.to("#w17",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 5.53);
+  tl.to("#w17",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 6.49);
+  tl.to("#w18",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 6.77);
+  tl.to("#w18",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 6.86);
+  tl.to("#w19",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 6.91);
+  tl.to("#w19",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 7.63);
+  tl.to("#w20",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 7.72);
+  tl.to("#w20",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 7.81);
+  tl.to("#w21",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 7.89);
+  tl.to("#w21",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 7.98);
+  tl.to("#w22",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 7.98);
+  tl.to("#w22",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 8.18);
+  tl.to("#w23",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 8.27);
+  tl.to("#w23",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 8.38);
+  tl.to("#w24",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 8.47);
+  tl.to("#w24",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 8.89);
+  tl.to("#w25",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 8.98);
+  tl.to("#w25",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 9.07);
+  tl.to("#w26",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 9.07);
+  tl.to("#w26",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 9.38);
+  tl.to("#w27",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 9.47);
+  tl.to("#w27",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 9.68);
+  tl.to("#w28",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 9.77);
+  tl.to("#w28",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 10.03);
+  tl.to("#w29",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 10.12);
+  tl.to("#w29",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 10.21);
+  tl.to("#w30",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 10.25);
+  tl.to("#w30",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 10.63);
+  tl.to("#w31",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 10.72);
+  tl.to("#w31",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 11.35);
+  tl.to("#w32",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 11.46);
+  tl.to("#w32",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 12.02);
+  tl.to("#w33",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 12.11);
+  tl.to("#w33",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 12.28);
+  tl.to("#w34",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 12.37);
+  tl.to("#w34",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 12.59);
+  tl.to("#w35",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 12.68);
+  tl.to("#w35",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 12.77);
+  tl.to("#w36",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 12.81);
+  tl.to("#w36",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 13.23);
+  tl.to("#w37",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 13.32);
+  tl.to("#w37",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 13.41);
+  tl.to("#w38",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 13.46);
+  tl.to("#w38",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 14.04);
+  tl.to("#w39",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 15.11);
+  tl.to("#w39",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 15.27);
+  tl.to("#w40",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 15.36);
+  tl.to("#w40",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 15.88);
+  tl.to("#w41",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 15.97);
+  tl.to("#w41",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 16.59);
+  tl.to("#w42",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 16.68);
+  tl.to("#w42",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 16.85);
+  tl.to("#w43",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 16.94);
+  tl.to("#w43",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 17.03);
+  tl.to("#w44",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 17.07);
+  tl.to("#w44",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 17.45);
+  tl.to("#w45",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 17.54);
+  tl.to("#w45",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 17.63);
+  tl.to("#w46",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 17.62);
+  tl.to("#w46",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 18.03);
+  tl.to("#w47",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 18.12);
+  tl.to("#w47",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 18.50);
+  tl.to("#w48",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 18.59);
+  tl.to("#w48",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 18.68);
+  tl.to("#w49",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 18.64);
+  tl.to("#w49",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 18.77);
+  tl.to("#w50",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 18.86);
+  tl.to("#w50",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 19.09);
+  tl.to("#w51",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 19.18);
+  tl.to("#w51",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 19.27);
+  tl.to("#w52",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 19.33);
+  tl.to("#w52",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 19.66);
+  tl.to("#w53",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 19.75);
+  tl.to("#w53",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 19.92);
+  tl.to("#w54",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 20.01);
+  tl.to("#w54",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 20.37);
+  tl.to("#w55",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 20.46);
+  tl.to("#w55",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 20.55);
+  tl.to("#w56",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 20.53);
+  tl.to("#w56",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 21.49);
+  tl.to("#w57",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 21.77);
+  tl.to("#w57",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 21.86);
+  tl.to("#w58",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 21.91);
+  tl.to("#w58",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 22.63);
+  tl.to("#w59",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 22.72);
+  tl.to("#w59",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 22.81);
+  tl.to("#w60",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 22.89);
+  tl.to("#w60",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 22.98);
+  tl.to("#w61",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 22.98);
+  tl.to("#w61",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 23.18);
+  tl.to("#w62",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 23.27);
+  tl.to("#w62",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 23.38);
+  tl.to("#w63",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 23.47);
+  tl.to("#w63",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 23.89);
+  tl.to("#w64",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 23.98);
+  tl.to("#w64",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 24.07);
+  tl.to("#w65",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 24.07);
+  tl.to("#w65",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 24.38);
+  tl.to("#w66",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 24.47);
+  tl.to("#w66",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 24.68);
+  tl.to("#w67",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 24.77);
+  tl.to("#w67",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 25.03);
+  tl.to("#w68",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 25.12);
+  tl.to("#w68",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 25.21);
+  tl.to("#w69",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 25.25);
+  tl.to("#w69",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 25.63);
+  tl.to("#w70",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 25.72);
+  tl.to("#w70",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 26.35);
+  tl.to("#w71",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 26.46);
+  tl.to("#w71",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 27.02);
+  tl.to("#w72",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 27.11);
+  tl.to("#w72",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 27.28);
+  tl.to("#w73",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 27.37);
+  tl.to("#w73",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 27.59);
+  tl.to("#w74",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 27.68);
+  tl.to("#w74",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 27.77);
+  tl.to("#w75",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 27.81);
+  tl.to("#w75",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 28.23);
+  tl.to("#w76",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 28.32);
+  tl.to("#w76",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 28.41);
+  tl.to("#w77",{backgroundColor:"#38e1ff",color:"#062838",duration:0.08}, 28.46);
+  tl.to("#w77",{backgroundColor:"rgba(56,225,255,0)",color:"#ffffff",duration:0.08}, 29.04);
+  tl.fromTo("#sideBase",{strokeDasharray:1450,strokeDashoffset:1450},{strokeDashoffset:0,duration:1.1,ease:"power1.inOut"}, 4.75);
+  tl.fromTo("#labBase",{opacity:0},{opacity:1,duration:0.4}, 5.85);
+  tl.fromTo("#sideAlt",{strokeDasharray:1450,strokeDashoffset:1450},{strokeDashoffset:0,duration:1.1,ease:"power1.inOut"}, 5.01);
+  tl.fromTo("#labAlt",{opacity:0},{opacity:1,duration:0.4}, 6.11);
+  tl.fromTo("#sideHip",{strokeDasharray:1450,strokeDashoffset:1450},{strokeDashoffset:0,duration:1.1,ease:"power1.inOut"}, 5.53);
+  tl.fromTo("#labHip",{opacity:0},{opacity:1,duration:0.4}, 6.63);
+  tl.fromTo("#angfill",{opacity:0},{opacity:1,duration:0.6}, 2.07);
+  tl.fromTo("#formula",{opacity:0},{opacity:1,duration:0.5}, 10.72);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

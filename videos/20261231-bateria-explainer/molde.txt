@@ -1,0 +1,1 @@
+Prueba 30 s TIPO explainer/dashboard (bateria 2026-12-31): trazado sincronizado triangulo v3 reutilizado + HUD_SEG no usado + formula acumulada. Guion triángulo x2.
