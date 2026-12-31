@@ -1,0 +1,160 @@
+{
+ "texto": "Dibujo un triángulo con base tres, altura cuatro e hipotenusa cinco, los tres lados se trazan uno por uno al nombrarlos, y el ángulo recto se rellena de amarillo al aparecer",
+ "palabras": [
+  {
+   "text": "Dibujo",
+   "start": 0.107,
+   "dur": 0.568
+  },
+  {
+   "text": "un",
+   "start": 0.675,
+   "dur": 0.156
+  },
+  {
+   "text": "triángulo",
+   "start": 0.831,
+   "dur": 0.511
+  },
+  {
+   "text": "con",
+   "start": 1.414,
+   "dur": 0.142
+  },
+  {
+   "text": "base",
+   "start": 1.627,
+   "dur": 0.284
+  },
+  {
+   "text": "tres",
+   "start": 1.996,
+   "dur": 0.412
+  },
+  {
+   "text": "altura",
+   "start": 2.678,
+   "dur": 0.483
+  },
+  {
+   "text": "cuatro",
+   "start": 3.26,
+   "dur": 0.384
+  },
+  {
+   "text": "e",
+   "start": 3.644,
+   "dur": 0.014
+  },
+  {
+   "text": "hipotenusa",
+   "start": 3.686,
+   "dur": 0.639
+  },
+  {
+   "text": "cinco",
+   "start": 4.382,
+   "dur": 0.526
+  },
+  {
+   "text": "los",
+   "start": 5.348,
+   "dur": 0.185
+  },
+  {
+   "text": "tres",
+   "start": 5.576,
+   "dur": 0.156
+  },
+  {
+   "text": "lados",
+   "start": 5.774,
+   "dur": 0.341
+  },
+  {
+   "text": "se",
+   "start": 6.115,
+   "dur": 0.128
+  },
+  {
+   "text": "trazan",
+   "start": 6.314,
+   "dur": 0.341
+  },
+  {
+   "text": "uno",
+   "start": 6.698,
+   "dur": 0.185
+  },
+  {
+   "text": "por",
+   "start": 6.968,
+   "dur": 0.128
+  },
+  {
+   "text": "uno",
+   "start": 7.124,
+   "dur": 0.213
+  },
+  {
+   "text": "al",
+   "start": 7.337,
+   "dur": 0.071
+  },
+  {
+   "text": "nombrarlos",
+   "start": 7.436,
+   "dur": 0.767
+  },
+  {
+   "text": "y",
+   "start": 8.587,
+   "dur": 0.071
+  },
+  {
+   "text": "el",
+   "start": 8.658,
+   "dur": 0.114
+  },
+  {
+   "text": "ángulo",
+   "start": 8.8,
+   "dur": 0.398
+  },
+  {
+   "text": "recto",
+   "start": 9.24,
+   "dur": 0.355
+  },
+  {
+   "text": "se",
+   "start": 9.624,
+   "dur": 0.128
+  },
+  {
+   "text": "rellena",
+   "start": 9.809,
+   "dur": 0.426
+  },
+  {
+   "text": "de",
+   "start": 10.306,
+   "dur": 0.043
+  },
+  {
+   "text": "amarillo",
+   "start": 10.348,
+   "dur": 0.497
+  },
+  {
+   "text": "al",
+   "start": 10.845,
+   "dur": 0.071
+  },
+  {
+   "text": "aparecer",
+   "start": 10.931,
+   "dur": 0.625
+  }
+ ]
+}
