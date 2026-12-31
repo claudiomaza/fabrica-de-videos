@@ -1,0 +1,412 @@
+{
+ "voz": "es-AR-ElenaNeural",
+ "rate": "+2%",
+ "texto": "¡Tu celular Android en la pantalla de la PC, y manejarlo con el mouse! ¡Una sola palabra lo explica: scrcpy! Copiás la pantalla por cable USB, y la manejás con teclado y mouse, ¡sin instalar nada en el celular! Podés grabarla, transmitirla, o apagarla desde la terminal. ¡Y mirá esto: con un simple comando, llega a ciento veinte cuadros por segundo! ¿El detalle clave? Funciona igual en Windows, Linux y Mac. ¡Buscalo como Genymobile/scrcpy: libre, seguro y sin cuenta!",
+ "palabras": [
+  {
+   "text": "Tu",
+   "start": 0.099,
+   "dur": 0.135
+  },
+  {
+   "text": "celular",
+   "start": 0.258,
+   "dur": 0.453
+  },
+  {
+   "text": "Android",
+   "start": 0.724,
+   "dur": 0.38
+  },
+  {
+   "text": "en",
+   "start": 1.116,
+   "dur": 0.086
+  },
+  {
+   "text": "la",
+   "start": 1.202,
+   "dur": 0.11
+  },
+  {
+   "text": "pantalla",
+   "start": 1.386,
+   "dur": 0.417
+  },
+  {
+   "text": "de",
+   "start": 1.864,
+   "dur": 0.037
+  },
+  {
+   "text": "la",
+   "start": 1.937,
+   "dur": 0.074
+  },
+  {
+   "text": "PC",
+   "start": 2.097,
+   "dur": 0.38
+  },
+  {
+   "text": "y",
+   "start": 2.709,
+   "dur": 0.074
+  },
+  {
+   "text": "manejarlo",
+   "start": 2.807,
+   "dur": 0.564
+  },
+  {
+   "text": "con",
+   "start": 3.432,
+   "dur": 0.11
+  },
+  {
+   "text": "el",
+   "start": 3.567,
+   "dur": 0.098
+  },
+  {
+   "text": "mouse",
+   "start": 3.69,
+   "dur": 0.441
+  },
+  {
+   "text": "Una",
+   "start": 5.049,
+   "dur": 0.257
+  },
+  {
+   "text": "sola",
+   "start": 5.343,
+   "dur": 0.245
+  },
+  {
+   "text": "palabra",
+   "start": 5.662,
+   "dur": 0.38
+  },
+  {
+   "text": "lo",
+   "start": 6.066,
+   "dur": 0.074
+  },
+  {
+   "text": "explica",
+   "start": 6.14,
+   "dur": 0.613
+  },
+  {
+   "text": "scrcpy",
+   "start": 7.047,
+   "dur": 1.507
+  },
+  {
+   "text": "Copiás",
+   "start": 9.522,
+   "dur": 0.368
+  },
+  {
+   "text": "la",
+   "start": 9.914,
+   "dur": 0.086
+  },
+  {
+   "text": "pantalla",
+   "start": 10.074,
+   "dur": 0.404
+  },
+  {
+   "text": "por",
+   "start": 10.564,
+   "dur": 0.11
+  },
+  {
+   "text": "cable",
+   "start": 10.748,
+   "dur": 0.245
+  },
+  {
+   "text": "USB",
+   "start": 11.042,
+   "dur": 0.551
+  },
+  {
+   "text": "y",
+   "start": 11.814,
+   "dur": 0.061
+  },
+  {
+   "text": "la",
+   "start": 11.912,
+   "dur": 0.086
+  },
+  {
+   "text": "manejás",
+   "start": 12.034,
+   "dur": 0.466
+  },
+  {
+   "text": "con",
+   "start": 12.537,
+   "dur": 0.11
+  },
+  {
+   "text": "teclado",
+   "start": 12.684,
+   "dur": 0.417
+  },
+  {
+   "text": "y",
+   "start": 13.149,
+   "dur": 0.061
+  },
+  {
+   "text": "mouse",
+   "start": 13.235,
+   "dur": 0.441
+  },
+  {
+   "text": "sin",
+   "start": 13.983,
+   "dur": 0.196
+  },
+  {
+   "text": "instalar",
+   "start": 14.191,
+   "dur": 0.441
+  },
+  {
+   "text": "nada",
+   "start": 14.669,
+   "dur": 0.282
+  },
+  {
+   "text": "en",
+   "start": 15.012,
+   "dur": 0.061
+  },
+  {
+   "text": "el",
+   "start": 15.11,
+   "dur": 0.098
+  },
+  {
+   "text": "celular",
+   "start": 15.233,
+   "dur": 0.466
+  },
+  {
+   "text": "Podés",
+   "start": 16.654,
+   "dur": 0.319
+  },
+  {
+   "text": "grabarla",
+   "start": 17.01,
+   "dur": 0.601
+  },
+  {
+   "text": "transmitirla",
+   "start": 17.843,
+   "dur": 0.797
+  },
+  {
+   "text": "o",
+   "start": 18.934,
+   "dur": 0.098
+  },
+  {
+   "text": "apagarla",
+   "start": 19.032,
+   "dur": 0.576
+  },
+  {
+   "text": "desde",
+   "start": 19.645,
+   "dur": 0.196
+  },
+  {
+   "text": "la",
+   "start": 19.877,
+   "dur": 0.074
+  },
+  {
+   "text": "terminal",
+   "start": 20.024,
+   "dur": 0.576
+  },
+  {
+   "text": "Y",
+   "start": 21.471,
+   "dur": 0.11
+  },
+  {
+   "text": "mirá",
+   "start": 21.618,
+   "dur": 0.233
+  },
+  {
+   "text": "esto",
+   "start": 21.887,
+   "dur": 0.368
+  },
+  {
+   "text": "con",
+   "start": 22.488,
+   "dur": 0.123
+  },
+  {
+   "text": "un",
+   "start": 22.635,
+   "dur": 0.11
+  },
+  {
+   "text": "simple",
+   "start": 22.77,
+   "dur": 0.319
+  },
+  {
+   "text": "comando",
+   "start": 23.149,
+   "dur": 0.551
+  },
+  {
+   "text": "llega",
+   "start": 23.909,
+   "dur": 0.319
+  },
+  {
+   "text": "a",
+   "start": 24.228,
+   "dur": 0.037
+  },
+  {
+   "text": "ciento",
+   "start": 24.314,
+   "dur": 0.355
+  },
+  {
+   "text": "veinte",
+   "start": 24.694,
+   "dur": 0.319
+  },
+  {
+   "text": "cuadros",
+   "start": 25.098,
+   "dur": 0.306
+  },
+  {
+   "text": "por",
+   "start": 25.478,
+   "dur": 0.098
+  },
+  {
+   "text": "segundo",
+   "start": 25.613,
+   "dur": 0.502
+  },
+  {
+   "text": "El",
+   "start": 27.059,
+   "dur": 0.123
+  },
+  {
+   "text": "detalle",
+   "start": 27.23,
+   "dur": 0.368
+  },
+  {
+   "text": "clave",
+   "start": 27.672,
+   "dur": 0.392
+  },
+  {
+   "text": "Funciona",
+   "start": 28.995,
+   "dur": 0.539
+  },
+  {
+   "text": "igual",
+   "start": 29.534,
+   "dur": 0.294
+  },
+  {
+   "text": "en",
+   "start": 29.828,
+   "dur": 0.123
+  },
+  {
+   "text": "Windows",
+   "start": 29.988,
+   "dur": 0.576
+  },
+  {
+   "text": "Linux",
+   "start": 30.772,
+   "dur": 0.441
+  },
+  {
+   "text": "y",
+   "start": 31.238,
+   "dur": 0.061
+  },
+  {
+   "text": "Mac",
+   "start": 31.336,
+   "dur": 0.294
+  },
+  {
+   "text": "Buscalo",
+   "start": 32.574,
+   "dur": 0.49
+  },
+  {
+   "text": "como",
+   "start": 33.125,
+   "dur": 0.196
+  },
+  {
+   "text": "Genymobile",
+   "start": 33.346,
+   "dur": 0.662
+  },
+  {
+   "text": "/",
+   "start": 34.032,
+   "dur": 0.784
+  },
+  {
+   "text": "scrcpy",
+   "start": 34.853,
+   "dur": 1.507
+  },
+  {
+   "text": "libre",
+   "start": 36.63,
+   "dur": 0.453
+  },
+  {
+   "text": "seguro",
+   "start": 37.328,
+   "dur": 0.502
+  },
+  {
+   "text": "y",
+   "start": 37.892,
+   "dur": 0.061
+  },
+  {
+   "text": "sin",
+   "start": 37.978,
+   "dur": 0.233
+  },
+  {
+   "text": "cuenta",
+   "start": 38.211,
+   "dur": 0.404
+  }
+ ]
+}

@@ -85,6 +85,15 @@ jobs:
         working-directory: ${{ steps.video.outputs.dir }}
         run: npm run render
 
+      # Voz presente sin quemar el video: loudnorm a ~-16 LUFS, solo audio (copy el resto).
+      - name: Normalizar audio (loudnorm)
+        working-directory: ${{ steps.video.outputs.dir }}
+        run: |
+          f=$(ls -t renders/*.mp4 | head -1)
+          ffmpeg -y -v error -i "$f" -c:v copy -af "loudnorm=I=-16:TP=-1.5:LRA=11" -c:a aac -b:a 192k "${f%.mp4}-loud.mp4"
+          mv "${f%.mp4}-loud.mp4" "$f"
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$f"
+
       - name: Validar MP4 (ffprobe)
         id: mp4
         working-directory: ${{ steps.video.outputs.dir }}
