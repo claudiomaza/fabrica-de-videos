@@ -1,0 +1,374 @@
+{
+ "voz": "es-AR-ElenaNeural",
+ "rate": "-12%",
+ "texto": "Marcos dejó encendida la computadora toda la noche, y a la mañana el disco estaba lleno de copias, miles de archivos repetidos que nadie tocaba, borrarlos a mano le llevaría toda la semana, entonces probó una idea simple, buscar por tamaño y por fecha, y el número apareció en pantalla, ciento veinte gigabytes liberados en un minuto, sin tocar ni un solo archivo importante, guardalo para cuando te pase a vos",
+ "segmentos": [
+  "Marcos dejó encendida la computadora toda la noche",
+  "y a la mañana el disco estaba lleno de copias",
+  "miles de archivos repetidos que nadie tocaba",
+  "borrarlos a mano le llevaría toda la semana",
+  "entonces probó una idea simple",
+  "buscar por tamaño y por fecha",
+  "y el número apareció en pantalla",
+  "ciento veinte gigabytes liberados en un minuto",
+  "sin tocar ni un solo archivo importante",
+  "guardalo para cuando te pase a vos"
+ ],
+ "palabras": [
+  {
+   "text": "Marcos",
+   "start": 0.107,
+   "dur": 0.54
+  },
+  {
+   "text": "dejó",
+   "start": 0.647,
+   "dur": 0.27
+  },
+  {
+   "text": "encendida",
+   "start": 0.916,
+   "dur": 0.611
+  },
+  {
+   "text": "la",
+   "start": 1.57,
+   "dur": 0.085
+  },
+  {
+   "text": "computadora",
+   "start": 1.726,
+   "dur": 0.739
+  },
+  {
+   "text": "toda",
+   "start": 2.564,
+   "dur": 0.227
+  },
+  {
+   "text": "la",
+   "start": 2.834,
+   "dur": 0.099
+  },
+  {
+   "text": "noche",
+   "start": 2.976,
+   "dur": 0.483
+  },
+  {
+   "text": "y",
+   "start": 3.772,
+   "dur": 0.071
+  },
+  {
+   "text": "a",
+   "start": 3.857,
+   "dur": 0.057
+  },
+  {
+   "text": "la",
+   "start": 3.942,
+   "dur": 0.099
+  },
+  {
+   "text": "mañana",
+   "start": 4.084,
+   "dur": 0.44
+  },
+  {
+   "text": "el",
+   "start": 4.567,
+   "dur": 0.071
+  },
+  {
+   "text": "disco",
+   "start": 4.709,
+   "dur": 0.341
+  },
+  {
+   "text": "estaba",
+   "start": 5.05,
+   "dur": 0.369
+  },
+  {
+   "text": "lleno",
+   "start": 5.462,
+   "dur": 0.284
+  },
+  {
+   "text": "de",
+   "start": 5.831,
+   "dur": 0.057
+  },
+  {
+   "text": "copias",
+   "start": 5.959,
+   "dur": 0.597
+  },
+  {
+   "text": "miles",
+   "start": 6.897,
+   "dur": 0.384
+  },
+  {
+   "text": "de",
+   "start": 7.294,
+   "dur": 0.057
+  },
+  {
+   "text": "archivos",
+   "start": 7.351,
+   "dur": 0.469
+  },
+  {
+   "text": "repetidos",
+   "start": 7.848,
+   "dur": 0.611
+  },
+  {
+   "text": "que",
+   "start": 8.473,
+   "dur": 0.085
+  },
+  {
+   "text": "nadie",
+   "start": 8.601,
+   "dur": 0.27
+  },
+  {
+   "text": "tocaba",
+   "start": 8.956,
+   "dur": 0.582
+  },
+  {
+   "text": "borrarlos",
+   "start": 9.809,
+   "dur": 0.639
+  },
+  {
+   "text": "a",
+   "start": 10.448,
+   "dur": 0.057
+  },
+  {
+   "text": "mano",
+   "start": 10.547,
+   "dur": 0.298
+  },
+  {
+   "text": "le",
+   "start": 10.874,
+   "dur": 0.085
+  },
+  {
+   "text": "llevaría",
+   "start": 10.988,
+   "dur": 0.511
+  },
+  {
+   "text": "toda",
+   "start": 11.613,
+   "dur": 0.213
+  },
+  {
+   "text": "la",
+   "start": 11.854,
+   "dur": 0.085
+  },
+  {
+   "text": "semana",
+   "start": 11.968,
+   "dur": 0.597
+  },
+  {
+   "text": "entonces",
+   "start": 12.848,
+   "dur": 0.526
+  },
+  {
+   "text": "probó",
+   "start": 13.445,
+   "dur": 0.327
+  },
+  {
+   "text": "una",
+   "start": 13.772,
+   "dur": 0.156
+  },
+  {
+   "text": "idea",
+   "start": 13.928,
+   "dur": 0.312
+  },
+  {
+   "text": "simple",
+   "start": 14.297,
+   "dur": 0.582
+  },
+  {
+   "text": "buscar",
+   "start": 15.164,
+   "dur": 0.398
+  },
+  {
+   "text": "por",
+   "start": 15.647,
+   "dur": 0.114
+  },
+  {
+   "text": "tamaño",
+   "start": 15.831,
+   "dur": 0.511
+  },
+  {
+   "text": "y",
+   "start": 16.385,
+   "dur": 0.071
+  },
+  {
+   "text": "por",
+   "start": 16.527,
+   "dur": 0.114
+  },
+  {
+   "text": "fecha",
+   "start": 16.684,
+   "dur": 0.511
+  },
+  {
+   "text": "y",
+   "start": 17.536,
+   "dur": 0.085
+  },
+  {
+   "text": "el",
+   "start": 17.621,
+   "dur": 0.114
+  },
+  {
+   "text": "número",
+   "start": 17.749,
+   "dur": 0.355
+  },
+  {
+   "text": "apareció",
+   "start": 18.104,
+   "dur": 0.54
+  },
+  {
+   "text": "en",
+   "start": 18.644,
+   "dur": 0.114
+  },
+  {
+   "text": "pantalla",
+   "start": 18.757,
+   "dur": 0.625
+  },
+  {
+   "text": "ciento",
+   "start": 19.681,
+   "dur": 0.455
+  },
+  {
+   "text": "veinte",
+   "start": 20.149,
+   "dur": 0.327
+  },
+  {
+   "text": "gigabytes",
+   "start": 20.519,
+   "dur": 0.611
+  },
+  {
+   "text": "liberados",
+   "start": 21.158,
+   "dur": 0.653
+  },
+  {
+   "text": "en",
+   "start": 21.826,
+   "dur": 0.085
+  },
+  {
+   "text": "un",
+   "start": 21.939,
+   "dur": 0.071
+  },
+  {
+   "text": "minuto",
+   "start": 22.024,
+   "dur": 0.582
+  },
+  {
+   "text": "sin",
+   "start": 22.855,
+   "dur": 0.398
+  },
+  {
+   "text": "tocar",
+   "start": 23.253,
+   "dur": 0.355
+  },
+  {
+   "text": "ni",
+   "start": 23.651,
+   "dur": 0.114
+  },
+  {
+   "text": "un",
+   "start": 23.793,
+   "dur": 0.114
+  },
+  {
+   "text": "solo",
+   "start": 23.935,
+   "dur": 0.312
+  },
+  {
+   "text": "archivo",
+   "start": 24.247,
+   "dur": 0.455
+  },
+  {
+   "text": "importante",
+   "start": 24.716,
+   "dur": 0.795
+  },
+  {
+   "text": "guardalo",
+   "start": 25.81,
+   "dur": 0.554
+  },
+  {
+   "text": "para",
+   "start": 26.449,
+   "dur": 0.17
+  },
+  {
+   "text": "cuando",
+   "start": 26.705,
+   "dur": 0.241
+  },
+  {
+   "text": "te",
+   "start": 27.031,
+   "dur": 0.071
+  },
+  {
+   "text": "pase",
+   "start": 27.188,
+   "dur": 0.256
+  },
+  {
+   "text": "a",
+   "start": 27.457,
+   "dur": 0.057
+  },
+  {
+   "text": "vos",
+   "start": 27.557,
+   "dur": 0.412
+  }
+ ]
+}
