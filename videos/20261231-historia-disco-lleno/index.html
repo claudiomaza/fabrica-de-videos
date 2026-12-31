@@ -64,16 +64,16 @@
         <div class="banner">El problema</div>
         <div style="position:relative;width:960px;height:1150px;border-radius:36px;overflow:hidden">
           <div class="cam"><img src="assets/escena2.png" alt="" style="width:960px;height:1150px;object-fit:cover;display:block" /></div>
-<div class="pile2" style="position:absolute;inset:0"></div>
+<div class="discbar2" style="position:absolute;left:90px;right:90px;bottom:44px;height:26px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden"><div class="discfill2" style="height:100%;width:100%;background:#ff5f57;border-radius:999px"></div></div>
         </div>
       </div>
       <div id="scene3" data-layout-allow-overlap="true" class="sceneimg clip" data-start="12.85" data-duration="10.01" data-track-index="4">
         <div class="banner">La idea simple</div>
-        <div class="cam"><img src="assets/escena3.png" alt="" /><div id="seal3" class="seal" data-layout-allow-overlap="true" style="left:70px;bottom:70px;font-size:56px;transform:rotate(-8deg)">IDEA SIMPLE</div></div>
+        <div style="position:relative;width:960px;height:1150px;border-radius:36px;overflow:hidden"><div class="cam"><img src="assets/escena3.png" alt="" /></div><div class="discbar3" style="position:absolute;left:90px;right:90px;bottom:44px;height:26px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden"><div class="discfill3" style="height:100%;width:100%;background:#38e1ff;border-radius:999px"></div></div></div>
       </div>
       <div id="scene4" data-layout-allow-overlap="true" class="sceneimg clip" data-start="22.86" data-duration="5.75" data-track-index="4">
         <div class="banner">Sin tocar lo importante</div>
-        <div class="cam"><img src="assets/escena4.png" alt="" /><div id="seal4" class="seal" data-layout-allow-overlap="true" style="left:60px;bottom:70px;font-size:44px;transform:rotate(-6deg)">SIN TOCAR LO IMPORTANTE</div></div>
+        <div class="cam"><img src="assets/escena4.png" alt="" /></div>
       </div>
       <div id="bignum" data-layout-allow-overlap="true" class="bignum clip" data-start="17.75" data-duration="5.11" data-track-index="5">
         <div class="n">120 GB</div><div class="u">liberados en un minuto</div>
@@ -120,9 +120,8 @@
       tl.fromTo("#scene3 .cam", {scale:1.1,y:-16}, {scale:1.0,y:12,duration:10.01,ease:"power2.inOut"}, 12.85);
       tl.fromTo("#scene4 .cam", {scale:1.12}, {scale:1.02,duration:5.75,ease:"power2.inOut"}, 22.86);
       tl.fromTo("#scene1 .discfill1", {scaleX:0.25}, {scaleX:1,duration:5.96,ease:"none",transformOrigin:"left center"}, 1.73);
-      tl.fromTo("#scene2 .pile2", {opacity:1}, {opacity:1,duration:0.01}, 0);
-      tl.fromTo("#seal3", {opacity:0,scale:1.6}, {opacity:1,scale:1,duration:0.35,ease:"power3.out"}, 14.3);
-      tl.fromTo("#seal4", {opacity:0,scale:1.6}, {opacity:1,scale:1,duration:0.35,ease:"power3.out"}, 23.93);
+      tl.fromTo("#scene2 .discfill2", {scaleX:0.55}, {scaleX:1,duration:8.14,ease:"none",transformOrigin:"left center"}, 4.71);
+      tl.fromTo("#scene3 .discfill3", {scaleX:1}, {scaleX:0.02,duration:4.52,ease:"power2.inOut",transformOrigin:"left center"}, 15.16);
       tl.set("#subpill0", {display:"flex"}, 0.05);
       tl.set("#subpill1", {display:"flex"}, 2.484);
       tl.set("#subpill0", {display:"none"}, 2.464);
