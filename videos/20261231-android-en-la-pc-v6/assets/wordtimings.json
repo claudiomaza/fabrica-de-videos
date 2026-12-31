@@ -1,0 +1,407 @@
+{
+ "voz": "es-AR-ElenaNeural",
+ "rate": "-5%",
+ "texto": "Tu celular Android en la pantalla de la PC y manejarlo con el mouse, una sola palabra lo explica, scrcpy, copiás la pantalla por cable USB y la manejás con teclado y mouse, sin instalar nada en el celular, podés grabarla transmitirla o apagarla desde la terminal, y con un simple comando llega a ciento veinte cuadros por segundo, el detalle clave es que funciona igual en Windows Linux y Mac, buscalo como Genymobile scrcpy, libre seguro y sin cuenta",
+ "palabras": [
+  {
+   "text": "Tu",
+   "start": 0.103,
+   "dur": 0.132
+  },
+  {
+   "text": "celular",
+   "start": 0.261,
+   "dur": 0.461
+  },
+  {
+   "text": "Android",
+   "start": 0.734,
+   "dur": 0.368
+  },
+  {
+   "text": "en",
+   "start": 1.103,
+   "dur": 0.066
+  },
+  {
+   "text": "la",
+   "start": 1.182,
+   "dur": 0.118
+  },
+  {
+   "text": "pantalla",
+   "start": 1.379,
+   "dur": 0.434
+  },
+  {
+   "text": "de",
+   "start": 1.866,
+   "dur": 0.026
+  },
+  {
+   "text": "la",
+   "start": 1.932,
+   "dur": 0.092
+  },
+  {
+   "text": "PC",
+   "start": 2.116,
+   "dur": 0.316
+  },
+  {
+   "text": "y",
+   "start": 2.445,
+   "dur": 0.066
+  },
+  {
+   "text": "manejarlo",
+   "start": 2.537,
+   "dur": 0.605
+  },
+  {
+   "text": "con",
+   "start": 3.208,
+   "dur": 0.118
+  },
+  {
+   "text": "el",
+   "start": 3.353,
+   "dur": 0.118
+  },
+  {
+   "text": "mouse",
+   "start": 3.497,
+   "dur": 0.434
+  },
+  {
+   "text": "una",
+   "start": 4.247,
+   "dur": 0.224
+  },
+  {
+   "text": "sola",
+   "start": 4.511,
+   "dur": 0.263
+  },
+  {
+   "text": "palabra",
+   "start": 4.853,
+   "dur": 0.408
+  },
+  {
+   "text": "lo",
+   "start": 5.287,
+   "dur": 0.066
+  },
+  {
+   "text": "explica",
+   "start": 5.353,
+   "dur": 0.645
+  },
+  {
+   "text": "scrcpy",
+   "start": 6.392,
+   "dur": 1.579
+  },
+  {
+   "text": "copiás",
+   "start": 8.353,
+   "dur": 0.329
+  },
+  {
+   "text": "la",
+   "start": 8.708,
+   "dur": 0.092
+  },
+  {
+   "text": "pantalla",
+   "start": 8.879,
+   "dur": 0.461
+  },
+  {
+   "text": "por",
+   "start": 9.432,
+   "dur": 0.132
+  },
+  {
+   "text": "cable",
+   "start": 9.629,
+   "dur": 0.289
+  },
+  {
+   "text": "USB",
+   "start": 9.971,
+   "dur": 0.566
+  },
+  {
+   "text": "y",
+   "start": 10.576,
+   "dur": 0.092
+  },
+  {
+   "text": "la",
+   "start": 10.695,
+   "dur": 0.092
+  },
+  {
+   "text": "manejás",
+   "start": 10.826,
+   "dur": 0.513
+  },
+  {
+   "text": "con",
+   "start": 11.379,
+   "dur": 0.118
+  },
+  {
+   "text": "teclado",
+   "start": 11.55,
+   "dur": 0.447
+  },
+  {
+   "text": "y",
+   "start": 12.037,
+   "dur": 0.079
+  },
+  {
+   "text": "mouse",
+   "start": 12.142,
+   "dur": 0.447
+  },
+  {
+   "text": "sin",
+   "start": 12.905,
+   "dur": 0.224
+  },
+  {
+   "text": "instalar",
+   "start": 13.142,
+   "dur": 0.461
+  },
+  {
+   "text": "nada",
+   "start": 13.629,
+   "dur": 0.289
+  },
+  {
+   "text": "en",
+   "start": 13.958,
+   "dur": 0.066
+  },
+  {
+   "text": "el",
+   "start": 14.063,
+   "dur": 0.118
+  },
+  {
+   "text": "celular",
+   "start": 14.208,
+   "dur": 0.566
+  },
+  {
+   "text": "podés",
+   "start": 15.103,
+   "dur": 0.289
+  },
+  {
+   "text": "grabarla",
+   "start": 15.405,
+   "dur": 0.447
+  },
+  {
+   "text": "transmitirla",
+   "start": 15.918,
+   "dur": 0.763
+  },
+  {
+   "text": "o",
+   "start": 16.734,
+   "dur": 0.145
+  },
+  {
+   "text": "apagarla",
+   "start": 16.879,
+   "dur": 0.592
+  },
+  {
+   "text": "desde",
+   "start": 17.511,
+   "dur": 0.211
+  },
+  {
+   "text": "la",
+   "start": 17.761,
+   "dur": 0.079
+  },
+  {
+   "text": "terminal",
+   "start": 17.905,
+   "dur": 0.579
+  },
+  {
+   "text": "y",
+   "start": 18.668,
+   "dur": 0.079
+  },
+  {
+   "text": "con",
+   "start": 18.8,
+   "dur": 0.145
+  },
+  {
+   "text": "un",
+   "start": 18.971,
+   "dur": 0.105
+  },
+  {
+   "text": "simple",
+   "start": 19.103,
+   "dur": 0.368
+  },
+  {
+   "text": "comando",
+   "start": 19.524,
+   "dur": 0.447
+  },
+  {
+   "text": "llega",
+   "start": 19.997,
+   "dur": 0.289
+  },
+  {
+   "text": "a",
+   "start": 20.287,
+   "dur": 0.039
+  },
+  {
+   "text": "ciento",
+   "start": 20.379,
+   "dur": 0.368
+  },
+  {
+   "text": "veinte",
+   "start": 20.774,
+   "dur": 0.303
+  },
+  {
+   "text": "cuadros",
+   "start": 21.168,
+   "dur": 0.342
+  },
+  {
+   "text": "por",
+   "start": 21.576,
+   "dur": 0.105
+  },
+  {
+   "text": "segundo",
+   "start": 21.721,
+   "dur": 0.605
+  },
+  {
+   "text": "el",
+   "start": 22.566,
+   "dur": 0.145
+  },
+  {
+   "text": "detalle",
+   "start": 22.776,
+   "dur": 0.355
+  },
+  {
+   "text": "clave",
+   "start": 23.211,
+   "dur": 0.329
+  },
+  {
+   "text": "es",
+   "start": 23.566,
+   "dur": 0.105
+  },
+  {
+   "text": "que",
+   "start": 23.697,
+   "dur": 0.066
+  },
+  {
+   "text": "funciona",
+   "start": 23.789,
+   "dur": 0.447
+  },
+  {
+   "text": "igual",
+   "start": 24.237,
+   "dur": 0.329
+  },
+  {
+   "text": "en",
+   "start": 24.579,
+   "dur": 0.145
+  },
+  {
+   "text": "Windows",
+   "start": 24.75,
+   "dur": 0.382
+  },
+  {
+   "text": "Linux",
+   "start": 25.171,
+   "dur": 0.447
+  },
+  {
+   "text": "y",
+   "start": 25.632,
+   "dur": 0.066
+  },
+  {
+   "text": "Mac",
+   "start": 25.724,
+   "dur": 0.329
+  },
+  {
+   "text": "buscalo",
+   "start": 26.355,
+   "dur": 0.474
+  },
+  {
+   "text": "como",
+   "start": 26.895,
+   "dur": 0.211
+  },
+  {
+   "text": "Genymobile",
+   "start": 27.145,
+   "dur": 0.724
+  },
+  {
+   "text": "scrcpy",
+   "start": 27.895,
+   "dur": 1.632
+  },
+  {
+   "text": "libre",
+   "start": 29.803,
+   "dur": 0.316
+  },
+  {
+   "text": "seguro",
+   "start": 30.158,
+   "dur": 0.5
+  },
+  {
+   "text": "y",
+   "start": 30.711,
+   "dur": 0.079
+  },
+  {
+   "text": "sin",
+   "start": 30.816,
+   "dur": 0.25
+  },
+  {
+   "text": "cuenta",
+   "start": 31.066,
+   "dur": 0.461
+  }
+ ]
+}
