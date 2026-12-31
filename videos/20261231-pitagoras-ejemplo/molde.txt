@@ -1,0 +1,1 @@
+Ejemplo metodo biblioteca (2026-12-31): componentes reutilizados sin inventar: trazado sincronizado (triangulo v3) + HUD que cuenta (derivada v2). Sin voz nueva. Cada lado se traza (stroke-dashoffset) anclado a la palabra que lo nombra; se acumula sin borrar; el angulo se rellena al nombrarlo. Voz/subtitulo congelados reutilizados. NO es video completo.
