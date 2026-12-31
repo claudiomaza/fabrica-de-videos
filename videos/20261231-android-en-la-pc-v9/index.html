@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --deep:#0b1530; --deep2:#16305e; --cyan:#38e1ff; --violet:#7c5cff; --ink:#ffffff; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html,body { width:1080px; height:1920px; overflow:hidden; color:var(--ink); font-family:system-ui,sans-serif; }
+      #root { width:100%; height:100%; position:relative; overflow:hidden;
+        background: linear-gradient(170deg, #1a3a75 0%, var(--deep2) 45%, var(--deep) 100%); }
+      #grid { position:absolute; inset:0; opacity:.10;
+        background-image: linear-gradient(rgba(255,255,255,.30) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.30) 1px, transparent 1px);
+        background-size:96px 96px;
+        mask-image: radial-gradient(ellipse at center, black 25%, transparent 80%);
+        -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 80%); }
+      .orb { position:absolute; border-radius:50%; }
+      #orb1 { width:560px; height:560px; left:-180px; top:120px; background:radial-gradient(circle, rgba(56,225,255,.50) 0%, rgba(56,225,255,0) 70%); }
+      #orb2 { width:620px; height:620px; right:-220px; top:900px; background:radial-gradient(circle, rgba(124,92,255,.42) 0%, rgba(124,92,255,0) 70%); }
+      .ring { position:absolute; border-radius:50%; border:3px solid rgba(56,225,255,.35); }
+      .bigword { position:absolute; left:70px; right:70px; top:210px; text-align:center; font-size:140px; font-weight:900; letter-spacing:-.03em; color:rgba(255,255,255,.10); line-height:1; }
+      .headline { position:absolute; left:90px; right:90px; top:240px; text-align:center; font-size:100px; font-weight:900; line-height:1.08; letter-spacing:-.02em; text-shadow:0 8px 36px rgba(0,0,0,.55); }
+      .headline .hl { background:#38e1ff; color:#111827; padding:2px 18px; border-radius:14px; }
+      #phone { position:absolute; left:50%; top:520px; width:560px; height:1060px; margin-left:-280px;
+        background:#0a0f1c; border:12px solid #222a3d; border-radius:72px; box-shadow:0 40px 110px rgba(0,0,0,.6); overflow:hidden; }
+      #phone .notch { position:absolute; left:50%; top:22px; width:30px; height:30px; margin-left:-15px; background:#000; border-radius:50%; }
+      #phone .clock { position:absolute; left:0; right:0; top:210px; text-align:center; font-size:128px; font-weight:200; }
+      #phone .apps { position:absolute; left:0; right:0; bottom:110px; display:flex; justify-content:center; gap:36px; }
+      #phone .apps span { width:96px; height:96px; border-radius:26px; display:block; }
+      #term { position:absolute; left:70px; right:70px; top:560px; background:rgba(8,14,26,.95); border:3px solid rgba(56,225,255,.55); border-radius:32px; padding:56px 60px; box-shadow:0 30px 90px rgba(0,0,0,.55); }
+      #term .dots { display:flex; gap:14px; margin-bottom:28px; }
+      #term .dots i { width:26px; height:26px; border-radius:50%; display:block; }
+      #term .cmd { font-family:ui-monospace,Menlo,monospace; font-size:76px; font-weight:700; }
+      #term .cmd b { color:var(--cyan); }
+      #term .sub { margin-top:20px; font-size:48px; color:#9fb4d8; font-family:ui-monospace,Menlo,monospace; }
+      .keys { position:absolute; left:50px; right:50px; top:1000px; display:flex; justify-content:center; gap:16px; }
+      .key { width:126px; height:126px; background:linear-gradient(#ffffff,#d7dde8); color:#111827; border-radius:30px;
+        display:flex; align-items:center; justify-content:center; font-size:88px; font-weight:900; box-shadow:0 14px 0 #9aa6ba, 0 26px 50px rgba(0,0,0,.45); }
+      #monitor { position:absolute; left:70px; right:70px; top:560px; height:720px; background:#0a0f1c; border:10px solid #2a3348; border-radius:40px; overflow:hidden; box-shadow:0 40px 110px rgba(0,0,0,.6); }
+      #monitor .screen { position:absolute; inset:28px; background:linear-gradient(160deg,#14705a,#0b3b2e); border-radius:22px; }
+      #monitor .clock { position:absolute; left:0; right:0; top:150px; text-align:center; font-size:150px; font-weight:200; }
+      #monitor .row { position:absolute; left:0; right:0; bottom:80px; display:flex; justify-content:center; gap:38px; }
+      #monitor .row span { width:110px; height:110px; border-radius:30px; display:block; }
+      #gauge { position:absolute; right:80px; top:500px; width:350px; text-align:center; }
+      #gauge .arc { width:270px; height:145px; border:28px solid transparent; border-top-color:var(--cyan); border-left-color:var(--cyan); border-radius:340px 340px 0 0; }
+      #gauge .num { font-size:80px; font-weight:900; margin-top:-30px; }
+      #gauge .num small { font-size:46px; color:var(--cyan); font-weight:800; }
+      #chips { position:absolute; left:0; right:0; top:1000px; display:flex; justify-content:center; gap:22px; }
+      .chip { background:rgba(8,14,26,.9); border:2px solid rgba(255,255,255,.25); border-radius:999px; padding:28px 46px; font-size:58px; font-weight:800; }
+      .chip.hot { border-color:var(--violet); background:rgba(124,92,255,.30); }
+      #searchbar { position:absolute; left:70px; right:70px; top:640px; background:#ffffff; color:#111827; border-radius:999px; padding:40px 56px;
+        font-family:ui-monospace,Menlo,monospace; font-size:56px; font-weight:700; box-shadow:0 24px 60px rgba(0,0,0,.5); }
+      #searchbar .cur { display:inline-block; width:10px; height:60px; background:#0a7a3d; vertical-align:-10px; margin-left:8px; }
+      #subs { position:absolute; left:60px; right:60px; bottom:250px; z-index:50; pointer-events:none; }
+      #subs .pill { position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:960px; overflow:visible; background:#05080f; border:2px solid rgba(56,225,255,.62); border-radius:24px; padding:26px 44px;
+        font-size:54px; font-weight:700; line-height:1.35; text-align:center; color:#fff; box-shadow:0 16px 48px rgba(0,0,0,.55); display:flex; flex-wrap:wrap; justify-content:center; gap:4px 12px; }
+      #subs .w { display:inline-block; position:relative; z-index:2; padding:4px 12px; border-radius:12px; color:#fff; background:transparent; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31.82" data-width="1080" data-height="1920">
+      <div id="grid" class="clip" data-start="0" data-duration="31.82" data-track-index="10"></div>
+      <div id="orb1" class="orb clip" data-start="0" data-duration="31.82" data-track-index="11"></div>
+      <div id="orb2" class="orb clip" data-start="0" data-duration="31.82" data-track-index="12"></div>
+      <div id="ring1" class="ring clip" data-start="0" data-duration="31.82" data-track-index="12" style="width:420px;height:420px;left:-120px;top:1180px"></div>
+      <div id="ring2" class="ring clip" data-start="0" data-duration="31.82" data-track-index="13" style="width:300px;height:300px;right:-90px;top:250px"></div>
+
+      <div id="bw1" class="bigword clip" data-start="0" data-duration="5.8" data-track-index="2">ANDROID</div>
+      <div id="h1" class="headline clip" data-start="0" data-duration="5.8" data-track-index="3">Tu Android,<br/>en <span class="hl">tu PC</span></div>
+      <div id="phone" class="clip" data-start="0" data-duration="5.8" data-track-index="4">
+        <div class="notch"></div><div class="clock">13:37</div>
+        <div class="apps"><span style="background:#ff8a3d"></span><span style="background:#38bdf8"></span><span style="background:#f97316"></span><span style="background:#4ade80"></span></div>
+      </div>
+
+      <div id="bw2" class="bigword clip" data-start="5.8" data-duration="3.32" data-track-index="2">SCRCPY</div>
+      <div id="h2" class="headline clip" data-start="5.8" data-duration="3.32" data-track-index="3">Una palabra:<br/><span class="hl">scrcpy</span></div>
+      <div id="term" class="clip" data-start="5.8" data-duration="8.52" data-track-index="4">
+        <div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+        <div class="cmd"><b>$</b> scrcpy<span class="cur" style="display:inline-block;width:13px;height:62px;background:#38e1ff;vertical-align:-8px;margin-left:10px"></span></div>
+        <div class="sub">github.com/Genymobile/scrcpy</div>
+      </div>
+      <div id="keys" class="keys clip" data-start="6.93" data-duration="7.4" data-track-index="5">
+        <div class="key">S</div><div class="key">C</div><div class="key">R</div><div class="key">C</div><div class="key">P</div><div class="key">Y</div>
+      </div>
+
+      <div id="h4" class="headline clip" data-start="14.33" data-duration="2.57" data-track-index="3">Grabá, transmití<br/>o <span class="hl">apagá</span></div>
+      <div id="monitor" class="clip" data-start="16.77" data-duration="7.32" data-track-index="4">
+        <div class="screen"></div><div class="clock">13:37</div>
+        <div class="row"><span style="background:#38bdf8"></span><span style="background:#f97316"></span><span style="background:#4ade80"></span><span style="background:#4ade80"></span></div>
+      </div>
+      <div id="h5" class="headline clip" data-start="21.19" data-duration="2.91" data-track-index="3">¡120 cuadros<br/>por <span class="hl">segundo!</span></div>
+      <div id="gauge" class="clip" data-start="21.19" data-duration="2.91" data-track-index="5">
+        <div class="arc"></div><div class="num">120 <small>FPS</small></div>
+      </div>
+
+      <div id="bw6" class="bigword clip" data-start="24.09" data-duration="2.57" data-track-index="2" data-layout-allow-occlusion="true">WINDOWS · LINUX · MAC</div>
+      <div id="h6" class="headline clip" data-start="24.09" data-duration="2.57" data-track-index="3">En Windows,<br/>Linux <span class="hl">y Mac</span></div>
+      <div id="chips" class="chips clip" data-start="24.09" data-duration="2.57" data-track-index="4"><span class="chip">Windows</span><span class="chip hot">Linux</span><span class="chip">Mac</span></div>
+
+      <div id="h7" class="headline clip" data-start="26.66" data-duration="5.16" data-track-index="3">Libre, seguro<br/>y <span class="hl">sin cuenta</span></div>
+      <div id="searchbar" class="clip" data-start="26.66" data-duration="5.16" data-track-index="4">🔎 Genymobile/scrcpy<span class="cur"></span></div>
+
+      <div id="subs" class="clip" data-start="0" data-duration="31.82" data-track-index="20" data-track-kind="captions">
+        <div class="pill" id="subpill0" style="display:none"><span class="w" id="w0">esto</span> <span class="w" id="w1">es</span> <span class="w" id="w2">tu</span> <span class="w" id="w3">Android</span></div>
+        <div class="pill" id="subpill1" style="display:none"><span class="w" id="w4">en</span> <span class="w" id="w5">vivo</span> <span class="w" id="w6">en</span> <span class="w" id="w7">la</span> <span class="w" id="w8">computadora</span></div>
+        <div class="pill" id="subpill2" style="display:none"><span class="w" id="w9">y</span> <span class="w" id="w10">lo</span> <span class="w" id="w11">manejás</span> <span class="w" id="w12">con</span> <span class="w" id="w13">tu</span></div>
+        <div class="pill" id="subpill3" style="display:none"><span class="w" id="w14">teclado</span> <span class="w" id="w15">y</span> <span class="w" id="w16">tu</span> <span class="w" id="w17">mouse</span></div>
+        <div class="pill" id="subpill4" style="display:none"><span class="w" id="w18">la</span> <span class="w" id="w19">herramienta</span> <span class="w" id="w20">se</span> <span class="w" id="w21">llama</span> <span class="w" id="w22">scrcpy</span></div>
+        <div class="pill" id="subpill5" style="display:none"><span class="w" id="w23">conectás</span> <span class="w" id="w24">el</span> <span class="w" id="w25">teléfono</span> <span class="w" id="w26">con</span> <span class="w" id="w27">un</span> <span class="w" id="w28">cable</span> <span class="w" id="w29">USB</span></div>
+        <div class="pill" id="subpill6" style="display:none"><span class="w" id="w30">la</span> <span class="w" id="w31">pantalla</span> <span class="w" id="w32">aparece</span> <span class="w" id="w33">en</span> <span class="w" id="w34">la</span> <span class="w" id="w35">compu</span></div>
+        <div class="pill" id="subpill7" style="display:none"><span class="w" id="w36">no</span> <span class="w" id="w37">instalás</span> <span class="w" id="w38">nada</span> <span class="w" id="w39">en</span> <span class="w" id="w40">el</span> <span class="w" id="w41">teléfono</span></div>
+        <div class="pill" id="subpill8" style="display:none"><span class="w" id="w42">además</span> <span class="w" id="w43">podés</span> <span class="w" id="w44">grabarla</span> <span class="w" id="w45">transmitirla</span> <span class="w" id="w46">o</span> <span class="w" id="w47">apagarla</span> <span class="w" id="w48">desde</span> <span class="w" id="w49">la</span> <span class="w" id="w50">terminal</span></div>
+        <div class="pill" id="subpill9" style="display:none"><span class="w" id="w51">y</span> <span class="w" id="w52">llega</span> <span class="w" id="w53">a</span> <span class="w" id="w54">ciento</span> <span class="w" id="w55">veinte</span> <span class="w" id="w56">cuadros</span> <span class="w" id="w57">por</span> <span class="w" id="w58">segundo</span></div>
+        <div class="pill" id="subpill10" style="display:none"><span class="w" id="w59">funciona</span> <span class="w" id="w60">en</span> <span class="w" id="w61">Windows</span> <span class="w" id="w62">Linux</span> <span class="w" id="w63">y</span> <span class="w" id="w64">Mac</span></div>
+        <div class="pill" id="subpill11" style="display:none"><span class="w" id="w65">buscalo</span> <span class="w" id="w66">como</span> <span class="w" id="w67">Genymobile</span> <span class="w" id="w68">scrcpy</span> <span class="w" id="w69">libre</span></div>
+        <div class="pill" id="subpill12" style="display:none"><span class="w" id="w70">seguro</span> <span class="w" id="w71">y</span> <span class="w" id="w72">sin</span> <span class="w" id="w73">cuenta</span></div>
+      </div>
+      <audio id="voice" class="clip" data-start="0" data-duration="31.82" data-track-index="30" src="assets/voz.mp3" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Fondo vivo: orbes y anillos derivan lento todo el video (seekable, sin repeat)
+      tl.fromTo("#orb1", {x:-60,y:-30}, {x:90,y:70,duration:31.82,ease:"none"}, 0);
+      tl.fromTo("#orb2", {x:70,y:40}, {x:-80,y:-60,duration:31.82,ease:"none"}, 0);
+      tl.fromTo("#ring1", {x:0,y:0,scale:0.85,opacity:0.5}, {x:120,y:-90,scale:1.15,opacity:0.9,duration:31.82,ease:"none"}, 0);
+      tl.fromTo("#ring2", {x:0,y:0,scale:1.1,opacity:0.8}, {x:-100,y:110,scale:0.9,opacity:0.45,duration:31.82,ease:"none"}, 0);
+      tl.fromTo("#grid", {opacity:0.06}, {opacity:0.15,duration:31.82,ease:"none"}, 0);
+      // Entradas sincronizadas con la palabra que se dice (sinergia fondo-explicacion)
+      tl.fromTo("#phone", {opacity:0,y:70,rotation:-4}, {opacity:1,y:0,rotation:-3,duration:0.6,ease:"power3.out"}, 0.77);
+      tl.fromTo("#h1", {opacity:0,y:50}, {opacity:1,y:0,duration:0.5,ease:"power3.out"}, 1.4);
+      tl.fromTo("#bw1", {opacity:0}, {opacity:1,duration:0.8,ease:"none"}, 0.49);
+      tl.fromTo("#h2", {opacity:0,y:50}, {opacity:1,y:0,duration:0.5,ease:"power3.out"}, 5.93);
+      tl.fromTo("#term", {opacity:0,y:50}, {opacity:1,y:0,duration:0.5,ease:"power3.out"}, 7.05);
+      tl.fromTo("#bw2", {opacity:0}, {opacity:1,duration:0.8,ease:"none"}, 6.53);
+      tl.fromTo("#keys .key", {opacity:0,y:60}, {opacity:1,y:0,duration:0.35,ease:"back.out(1.8)",stagger:0.12}, 10.79);
+      tl.fromTo("#h4", {opacity:0,y:50}, {opacity:1,y:0,duration:0.5,ease:"power3.out"}, 17.35);
+      tl.fromTo("#monitor", {opacity:0,y:50}, {opacity:1,y:0,duration:0.5,ease:"power3.out"}, 16.77);
+      tl.fromTo("#h5", {opacity:0,y:50}, {opacity:1,y:0,duration:0.5,ease:"power3.out"}, 21.68);
+      tl.fromTo("#gauge", {opacity:0,scale:0.8}, {opacity:1,scale:1,duration:0.5,ease:"back.out(1.6)"}, 23.13);
+      tl.fromTo("#h6", {opacity:0,y:50}, {opacity:1,y:0,duration:0.5,ease:"power3.out"}, 24.76);
+      tl.fromTo("#chips .chip", {opacity:0,y:40}, {opacity:1,y:0,duration:0.4,ease:"power3.out",stagger:0.15}, 24.9);
+      tl.fromTo("#bw6", {opacity:0}, {opacity:1,duration:0.8,ease:"none"}, 24.76);
+      tl.fromTo("#h7", {opacity:0,y:50}, {opacity:1,y:0,duration:0.5,ease:"power3.out"}, 30.0);
+      tl.fromTo("#searchbar", {opacity:0,y:40}, {opacity:1,y:0,duration:0.5,ease:"power3.out"}, 28.38);
+      tl.set("#subpill0", {display:"flex"}, 0.05); tl.fromTo("#subpill0", {opacity:0,y:10}, {opacity:1,y:0,duration:0.16,ease:"power2.out"}, 0.05);
+      tl.set("#subpill1", {display:"flex"}, 1.121); tl.fromTo("#subpill1", {opacity:0,y:10}, {opacity:1,y:0,duration:0.16,ease:"power2.out"}, 1.121);
+      tl.set("#subpill0", {display:"none"}, 1.101);
+      tl.set("#subpill2", {display:"flex"}, 2.967); tl.fromTo("#subpill2", {opacity:0,y:10}, {opacity:1,y:0,duration:0.16,ease:"power2.out"}, 2.967);
+      tl.set("#subpill1", {display:"none"}, 2.947);
+      tl.set("#subpill3", {display:"flex"}, 4.075); tl.fromTo("#subpill3", {opacity:0,y:10}, {opacity:1,y:0,duration:0.16,ease:"power2.out"}, 4.075);
+      tl.set("#subpill2", {display:"none"}, 4.055);
+      tl.set("#subpill4", {display:"flex"}, 5.723); tl.fromTo("#subpill4", {opacity:0,y:10}, {opacity:1,y:0,duration:0.16,ease:"power2.out"}, 5.723);
+      tl.set("#subpill3", {display:"none"}, 5.703);
+      tl.set("#subpill5", {display:"flex"}, 9.047); tl.fromTo("#subpill5", {opacity:0,y:10}, {opacity:1,y:0,duration:0.16,ease:"power2.out"}, 9.047);
+      tl.set("#subpill4", {display:"none"}, 9.027);
+      tl.set("#subpill6", {display:"flex"}, 12.03); tl.fromTo("#subpill6", {opacity:0,y:10}, {opacity:1,y:0,duration:0.16,ease:"power2.out"}, 12.03);
+      tl.set("#subpill5", {display:"none"}, 12.01);
+      tl.set("#subpill7", {display:"flex"}, 14.246); tl.fromTo("#subpill7", {opacity:0,y:10}, {opacity:1,y:0,duration:0.16,ease:"power2.out"}, 14.246);
+      tl.set("#subpill6", {display:"none"}, 14.226);
+      tl.set("#subpill8", {display:"flex"}, 16.689); tl.fromTo("#subpill8", {opacity:0,y:10}, {opacity:1,y:0,duration:0.16,ease:"power2.out"}, 16.689);
+      tl.set("#subpill7", {display:"none"}, 16.669);
+      tl.set("#subpill9", {display:"flex"}, 21.106); tl.fromTo("#subpill9", {opacity:0,y:10}, {opacity:1,y:0,duration:0.16,ease:"power2.out"}, 21.106);
+      tl.set("#subpill8", {display:"none"}, 21.086);
+      tl.set("#subpill10", {display:"flex"}, 24.011); tl.fromTo("#subpill10", {opacity:0,y:10}, {opacity:1,y:0,duration:0.16,ease:"power2.out"}, 24.011);
+      tl.set("#subpill9", {display:"none"}, 23.991);
+      tl.set("#subpill11", {display:"flex"}, 26.582); tl.fromTo("#subpill11", {opacity:0,y:10}, {opacity:1,y:0,duration:0.16,ease:"power2.out"}, 26.582);
+      tl.set("#subpill10", {display:"none"}, 26.562);
+      tl.set("#subpill12", {display:"flex"}, 30.247); tl.fromTo("#subpill12", {opacity:0,y:10}, {opacity:1,y:0,duration:0.16,ease:"power2.out"}, 30.247);
+      tl.set("#subpill11", {display:"none"}, 30.227);
+      tl.fromTo("#w0", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 0.107);
+      tl.fromTo("#w0", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 0.641);
+      tl.fromTo("#w1", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 0.490);
+      tl.fromTo("#w1", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 0.739);
+      tl.fromTo("#w2", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 0.647);
+      tl.fromTo("#w2", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 0.896);
+      tl.fromTo("#w3", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 0.774);
+      tl.fromTo("#w3", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 1.336);
+      tl.fromTo("#w4", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 1.201);
+      tl.fromTo("#w4", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 1.465);
+      tl.fromTo("#w5", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 1.399);
+      tl.fromTo("#w5", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 1.776);
+      tl.fromTo("#w6", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 1.627);
+      tl.fromTo("#w6", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 1.848);
+      tl.fromTo("#w7", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 1.698);
+      tl.fromTo("#w7", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 1.976);
+      tl.fromTo("#w8", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 1.897);
+      tl.fromTo("#w8", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 2.913);
+      tl.fromTo("#w9", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 3.047);
+      tl.fromTo("#w9", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 3.268);
+      tl.fromTo("#w10", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 3.161);
+      tl.fromTo("#w10", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 3.396);
+      tl.fromTo("#w11", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 3.274);
+      tl.fromTo("#w11", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 3.950);
+      tl.fromTo("#w12", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 3.828);
+      tl.fromTo("#w12", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 4.120);
+      tl.fromTo("#w13", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 3.999);
+      tl.fromTo("#w13", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 4.234);
+      tl.fromTo("#w14", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 4.155);
+      tl.fromTo("#w14", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 4.788);
+      tl.fromTo("#w15", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 4.695);
+      tl.fromTo("#w15", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 4.888);
+      tl.fromTo("#w16", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 4.809);
+      tl.fromTo("#w16", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 5.044);
+      tl.fromTo("#w17", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 4.922);
+      tl.fromTo("#w17", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 5.569);
+      tl.fromTo("#w18", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 5.803);
+      tl.fromTo("#w18", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 6.081);
+      tl.fromTo("#w19", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 5.931);
+      tl.fromTo("#w19", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 6.635);
+      tl.fromTo("#w20", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 6.527);
+      tl.fromTo("#w20", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 6.805);
+      tl.fromTo("#w21", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 6.684);
+      tl.fromTo("#w21", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 7.132);
+      tl.fromTo("#w22", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 7.053);
+      tl.fromTo("#w22", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 8.865);
+      tl.fromTo("#w23", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 9.127);
+      tl.fromTo("#w23", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 9.817);
+      tl.fromTo("#w24", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 9.666);
+      tl.fromTo("#w24", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 9.901);
+      tl.fromTo("#w25", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 9.823);
+      tl.fromTo("#w25", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 10.513);
+      tl.fromTo("#w26", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 10.434);
+      tl.fromTo("#w26", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 10.712);
+      tl.fromTo("#w27", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 10.590);
+      tl.fromTo("#w27", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 10.910);
+      tl.fromTo("#w28", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 10.789);
+      tl.fromTo("#w28", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 11.266);
+      tl.fromTo("#w29", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 11.172);
+      tl.fromTo("#w29", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 11.947);
+      tl.fromTo("#w30", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 12.110);
+      tl.fromTo("#w30", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 12.402);
+      tl.fromTo("#w31", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 12.337);
+      tl.fromTo("#w31", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 12.956);
+      tl.fromTo("#w32", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 12.820);
+      tl.fromTo("#w32", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 13.453);
+      tl.fromTo("#w33", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 13.303);
+      tl.fromTo("#w33", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 13.524);
+      tl.fromTo("#w34", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 13.374);
+      tl.fromTo("#w34", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 13.652);
+      tl.fromTo("#w35", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 13.573);
+      tl.fromTo("#w35", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 14.135);
+      tl.fromTo("#w36", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 14.326);
+      tl.fromTo("#w36", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 14.661);
+      tl.fromTo("#w37", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 14.510);
+      tl.fromTo("#w37", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 15.186);
+      tl.fromTo("#w38", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 15.078);
+      tl.fromTo("#w38", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 15.540);
+      tl.fromTo("#w39", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 15.434);
+      tl.fromTo("#w39", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 15.655);
+      tl.fromTo("#w40", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 15.533);
+      tl.fromTo("#w40", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 15.853);
+      tl.fromTo("#w41", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 15.718);
+      tl.fromTo("#w41", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 16.507);
+      tl.fromTo("#w42", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 16.769);
+      tl.fromTo("#w42", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 17.402);
+      tl.fromTo("#w43", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 17.351);
+      tl.fromTo("#w43", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 17.785);
+      tl.fromTo("#w44", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 17.649);
+      tl.fromTo("#w44", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 18.282);
+      tl.fromTo("#w45", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 18.203);
+      tl.fromTo("#w45", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 19.177);
+      tl.fromTo("#w46", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 19.084);
+      tl.fromTo("#w46", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 19.376);
+      tl.fromTo("#w47", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 19.226);
+      tl.fromTo("#w47", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 20.001);
+      tl.fromTo("#w48", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 19.894);
+      tl.fromTo("#w48", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 20.257);
+      tl.fromTo("#w49", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 20.149);
+      tl.fromTo("#w49", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 20.384);
+      tl.fromTo("#w50", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 20.320);
+      tl.fromTo("#w50", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 21.109);
+      tl.fromTo("#w51", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 21.186);
+      tl.fromTo("#w51", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 21.421);
+      tl.fromTo("#w52", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 21.286);
+      tl.fromTo("#w52", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 21.748);
+      tl.fromTo("#w53", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 21.598);
+      tl.fromTo("#w53", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 21.776);
+      tl.fromTo("#w54", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 21.684);
+      tl.fromTo("#w54", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 22.232);
+      tl.fromTo("#w55", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 22.110);
+      tl.fromTo("#w55", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 22.587);
+      tl.fromTo("#w56", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 22.536);
+      tl.fromTo("#w56", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 23.055);
+      tl.fromTo("#w57", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 22.976);
+      tl.fromTo("#w57", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 23.240);
+      tl.fromTo("#w58", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 23.132);
+      tl.fromTo("#w58", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 23.935);
+      tl.fromTo("#w59", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 24.091);
+      tl.fromTo("#w59", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 24.909);
+      tl.fromTo("#w60", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 24.759);
+      tl.fromTo("#w60", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 25.008);
+      tl.fromTo("#w61", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 24.901);
+      tl.fromTo("#w61", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 25.506);
+      tl.fromTo("#w62", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 25.398);
+      tl.fromTo("#w62", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 26.031);
+      tl.fromTo("#w63", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 25.895);
+      tl.fromTo("#w63", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 26.116);
+      tl.fromTo("#w64", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 25.994);
+      tl.fromTo("#w64", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 26.499);
+      tl.fromTo("#w65", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 26.662);
+      tl.fromTo("#w65", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 27.352);
+      tl.fromTo("#w66", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 27.273);
+      tl.fromTo("#w66", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 27.650);
+      tl.fromTo("#w67", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 27.543);
+      tl.fromTo("#w67", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 28.474);
+      tl.fromTo("#w68", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 28.381);
+      tl.fromTo("#w68", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 30.108);
+      tl.fromTo("#w69", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 30.000);
+      tl.fromTo("#w69", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 30.434);
+      tl.fromTo("#w70", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 30.327);
+      tl.fromTo("#w70", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 31.031);
+      tl.fromTo("#w71", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 30.938);
+      tl.fromTo("#w71", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 31.159);
+      tl.fromTo("#w72", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 31.037);
+      tl.fromTo("#w72", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 31.471);
+      tl.fromTo("#w73", {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)"}, {color:"#06121f",backgroundColor:"#38e1ff",duration:0.06,ease:"power2.out",immediateRender:false}, 31.321);
+      tl.fromTo("#w73", {color:"#06121f",backgroundColor:"#38e1ff"}, {color:"#ffffff",backgroundColor:"rgba(56,225,255,0)",duration:0.08,ease:"power2.out",immediateRender:false}, 31.820);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
