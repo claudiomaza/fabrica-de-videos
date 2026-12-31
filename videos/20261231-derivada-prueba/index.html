@@ -27,6 +27,8 @@
       .mascot { position:absolute; right:70px; top:1240px; width:190px; height:190px; z-index:12; }
       .bubble { position:absolute; right:270px; top:1250px; z-index:12; background:#ffffff; color:#0d1c31; font-size:44px; font-weight:800; padding:20px 34px; border-radius:28px; box-shadow:0 14px 36px rgba(0,0,0,.4); }
       .arrowlab { position:absolute; font-size:30px; font-weight:900; letter-spacing:.08em; padding:8px 20px; border-radius:999px; }
+      .axislab { position:absolute; z-index:13; font-size:34px; font-weight:800; }
+      .ticklab2 { position:absolute; z-index:13; font-size:34px; font-weight:800; color:#cfe4ff; }
       .bigword { position:absolute; left:60px; right:60px; top:250px; text-align:center; font-size:120px; font-weight:900; line-height:1.1; z-index:14; text-shadow:0 8px 32px rgba(0,0,0,.6); }
       #subs { position:absolute; left:60px; right:60px; bottom:250px; z-index:50; pointer-events:none; }
       #subs .pill { position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:960px; overflow:visible; background:#05080f; border:2px solid rgba(56,225,255,.62); border-radius:24px; padding:26px 44px;
@@ -57,15 +59,19 @@
         <svg viewBox="0 0 760 430" preserveAspectRatio="none">
           <line x1="60" y1="360" x2="720" y2="360" stroke="#5b7aa8" stroke-width="3"/>
           <line x1="70" y1="20" x2="70" y2="360" stroke="#5b7aa8" stroke-width="3"/>
-          <text class="axisY" x="20" y="390" font-size="30" fill="#cfe4ff">h</text>
-          <text class="axisX" x="700" y="396" font-size="30" fill="#cfe4ff">t</text>
-          <line class="tick tick0" x1="70.0" y1="360" x2="70.0" y2="368" stroke="#5b7aa8" stroke-width="2"/><text class="ticklab ticklab0" x="70.0" y="396" font-size="30" fill="#cfe4ff" text-anchor="middle">0</text><line class="tick tick1" x1="173.33333333333331" y1="360" x2="173.33333333333331" y2="368" stroke="#5b7aa8" stroke-width="2"/><line class="tick tick2" x1="276.66666666666663" y1="360" x2="276.66666666666663" y2="368" stroke="#5b7aa8" stroke-width="2"/><text class="ticklab ticklab2" x="276.66666666666663" y="396" font-size="30" fill="#cfe4ff" text-anchor="middle">2</text><line class="tick tick3" x1="380.0" y1="360" x2="380.0" y2="368" stroke="#5b7aa8" stroke-width="2"/><line class="tick tick4" x1="483.3333333333333" y1="360" x2="483.3333333333333" y2="368" stroke="#5b7aa8" stroke-width="2"/><text class="ticklab ticklab4" x="483.3333333333333" y="396" font-size="30" fill="#cfe4ff" text-anchor="middle">4</text><line class="tick tick5" x1="586.6666666666667" y1="360" x2="586.6666666666667" y2="368" stroke="#5b7aa8" stroke-width="2"/><line class="tick tick6" x1="690.0" y1="360" x2="690.0" y2="368" stroke="#5b7aa8" stroke-width="2"/><text class="ticklab ticklab6" x="690.0" y="396" font-size="30" fill="#cfe4ff" text-anchor="middle">6</text>
+          <line class="tick tick0" x1="70.0" y1="360" x2="70.0" y2="368" stroke="#5b7aa8" stroke-width="2"/><line class="tick tick1" x1="173.33333333333331" y1="360" x2="173.33333333333331" y2="368" stroke="#5b7aa8" stroke-width="2"/><line class="tick tick2" x1="276.66666666666663" y1="360" x2="276.66666666666663" y2="368" stroke="#5b7aa8" stroke-width="2"/><line class="tick tick3" x1="380.0" y1="360" x2="380.0" y2="368" stroke="#5b7aa8" stroke-width="2"/><line class="tick tick4" x1="483.3333333333333" y1="360" x2="483.3333333333333" y2="368" stroke="#5b7aa8" stroke-width="2"/><line class="tick tick5" x1="586.6666666666667" y1="360" x2="586.6666666666667" y2="368" stroke="#5b7aa8" stroke-width="2"/><line class="tick tick6" x1="690.0" y1="360" x2="690.0" y2="368" stroke="#5b7aa8" stroke-width="2"/>
           <path id="curve" d="M70.0,360.0L85.5,359.8L101.0,359.2L116.5,358.3L132.0,357.0L147.5,355.3L163.0,353.2L178.5,350.8L194.0,348.0L209.5,344.8L225.0,341.2L240.5,337.3L256.0,333.0L271.5,328.3L287.0,323.2L302.5,317.8L318.0,312.0L333.5,305.8L349.0,299.2L364.5,292.3L380.0,285.0L395.5,277.3L411.0,269.2L426.5,260.8L442.0,252.0L457.5,242.8L473.0,233.2L488.5,223.3L504.0,213.0L519.5,202.3L535.0,191.2L550.5,179.8L566.0,168.0L581.5,155.8L597.0,143.2L612.5,130.3L628.0,117.0L643.5,103.3L659.0,89.2L674.5,74.8L690.0,60.0" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
           <circle id="pointRing" cx="70" cy="360" r="26" fill="none" stroke="#4ade80" stroke-width="4"/>
           <circle id="point" cx="70" cy="360" r="13" fill="#4ade80"/>
         </svg>
       </div>
 
+
+      <div class="axislab" style="left:96px;top:1340px;color:#cfe4ff">h</div>
+      <div class="axislab" style="left:940px;top:1396px;color:#cfe4ff">t</div>
+      <div class="ticklab2" style="left:330px;top:1396px">2</div>
+      <div class="ticklab2" style="left:570px;top:1396px">4</div>
+      <div class="ticklab2" style="left:810px;top:1396px">6</div>
       <div id="big1" class="bigword" data-layout-allow-overlap="true">instante<span style="color:#4ade80">.</span></div>
 
       <svg class="mascot" viewBox="0 0 200 200">
