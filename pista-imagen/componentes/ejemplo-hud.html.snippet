@@ -1,0 +1,11 @@
+<!-- HUD que cuenta: copiar y ajustar valores/tiempos desde wordtimings.
+     Pop via tl.call + transform CSS (sin tween de escala sobre el texto). -->
+<div class="hud" data-layout-allow-overlap="true">
+  <div class="hudcell"><div class="lab">TIEMPO&nbsp;t</div><span class="val" id="hudT">0 s</span></div>
+  <div class="hudcell"><div class="lab" style="color:#38bdf8">ALTURA&nbsp;h</div><span class="val" id="hudH" style="color:#38bdf8">0,0 m</span></div>
+</div>
+<script>
+  // por cada paso del HUD (t, "1 s", "0,1 m"):
+  // tl.call(() => { hudT.textContent = "1 s"; hudT.style.transform = "scale(1.18)"; }, null, 1.14);
+  // tl.call(() => { hudT.style.transform = "scale(1)"; }, null, 1.32);
+</script>

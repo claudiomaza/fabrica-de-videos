@@ -199,3 +199,10 @@ captura (deviceScaleFactor 3), que reemplaza los crops con ffmpeg.
 956 MB totales; minimo de RAM libre durante la corrida: 71 MB. El binario
 ocupa 207 MB en disco (carpeta 283 MB). Va al limite de VM1: una tanda por
 vez, sin paralelizar con check/render.
+
+## Biblioteca de componentes (optimizacion, desde 2026-12-31)
+
+`componentes/COMPONENTES.md`: piezas validadas con su origen (HUD, trazado,
+subtitulo, panel+etiqueta, formula, camara) + plantilla de storyboard por
+palabra. Regla: buscar en la biblioteca (y en el registry oficial) antes de
+construir; corregir el componente, no el video entero.
