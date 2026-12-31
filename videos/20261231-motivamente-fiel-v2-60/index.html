@@ -5,7 +5,7 @@
 html,body{height:100%;background:#0b0f16;font-family:Georgia,"Times New Roman",serif}
 #root{position:relative;width:720px;height:900px;margin:0 auto;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,#1c2739 0%,#0b0f16 78%);color:#f2ead8}
 .scene{position:absolute;inset:0}
-.phrase{position:absolute;top:230px;left:56px;right:56px;text-align:center;font-size:52px;line-height:1.25;font-weight:700;color:#8d99ac}
+.phrase{position:absolute;top:225px;left:48px;right:48px;text-align:center;font-size:58px;line-height:1.27;font-weight:700;color:#8d99ac}
 .phrase .w{color:#8d99ac}
 .phrase .keyw{color:#e8b94a}
 .strike{text-decoration:line-through;text-decoration-color:#e8b94a;text-decoration-thickness:5px}
@@ -322,11 +322,17 @@ document.querySelectorAll(".draw").forEach(function(p){var L=p.getTotalLength();
   tl.set("#sw120",{color:"#e8b94a",textDecoration:"underline",textDecorationColor:"#e8b94a",textUnderlineOffset:"6px"}, 43.722);
   tl.set("#sw120",{color:"#f5efdd",textDecoration:"none"}, 44.410);
   tl.fromTo("#ic-violin",{opacity:0},{opacity:1,duration:0.4}, 6.627);
+  document.querySelectorAll("#ic-violin .draw").forEach(function(pp){tl.to(pp,{strokeDashoffset:0,duration:1.1,ease:"none"}, 6.627);});
   tl.fromTo("#ic-wrong",{opacity:0},{opacity:1,duration:0.4}, 12.238);
+  document.querySelectorAll("#ic-wrong .draw").forEach(function(pp){tl.to(pp,{strokeDashoffset:0,duration:1.1,ease:"none"}, 12.238);});
   tl.fromTo("#ic-bow",{opacity:0},{opacity:1,duration:0.4}, 14.184);
-  tl.fromTo("#ic-crowd",{opacity:0},{opacity:1,duration:0.4}, 20.022);
+  document.querySelectorAll("#ic-bow .draw").forEach(function(pp){tl.to(pp,{strokeDashoffset:0,duration:1.1,ease:"none"}, 14.184);});
+  tl.fromTo("#ic-crowd",{opacity:0},{opacity:1,duration:0.4}, 18.757);
+  document.querySelectorAll("#ic-crowd .draw").forEach(function(pp){tl.to(pp,{strokeDashoffset:0,duration:1.1,ease:"none"}, 18.757);});
   tl.fromTo("#ic-xcheck",{opacity:0},{opacity:1,duration:0.4}, 22.323);
+  document.querySelectorAll("#ic-xcheck .draw").forEach(function(pp){tl.to(pp,{strokeDashoffset:0,duration:1.1,ease:"none"}, 22.323);});
   tl.fromTo("#ic-arch",{opacity:0},{opacity:1,duration:0.4}, 41.662);
+  document.querySelectorAll("#ic-arch .draw").forEach(function(pp){tl.to(pp,{strokeDashoffset:0,duration:1.1,ease:"none"}, 41.662);});
   tl.fromTo("#ic-days .dot:nth-child(1)",{opacity:0},{opacity:1,duration:0.15}, 5.218);
   tl.fromTo("#ic-days .dot:nth-child(2)",{opacity:0},{opacity:1,duration:0.15}, 5.308);
   tl.fromTo("#ic-days .dot:nth-child(3)",{opacity:0},{opacity:1,duration:0.15}, 5.398);
@@ -334,7 +340,6 @@ document.querySelectorAll(".draw").forEach(function(p){var L=p.getTotalLength();
   tl.fromTo("#ic-days .dot:nth-child(5)",{opacity:0},{opacity:1,duration:0.15}, 5.578);
   tl.fromTo("#ic-days .dot:nth-child(6)",{opacity:0},{opacity:1,duration:0.15}, 5.668);
   tl.fromTo("#ic-days .dot:nth-child(7)",{opacity:0},{opacity:1,duration:0.15}, 5.758);
-  tl.fromTo(".bigyear",{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.45,ease:"expo.out"}, 17.138);
   tl.fromTo("#bdg-hours",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"expo.out"}, 7.820);
   tl.fromTo("#bdg-years",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"expo.out"}, 9.297);
   tl.fromTo("#bdg-year",{opacity:0,scale:0.75},{opacity:1,scale:1,duration:0.45,ease:"expo.out"}, 17.138);
