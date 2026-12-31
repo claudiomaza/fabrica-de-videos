@@ -6,10 +6,10 @@
 html,body{height:100%;background:#070b12;font-family:system-ui,sans-serif}
 #root{position:relative;width:720px;height:1280px;margin:0 auto;overflow:hidden;background:#070b12;color:#fff}
 #gl{position:absolute;inset:0}
-#titulo{position:absolute;top:70px;left:0;right:0;text-align:center;font-size:56px;font-weight:900;letter-spacing:.02em}
+#titulo{position:absolute;top:70px;left:0;right:0;text-align:center;font-size:44px;font-weight:900;letter-spacing:.02em}
 #titulo b{color:#ffd23c}
 .chip{position:absolute;left:40px;background:#101c2e;border:2px solid #38e1ff;color:#bfe9ff;font-weight:800;font-size:30px;padding:8px 16px;border-radius:12px}
-.num{position:absolute;left:0;right:0;text-align:center;font-size:56px;font-weight:900}
+.num{position:absolute;left:0;right:0;text-align:center;font-size:44px;font-weight:900}
 .num .old{color:#ff5a3c;text-decoration:line-through}
 .num .new{color:#3cff8a}
 #subs{position:absolute;left:50%;transform:translateX(-50%);bottom:250px;height:190px;width:640px;text-align:center;z-index:20}
@@ -20,7 +20,7 @@ html,body{height:100%;background:#070b12;font-family:system-ui,sans-serif}
   <div id="gl"></div>
   <div id="titulo">Medio segundo <b>delató</b> la espera</div>
   <div class="chip" id="chipFecha" style="top:230px">MARZO · ARCHIVO CLAVE</div>
-  <div class="num" id="bignum2" style="top:690px"><span class="old">1,204 s</span> <span style="color:#fff">→</span> <span class="new">0,905 s</span></div>
+  <div class="num" id="bignum2" style="top:600px"><span class="old">1,204 s</span> <span style="color:#fff">→</span> <span class="new">0,905 s</span></div>
     <div id="subs" class="clip" data-start="0" data-duration="51.44" data-track-index="20" data-track-kind="captions">
 <div class="pill" id="subpill0"><span id="w0">Durante</span> <span id="w1">ocho</span> <span id="w2">meses</span> <span id="w3">un</span> <span id="w4">voluntario</span> <span id="w5">revisó</span> </div>
 <div class="pill" id="subpill1"><span id="w6">cada</span> <span id="w7">archivo</span> <span id="w8">sin</span> <span id="w9">hacer</span> <span id="w10">ruido</span> </div>
@@ -78,14 +78,14 @@ for(let i=0;i<24;i++){
   const m=new THREE.Mesh(new THREE.BoxGeometry(0.72,0.72,0.72),new THREE.MeshStandardMaterial({color:0x1b2c42,roughness:.6}));
   m.position.set(x,y,-2.6); scene.add(m); cubes.push(m);
 }
-const bad=cubes[9]; bad.material=new THREE.MeshStandardMaterial({color:0x5a0f0f,emissive:0x8f1111,emissiveIntensity:.9});
+const bad=cubes[15]; bad.material=new THREE.MeshStandardMaterial({color:0x5a0f0f,emissive:0x8f1111,emissiveIntensity:.9});
 const state={t:0};
 function pose(t){
   const p=Math.min(1,Math.max(0,(t-2.85)/2));
   armR.rotation.x=-0.85*p; armR.rotation.z=-0.15*p;
   const c=Math.min(1,Math.max(0,(t-13.47)/1.5));
-  camera.position.x=3.8-1.2*c; camera.position.y=2.6-0.6*c; camera.position.z=5.8-1.2*c;
-  camera.lookAt(-0.3+c*0.2,1.45,0);
+  camera.position.x=3.8-0.5*c; camera.position.y=2.6-0.3*c; camera.position.z=5.8-0.5*c;
+  camera.lookAt(-0.3,1.45,0);
   bad.scale.setScalar(1+0.07*Math.sin(Math.min(6.28,Math.max(0,(t-15.62))*4)));
   renderer.render(scene,camera);
 }
