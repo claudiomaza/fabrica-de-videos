@@ -15,8 +15,10 @@
       #orb2 { width:620px; height:620px; right:-220px; top:900px; background:radial-gradient(circle, rgba(56,225,255,.42) 0%, rgba(56,225,255,0) 70%); }
       .ring { position:absolute; border-radius:50%; border:3px solid rgba(255,255,255,.25); }
       .sceneimg { position:absolute; left:60px; right:60px; top:110px; z-index:10; }
-      .sceneimg .banner { display:inline-block; background:#ffc247; color:#1b1440; font-size:30px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; padding:10px 22px; border-radius:10px; box-shadow:8px 8px 0 rgba(0,0,0,.45); margin-bottom:22px; }
+      .sceneimg .banner { display:inline-block; position:relative; z-index:5; background:#ffc247; color:#1b1440; font-size:30px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; padding:10px 22px; border-radius:10px; box-shadow:8px 8px 0 rgba(0,0,0,.45); margin-bottom:22px; }
       .sceneimg img { width:960px; height:1150px; object-fit:cover; border-radius:36px; border:3px solid rgba(255,255,255,.18); display:block; }
+      .cam { position:absolute; inset:0; will-change:transform; }
+      .seal { position:absolute; z-index:60; border:6px solid #ffc247; color:#ffc247; font-weight:900; letter-spacing:.06em; border-radius:18px; padding:10px 30px; background:rgba(5,10,24,.72); text-shadow:0 4px 14px rgba(0,0,0,.6); }
       .scene .banner { display:inline-block; background:#ffc247; color:#1b1440; font-size:30px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; padding:10px 22px; border-radius:10px; box-shadow:8px 8px 0 rgba(0,0,0,.45); margin-bottom:26px; }
       .scene .stage { position:relative; height:980px; border-radius:40px; overflow:hidden; border:3px solid rgba(255,255,255,.18); }
       .scene .floor { position:absolute; left:0; right:0; bottom:0; height:170px; }
@@ -53,19 +55,25 @@
 
       <div id="scene1" data-layout-allow-overlap="true" class="sceneimg clip" data-start="0" data-duration="6.9" data-track-index="4">
         <div class="banner">De noche, solo</div>
-        <img src="assets/escena1.png" alt="" />
+        <div style="position:relative;width:960px;height:1150px;border-radius:36px;overflow:hidden">
+          <div class="cam"><img src="assets/escena1.png" alt="" style="width:960px;height:1150px;object-fit:cover;display:block" /></div>
+<div class="discline" style="position:absolute;left:90px;right:90px;bottom:44px;height:26px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden"><div class="discfill1" style="height:100%;width:100%;background:#ff5f57;border-radius:999px"></div></div>
+        </div>
       </div>
       <div id="scene2" data-layout-allow-overlap="true" class="sceneimg clip" data-start="3.77" data-duration="9.08" data-track-index="4">
         <div class="banner">El problema</div>
-        <img src="assets/escena2.png" alt="" />
+        <div style="position:relative;width:960px;height:1150px;border-radius:36px;overflow:hidden">
+          <div class="cam"><img src="assets/escena2.png" alt="" style="width:960px;height:1150px;object-fit:cover;display:block" /></div>
+<div class="pile2" style="position:absolute;inset:0"></div>
+        </div>
       </div>
       <div id="scene3" data-layout-allow-overlap="true" class="sceneimg clip" data-start="12.85" data-duration="10.01" data-track-index="4">
         <div class="banner">La idea simple</div>
-        <img src="assets/escena3.png" alt="" />
+        <div class="cam"><img src="assets/escena3.png" alt="" /><div id="seal3" class="seal" data-layout-allow-overlap="true" style="left:70px;bottom:70px;font-size:56px;transform:rotate(-8deg)">IDEA SIMPLE</div></div>
       </div>
       <div id="scene4" data-layout-allow-overlap="true" class="sceneimg clip" data-start="22.86" data-duration="5.75" data-track-index="4">
         <div class="banner">Sin tocar lo importante</div>
-        <img src="assets/escena4.png" alt="" />
+        <div class="cam"><img src="assets/escena4.png" alt="" /><div id="seal4" class="seal" data-layout-allow-overlap="true" style="left:60px;bottom:70px;font-size:44px;transform:rotate(-6deg)">SIN TOCAR LO IMPORTANTE</div></div>
       </div>
       <div id="bignum" data-layout-allow-overlap="true" class="bignum clip" data-start="17.75" data-duration="5.11" data-track-index="5">
         <div class="n">120 GB</div><div class="u">liberados en un minuto</div>
@@ -106,6 +114,15 @@
       tl.fromTo("#bignum .n", {opacity:0,scale:0.7}, {opacity:1,scale:1,duration:0.5,ease:"back.out(1.6)"}, 19.68);
       tl.fromTo("#bignum .u", {opacity:0,y:30}, {opacity:1,y:0,duration:0.4,ease:"power3.out"}, 21.16);
       tl.fromTo("#cta", {opacity:0,y:50}, {opacity:1,y:0,duration:0.5,ease:"power3.out"}, 26.45);
+
+      tl.fromTo("#scene1 .cam", {scale:1.12,x:30,y:20}, {scale:1.02,x:-20,y:-10,duration:6.9,ease:"power2.inOut"}, 0);
+      tl.fromTo("#scene2 .cam", {scale:1.0}, {scale:1.14,duration:9.08,ease:"power2.inOut"}, 3.77);
+      tl.fromTo("#scene3 .cam", {scale:1.1,y:-16}, {scale:1.0,y:12,duration:10.01,ease:"power2.inOut"}, 12.85);
+      tl.fromTo("#scene4 .cam", {scale:1.12}, {scale:1.02,duration:5.75,ease:"power2.inOut"}, 22.86);
+      tl.fromTo("#scene1 .discfill1", {scaleX:0.25}, {scaleX:1,duration:5.96,ease:"none",transformOrigin:"left center"}, 1.73);
+      tl.fromTo("#scene2 .pile2", {opacity:1}, {opacity:1,duration:0.01}, 0);
+      tl.fromTo("#seal3", {opacity:0,scale:1.6}, {opacity:1,scale:1,duration:0.35,ease:"power3.out"}, 14.3);
+      tl.fromTo("#seal4", {opacity:0,scale:1.6}, {opacity:1,scale:1,duration:0.35,ease:"power3.out"}, 23.93);
       tl.set("#subpill0", {display:"flex"}, 0.05);
       tl.set("#subpill1", {display:"flex"}, 2.484);
       tl.set("#subpill0", {display:"none"}, 2.464);
