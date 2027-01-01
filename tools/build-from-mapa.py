@@ -69,7 +69,6 @@ e = PLANOS["P0"]["elementos"]
 planes.append(f'''<section class="plane" id="p0">
   <div class="chipTema">{e[0]["texto"]}</div>
   <div class="portTitle"><span class="portPre">MÉTODO DE</span><span class="portWord"><span id="titleGauss">GAUSS</span></span><span class="portSub2">Sistema 3×3 paso a paso</span></div>
-  <div class="portSub">{e[2]["texto"]}</div>
 </section>''')
 planes.append(f'''<section class="plane" id="p1">
   {badge_html("P1")}
