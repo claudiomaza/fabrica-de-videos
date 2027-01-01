@@ -2293,6 +2293,13 @@
    ],
    "criterio": "si el snapshot en P3 se lee mas pizarra-real y el lint no marca errores nuevos, se adopta; si el SVG tapa numeros o el check lo marca, revertir a marcas CSS (fallback declarado).",
    "rutas": "ventana P3 14.788-20.275; angulo 0.85 (trazos levemente irregulares, sellados por semilla fija 7)"
+  },
+  "torph_v20_prueba": {
+   "repo": "lochie/torph 0.2.0 (modulocore dist/index.mjs, 56416 B, MIT) — SOLO PRUEBA AISLADA, no adoptada",
+   "diagnose_seekable": "El core anima con Web Animations (element.animate) + setTimeout(45047/49269) + play() con setTimeout por frame (i.at): NO es seekable por t arbitrario. En snapshot/render el estado intermedio no se puede fijar: el motor corre en tiempo real.",
+   "aplicacion_prueba": "Un solo contenedor #torphCell en P3/P4 superpuesto a la celda cambiada (F2 col0: 2 en P3 -> 0 en P4), morph lanzado por el proxy GSAP __torphState {from:'2',to:'0'} con onUpdate que llama controller.setText cuando cruza 0.5 (una sola vez). El resto de la matriz sigue siendo HTML estatico del mapa.",
+   "criterio": "APTO solo si: (a) el snapshot en t del morph muestra el digito a mitad de camino (no texto plano teletransportado), (b) el check de HyperFrames no marca errores nuevos, (c) el diff temporal P3->P4 difiere del teletransporte. Si no, NO ADOPTAR: el efecto se recrea como funcion de t con spans por caracter (misma familia que rough-notation).",
+   "ventana": "morph en t=20.9 (inicio P4) para repetir la prueba en cualquier snapshot posterior"
   }
  }
 }

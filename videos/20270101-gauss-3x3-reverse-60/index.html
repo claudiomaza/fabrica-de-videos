@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <script src="assets/rough-notation.min.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","torph":"./assets/torph.mjs"}}</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
@@ -94,6 +94,7 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 <section class="plane" id="p3">
   <div class="passoBadge"><span class="badgeNum">PASO 3</span><span class="badgeTxt">Eliminación de la 1ª incógnita</span></div>
   <div class="matrixZone"><div class="matriz"><div class="matHead" style="margin-left:56px"><span style="color:#3ddc97">x</span><span style="color:#b18cff">y</span><span style="color:#ffb04d">z</span><span style="color:#f2c14e">b</span></div><div class="mrow"><div class="rowLab" style="width:56px;color:#38b6ff">F₁</div><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="cell">6</div></div><div class="mrow"><div class="rowLab" style="width:56px;color:#f2c14e">F₂</div><div class="cell">2</div><div class="cell">3</div><div class="cell">1</div><div class="cell">11</div></div><div class="mrow"><div class="rowLab" style="width:56px;color:#ff5da2">F₃</div><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">14</div></div></div></div>
+  <div id="torphCell" style="position:absolute;left:136px;top:473px;width:118px;height:88px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:#eef2ff;font-variant-numeric:tabular-nums;opacity:0">2</div>
   <div class="roughMark" id="pivotCircle"></div><div class="roughMark" id="zero1"></div><div class="roughMark" id="zero2"></div>
   <div class="objCard" id="objCard"><div class="objTitle">OBJETIVO</div><div class="objCol"><span>1</span><span>0</span><span>0</span></div><div class="objTxt">ceros debajo del pivote</div></div>
   <div class="opCard" id="op1"><div class="opHead" style="color:#f2c14e">F₂ ← F₂ − 2F₁</div><div class="opSteps"><span class="opStep">2−2·1=0</span><span class="opStep">3−2·1=1</span><span class="opStep">1−2·1=−1</span><span class="opStep">11−2·6=−1</span></div></div><div class="opCard" id="op2"><div class="opHead" style="color:#ff5da2">F₃ ← F₃ − F₁</div><div class="opSteps"><span class="opStep">1−1·1=0</span><span class="opStep">2−1·1=1</span><span class="opStep">3−1·1=2</span><span class="opStep">14−1·6=8</span></div></div>
@@ -388,6 +389,7 @@ try{for(const [sel,col] of [["#pivotCircle","#ffb04d"],["#zero1","#ff5da2"],["#z
 tl.fromTo(window.__roughPaths["#pivotCircle"],{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:0.45,ease:"power2.out"},14.788);
 tl.fromTo(window.__roughPaths["#zero1"],{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:0.45,ease:"power2.out"},17.125);
 tl.fromTo(window.__roughPaths["#zero2"],{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:0.45,ease:"power2.out"},17.200);
+tl.fromTo(window.__torphState,{p:0},{p:1,duration:0.6,ease:"power2.out",onUpdate:()=>window.__torphTick&&window.__torphTick()},20.9);
 window.__timelines["main"]=tl;
 </script>
 
@@ -435,6 +437,18 @@ try {
   decal.position.set(0, 0, 0.578); cubeNode.add(decal);
   applyPose();
 } catch(err){ console.error("cubo.glb no cargo", err); }
-window.__renderCube && window.__renderCube();
+window.__renderCube && window.__renderCube
+<script type="module">
+import { MorphController } from "torph";
+const tc = document.getElementById("torphCell");
+let torphCtrl = null, torphDone = false;
+try { torphCtrl = new MorphController(tc, "2", { duration: 600 }); } catch (e) { window.__torphError = String(e); }
+window.__torphState = { p: 0 };
+window.__torphTick = function () {
+  if (window.__torphState.p > 0.5 && !torphDone && torphCtrl) {
+    torphDone = true;
+    try { torphCtrl.setText("0"); } catch (e) { window.__torphError = String(e); }
+  }
+};
 </script>
 </body></html>
