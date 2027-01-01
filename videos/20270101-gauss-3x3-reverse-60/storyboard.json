@@ -1291,7 +1291,8 @@
                 "cara_posterior": "punteada tenue",
                 "nota": "v9.2: antes recuadro plano 2D; el original es cubo wireframe"
               },
-              "material_v15": "cubo SOLIDO 3D: cara frontal con gradiente cyan y luz superior, cara superior e derecha visibles (desplazamiento +34,-34), aristas luminosas; numero 1 a 200px/900 blanco centrado en la frontal. Medido en el original: masa cyan 633px de ancho, numero 401x270."
+              "material_v15": "cubo SOLIDO 3D: cara frontal con gradiente cyan y luz superior, cara superior e derecha visibles (desplazamiento +34,-34), aristas luminosas; numero 1 a 200px/900 blanco centrado en la frontal. Medido en el original: masa cyan 633px de ancho, numero 401x270.",
+              "material_v16_sculta": "cubo.glb de Sculta dentro de #cube1 (WebGL). Material runtime MeshPhysicalMaterial azul; numero '1' sigue como overlay HTML centrado sobre el canvas. Rotacion: proxy GSAP t -> yaw del nodo (settle + deriva lenta), seekable."
             },
             "hijo": ".cubeNum 140px/900 #fff texto '1'"
           },
@@ -2205,7 +2206,7 @@
     "material_y_escala_v15": {
       "fuente": "protocolo_reverse_v14 (medicion contra el original del enlace de Claudio)",
       "material": {
-        "cubo": "solido con gradiente y luz (no wireframe)",
+        "cubo": "v16: solido modelado en Sculta (GLB) renderizado en Three.js seekable; el SVG v15 queda como fallback documentado",
         "cajas_objetivo": "relleno de color de fila al 18% + borde 3px solido",
         "matriz": "corchetes 6px luminosos cyan-blanco, numeros 40px/700",
         "tarjetas": "fondo solido rgba(10,18,48,.85) con borde superior de luz 1px"
@@ -2225,6 +2226,23 @@
         "fantasmas": "F1/F2/F3/pi en bordes a opacidad .07 fuera de la zona de lectura",
         "cubitos": "cubito dorado persistente arriba-derecha 36px (decorativo, dentro de zona segura)"
       }
+    },
+    "sculta_cubo_v16": {
+      "decision": "Claudio 2027-01-01 18:43: hacer los 3D con Sculta. Tecnica aislada ya probada el 2026-12-31 (brazo GLB seekable en Three.js, corrida 53042901232), ahora aplicada al cubo del Paso 1.",
+      "pieza": {
+        "repo": "wrong-nebula/sculta v0.6.0 (MIT, Rust, binario linux x86_64 musl 7.3 MB, no versionado en el repo)",
+        "sculta_script": "videos/.../assets/cubo.sculta",
+        "comando": "sculta eval --scene --out assets/cubo.glb --render cubo-preview.png --size 900 cubo.sculta",
+        "modelo": "box(1.15,1.15,1.15) | mat glass color=(0.10,0.42,0.82) metallic=0.25; V=8 F=6 WT=ok vol=1.521",
+        "glb": "assets/cubo.glb (2.4 KB, estatico, sin clip: la rotacion la conduce GSAP sobre el nodo del GLB)"
+      },
+      "consumo": {
+        "loader": "GLTFLoader (three 0.160.0, importmap CDN ya probado en la prueba Sculta)",
+        "canvas": "contenedor #cube1 414x414 en P1 (caja del mapa sin cambios de layout)",
+        "material_en_runtime": "se reemplaza el material del GLB por MeshPhysicalMaterial propio (azul profundo, clearcoat, borde luminoso via otra luz): leccion de la prueba 2026-12-31 = materiales Sculta apagados en Three.js",
+        "camara": "fija, perspectiva 35, cubo centrado; rotacion seekable = funcion de t (settle back.out + deriva lenta de yaw dentro de la ventana P1 6.096-8.697)"
+      },
+      "regla": "GLB externo como cualquier elemento temporizado: seekable y auditable por frames; si el snapshot falla, fallback al SVG v15 declarado, no se renderiza a ciegas."
     }
   }
 }

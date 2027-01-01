@@ -76,7 +76,7 @@ planes.append(f'''<section class="plane" id="p0">
 _cube = next(e for e in PLANOS["P1"]["elementos"] if "#cube1" in e["sel"])["caja"]
 planes.append(f'''<section class="plane" id="p1">
   {badge_html("P1")}
-  <div class="cubeBig" id="cube1" style="left:{_cube['cx']-_cube['w']//2-34}px;top:{_cube['y']-34}px;width:{_cube['w']+34}px;height:{_cube['h']+34}px"><svg viewBox="0 0 {_cube['w']+34} {_cube['h']+34}" width="100%" height="100%"><defs><linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b7fd4"/><stop offset=".55" stop-color="#14548f"/><stop offset="1" stop-color="#0b3d6e"/></linearGradient></defs><polygon points="34,34 {34+_cube['w']},34 {_cube['w']},0 0,0" fill="#5fb2ff" stroke="#bfe6ff" stroke-width="2"/><polygon points="{34+_cube['w']},34 {34+_cube['w']},{34+_cube['h']} {_cube['w']},{_cube['h']}" fill="#0e4a82" stroke="#bfe6ff" stroke-width="2"/><rect x="34" y="34" width="{_cube['w']}" height="{_cube['h']}" rx="10" fill="url(#cf)" stroke="#dff3ff" stroke-width="3"/><rect x="34" y="34" width="{_cube['w']}" height="60" fill="rgba(255,255,255,.14)"/></svg><div class="cubeNum" style="left:34px;top:34px;width:{_cube['w']}px;height:{_cube['h']}px">1</div></div>
+  <div class="cubeBig" id="cube1" style="left:{_cube['cx']-_cube['w']//2-17}px;top:{_cube['y']-17}px;width:{_cube['w']+34}px;height:{_cube['h']+34}px"><div id="glCube" style="width:100%;height:100%"></div><div class="cubeNum" style="left:17px;top:17px;width:{_cube['w']}px;height:{_cube['h']}px">1</div></div>
   <div class="passoWords"><div class="pwCyan">PASO</div><div class="pwWhite">PLANTEAMIENTO</div><div class="pwCyan">DEL SISTEMA</div></div>
 </section>''')
 eqs = "".join(f'<div class="eqcard" id="ec{i}">{eq_html(find_el("P2", f"#ec{i}")["texto"])}</div>' for i in range(3))
@@ -186,7 +186,9 @@ for pid, pl in PLANOS.items():
         js += gsap_of(an)
 # MOTION epilogo (declarado en mapa_v4.motion_v5.recetas_aplicadas_por_el_builder)
 # titulo: texto plano, sin tween de span (diagnose v7.7/expB: el tween cortaba el titulo en frames)
-js.append('tl.fromTo("#cube1",{opacity:0,scale:0.94,y:16},{opacity:1,scale:1,y:0,duration:0.5,ease:"back.out(1.4)"},6.096);')
+js.append('window.__cubeState={yaw:-0.55,pitch:0.42,drift:0};')
+js.append('tl.fromTo(window.__cubeState,{yaw:-0.55},{yaw:0,duration:0.9,ease:"back.out(1.4)",onUpdate:()=>window.__renderCube&&window.__renderCube()},6.096);')
+js.append('tl.to(window.__cubeState,{drift:0.22,duration:1.6,ease:"none",onUpdate:()=>window.__renderCube&&window.__renderCube()},6.996);')
 for r in range(3):
     for c in range(4):
         t = 10.697 + (r*4+c)*0.06
@@ -224,6 +226,7 @@ html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
 .badgeNum{background:@BADGENUMBG@;color:@BADGENUMC@;font-weight:800;font-size:@BADGENUMFS@;border-radius:@BADGENUMR@;padding:8px 16px}
 .badgeTxt{font-size:@BADGETXTFS@;font-weight:700}
 .cubeBig{position:absolute;background:none;border:none}
+#glCube canvas{display:block}
 .cubeNum{position:absolute;display:flex;align-items:center;justify-content:center;font-size:210px;font-weight:900;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.18),0 0 42px rgba(120,200,255,.35)}
 .passoWords{position:absolute;top:784px;left:0;right:0;text-align:center}
 .pwCyan{font-size:44px;font-weight:800;color:#38b6ff;letter-spacing:.06em}
@@ -298,6 +301,7 @@ for _k,_v in css_vals.items(): css = css.replace(_k,_v)
 aud = LZ["audio"]
 html = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script type="importmap">{{"imports":{{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}}}</script>
 <style>
 {css}
 </style></head><body>
@@ -314,6 +318,8 @@ window.__timelines = window.__timelines || {{}};
 </script>
 </body></html>"""
 
+THREE_MODULE = '<script type="module">\nimport * as THREE from "three";\nimport { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";\nconst cont = document.getElementById("glCube");\nconst CW = cont.clientWidth || 414, CH = cont.clientHeight || 414;\nconst renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });\nrenderer.setPixelRatio(1); renderer.setSize(CW, CH);\nrenderer.outputColorSpace = THREE.SRGBColorSpace;\nrenderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;\ncont.appendChild(renderer.domElement);\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(34, CW/CH, 0.1, 100);\ncamera.position.set(0, 0.55, 3.4); camera.lookAt(0, 0, 0);\nscene.add(new THREE.HemisphereLight(0xdfeaff, 0x0a1430, 0.9));\nconst key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(2.2, 3.2, 2.4); scene.add(key);\nconst rim = new THREE.DirectionalLight(0x7fd0ff, 1.4); rim.position.set(-2.4, 0.8, -1.6); scene.add(rim);\nconst glowPt = new THREE.PointLight(0x38b6ff, 12, 8); glowPt.position.set(0, 0.4, 1.6); scene.add(glowPt);\nlet cubeNode = null;\nconst matRuntime = new THREE.MeshPhysicalMaterial({ color:0x1565b8, roughness:0.32, metalness:0.08, clearcoat:0.7, clearcoatRoughness:0.25, emissive:0x06263f, emissiveIntensity:0.55 });\nconst matEdge = new THREE.LineBasicMaterial({ color:0xbfe6ff, transparent:true, opacity:0.9 });\nfunction applyPose(){\n  if(!cubeNode) return;\n  const st = window.__cubeState || {yaw:0, drift:0};\n  cubeNode.rotation.set(0.42, st.yaw + (st.drift||0), 0);\n  renderer.render(scene, camera);\n}\nwindow.__renderCube = applyPose;\ntry {\n  const gltf = await new GLTFLoader().loadAsync("assets/cubo.glb");\n  gltf.scene.traverse((o)=>{\n    if(o.isMesh){ o.material = matRuntime; const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry), matEdge); o.add(e); }\n  });\n  cubeNode = gltf.scene; scene.add(cubeNode); applyPose();\n} catch(err){ console.error("cubo.glb no cargo", err); }\nwindow.__renderCube && window.__renderCube();\n</script>\n</body></html>'
+html = html.replace("</body></html>", THREE_MODULE)
 # validacion estructural ANTES de escribir: tags balanceados + sin tokens residuales
 from html.parser import HTMLParser
 class P(HTMLParser):

@@ -1,0 +1,1 @@
+cubo = box(1.15, 1.15, 1.15, at=(0, 0, 0)) | mat("glass", color=(0.10, 0.42, 0.82), metallic=0.25)
