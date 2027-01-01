@@ -78,3 +78,7 @@ El frame v9.1 mostro el nodo0 dorado en x=112 (medido) en vez de 72: los centros
 ## v9.2 verificada + cubo wireframe (2027-01-01)
 Snapshot 53183269565 success (HEAD 32185e09e, el run de la v9.2 si se habia despachado antes del timeout). Medicion de pixeles en el frame 2s: nodo dorado en x=71,5 (esperado 72); conjunto centrado en 359,5. Simetria del HUD CONFIRMADA por medicion y por frame leido.
 Contra la captura de Claudio: el recuadro del Paso 1 SI estaba centrado (medido x210..509, centro 360); el defecto real era de forma: el original es un cubo wireframe 3D y el nuestro un recuadro plano 2D. Fix v9.3: cubo como SVG wireframe isometrico generado desde la caja del mapa (cara frontal + posterior punteada desplazada +28,-28 + 4 aristas), numero 1 centrado en la cara frontal. Declarado en el JSON (estilo.wireframe_3d).
+
+## v9.3 render auditado por beats (2027-01-01, run 53184266588)
+38,4s 720x1280 h264+aac, 2.852.120 bytes, -15,94 LUFS TP -2,90, SHA-256 e86553ff (local=VM1). Frames leidos: v2 portada (HUD simetrico, oro en x=71,5); v7 cubo wireframe 3D centrado con cara posterior punteada — el "1" centrado en la cara frontal, ya no recuadro plano; v19 pivote/cajas exactos, encabezados op SIN (#hex) (fix v8.1 confirmado en MP4), OBJETIVO y operaciones en columna. HUD medido en cada frame: el borde dorado avanza 56->663 y el centro final 359,5 (simetria por pixeles en el MP4, no solo en snapshot).
+output.mp4 actualizado a la v9.3.
