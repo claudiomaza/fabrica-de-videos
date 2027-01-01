@@ -24,3 +24,9 @@ Render 53166823205 success HEAD 6d140bb. MP4 38,4s 720x1280 h264+aac 3.225.839 b
 Verificado en frames b11/b19/b24/b29/b37: HUD chico sin nodos gigantes; badge PASO uniforme dorado; matriz blanca con encabezado x/y/z/b coloreado (el color ya no tiñe las celdas); separador b real (margen 24px); pivote y cajas exactos sobre celdas; cards de 560 centradas con aire; fuera banda ELIMINACION y cubo esquina; cero asoma detras de cards.
 Diagnose de Claudio: 'con un buen json no deberia haber problemas visuales salvo que no tengas criterio de disenador ui' — correcto: el JSON v1/v2 especificaba posiciones pero no jerarquia (que manda, que acompana, que sobra). v3 agrega al JSON el bloque diseno_ui_v3 (criterio, roles de color, que sale) y lo aplica.
 Pendiente menor declarado: en P5 la fila F2 marcada (glow dorado solido) tapa los numeros con fondo gris — el glow pone background por celda; revisar opacidad en v4 si Claudio lo marca.
+
+## v4 mapa completo auditada (2027-01-01)
+Render 53169310790 success HEAD 5f6a427. MP4 38,4s 720x1280 h264+aac 3.237.592 bytes, -15,94 LUFS TP -2,90, SHA-256 e157e00e.
+El storyboard.json suma bloque mapa_v4 (45.760 bytes): lienzo, capas (fondo/HUD con centros de nodos y activaciones/subtitulos con caja y estilo de pill), matriz_geometria con origen de celdas (155,375) y centros, matriz_por_plano P2-P5, badge, y por plano: ventana_s, protagonista, elementos con selector+texto+caja+estilo, y animaciones con selector/tipo/desde-hasta/dispara_con_palabra/t_s/dur/ease. Incluye palabras_clave_karaoke (sel + ventana) y lista fuera_del_mapa_no_se_dibuja.
+Fixes v4 verificados en frames c19/c29 (y c22/c24 extraidos): glow P5 .18->.07 (numeros de F2 legibles, fondo apenas perceptible); noteCard P4 gana id #noteP4 y tween en t=22.563 ('restando') — en v3 se veia desde la entrada del plano.
+Regla asentada: el builder lee solo el mapa; lo que no esta en el mapa no se dibuja; si falta un dato se agrega al mapa primero.
