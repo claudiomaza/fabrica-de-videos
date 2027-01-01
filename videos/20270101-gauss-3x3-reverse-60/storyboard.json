@@ -1263,7 +1263,7 @@
             "sel": "#cube1.cubeBig",
             "caja": {
               "cx": 360,
-              "y": 324,
+              "y": 352,
               "w": 300,
               "h": 300
             },
@@ -2028,7 +2028,7 @@
           "badge->cubo_px": 32,
           "cubo->passoWords_px": 108,
           "passoWords->subs_px": 140,
-          "nota": "el cubo es dibujo: alejado del badge (titulo) y del bloque de texto; antes pisaba el badge"
+          "nota": "v13: 32px a la cara POSTERIOR del cubo (frontal a 60px); el wireframe desplaza -28px y ese borde es el que manda"
         },
         "P3": {
           "badge->matriz_px": 36,
@@ -2037,6 +2037,36 @@
           "nota": "la matriz (dibujo) separada del titulo; las explicaciones con aire entre si"
         },
         "regla": "distancia titulo->dibujo >= 32px siempre; entre tarjetas >= 24px; nunca texto pegado al borde del dibujo"
+      }
+    },
+    "protocolo_reverse_v12": {
+      "fuente": "skills/user/html-vid/references/hyperframes-official/reverse-any-video (SKILL.md + references/start|animated|match) — capado a manual: sin reverse start/Pro, sin HeyGen, sin CLI pago; el metodo de medicion si aplica",
+      "que_aporta_que_no_teniamos": [
+        "cortes medidos por frame (measure cuts): punch-ins dentro de un plano cuentan como corte; nuestro JSON solo tiene ventanas de plano por escena de voz, no cortes visuales del original",
+        "frames consecutivos en cada cambio (no hojas cada 1/4 s): las entradas/salidas de 1-3 frames se pierden en snapshots; el 'se siente mejor animado' vive ahi",
+        "texto medido por su tinta (ink box): tamano/letter-spacing se comparan contra el recorte del original en px, no a ojo — explica por que nuestros titulos 'parecen' bien pero las tarjetas no cierran",
+        "diff contra el original (--at t,t): lado a lado en los mismos instantes; nuestro QA es solo sobre nuestro MP4, nunca contra la referencia en el mismo t",
+        "cada palabra grande mirada en TODA su vida: como entra, como cambia en pantalla (barrido de color, brillo), como sale — nuestro JSON declara entrada pero no 'vida en pantalla' ni salida",
+        "motion craft con numeros (motion.md): llegada cola larga (expo/power4.out), salida 40-50% mas corta que la entrada, solape 30-50% entre elementos (nada secuencial puro), blur de movimiento 6-12px en texto; nuestro motion_v5 usa power2.out uniforme = 'se ve generado'",
+        "look.md: el diseno se cierra ANTES de la primera escena como numeros (LOOK line) y la referencia da la gramatica (planos, entradas, paleta de roles), nunca el contenido"
+      ],
+      "campos_nuevos_en_el_mapa": {
+        "cortes_originales": "[{t_s, frame, tipo: corte|punch-in|transicion}] medidos sobre el original; cada plano nuestro empieza en un corte medido, no en la escena de voz",
+        "vida_en_pantalla": "por elemento grande: entra_como / cambia_como / sale_como (con duracion y ease) — la salida tambien se declara",
+        "medicion_tinta": "{sel, ink_box_px_original, ink_box_px_nuestro, delta} por linea de texto protagonista",
+        "diff_contra_original": "[{t_s, resultado}] instantes comparados lado a lado; el QA cierra contra la referencia, no contra nuestro render solo"
+      },
+      "regla": "sin medicion contra el original en el mismo t, no se declara 'reproducido'; el snapshot verde prueba que HyperFrames no se rompe, no que copia el video",
+      "metodo_clonacion_adaptado": {
+        "fuente": "memoria fabrica-reverse-html-protocolo (Claudio 2027-01-01): AI Website Cloner y afines (inspectar con browser, extraer tokens, componentizar, diff visual)",
+        "no_es": "el clonador Next.js/Tailwind en si: salida descarta; se transfiere el METODO",
+        "pasos": {
+          "1_inspeccionar": "frames consecutivos del original en cada cambio (equivale a abrir la pagina real con --chrome)",
+          "2_extraer_tokens": "colores/tipografia/espaciados/radios MEDIDOS del original -> sistema_espaciado_v11, paleta, tipografia",
+          "3_componentizar": "cada elemento = componente del molde con su caja/spec en el mapa; nada suelto en el builder",
+          "4_diff_visual": "lado a lado contra el original en los mismos t (equivale al diff de Playwright); iterar hasta cerrar"
+        },
+        "fix_v13_cubo": "gap badge->cubo medido a la cara posterior punteada (frontal y352, posterior y324, gap 32); antes se media a la frontal y la posterior rozaba el titulo"
       }
     }
   }
