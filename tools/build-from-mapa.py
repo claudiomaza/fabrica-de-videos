@@ -121,7 +121,7 @@ planes.append(f'''<section class="plane" id="p6">
 # ---------- HUD timeline ----------
 hud = CAP["hud_timeline"]; acts = hud["activaciones"]
 labels = ["Portada","Planteo","Matriz","Eliminar","Escalonar","Sustituir","Resumen"]
-_cx = hud["nodo"]["centros_x"]; _nd = hud["nodo"]["diam_px"]
+_cx = [c - hud["caja_px"]["x"] for c in hud["nodo"]["centros_x"]]; _nd = hud["nodo"]["diam_px"]  # centros del JSON en coords de lienzo; el HUD vive en caja x=40
 timeline = "".join(
     (f'<div class="link" id="link{i}" style="left:{_cx[i-1]+_nd//2}px;width:{_cx[i]-_cx[i-1]-( _nd)}px"></div>' if i > 0 else "") +
     f'<div class="nodewrap" style="position:absolute;left:{_cx[i]-28}px;top:0"><div class="node" id="node{i}"></div><div class="steplabel" id="stepLbl{i}">{lab}</div></div>'

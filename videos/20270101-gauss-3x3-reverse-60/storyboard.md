@@ -71,3 +71,6 @@ Animacion (por que el original se siente mejor): le faltaban campos al JSON, aho
 
 ## v9.1 fix snapshot (2027-01-01)
 Snapshot 53182437718 failure: unico error text_box_overflow #stepLbl6 "Resumen" 6,28px fuera del lienzo. Con paso 100 el ultimo nodo centro 660 + etiqueta 53px centrada se pasaba. Fix: paso 96, centros 72..648 (borde de etiqueta 675 < 720), centro sigue 360 simetrico.
+
+## v9.2 fix de coordenadas (2027-01-01)
+El frame v9.1 mostro el nodo0 dorado en x=112 (medido) en vez de 72: los centros_x del JSON estan en coordenadas de lienzo pero el builder los posicionaba relativos a la caja #hud (x=40), sumando 40px. Fix en el builder: restar caja_px.x al consumir centros_x. Verificado por codigo: centros en lienzo [72,168,264,360,456,552,648].
