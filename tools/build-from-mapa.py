@@ -207,7 +207,7 @@ html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
 .steplabel{font-size:@LABFS@;margin-top:@LABMT@;color:@LABC@;opacity:@LABOP@;text-align:center}
 .plane{position:absolute;inset:0;opacity:0}
 .chipTema{position:absolute;top:300px;left:50%;transform:translateX(-50%);border:2px solid #38b6ff;color:#9fd8ff;border-radius:999px;padding:10px 26px;font-size:24px;font-weight:700;letter-spacing:.14em}
-.portTitle{position:absolute;top:360px;left:0;right:0;text-align:center;font-size:64px;font-weight:900;white-space:nowrap}
+.portTitle{position:absolute;top:360px;left:50%;transform:translateX(-50%);text-align:center;font-size:64px;font-weight:900;white-space:nowrap}
 .portSub{position:absolute;top:455px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
 .portSub{position:absolute;top:455px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
 .passoBadge{position:absolute;top:@BADGEY@;left:@BADGEX@;display:flex;align-items:center;gap:@BADGEGAP@}
