@@ -1,0 +1,1 @@
+Pizarra matematica secuencial (reverse FB 30114172581540320, Matematica Segura Con Excelencia): fondo azul oscuro persistente + timeline de pasos superior + matrices/ecuaciones HTML que entran con su palabra; ceros nuevos verdes, pivote circulo+caja. Guion/voz propios sobre el mismo sistema (x=1,y=2,z=3 verificado). storyboard.json = fuente de verdad (pos en px por plano).
