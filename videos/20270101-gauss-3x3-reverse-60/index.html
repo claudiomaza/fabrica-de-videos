@@ -439,15 +439,15 @@ try {
 } catch(err){ console.error("cubo.glb no cargo", err); }
 window.__renderCube && window.__renderCube
 <script type="module">
-import { MorphController } from "torph";
+import { MorphController as TorphMorph } from "torph";
 const tc = document.getElementById("torphCell");
 let torphCtrl = null, torphDone = false;
-try { torphCtrl = new MorphController(tc, "2", { duration: 600 }); } catch (e) { window.__torphError = String(e); }
+try { torphCtrl = new TorphMorph({ element: tc, duration: 600 }); torphCtrl.update("2"); } catch (e) { window.__torphError = String(e); }
 window.__torphState = { p: 0 };
 window.__torphTick = function () {
   if (window.__torphState.p > 0.5 && !torphDone && torphCtrl) {
     torphDone = true;
-    try { torphCtrl.setText("0"); } catch (e) { window.__torphError = String(e); }
+    try { torphCtrl.update("0"); } catch (e) { window.__torphError = String(e); }
   }
 };
 </script>
