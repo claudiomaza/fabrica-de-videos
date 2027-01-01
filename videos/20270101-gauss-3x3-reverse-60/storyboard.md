@@ -109,3 +109,6 @@ MEMORIA: no existe `memory/fabrica-reverse-html-protocolo.md` (198 memorias, nin
 ## v13 cubo + metodo de clonacion (2027-01-01)
 Claudio compartio el contenido de la memoria de clonacion web (AI Website Cloner: inspeccionar con browser, extraer tokens, componentizar, diff visual). Se guarda como `memory/fabrica-reverse-html-protocolo.md` y se ADAPTA en protocolo_reverse_v12.metodo_clonacion_adaptado (el clonador Next.js/Tailwind no se usa tal cual; se transfiere el metodo a HyperFrames). El workflow ya soporta snapshot en instantes arbitrarios (input `at`) -> el diff contra el original en el mismo t ya es operable desde Actions.
 Fix cubo P1: la caja del mapa pasa frontal y=352 (posterior y=324); el gap badge->cubo se mide ahora a la cara posterior punteada (32px reales), no a la frontal. Verificado por codigo en el HTML generado: contenedor y324, centro x360.
+
+## v13 verificada por frame (2027-01-01, snapshot 53188847542)
+Frame 7s leido: la cara posterior punteada del cubo ya no roza "Planteamiento del sistema" — aire real titulo->cubo. Medicion: cyan superior en y=324 (contenedor), frontal y=352. P1 armonizado. Snapshot con instantes arbitrarios (2,7,19) operando: el diff contra el original en el mismo t ya es posible desde Actions.
