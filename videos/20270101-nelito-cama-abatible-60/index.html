@@ -1,0 +1,402 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#101312;font-family:system-ui,sans-serif}
+#root{position:relative;width:720px;height:1280px;margin:0 auto;overflow:hidden;background:#101312;color:#fff}
+#gl{position:absolute;inset:0}
+#titulo{position:absolute;top:56px;left:0;right:0;text-align:center;font-size:40px;font-weight:900;letter-spacing:.02em;text-shadow:0 2px 10px rgba(0,0,0,.45);z-index:5}
+#titulo b{color:#ffd23c}
+#subs{position:absolute;left:50%;transform:translateX(-50%);bottom:40px;height:150px;width:640px;text-align:center;z-index:20}
+.pill{position:absolute;left:0;right:0;top:0;background:rgba(8,10,14,.88);border:2px solid #ffd23c;border-radius:22px;padding:16px 20px;font-size:42px;line-height:1.22;font-weight:700;color:#fff;visibility:hidden;opacity:0;overflow:visible}
+.pill span{opacity:.45}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="45.2" data-width="720" data-height="1280" data-fps="30">
+  <div id="gl"></div>
+  <div id="titulo">Cama abatible con <b>escritorio</b></div>
+  <div id="subs" class="clip" data-start="0" data-duration="45.2" data-track-index="20" data-track-kind="captions"><div class="pill" id="subpill0"><span id="w0">En</span> <span id="w1">un</span> <span id="w2">cuarto</span> <span id="w3">chico</span> <span id="w4">cada</span> <span id="w5">metro</span></div>
+<div class="pill" id="subpill1"><span id="w6">cuenta</span> <span id="w7">y</span> <span id="w8">este</span> <span id="w9">mueble</span> <span id="w10">lo</span> <span id="w11">demuestra</span></div>
+<div class="pill" id="subpill2"><span id="w12">porque</span> <span id="w13">de</span> <span id="w14">día</span> <span id="w15">funciona</span> <span id="w16">como</span> <span id="w17">un</span></div>
+<div class="pill" id="subpill3"><span id="w18">escritorio</span> <span id="w19">cómodo</span> <span id="w20">para</span> <span id="w21">trabajar</span> <span id="w22">tranquilo</span></div>
+<div class="pill" id="subpill4"><span id="w23">Llega</span> <span id="w24">la</span> <span id="w25">noche</span> <span id="w26">y</span> <span id="w27">levantás</span> <span id="w28">la</span></div>
+<div class="pill" id="subpill5"><span id="w29">tapa</span> <span id="w30">con</span> <span id="w31">una</span> <span id="w32">mano</span> <span id="w33">porque</span> <span id="w34">el</span></div>
+<div class="pill" id="subpill6"><span id="w35">pistón</span> <span id="w36">de</span> <span id="w37">gas</span> <span id="w38">frena</span> <span id="w39">suave</span> <span id="w40">mientras</span></div>
+<div class="pill" id="subpill7"><span id="w41">la</span> <span id="w42">cama</span> <span id="w43">baja</span> <span id="w44">sola</span> <span id="w45">hasta</span> <span id="w46">quedar</span></div>
+<div class="pill" id="subpill8"><span id="w47">lista</span> <span id="w48">para</span> <span id="w49">dormir</span></div>
+<div class="pill" id="subpill9"><span id="w50">Mirá</span> <span id="w51">las</span> <span id="w52">patas</span> <span id="w53">abatibles</span> <span id="w54">que</span> <span id="w55">se</span></div>
+<div class="pill" id="subpill10"><span id="w56">despliegan</span> <span id="w57">al</span> <span id="w58">final</span> <span id="w59">y</span> <span id="w60">sostienen</span> <span id="w61">todo</span></div>
+<div class="pill" id="subpill11"><span id="w62">el</span> <span id="w63">marco</span> <span id="w64">cuando</span> <span id="w65">apoya</span> <span id="w66">firme</span> <span id="w67">contra</span></div>
+<div class="pill" id="subpill12"><span id="w68">el</span> <span id="w69">piso</span></div>
+<div class="pill" id="subpill13"><span id="w70">Después</span> <span id="w71">el</span> <span id="w72">maniquí</span> <span id="w73">se</span> <span id="w74">acuesta</span> <span id="w75">se</span></div>
+<div class="pill" id="subpill14"><span id="w76">tapa</span> <span id="w77">con</span> <span id="w78">la</span> <span id="w79">frazada</span> <span id="w80">y</span> <span id="w81">duerme</span></div>
+<div class="pill" id="subpill15"><span id="w82">tranquilo</span> <span id="w83">porque</span> <span id="w84">el</span> <span id="w85">cuarto</span> <span id="w86">entero</span> <span id="w87">quedó</span></div>
+<div class="pill" id="subpill16"><span id="w88">libre</span> <span id="w89">para</span> <span id="w90">descansar</span></div>
+<div class="pill" id="subpill17"><span id="w91">A</span> <span id="w92">la</span> <span id="w93">mañana</span> <span id="w94">empujás</span> <span id="w95">el</span> <span id="w96">marco</span></div>
+<div class="pill" id="subpill18"><span id="w97">y</span> <span id="w98">la</span> <span id="w99">cama</span> <span id="w100">vuelve</span> <span id="w101">a</span> <span id="w102">cerrarse</span></div>
+<div class="pill" id="subpill19"><span id="w103">en</span> <span id="w104">segundos</span> <span id="w105">dejando</span> <span id="w106">todo</span> <span id="w107">recogido</span> <span id="w108">sin</span></div>
+<div class="pill" id="subpill20"><span id="w109">mover</span> <span id="w110">nada</span> <span id="w111">de</span> <span id="w112">lo</span> <span id="w113">que</span> <span id="w114">quedó</span></div>
+<div class="pill" id="subpill21"><span id="w115">arriba</span></div>
+<div class="pill" id="subpill22"><span id="w116">Escritorio</span> <span id="w117">de</span> <span id="w118">día</span> <span id="w119">y</span> <span id="w120">cama</span> <span id="w121">de</span></div>
+<div class="pill" id="subpill23"><span id="w122">noche</span> <span id="w123">en</span> <span id="w124">un</span> <span id="w125">solo</span> <span id="w126">mueble</span> <span id="w127">que</span></div>
+<div class="pill" id="subpill24"><span id="w128">convierte</span> <span id="w129">un</span> <span id="w130">cuarto</span> <span id="w131">chico</span> <span id="w132">en</span> <span id="w133">dormitorio</span></div>
+<div class="pill" id="subpill25"><span id="w134">y</span> <span id="w135">oficina</span> <span id="w136">sin</span> <span id="w137">gastar</span> <span id="w138">ni</span> <span id="w139">un</span></div>
+<div class="pill" id="subpill26"><span id="w140">metro</span> <span id="w141">de</span> <span id="w142">más</span></div></div>
+  <audio id="voice" class="clip" data-start="0" data-duration="45.2" data-track-index="30" src="assets/voz.mp3" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const state3proxy = {t:0};
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#subpill0",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},0.102);
+tl.to("#subpill0",{opacity:0,duration:0.01},1.745);
+tl.fromTo("#subpill1",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},1.803);
+tl.to("#subpill1",{opacity:0,duration:0.01},3.536);
+tl.fromTo("#subpill2",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},3.607);
+tl.to("#subpill2",{opacity:0,duration:0.01},5.018);
+tl.fromTo("#subpill3",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},5.024);
+tl.to("#subpill3",{opacity:0,duration:0.01},7.415);
+tl.fromTo("#subpill4",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},7.995);
+tl.to("#subpill4",{opacity:0,duration:0.01},9.503);
+tl.fromTo("#subpill5",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},9.570);
+tl.to("#subpill5",{opacity:0,duration:0.01},10.915);
+tl.fromTo("#subpill6",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},10.958);
+tl.to("#subpill6",{opacity:0,duration:0.01},12.640);
+tl.fromTo("#subpill7",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},12.645);
+tl.to("#subpill7",{opacity:0,duration:0.01},14.353);
+tl.fromTo("#subpill8",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},14.345);
+tl.to("#subpill8",{opacity:0,duration:0.01},15.340);
+tl.fromTo("#subpill9",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},15.921);
+tl.to("#subpill9",{opacity:0,duration:0.01},17.507);
+tl.fromTo("#subpill10",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},17.512);
+tl.to("#subpill10",{opacity:0,duration:0.01},19.438);
+tl.fromTo("#subpill11",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},19.444);
+tl.to("#subpill11",{opacity:0,duration:0.01},21.206);
+tl.fromTo("#subpill12",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},21.224);
+tl.to("#subpill12",{opacity:0,duration:0.01},21.698);
+tl.fromTo("#subpill13",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},22.280);
+tl.to("#subpill13",{opacity:0,duration:0.01},23.859);
+tl.fromTo("#subpill14",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},23.852);
+tl.to("#subpill14",{opacity:0,duration:0.01},25.225);
+tl.fromTo("#subpill15",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},25.218);
+tl.to("#subpill15",{opacity:0,duration:0.01},27.094);
+tl.fromTo("#subpill16",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},27.087);
+tl.to("#subpill16",{opacity:0,duration:0.01},28.331);
+tl.fromTo("#subpill17",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},28.912);
+tl.to("#subpill17",{opacity:0,duration:0.01},30.577);
+tl.fromTo("#subpill18",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},30.596);
+tl.to("#subpill18",{opacity:0,duration:0.01},31.968);
+tl.fromTo("#subpill19",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},31.948);
+tl.to("#subpill19",{opacity:0,duration:0.01},34.034);
+tl.fromTo("#subpill20",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},34.027);
+tl.to("#subpill20",{opacity:0,duration:0.01},35.284);
+tl.fromTo("#subpill21",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},35.264);
+tl.to("#subpill21",{opacity:0,duration:0.01},35.718);
+tl.fromTo("#subpill22",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},36.300);
+tl.to("#subpill22",{opacity:0,duration:0.01},37.856);
+tl.fromTo("#subpill23",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},37.875);
+tl.to("#subpill23",{opacity:0,duration:0.01},39.262);
+tl.fromTo("#subpill24",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},39.294);
+tl.to("#subpill24",{opacity:0,duration:0.01},41.385);
+tl.fromTo("#subpill25",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},41.391);
+tl.to("#subpill25",{opacity:0,duration:0.01},42.934);
+tl.fromTo("#subpill26",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},42.927);
+tl.to("#subpill26",{opacity:0,duration:0.01},43.820);
+tl.to("#w0",{opacity:1,duration:0.01},0.102);
+tl.to("#w1",{opacity:1,duration:0.01},0.282);
+tl.to("#w2",{opacity:1,duration:0.01},0.462);
+tl.to("#w3",{opacity:1,duration:0.01},0.849);
+tl.to("#w4",{opacity:1,duration:0.01},1.197);
+tl.to("#w5",{opacity:1,duration:0.01},1.442);
+tl.to("#w6",{opacity:1,duration:0.01},1.803);
+tl.to("#w7",{opacity:1,duration:0.01},2.189);
+tl.to("#w8",{opacity:1,duration:0.01},2.279);
+tl.to("#w9",{opacity:1,duration:0.01},2.524);
+tl.to("#w10",{opacity:1,duration:0.01},2.911);
+tl.to("#w11",{opacity:1,duration:0.01},3.053);
+tl.to("#w12",{opacity:1,duration:0.01},3.607);
+tl.to("#w13",{opacity:1,duration:0.01},3.877);
+tl.to("#w14",{opacity:1,duration:0.01},3.955);
+tl.to("#w15",{opacity:1,duration:0.01},4.174);
+tl.to("#w16",{opacity:1,duration:0.01},4.754);
+tl.to("#w17",{opacity:1,duration:0.01},4.934);
+tl.to("#w18",{opacity:1,duration:0.01},5.024);
+tl.to("#w19",{opacity:1,duration:0.01},5.681);
+tl.to("#w20",{opacity:1,duration:0.01},6.081);
+tl.to("#w21",{opacity:1,duration:0.01},6.300);
+tl.to("#w22",{opacity:1,duration:0.01},6.815);
+tl.to("#w23",{opacity:1,duration:0.01},7.995);
+tl.to("#w24",{opacity:1,duration:0.01},8.370);
+tl.to("#w25",{opacity:1,duration:0.01},8.495);
+tl.to("#w26",{opacity:1,duration:0.01},8.820);
+tl.to("#w27",{opacity:1,duration:0.01},8.895);
+tl.to("#w28",{opacity:1,duration:0.01},9.383);
+tl.to("#w29",{opacity:1,duration:0.01},9.570);
+tl.to("#w30",{opacity:1,duration:0.01},9.883);
+tl.to("#w31",{opacity:1,duration:0.01},10.033);
+tl.to("#w32",{opacity:1,duration:0.01},10.258);
+tl.to("#w33",{opacity:1,duration:0.01},10.633);
+tl.to("#w34",{opacity:1,duration:0.01},10.820);
+tl.to("#w35",{opacity:1,duration:0.01},10.958);
+tl.to("#w36",{opacity:1,duration:0.01},11.283);
+tl.to("#w37",{opacity:1,duration:0.01},11.370);
+tl.to("#w38",{opacity:1,duration:0.01},11.533);
+tl.to("#w39",{opacity:1,duration:0.01},11.908);
+tl.to("#w40",{opacity:1,duration:0.01},12.283);
+tl.to("#w41",{opacity:1,duration:0.01},12.645);
+tl.to("#w42",{opacity:1,duration:0.01},12.820);
+tl.to("#w43",{opacity:1,duration:0.01},13.070);
+tl.to("#w44",{opacity:1,duration:0.01},13.395);
+tl.to("#w45",{opacity:1,duration:0.01},13.770);
+tl.to("#w46",{opacity:1,duration:0.01},14.070);
+tl.to("#w47",{opacity:1,duration:0.01},14.345);
+tl.to("#w48",{opacity:1,duration:0.01},14.708);
+tl.to("#w49",{opacity:1,duration:0.01},14.933);
+tl.to("#w50",{opacity:1,duration:0.01},15.921);
+tl.to("#w51",{opacity:1,duration:0.01},16.199);
+tl.to("#w52",{opacity:1,duration:0.01},16.413);
+tl.to("#w53",{opacity:1,duration:0.01},16.716);
+tl.to("#w54",{opacity:1,duration:0.01},17.297);
+tl.to("#w55",{opacity:1,duration:0.01},17.373);
+tl.to("#w56",{opacity:1,duration:0.01},17.512);
+tl.to("#w57",{opacity:1,duration:0.01},18.042);
+tl.to("#w58",{opacity:1,duration:0.01},18.168);
+tl.to("#w59",{opacity:1,duration:0.01},18.522);
+tl.to("#w60",{opacity:1,duration:0.01},18.585);
+tl.to("#w61",{opacity:1,duration:0.01},19.229);
+tl.to("#w62",{opacity:1,duration:0.01},19.444);
+tl.to("#w63",{opacity:1,duration:0.01},19.545);
+tl.to("#w64",{opacity:1,duration:0.01},19.949);
+tl.to("#w65",{opacity:1,duration:0.01},20.151);
+tl.to("#w66",{opacity:1,duration:0.01},20.555);
+tl.to("#w67",{opacity:1,duration:0.01},20.946);
+tl.to("#w68",{opacity:1,duration:0.01},21.224);
+tl.to("#w69",{opacity:1,duration:0.01},21.363);
+tl.to("#w70",{opacity:1,duration:0.01},22.280);
+tl.to("#w71",{opacity:1,duration:0.01},22.679);
+tl.to("#w72",{opacity:1,duration:0.01},22.783);
+tl.to("#w73",{opacity:1,duration:0.01},23.182);
+tl.to("#w74",{opacity:1,duration:0.01},23.298);
+tl.to("#w75",{opacity:1,duration:0.01},23.685);
+tl.to("#w76",{opacity:1,duration:0.01},23.852);
+tl.to("#w77",{opacity:1,duration:0.01},24.110);
+tl.to("#w78",{opacity:1,duration:0.01},24.252);
+tl.to("#w79",{opacity:1,duration:0.01},24.342);
+tl.to("#w80",{opacity:1,duration:0.01},24.832);
+tl.to("#w81",{opacity:1,duration:0.01},24.909);
+tl.to("#w82",{opacity:1,duration:0.01},25.218);
+tl.to("#w83",{opacity:1,duration:0.01},25.746);
+tl.to("#w84",{opacity:1,duration:0.01},26.004);
+tl.to("#w85",{opacity:1,duration:0.01},26.120);
+tl.to("#w86",{opacity:1,duration:0.01},26.455);
+tl.to("#w87",{opacity:1,duration:0.01},26.790);
+tl.to("#w88",{opacity:1,duration:0.01},27.087);
+tl.to("#w89",{opacity:1,duration:0.01},27.422);
+tl.to("#w90",{opacity:1,duration:0.01},27.602);
+tl.to("#w91",{opacity:1,duration:0.01},28.912);
+tl.to("#w92",{opacity:1,duration:0.01},29.065);
+tl.to("#w93",{opacity:1,duration:0.01},29.193);
+tl.to("#w94",{opacity:1,duration:0.01},29.550);
+tl.to("#w95",{opacity:1,duration:0.01},30.047);
+tl.to("#w96",{opacity:1,duration:0.01},30.162);
+tl.to("#w97",{opacity:1,duration:0.01},30.596);
+tl.to("#w98",{opacity:1,duration:0.01},30.672);
+tl.to("#w99",{opacity:1,duration:0.01},30.851);
+tl.to("#w100",{opacity:1,duration:0.01},31.106);
+tl.to("#w101",{opacity:1,duration:0.01},31.399);
+tl.to("#w102",{opacity:1,duration:0.01},31.476);
+tl.to("#w103",{opacity:1,duration:0.01},31.948);
+tl.to("#w104",{opacity:1,duration:0.01},32.075);
+tl.to("#w105",{opacity:1,duration:0.01},32.534);
+tl.to("#w106",{opacity:1,duration:0.01},33.045);
+tl.to("#w107",{opacity:1,duration:0.01},33.274);
+tl.to("#w108",{opacity:1,duration:0.01},33.823);
+tl.to("#w109",{opacity:1,duration:0.01},34.027);
+tl.to("#w110",{opacity:1,duration:0.01},34.358);
+tl.to("#w111",{opacity:1,duration:0.01},34.664);
+tl.to("#w112",{opacity:1,duration:0.01},34.767);
+tl.to("#w113",{opacity:1,duration:0.01},34.907);
+tl.to("#w114",{opacity:1,duration:0.01},35.034);
+tl.to("#w115",{opacity:1,duration:0.01},35.264);
+tl.to("#w116",{opacity:1,duration:0.01},36.300);
+tl.to("#w117",{opacity:1,duration:0.01},37.016);
+tl.to("#w118",{opacity:1,duration:0.01},37.120);
+tl.to("#w119",{opacity:1,duration:0.01},37.380);
+tl.to("#w120",{opacity:1,duration:0.01},37.498);
+tl.to("#w121",{opacity:1,duration:0.01},37.810);
+tl.to("#w122",{opacity:1,duration:0.01},37.875);
+tl.to("#w123",{opacity:1,duration:0.01},38.188);
+tl.to("#w124",{opacity:1,duration:0.01},38.305);
+tl.to("#w125",{opacity:1,duration:0.01},38.448);
+tl.to("#w126",{opacity:1,duration:0.01},38.774);
+tl.to("#w127",{opacity:1,duration:0.01},39.164);
+tl.to("#w128",{opacity:1,duration:0.01},39.294);
+tl.to("#w129",{opacity:1,duration:0.01},39.789);
+tl.to("#w130",{opacity:1,duration:0.01},39.933);
+tl.to("#w131",{opacity:1,duration:0.01},40.336);
+tl.to("#w132",{opacity:1,duration:0.01},40.623);
+tl.to("#w133",{opacity:1,duration:0.01},40.740);
+tl.to("#w134",{opacity:1,duration:0.01},41.391);
+tl.to("#w135",{opacity:1,duration:0.01},41.456);
+tl.to("#w136",{opacity:1,duration:0.01},42.016);
+tl.to("#w137",{opacity:1,duration:0.01},42.263);
+tl.to("#w138",{opacity:1,duration:0.01},42.693);
+tl.to("#w139",{opacity:1,duration:0.01},42.836);
+tl.to("#w140",{opacity:1,duration:0.01},42.927);
+tl.to("#w141",{opacity:1,duration:0.01},43.318);
+tl.to("#w142",{opacity:1,duration:0.01},43.383);
+tl.set("#w16",{color:"#ffd23c",textDecoration:"underline",textDecorationColor:"#ffd23c",textUnderlineOffset:"6px",textDecorationThickness:"4px"},5.024);
+tl.set("#w16",{color:"#ffffff",textDecoration:"none"},5.917);
+tl.set("#w33",{color:"#ffd23c",textDecoration:"underline",textDecorationColor:"#ffd23c",textUnderlineOffset:"6px",textDecorationThickness:"4px"},10.958);
+tl.set("#w33",{color:"#ffffff",textDecoration:"none"},11.545);
+tl.set("#w50",{color:"#ffd23c",textDecoration:"underline",textDecorationColor:"#ffd23c",textUnderlineOffset:"6px",textDecorationThickness:"4px"},16.413);
+tl.set("#w50",{color:"#ffffff",textDecoration:"none"},17.016);
+tl.set("#w72",{color:"#ffd23c",textDecoration:"underline",textDecorationColor:"#ffd23c",textUnderlineOffset:"6px",textDecorationThickness:"4px"},23.298);
+tl.set("#w72",{color:"#ffffff",textDecoration:"none"},23.972);
+tl.set("#w100",{color:"#ffd23c",textDecoration:"underline",textDecorationColor:"#ffd23c",textUnderlineOffset:"6px",textDecorationThickness:"4px"},31.476);
+tl.set("#w100",{color:"#ffffff",textDecoration:"none"},32.248);
+tl.set("#w131",{color:"#ffd23c",textDecoration:"underline",textDecorationColor:"#ffd23c",textUnderlineOffset:"6px",textDecorationThickness:"4px"},40.740);
+tl.set("#w131",{color:"#ffffff",textDecoration:"none"},41.665);
+tl.fromTo(state3proxy,{t:0},{t:45.2,duration:45.2,ease:"none",onUpdate:function(){if(window.__pose3)window.__pose3(state3proxy.t);}},0);
+window.__timelines["main"]=tl;
+</script>
+<script type="module">
+import * as THREE from "three";
+const holder=document.getElementById("gl");
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(720,1280); renderer.setClearColor(0x101312); holder.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x2b2f2c);
+const camera=new THREE.PerspectiveCamera(42,720/1280,0.1,100);
+scene.add(new THREE.HemisphereLight(0xfff2d8,0x33413a,1.25));
+const dl=new THREE.DirectionalLight(0xffffff,1.7); dl.position.set(3.5,6,3); scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffe9c4,0.6); dl2.position.set(-3,4,2); scene.add(dl2);
+function mat(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:r===undefined?0.85:r});}
+function box(w,h,d,c,x,y,z,parent){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);(parent||scene).add(m);return m;}
+function cue(t,a,b){if(t<=a)return 0;if(t>=b)return 1;const u=(t-a)/Math.max(0.001,(b-a));return u*u*(3-2*u);}
+// room shell: back wall, floor, skirting, rug, window (left)
+box(9,4.4,0.16,0xf1e6cf,0,2.2,-2.4);
+box(9,0.30,0.06,0x8fcebf,0,0.15,-2.31);
+box(9,0.16,5.4,0xc9a06a,0,-0.08,0.2);
+const rug=box(4.6,0.05,3.0,0xe0672f,-0.4,0.02,0.4);
+// window on left of back wall
+box(1.7,1.9,0.08,0x9fd4ff,-2.7,2.4,-2.30);
+box(0.08,1.9,0.05,0xffffff,-2.7,2.4,-2.24);
+box(1.7,0.08,0.05,0xffffff,-2.7,2.4,-2.24);
+box(1.9,0.12,0.18,0xffffff,-2.7,1.48,-2.26);
+// wardrobe right back
+box(1.5,3.2,0.9,0x8a6a44,2.9,1.6,-1.95);
+box(0.06,2.6,0.06,0x5e4629,2.9,1.5,-1.49);
+// poster
+box(0.9,1.2,0.05,0x3a7bd5,1.55,2.7,-2.30);
+// cabinet carcass (against back wall, x from -1.3..1.15)
+const cab=new THREE.Group(); scene.add(cab);
+box(2.55,2.7,0.55,0xd8c49a,-0.05,1.35,-2.05,cab);
+box(2.35,2.5,0.06,0x3d2f1d,-0.05,1.35,-1.76,cab); // cavity mouth
+// hinge pivot at floor front of cabinet; bed group rotates around X at pivot
+const pivot=new THREE.Group(); pivot.position.set(-0.05,0.22,-1.78); scene.add(pivot);
+// bed: frame extending +Z from pivot when down (rotation.x=0 => lying, length along -Y up when folded uses rotation)
+const bed=new THREE.Group(); pivot.add(bed);
+box(2.1,0.16,2.5,0xb08b57,0,0,1.25,bed);          // base slab front edge z=2.5
+box(2.0,0.22,2.35,0xf3ead6,0,0.19,1.22,bed);       // mattress
+box(2.02,0.10,2.37,0x7fb3d5,0,0.36,1.24,bed);      // blanket top
+box(1.5,0.14,0.5,0xffffff,0,0.40,0.42,bed);        // pillow
+box(2.1,0.30,0.10,0x8a6a44,0,0.10,2.48,bed);       // foot board
+// desk top attached to underside of bed (visible when folded up, becomes desktop)
+const deskTop=box(2.1,0.08,2.5,0xe8dcc0,0,-0.14,1.25,bed);
+box(0.08,0.5,0.6,0x8a6a44,-0.9,-0.3,2.2,bed);
+box(0.5,0.06,0.35,0x334455,-0.5,0.02,2.0,bed); // laptop hint on desk underside (rotates with bed)
+// legs fold at foot
+const legL=new THREE.Group(); legL.position.set(-0.95,0,2.42); bed.add(legL);
+const legR=new THREE.Group(); legR.position.set(0.95,0,2.42); bed.add(legR);
+box(0.09,0.55,0.09,0x6e5433,0,-0.28,0,legL);
+box(0.09,0.55,0.09,0x6e5433,0,-0.28,0,legR);
+// gas pistons: cylinders between cabinet side and bed (stretch via scale/lookAt simplified: two telescoping cylinders positioned by pose)
+const pistonL=new THREE.Group(); pistonL.position.set(-1.32,0.25,-1.9); scene.add(pistonL);
+const cylA=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,1,10),mat(0x2b2b2b,0.4)); cylA.position.y=0.5; pistonL.add(cylA);
+const cylB=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.028,1,10),mat(0xd9d9d9,0.25)); cylB.position.y=1.3; pistonL.add(cylB);
+// mannequin: articulated wood figure, joints as groups
+const wood=0xd9b380, woodD=0xb08b57;
+function limb(r,len,c){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,10),mat(c,0.7));m.position.y=-len/2;return m;}
+const man=new THREE.Group(); scene.add(man);
+const hips=new THREE.Group(); man.add(hips);
+const torsoG=new THREE.Group(); hips.add(torsoG);
+const torso=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.16,0.62,12),mat(woodD,0.7)); torso.position.y=0.31; torsoG.add(torso);
+const headG=new THREE.Group(); headG.position.y=0.70; torsoG.add(headG);
+const head=new THREE.Mesh(new THREE.SphereGeometry(0.17,16,12),mat(wood,0.6)); head.position.y=0.16; headG.add(head);
+const helmet=new THREE.Mesh(new THREE.SphereGeometry(0.20,16,10,0,Math.PI*2,0,Math.PI*0.55),mat(0xf2c230,0.5)); helmet.position.y=0.20; headG.add(helmet);
+function arm(side){const sh=new THREE.Group(); sh.position.set(0.20*side,0.55,0); torsoG.add(sh); sh.add(limb(0.045,0.32,wood));
+ const el=new THREE.Group(); el.position.y=-0.32; sh.add(el); el.add(limb(0.04,0.30,wood));
+ const hand=new THREE.Mesh(new THREE.SphereGeometry(0.055,10,8),mat(wood,0.6)); hand.position.y=-0.32; el.add(hand); return {sh,el};}
+function leg(side){const hp=new THREE.Group(); hp.position.set(0.10*side,0,0); hips.add(hp); hp.add(limb(0.055,0.42,wood));
+ const kn=new THREE.Group(); kn.position.y=-0.42; hp.add(kn); kn.add(limb(0.045,0.40,wood)); return {hp,kn};}
+const armL=arm(-1), armR=arm(1), legL2=leg(-1), legR2=leg(1);
+// chair
+const chair=new THREE.Group(); chair.position.set(-0.55,0,-0.55); scene.add(chair);
+box(0.55,0.07,0.55,0x8a6a44,0,0.55,0,chair);
+box(0.55,0.7,0.07,0x8a6a44,0,0.95,-0.25,chair);
+[[-0.22,-0.22],[0.22,-0.22],[-0.22,0.22],[0.22,0.22]].forEach(p=>box(0.06,0.55,0.06,0x6e5433,p[0],0.28,p[1],chair));
+// lamp glow
+const lampLight=new THREE.PointLight(0xffd9a0,0,6); lampLight.position.set(1.6,1.9,-1.2); scene.add(lampLight);
+box(0.05,1.4,0.05,0x333333,1.6,0.7,-1.2);
+const shade=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.3,16,1,true),mat(0xffd23c,0.6)); shade.position.set(1.6,1.75,-1.2); scene.add(shade);
+const pose3 = (t)=>{
+  const open1=cue(t,5.0,7.0);            // esc1: ends desk mode (already up), man seated typing
+  const down=cue(t,10.96,14.6);           // esc2: bed lowers
+  const legs=cue(t,16.41,18.3);           // esc3: legs deploy
+  const sleep=cue(t,23.30,26.5);          // esc4: man lies
+  const up=cue(t,31.48,34.6);             // esc5: bed folds back up
+  const fin=cue(t,40.74,43.8);            // esc6: final tableau
+  const fold = 1-down;                    // 1 = upright desk, 0 = down bed
+  const fold2 = Math.max(fold, up*(1-down)+ (down>0&&up>0?0:0)); // after up, fold returns
+  const f = (t<15.8)? (1-down) : (up);    // esc1-2 down curve; esc5 up curve; esc3-4 hold down (up=0)
+  const ff = Math.min(1,Math.max(0,f));
+  pivot.rotation.x = -1.50*ff;            // 0 down (bed extends +Z), -86deg folded upright
+  legL.rotation.x = 1.35*(1-legs)*(1-ff) + 0.0;
+  legR.rotation.x = 1.35*(1-legs)*(1-ff);
+  // pistons: rotate to roughly follow, telescope length with fold
+  pistonL.rotation.x = -0.9*ff - 0.15;
+  cylA.scale.y = 0.8+0.5*(1-ff); cylB.position.y = 1.05; cylB.scale.y = 0.7+0.6*ff;
+  // mannequin placement by phase
+  const sit = (1-down)*(1-up);
+  const lie = down*(1-up);
+  const standEnd = up;
+  man.position.set(-0.55+0.55*lie+0.2*standEnd, 0.62*sit*(1-lie) + 0.62*lie + 0.0, -0.55*(1-lie) + (0.2)*lie);
+  man.rotation.set(0, 0.5*(1-lie), 0);
+  // seated typing (esc1)
+  const type = sit;
+  legL2.hp.rotation.x = -1.45*type + 0.06*lie;
+  legR2.hp.rotation.x = -1.45*type + 0.06*lie;
+  legL2.kn.rotation.x = 1.35*type - 0.05*lie;
+  legR2.kn.rotation.x = 1.35*type - 0.05*lie;
+  armL.sh.rotation.x = -1.05*type - 0.15*lie; armR.sh.rotation.x = -1.05*type - 0.15*lie;
+  armL.el.rotation.x = -0.9*type - 0.25*lie; armR.el.rotation.x = -0.9*type - 0.25*lie;
+  torsoG.rotation.x = 0.12*type - 1.28*lie;
+  hips.position.y = 0.02 + 0.55*sit + 0.34*lie*(1-sit);
+  // esc4: tuck in — clamp: when lie, hips y handled above; head rests
+  headG.rotation.x = -0.15*type + 0.35*lie;
+  // lamp on at night (esc2..esc4), off in finale desk mode handled by intensity curve
+  const night = Math.max(down*(1-up), 0.0);
+  lampLight.intensity = 0.0 + 14*night*(1-up);
+  dl.intensity = 1.7 - 0.9*night + 0.0;
+  scene.background.setHex( night>0.5 ? 0x1c2233 : 0x2b2f2c );
+  // camera moves: wide -> closer on mechanism (esc2) -> low foot (esc3) -> side sleep (esc4) -> wide finale
+  const camWide={x:0.4,y:2.6,z:6.4,lx:0,ly:1.3,lz:-1};
+  const c1={x:1.6,y:2.0,z:4.6,lx:-0.2,ly:1.0,lz:-1.4};
+  const c2={x:-1.4,y:1.2,z:4.8,lx:-0.9,ly:0.6,lz:0.6};
+  const c3={x:2.2,y:1.8,z:4.4,lx:0,ly:0.9,lz:0.2};
+  const c4={x:0.2,y:2.4,z:6.0,lx:0,ly:1.2,lz:-1};
+  let A=camWide,B=camWide,u=0;
+  if(t<7.9){A=camWide;B=camWide;u=0;}
+  else if(t<15.82){A=camWide;B=c1;u=cue(t,7.9,10.5);}
+  else if(t<22.18){A=c1;B=c2;u=cue(t,15.82,17.2);}
+  else if(t<28.81){A=c2;B=c3;u=cue(t,22.18,23.6);}
+  else if(t<36.2){A=c3;B=c4;u=cue(t,31.48,33.2);}
+  else {A=c4;B=c4;u=0;}
+  camera.position.set(A.x+(B.x-A.x)*u, A.y+(B.y-A.y)*u, A.z+(B.z-A.z)*u);
+  camera.lookAt(A.lx+(B.lx-A.lx)*u, A.ly+(B.ly-A.ly)*u, A.lz+(B.lz-A.lz)*u);
+  renderer.render(scene,camera);
+};
+window.__pose3=pose3; pose3(0);
+</script>
+</body></html>
