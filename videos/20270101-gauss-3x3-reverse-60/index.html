@@ -12,11 +12,9 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 .link{flex:1;height:2px;background:rgba(255,255,255,.22);margin-top:7px;min-width:8px}
 .steplabel{font-size:12px;margin-top:5px;color:#9db4e8;opacity:0.75;text-align:center}
 .plane{position:absolute;inset:0;opacity:0}
-.chipTema{position:absolute;top:272px;left:50%;transform:translateX(-50%);border:2px solid #38b6ff;color:#9fd8ff;border-radius:999px;padding:10px 26px;font-size:24px;font-weight:700;letter-spacing:.14em}
-.portTitle{position:absolute;top:344px;left:0;right:0;text-align:center;font-weight:900;line-height:1.16}
-.portPre{display:block;font-size:28px;letter-spacing:.06em;color:#9db4e8}
-.portWord{display:block;font-size:56px;color:#eef2ff}
-.portSub2{display:block;font-size:28px;margin-top:10px;color:#38b6ff;font-weight:700}
+.chipTema{position:absolute;top:300px;left:50%;transform:translateX(-50%);border:2px solid #38b6ff;color:#9fd8ff;border-radius:999px;padding:10px 26px;font-size:24px;font-weight:700;letter-spacing:.14em}
+.portTitle{position:absolute;top:360px;left:0;right:0;text-align:center;font-size:64px;font-weight:900;white-space:nowrap}
+.portSub{position:absolute;top:455px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
 .portSub{position:absolute;top:455px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
 .passoBadge{position:absolute;top:248px;left:40px;display:flex;align-items:center;gap:16px}
 .badgeNum{background:#f2c14e;color:#14100a;font-weight:800;font-size:24px;border-radius:10px;padding:8px 16px}
@@ -73,7 +71,8 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
   <div id="hud"><div id="timeline"><div class="nodewrap"><div class="node" id="node0"></div><div class="steplabel" id="stepLbl0">Portada</div></div><div class="link" id="link1"></div><div class="nodewrap"><div class="node" id="node1"></div><div class="steplabel" id="stepLbl1">Planteo</div></div><div class="link" id="link2"></div><div class="nodewrap"><div class="node" id="node2"></div><div class="steplabel" id="stepLbl2">Matriz</div></div><div class="link" id="link3"></div><div class="nodewrap"><div class="node" id="node3"></div><div class="steplabel" id="stepLbl3">Eliminar</div></div><div class="link" id="link4"></div><div class="nodewrap"><div class="node" id="node4"></div><div class="steplabel" id="stepLbl4">Escalonar</div></div><div class="link" id="link5"></div><div class="nodewrap"><div class="node" id="node5"></div><div class="steplabel" id="stepLbl5">Sustituir</div></div><div class="link" id="link6"></div><div class="nodewrap"><div class="node" id="node6"></div><div class="steplabel" id="stepLbl6">Resumen</div></div></div></div>
 <section class="plane" id="p0">
   <div class="chipTema">ÁLGEBRA LINEAL</div>
-  <div class="portTitle"><span class="portPre">MÉTODO DE</span><span class="portWord"><span id="titleGauss">GAUSS</span></span><span class="portSub2">Sistema 3×3 paso a paso</span></div>
+  <div class="portTitle">MÉTODO DE <span id="titleGauss" style="color:#38b6ff">GAUSS</span></div>
+  <div class="portSub">Sistema 3×3 paso a paso</div>
 </section>
 <section class="plane" id="p1">
   <div class="passoBadge"><span class="badgeNum">PASO 1</span><span class="badgeTxt">Planteamiento del sistema</span></div>

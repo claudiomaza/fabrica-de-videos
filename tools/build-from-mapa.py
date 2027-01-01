@@ -68,7 +68,8 @@ planes = []
 e = PLANOS["P0"]["elementos"]
 planes.append(f'''<section class="plane" id="p0">
   <div class="chipTema">{e[0]["texto"]}</div>
-  <div class="portTitle"><span class="portPre">MÉTODO DE</span><span class="portWord"><span id="titleGauss">GAUSS</span></span><span class="portSub2">Sistema 3×3 paso a paso</span></div>
+  <div class="portTitle">MÉTODO DE <span id="titleGauss" style="color:#38b6ff">GAUSS</span></div>
+  <div class="portSub">Sistema 3×3 paso a paso</div>
 </section>''')
 planes.append(f'''<section class="plane" id="p1">
   {badge_html("P1")}
@@ -205,11 +206,9 @@ html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
 .link{flex:1;height:@HILOH@;background:@HILOPEND@;margin-top:@HILOMT@;min-width:8px}
 .steplabel{font-size:@LABFS@;margin-top:@LABMT@;color:@LABC@;opacity:@LABOP@;text-align:center}
 .plane{position:absolute;inset:0;opacity:0}
-.chipTema{position:absolute;top:272px;left:50%;transform:translateX(-50%);border:2px solid #38b6ff;color:#9fd8ff;border-radius:999px;padding:10px 26px;font-size:24px;font-weight:700;letter-spacing:.14em}
-.portTitle{position:absolute;top:344px;left:0;right:0;text-align:center;font-weight:900;line-height:1.16}
-.portPre{display:block;font-size:28px;letter-spacing:.06em;color:#9db4e8}
-.portWord{display:block;font-size:56px;color:#eef2ff}
-.portSub2{display:block;font-size:28px;margin-top:10px;color:#38b6ff;font-weight:700}
+.chipTema{position:absolute;top:300px;left:50%;transform:translateX(-50%);border:2px solid #38b6ff;color:#9fd8ff;border-radius:999px;padding:10px 26px;font-size:24px;font-weight:700;letter-spacing:.14em}
+.portTitle{position:absolute;top:360px;left:0;right:0;text-align:center;font-size:64px;font-weight:900;white-space:nowrap}
+.portSub{position:absolute;top:455px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
 .portSub{position:absolute;top:455px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
 .passoBadge{position:absolute;top:@BADGEY@;left:@BADGEX@;display:flex;align-items:center;gap:@BADGEGAP@}
 .badgeNum{background:@BADGENUMBG@;color:@BADGENUMC@;font-weight:800;font-size:@BADGENUMFS@;border-radius:@BADGENUMR@;padding:8px 16px}
