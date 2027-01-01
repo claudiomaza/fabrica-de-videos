@@ -10,3 +10,6 @@ Referencia: FB reel 1550390270317811 (Nelito1, 1080x1920, 131 s, sin voz hablada
 | 4 acuesta | acuesta 23.30 | maniqui se acuesta, se tapa, duerme |
 | 5 cerrarse | cerrarse 31.48 | la cama se pliega de vuelta a escritorio |
 | 6 dormitorio | dormitorio 40.74 | tableau final escritorio de dia |
+
+## v2 auditada (2027-01-01)
+Render 53088220041, -16,14 LUFS. Frames: 2s escritorio OK; 11.5s piston FUERA de cuadro (c1 demasiado cerrada); 24.5s dormir no se lee (frazada tapa al maniqui, c3 de frente). Mejoras v3 pendientes documentadas en docs/aprendizajes.md.
