@@ -132,3 +132,6 @@ A pedido de Claudio ("¿No podes hacer los 3d con sculta?"): el cubo del Paso 1 
 
 ## v17 camara y numero pegado (2027-01-01)
 Ajuste pedido por Claudio tras ver la v16: camara mas frontal (posicion (0,0.32,3.9), antes (0,0.55,3.4)), pitch del cubo 0.42->0.18, settle yaw -0.38 en 0.7s, deriva 0.22->0.10 rad. El numero "1" deja de ser overlay HTML y pasa a ser CanvasTexture en un plano pegado a la cara frontal del GLB (hijo del nodo): se mueve y deforma con el cubo. El cubo se mueve (settle + deriva lenta seekable en la ventana P1), no es fijo. Declarado en mapa_v4.sculta_cubo_v16.ajuste_v17.
+
+## v17 renderizada (2027-01-01, run 53205713486)
+MP4 auditado: 720x1280 h264+aac, 38,4 s, 3.045.525 bytes, -15,94 LUFS TP -2,90, SHA-256 c00afec4da541c4890ed9bb38dd40685b77a6825e9e7e6d36d42c25fcf063cdf (local=VM1). Frames del MP4 en beats 7s (cubo settle, numero pegado inclinado), 8s (deriva sutil), 19s (matriz/op), 37s (resumen) leidos sin regresiones. output.mp4 = v17.
