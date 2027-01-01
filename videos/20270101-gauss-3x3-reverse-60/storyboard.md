@@ -55,3 +55,7 @@ Experimentos de una variable: expA (sin tween, con span#id) = titulo entero pero
 
 ## v7.9b QA final de diseño (2027-01-01, snapshot 53178884314)
 Frames leidos: portada = "METODO DE GAUSS" entero y centrado en una linea, GAUSS celeste, chip y subtitulo en su eje (fix titulo cerrado). Resumen = miniMat con espacios dobles legibles ("1  1  1  6"), ceros verdes, sin glifo |. Corrigiendo el SyntaxError del commit v7.9 (comentario JS suelto en el builder) el generico compila y regenera sin titleGauss. Queda pendiente tu aprobacion del diseño antes del render.
+
+## v8 ritmo vertical 8px (2027-01-01, snapshot 53179554109)
+Auditoria geometrica por codigo antes de tocar: tops fuera de ritmo (268,300,338,418,455,498,700,730,820,856) y hueco HUD->badge de 126px sin multiplo consistente. Ritmo v8 declarado en mapa_v4.diseno_v7.ritmo_v8: HUD 120, matriz 328, gaps de cards 24 (752->848), ec 336/416/496, chips 816, desp2 728, resumenTitle 264, grid 344. Origen de celdas y marcas recomputados (pivote 136/383, cajas 455/527 — los unicos tops no multiplo de 8 porque nacen de centrar la marca en la celda, correcto por diseno).
+Frames 2s/38.05s leidos: portada y resumen intactos tras el ritmo. Pendiente de tu OK: render completo para auditar planos intermedios (11/17/25s) que el snapshot no trae.
