@@ -52,3 +52,6 @@ Diagnose con experimento de una variable (expA, commit a421990, snapshot 5317773
 
 ## v7.9 fix titulo DEFINITIVO (2027-01-01)
 Experimentos de una variable: expA (sin tween, con span#id) = titulo entero pero ya corrido en v7.8?? no: expA leido OK; v7.8 (tween solo opacity) volvio a cortar. expB (53178594741, texto plano sin id ni tween) = titulo entero, centrado, GAUSS celeste. Conclusion: el par span#titleGauss + cualquier fromTo GSAP sobre el desplaza el texto en los frames del snapshot/render. Fix final en tools/build-from-mapa.py: el titulo nace como TEXTO PLANO coloreado (sin id, sin tween). Verificado por frame expB antes de generalizarlo al builder.
+
+## v7.9b QA final de diseño (2027-01-01, snapshot 53178884314)
+Frames leidos: portada = "METODO DE GAUSS" entero y centrado en una linea, GAUSS celeste, chip y subtitulo en su eje (fix titulo cerrado). Resumen = miniMat con espacios dobles legibles ("1  1  1  6"), ceros verdes, sin glifo |. Corrigiendo el SyntaxError del commit v7.9 (comentario JS suelto en el builder) el generico compila y regenera sin titleGauss. Queda pendiente tu aprobacion del diseño antes del render.
