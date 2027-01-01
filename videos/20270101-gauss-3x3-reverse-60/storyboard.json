@@ -2067,7 +2067,126 @@
           "4_diff_visual": "lado a lado contra el original en los mismos t (equivale al diff de Playwright); iterar hasta cerrar"
         },
         "fix_v13_cubo": "gap badge->cubo medido a la cara posterior punteada (frontal y352, posterior y324, gap 32); antes se media a la frontal y la posterior rozaba el titulo"
-      }
+      },
+      "v14_aplicada": "medicion real contra el original del enlace (cortes 18, tintas por segmento, vidas portada/operacion, diff lado a lado P1/P2/P3/P4/P6). Ver protocolo_reverse_v14."
+    },
+    "protocolo_reverse_v14": {
+      "fuente": "original bajado del enlace de Claudio (FB reel 30114172581540320) 2027-01-01: 720x1280@24 AV1, 441,5s, 10596 frames",
+      "cortes_originales_medidos": [
+        {
+          "frame": 142,
+          "t_s": 5.917,
+          "score": 11.5
+        },
+        {
+          "frame": 1544,
+          "t_s": 64.333,
+          "score": 12.4
+        },
+        {
+          "frame": 1636,
+          "t_s": 68.167,
+          "score": 10.0
+        },
+        {
+          "frame": 2650,
+          "t_s": 110.417,
+          "score": 10.1
+        },
+        {
+          "frame": 2934,
+          "t_s": 122.25,
+          "score": 10.9
+        },
+        {
+          "frame": 3832,
+          "t_s": 159.667,
+          "score": 10.1
+        },
+        {
+          "frame": 3845,
+          "t_s": 160.208,
+          "score": 10.3
+        },
+        {
+          "frame": 4669,
+          "t_s": 194.542,
+          "score": 14.9
+        },
+        {
+          "frame": 5051,
+          "t_s": 210.458,
+          "score": 11.0
+        },
+        {
+          "frame": 5452,
+          "t_s": 227.167,
+          "score": 18.1
+        },
+        {
+          "frame": 5994,
+          "t_s": 249.75,
+          "score": 12.0
+        },
+        {
+          "frame": 6699,
+          "t_s": 279.125,
+          "score": 10.4
+        },
+        {
+          "frame": 7365,
+          "t_s": 306.875,
+          "score": 14.6
+        },
+        {
+          "frame": 7378,
+          "t_s": 307.417,
+          "score": 10.3
+        },
+        {
+          "frame": 8375,
+          "t_s": 348.958,
+          "score": 11.7
+        },
+        {
+          "frame": 9572,
+          "t_s": 398.833,
+          "score": 13.7
+        },
+        {
+          "frame": 10392,
+          "t_s": 433.0,
+          "score": 14.1
+        },
+        {
+          "frame": 10405,
+          "t_s": 433.542,
+          "score": 27.4
+        }
+      ],
+      "nota_cortes": "18 picos de diferencia entre frames consecutivos (miniatura 90x160 gris). El original es de planos largos: la animacion vive DENTRO del plano (cubo que gira, operaciones que se escriben), no en cortes. Los picos marcan entradas de bloque (portada->paso1 t5.92, matriz t110/122, ops t159/194/210/249, cierre t433).",
+      "muestras_tinta": {
+        "portada_titulo": "ORIG 'METODO DE' x133-587 (w454,h133, cx360) y206-339 | NUESTRO x79-423 (w344,h54, corrida a la izq por el span) => titulo original ~1,9x mas alto y centrado; el nuestro sale de la banda y se corre",
+        "paso1_numero": "ORIG '1' puro x180-581 (w401,h270) sobre cubo SOLIDO cyan x63-696 (633x489, masa 100k px) | NUESTRO '1' x335-384 (w49,h100) sobre wireframe (masa cyan 4,8k px) => el original es un solido 3D con numero gigante; el nuestro es un recuadro de lineas con numero chico. DIFERENCIA CENTRAL de calidad",
+        "matriz": "ORIG columnas de tinta x76-656 (celdas ~88px de ancho de numero, corchetes a los bordes 76 y 640) | NUESTRO x184-546 (numeros de 15px de tinta) => la matriz original ocupa el 80% del ancho; la nuestra el 50%",
+        "textos_paso1": "ORIG 'PLANTEAMIENTO' centrado cx360 w458 | NUESTRO cx360 w476 (parejo) — los textos SI estan a escala; lo que falta es escala del DIBUJO"
+      },
+      "vida_en_pantalla_leida": {
+        "portada": "titulo en 2 lineas (METODO DE / GAUSS dorado con brillo) + subline + 3 planos x/y/z que se despliegan abajo; salida con blur/dissolve (~6.0-6.3) hacia el cubo",
+        "paso1": "el cubo aparece como solido que gira/asienta; el numero 1 es el protagonista (401px); texto PASO/PLANTEAMIENTO/DEL SISTEMA con linea cyan debajo",
+        "operaciones (o180)": "cada operacion se DESARROLLA en 4 tarjetas de resta columna por columna (1-1=0, 2-1=1...) ANTES de que cambie la matriz; la fila afectada se marca con glow de color de fila. Esto es exactamente el beat que quedo pendiente escalar: operacion escrita antes del cambio"
+      },
+      "diff_contra_original": {
+        "P1": "izq original solido vs der nuestro wireframe: la brecha es de MATERIAL (solido con luz vs lineas), no de posicion. Posiciones y textos parejos.",
+        "P3": "original: matriz grande con corchetes luminosos, etiquetas F1/F2/F3 de color a la izquierda AFUERA, pivote con circulo+chip, cajas de objetivo SOLIDAS con relleno de color de fila, tarjeta OBJETIVO unica con titulo cyan centrado. Nuestro: matriz chica centrada sin corchetes, sin etiquetas F (van en el encabezado x/y/z/b), operaciones en tarjetas planas. La composicion original pone el DIBUJO primero y el texto despues"
+      },
+      "campos_que_faltan_v14": {
+        "material": "superficie del dibujo: solido/fill+borde luminoso vs wireframe; el original usa solidos con gradiente y glow en TODO (cubo, cajas, tarjetas)",
+        "escala_dibujo_contra_texto": "el dibujo ocupa 80% del ancho, el texto de apoyo va en tarjetas debajo; nuestro reparto es 50/50",
+        "pasos_operacion": "cada eliminacion = secuencia de micro-tarjetas de resta por columna antes del cambio de matriz (ver vida o180)",
+        "atmosfera": "particulas (puntos) flotando, simbolos fantasma grandes (F1,F2,pi,det) a opacidad baja en los bordes, cubito dorado persistente arriba a la derecha y cubo wireframe abajo a la izquierda rotando de color por paso. Nuestro fondo es grilla plana sin vida"
+      },
+      "regla_v14": "medir contra el original en el mismo t ANTES de tocar CSS: tinta, masa de color y posiciones; si el dibujo no tiene la masa del original, no hay token de espaciado que lo arregle"
     }
   }
 }

@@ -112,3 +112,10 @@ Fix cubo P1: la caja del mapa pasa frontal y=352 (posterior y=324); el gap badge
 
 ## v13 verificada por frame (2027-01-01, snapshot 53188847542)
 Frame 7s leido: la cara posterior punteada del cubo ya no roza "Planteamiento del sistema" — aire real titulo->cubo. Medicion: cyan superior en y=324 (contenedor), frontal y=352. P1 armonizado. Snapshot con instantes arbitrarios (2,7,19) operando: el diff contra el original en el mismo t ya es posible desde Actions.
+
+## v14 protocolo reverse APLICADO contra el original del enlace (2027-01-01)
+Bajado del enlace de Claudio (FB reel 30114172581540320): 720x1280@24 AV1, 441,5s, 10596 frames. Cortes por diff de frames consecutivos (miniatura gris): 18 picos (t=5.92 portada->paso1, 64.3, 68.2, 110.4, 122.3, 159.7, 160.2, 194.5, 210.5, 227.2, 249.8, 279.1, 306.9, 307.4, 349.0, 398.8, 433.0, 433.5 cierre). El original es de PLANOS LARGOS: la animacion vive dentro (cubo solido que gira, operaciones que se escriben columna por columna).
+Tinta medida (segmentos): titulo ORIG 454x133 cx360 vs NUES 344x54 corrido a la izq (el span GAUSS lo corre); numero 1 ORIG 401x270 sobre cubo SOLIDO cyan 633px de masa 100k px vs NUES 49x100 sobre wireframe (4,8k px); matriz ORIG tinta x76-656 (80% del ancho, corchetes a los bordes) vs NUES x184-546 (50%); textos PASO1 parejos (cx360 ambos).
+Vidas leidas: portada (titulo 2 lineas METODO DE/GAUSS dorado + planos x/y/z abajo, salida con blur ~6.0-6.3); operaciones (o180: 4 micro-tarjetas de resta por columna ANTES del cambio de matriz, fila marcada con glow de su color) — el beat "operacion escrita antes del cambio" confirmado en el original.
+Diff lado a lado (sheets): P1 la brecha es de MATERIAL (solido con luz vs lineas), no de posicion; P3 el original pone el DIBUJO primero (matriz grande con corchetes, etiquetas F de color fuera, cajas solidas) y el texto despues en tarjetas.
+Campos nuevos declarados en protocolo_reverse_v14: material (solido/fill/glow vs wireframe), escala dibujo 80% vs texto, pasos_operacion (micro-tarjetas), atmosfera (particulas, simbolos fantasma en bordes, cubitos persistentes).
