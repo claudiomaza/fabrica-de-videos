@@ -902,13 +902,13 @@
           "fondo_inactivo": "rgba(10,18,48,.8)",
           "fondo_activo": "#f2c14e",
           "centros_x": [
-            60,
-            160,
-            260,
+            72,
+            168,
+            264,
             360,
-            460,
-            560,
-            660
+            456,
+            552,
+            648
           ],
           "centro_y": 128
         },
@@ -937,7 +937,8 @@
         },
         "sim_360": {
           "margenes": "40px de caja (x40 w640); centros simetricos 60..660 paso 100, centro=360 eje del lienzo",
-          "nota": "antes [68,170,272,374,476,578,680] centro 374: HUD corrido +14px a la derecha (detectado en frames de Claudio 2027-01-01)"
+          "nota": "antes [68,170,272,374,476,578,680] centro 374: HUD corrido +14px a la derecha (detectado en frames de Claudio 2027-01-01)",
+          "nota_v9_fix": "centros [72, 168, 264, 360, 456, 552, 648] paso 96 centro 360; 'Resumen' (53px) en 648+27=675 dentro del lienzo; el paso 100 sacaba la ultima etiqueta 6px (snapshot 53182437718)"
         }
       },
       "subtitulos": {
