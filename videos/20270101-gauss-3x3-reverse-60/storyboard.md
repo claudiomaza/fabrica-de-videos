@@ -74,3 +74,7 @@ Snapshot 53182437718 failure: unico error text_box_overflow #stepLbl6 "Resumen" 
 
 ## v9.2 fix de coordenadas (2027-01-01)
 El frame v9.1 mostro el nodo0 dorado en x=112 (medido) en vez de 72: los centros_x del JSON estan en coordenadas de lienzo pero el builder los posicionaba relativos a la caja #hud (x=40), sumando 40px. Fix en el builder: restar caja_px.x al consumir centros_x. Verificado por codigo: centros en lienzo [72,168,264,360,456,552,648].
+
+## v9.2 verificada + cubo wireframe (2027-01-01)
+Snapshot 53183269565 success (HEAD 32185e09e, el run de la v9.2 si se habia despachado antes del timeout). Medicion de pixeles en el frame 2s: nodo dorado en x=71,5 (esperado 72); conjunto centrado en 359,5. Simetria del HUD CONFIRMADA por medicion y por frame leido.
+Contra la captura de Claudio: el recuadro del Paso 1 SI estaba centrado (medido x210..509, centro 360); el defecto real era de forma: el original es un cubo wireframe 3D y el nuestro un recuadro plano 2D. Fix v9.3: cubo como SVG wireframe isometrico generado desde la caja del mapa (cara frontal + posterior punteada desplazada +28,-28 + 4 aristas), numero 1 centrado en la cara frontal. Declarado en el JSON (estilo.wireframe_3d).

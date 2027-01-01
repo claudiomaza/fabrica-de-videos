@@ -74,7 +74,7 @@ planes.append(f'''<section class="plane" id="p0">
 _cube = next(e for e in PLANOS["P1"]["elementos"] if "#cube1" in e["sel"])["caja"]
 planes.append(f'''<section class="plane" id="p1">
   {badge_html("P1")}
-  <div class="cubeBig" id="cube1" style="left:{_cube['cx']-_cube['w']//2}px;top:{_cube['y']}px;width:{_cube['w']}px;height:{_cube['h']}px"><div class="cubeNum">1</div></div>
+  <div class="cubeBig" id="cube1" style="left:{_cube['cx']-_cube['w']//2-28}px;top:{_cube['y']-28}px;width:{_cube['w']+28}px;height:{_cube['h']+28}px"><svg viewBox="0 0 {_cube['w']+28} {_cube['h']+28}" width="100%" height="100%"><g stroke="#38b6ff" stroke-width="3" fill="rgba(56,182,255,.10)"><rect x="28" y="28" width="{_cube['w']}" height="{_cube['h']}" rx="6"/><rect x="0" y="0" width="{_cube['w']}" height="{_cube['h']}" rx="6" fill="none" stroke-dasharray="7 6" opacity=".65"/><path d="M28 28 L0 0 M{_cube['w']+28} 28 L{_cube['w']} 0 M28 {_cube['h']+28} L0 {_cube['h']} M{_cube['w']+28} {_cube['h']+28} L{_cube['w']} {_cube['h']}" fill="none"/></g></svg><div class="cubeNum">1</div></div>
   <div class="passoWords"><div class="pwCyan">PASO</div><div class="pwWhite">PLANTEAMIENTO</div><div class="pwCyan">DEL SISTEMA</div></div>
 </section>''')
 eqs = "".join(f'<div class="eqcard" id="ec{i}">{eq_html(find_el("P2", f"#ec{i}")["texto"])}</div>' for i in range(3))
@@ -219,8 +219,8 @@ html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
 .passoBadge{position:absolute;top:@BADGEY@;left:@BADGEX@;display:flex;align-items:center;gap:@BADGEGAP@}
 .badgeNum{background:@BADGENUMBG@;color:@BADGENUMC@;font-weight:800;font-size:@BADGENUMFS@;border-radius:@BADGENUMR@;padding:8px 16px}
 .badgeTxt{font-size:@BADGETXTFS@;font-weight:700}
-.cubeBig{position:absolute;border:4px solid #38b6ff;border-radius:18px;background:rgba(56,182,255,.12);display:flex;align-items:center;justify-content:center}
-.cubeNum{font-size:140px;font-weight:900;color:#fff}
+.cubeBig{position:absolute;background:none;border:none}
+.cubeNum{position:absolute;left:28px;top:28px;width:300px;height:300px;display:flex;align-items:center;justify-content:center;font-size:140px;font-weight:900;color:#fff}
 .passoWords{position:absolute;top:696px;left:0;right:0;text-align:center}
 .pwCyan{font-size:44px;font-weight:800;color:#38b6ff;letter-spacing:.06em}
 .pwWhite{font-size:54px;font-weight:900;margin:6px 0}

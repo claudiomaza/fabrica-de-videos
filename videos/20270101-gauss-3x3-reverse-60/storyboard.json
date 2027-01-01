@@ -1270,7 +1270,14 @@
             "estilo": {
               "borde": "4px #38b6ff",
               "radio_px": 18,
-              "fondo": "rgba(56,182,255,.12)"
+              "fondo": "rgba(56,182,255,.12)",
+              "wireframe_3d": {
+                "dx_px": 28,
+                "dy_px": -28,
+                "aristas": "4 conectores esquina frontal -> posterior",
+                "cara_posterior": "punteada tenue",
+                "nota": "v9.2: antes recuadro plano 2D; el original es cubo wireframe"
+              }
             },
             "hijo": ".cubeNum 140px/900 #fff texto '1'"
           },
@@ -1934,7 +1941,7 @@
         "camara": "escala/traslacion del plano completo si aplica (zoom suave al detalle), declarada, no implicita"
       },
       "ejemplos_aplicados": {
-        "#cube1": "origen 50% 50%, desde {opacity:0,scale:.94,y:16} hasta {1,1,0} .5s back.out(1.4) @6.096 palabra planteamiento; proposito: asienta el paso",
+        "#cube1": "origen 50% 50%, desde {opacity:0,scale:.94,y:16,rotation:-2} hasta {1,1,0,0} .5s back.out(1.4) @6.096; proposito: asienta el paso; wireframe 3D SVG",
         "nodos HUD": "pop al activarse: scale .6->1 back.out(2) .35s origen centro en su t_s; hilo se dibuja (scaleX 0->1 origen izquierdo) en vez de cambiar de color de golpe",
         "celdas": [
           "stagger 60ms ya aplicado; falta origen por celda para el pop de ceros nuevos (origen centro celda)"
