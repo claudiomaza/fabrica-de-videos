@@ -6,23 +6,23 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 #root{position:relative;width:720px;height:1280px;margin:0 auto;overflow:hidden;background:linear-gradient(#0a1430,#1b2a6b);color:#fff}
 .bgGrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px}
 .ghostSym{position:absolute;font-size:64px;font-weight:800;color:#fff;opacity:.06;z-index:0}
-#hud{position:absolute;top:190px;left:40px;width:640px;z-index:30}
+#hud{position:absolute;top:140px;left:40px;width:640px;z-index:30}
 #timeline{display:flex;align-items:flex-start;justify-content:space-between}
 .nodewrap{display:flex;flex-direction:column;align-items:center;width:56px}
 .node{width:24px;height:24px;border-radius:50%;border:3px solid rgba(255,255,255,.5);background:rgba(10,18,48,.8)}
 .link{flex:1;height:3px;background:rgba(255,255,255,.25);margin-top:11px;min-width:8px}
-.steplabel{font-size:15px;margin-top:8px;color:#9db4e8;opacity:.75;text-align:center}
+.steplabel{font-size:13px;margin-top:5px;color:#9db4e8;opacity:.75;text-align:center}
 .plane{position:absolute;inset:0;opacity:0}
-.chipTema{position:absolute;top:200px;left:50%;transform:translateX(-50%);border:2px solid #38b6ff;color:#9fd8ff;border-radius:999px;padding:10px 26px;font-size:24px;font-weight:700;letter-spacing:.14em}
-.portTitle{position:absolute;top:270px;left:0;right:0;text-align:center;font-size:64px;font-weight:900}
+.chipTema{position:absolute;top:300px;left:50%;transform:translateX(-50%);border:2px solid #38b6ff;color:#9fd8ff;border-radius:999px;padding:10px 26px;font-size:24px;font-weight:700;letter-spacing:.14em}
+.portTitle{position:absolute;top:360px;left:0;right:0;text-align:center;font-size:64px;font-weight:900}
 .gaussWord{color:#3ddc97}
-.portSub{position:absolute;top:370px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
-.passoBadge{position:absolute;top:220px;left:40px;display:flex;align-items:center;gap:16px}
+.portSub{position:absolute;top:455px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
+.passoBadge{position:absolute;top:285px;left:40px;display:flex;align-items:center;gap:16px}
 .badgeNum{color:#14100a;font-weight:800;font-size:24px;border-radius:10px;padding:8px 16px}
 .badgeTxt{font-size:34px;font-weight:700}
 .cubeBig{position:absolute;top:340px;left:50%;transform:translateX(-50%);width:300px;height:300px;border:4px solid #38b6ff;border-radius:18px;background:rgba(56,182,255,.12);display:flex;align-items:center;justify-content:center}
 .cubeNum{font-size:140px;font-weight:900;color:#fff}
-.passoWords{position:absolute;top:690px;left:0;right:0;text-align:center}
+.passoWords{position:absolute;top:660px;left:0;right:0;text-align:center}
 .pwCyan{font-size:44px;font-weight:800;color:#38b6ff;letter-spacing:.06em}
 .pwWhite{font-size:54px;font-weight:900;margin:6px 0}
 .eqcard{position:absolute;left:90px;width:540px;height:80px;background:rgba(10,18,48,.72);border:2px solid rgba(255,255,255,.18);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:600}
@@ -45,13 +45,13 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 .despCard{position:absolute;left:40px;width:640px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 22px;font-size:30px;font-weight:700;text-align:center}
 .resultChips{position:absolute;left:0;right:0;top:1030px;display:flex;justify-content:center;gap:16px}
 .rchip{border:2px solid #fff;border-radius:14px;padding:12px 26px;font-size:28px;font-weight:800;background:rgba(10,18,48,.85)}
-.resumenTitle{position:absolute;top:230px;left:0;right:0;text-align:center;font-size:40px;font-weight:900;letter-spacing:.04em}
-.grid22{position:absolute;top:320px;left:44px;width:632px;display:grid;grid-template-columns:300px 300px;gap:20px}
-.sumCard{background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:22px;height:260px}
+.resumenTitle{position:absolute;top:300px;left:0;right:0;text-align:center;font-size:40px;font-weight:900;letter-spacing:.04em}
+.grid22{position:absolute;top:380px;left:44px;width:632px;display:grid;grid-template-columns:300px 300px;gap:20px}
+.sumCard{background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:20px}
 .sumNum{font-size:44px;font-weight:900}
-.sumTxt{font-size:27px;font-weight:700;margin:8px 0 14px}
-.miniMat{font-size:24px;font-weight:600;line-height:1.5;color:#cfe0ff}
-#subs{position:absolute;left:50%;transform:translateX(-50%);bottom:360px;height:150px;width:640px;text-align:center;z-index:20}
+.sumTxt{font-size:25px;font-weight:700;margin:6px 0 10px}
+.miniMat{font-size:22px;font-weight:600;line-height:1.45;color:#cfe0ff}
+#subs{position:absolute;left:50%;transform:translateX(-50%);bottom:250px;height:150px;width:640px;text-align:center;z-index:20}
 .pill{position:absolute;left:0;right:0;top:0;background:rgba(8,10,14,.88);border:2px solid #ffd23c;border-radius:22px;padding:16px 20px;font-size:42px;line-height:1.22;font-weight:700;color:#fff;visibility:hidden;opacity:0;overflow:visible}
 .pill span{opacity:.72}
 #cubeCorner{position:absolute;left:8px;bottom:120px;width:120px;height:120px;border:3px solid #38b6ff;border-radius:14px;opacity:.55}
@@ -111,7 +111,7 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
     <div class="sumCard"><div class="sumNum" style="color:#3ddc97">4</div><div class="sumTxt">Sustituir hacia atrás</div><div class="miniMat" style="color:#f2c14e">x=1 · y=2 · z=3</div></div>
   </div>
 </section>
-  <div id="subs" class="clip" data-start="0" data-duration="__DUR__" data-track-index="20" data-track-kind="captions"><div class="pill" id="subpill0"><span id="w0">Hoy</span> <span id="w1">resolvemos</span> <span id="w2">un</span> <span id="w3">sistema</span> <span id="w4">de</span> <span id="w5">tres</span></div>
+  <div id="subs" class="clip" data-start="0" data-duration="38.3" data-track-index="20" data-track-kind="captions"><div class="pill" id="subpill0"><span id="w0">Hoy</span> <span id="w1">resolvemos</span> <span id="w2">un</span> <span id="w3">sistema</span> <span id="w4">de</span> <span id="w5">tres</span></div>
 <div class="pill" id="subpill1"><span id="w6">ecuaciones</span> <span id="w7">con</span> <span id="w8">tres</span> <span id="w9">incógnitas</span> <span id="w10">usando</span> <span id="w11">el</span></div>
 <div class="pill" id="subpill2"><span id="w12">método</span> <span id="w13">de</span> <span id="w14">Gauss</span> <span id="w15">paso</span> <span id="w16">a</span> <span id="w17">paso</span></div>
 <div class="pill" id="subpill3"><span id="w18">Paso</span> <span id="w19">uno</span> <span id="w20">el</span> <span id="w21">planteamiento</span> <span id="w22">del</span> <span id="w23">sistema</span></div>
