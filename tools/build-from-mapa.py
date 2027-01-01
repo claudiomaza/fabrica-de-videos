@@ -84,7 +84,8 @@ planes.append(f'''<section class="plane" id="p2">
 </section>''')
 def opz(idx):
     el = find_el("P3", f"#op{idx}")
-    head, line = el["texto_head"], el["texto_line"]
+    import re as _re
+    head = _re.sub(r"\s*\(#[0-9a-fA-F]{3,8}\)$", "", el["texto_head"]); line = el["texto_line"]
     color = CC["b"] if idx == 1 else "#ff5da2"
     return f'<div class="opCard" id="op{idx}"><div class="opHead" style="color:{color}">{head}</div><div class="opLine">{line}</div></div>'
 planes.append(f'''<section class="plane" id="p3">
