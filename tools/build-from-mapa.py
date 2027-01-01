@@ -171,10 +171,11 @@ def gsap_of(an):
     return []
 for pid, pl in PLANOS.items():
     for an in pl.get("animaciones", []):
+        if an["sel"] == "#titleGauss": continue  # titulo plano sin tween (expB)
         if an.get("tipo") == "fade" and an["sel"].startswith("#p"): continue
         js += gsap_of(an)
 # MOTION epilogo (declarado en mapa_v4.motion_v5.recetas_aplicadas_por_el_builder)
-/* titulo: texto plano, sin tween de span (diagnose v7.7/expB: el tween cortaba el titulo en frames) */
+# titulo: texto plano, sin tween de span (diagnose v7.7/expB: el tween cortaba el titulo en frames)
 js.append('tl.fromTo("#cube1",{opacity:0,scale:0.94,y:16},{opacity:1,scale:1,y:0,duration:0.5,ease:"back.out(1.4)"},6.096);')
 for r in range(3):
     for c in range(4):
