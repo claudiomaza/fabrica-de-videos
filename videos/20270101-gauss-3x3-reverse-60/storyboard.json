@@ -2250,6 +2250,20 @@
         "numero": "el '1' deja de ser overlay HTML: CanvasTexture 512x512 (900 340px blanco) en un PlaneGeometry 0.82x0.82 pegado a z=+0.578 (cara del box 1.15), hijo del nodo GLB: se mueve y se deforma con el cubo",
         "fallback_si_falla": "si el decal no se ve en el snapshot, volver al overlay .cubeNum (CSS conservado en el builder)"
       }
+    },
+    "qa_v18_diagnose_20270101": {
+      "dictamen_Claudio": "18:57/19:10 el cubo no se mueve de forma permanente como animado; en el Paso 3 hay boxes superpuestas. Confirmado por medicion, QA anterior mal hecho (frames sueltos en vez de diff temporal).",
+      "cubo_medicion": {
+        "nuestro_v17": "diff entre frames del MP4 en zona cubo: 7.0->7.5s = 4.179px (1.9% de la zona); centroide del '1' se mueve (358,563)->(371,565) en 1.5s = deriva de 0.10 rad en 1.6s y se detiene. Movimiento real pero imperceptible: settle corto + una sola deriva que termina.",
+        "original": "diff entre frames a 10s de distancia en Paso 1/2: 191.323 / 136.096 / 79.877 px (35-87% de la zona): el cubo wireframe del original ROTA DE FORMA PERMANENTE Y CONTINUA todo el video (esquina inferior izquierda + cubito dorado arriba a la derecha girando). No es un settle: es rotacion continua.",
+        "fix_v18": "ROTACION PERMANENTE: en el modulo Three, el yaw no viene solo de tweens de GSAP que terminan: se suma una oscilacion continua como funcion de t de composicion (yaw_extra = 0.35*sin(2*pi*t/6.0)) evaluada en cada render seekable, mas el settle de entrada. Nunca se detiene mientras P1 vive; al salir el plano, el canvas deja de verse. Amplitud 0.35 rad: el cubo se balancea mostrando caras laterales sin que el numero 1 se esconda del todo (el frente vuelve cada 6s). El tiempo de composicion se deriva del proxy GSAP existente (drift avanza con t real del timeline)."
+      },
+      "paso3_medicion": {
+        "declarado_en_JSON": "matriz fin 662; objCard y680 h92 fin772; op1 y792 h118 fin910; op2 y930 h118 fin1048; subs top1070. Gaps 18/20/20/22.",
+        "contenido_real_opCard": "padding 18x2=36 + head(28px, lh~1.2=34) + margin6 + opLine(25px lh~30) + opSteps margin10 + chip(19px+padding10=~29) = ~145px > caja 118px => overflow de ~27px por tarjeta.",
+        "efecto": "op1 desborda sobre el gap con op2 y op2 desborda sobre la zona de subs: en el frame 19s las 3 bandas (obj/op1/op2) se leen pegadas, sin el aire de 20-24px declarado. No es solape de cajas en el papel: es contenido que excede la caja.",
+        "fix_v18": "opLine ELIMINADA del builder (duplicaba los chips; el original desarrolla solo en micro-tarjetas). Contenido real de opCard = padding 36 + head 34 + margin 10 + chips 29 = ~109px < caja 118px: la caja declarada pasa a ser cierta y los gaps 20/20/22 se respetan."
+      }
     }
   }
 }

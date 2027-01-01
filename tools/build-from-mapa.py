@@ -92,7 +92,7 @@ def opz(idx):
     color = CC["b"] if idx == 1 else "#ff5da2"
     pasos = {1: ["2−2·1=0","3−2·1=1","1−2·1=−1","11−2·6=−1"], 2: ["1−1·1=0","2−1·1=1","3−1·1=2","14−1·6=8"]}[idx]
     chips = "".join(f'<span class="opStep">{t}</span>' for t in pasos)
-    return f'<div class="opCard" id="op{idx}"><div class="opHead" style="color:{color}">{head}</div><div class="opLine">{line}</div><div class="opSteps">{chips}</div></div>'
+    return f'<div class="opCard" id="op{idx}"><div class="opHead" style="color:{color}">{head}</div><div class="opSteps">{chips}</div></div>'
 planes.append(f'''<section class="plane" id="p3">
   {badge_html("P3")}
   <div class="matrixZone">{mat_html("P3")}</div>
@@ -188,7 +188,7 @@ for pid, pl in PLANOS.items():
 # titulo: texto plano, sin tween de span (diagnose v7.7/expB: el tween cortaba el titulo en frames)
 js.append('window.__cubeState={yaw:-0.38,pitch:0.18,drift:0};')
 js.append('tl.fromTo(window.__cubeState,{yaw:-0.38},{yaw:0,duration:0.7,ease:"back.out(1.4)",onUpdate:()=>window.__renderCube&&window.__renderCube()},6.096);')
-js.append('tl.to(window.__cubeState,{drift:0.10,duration:1.6,ease:"none",onUpdate:()=>window.__renderCube&&window.__renderCube()},6.896);')
+js.append('tl.to(window.__cubeState,{drift:0.85,duration:1.801,ease:"none",onUpdate:()=>window.__renderCube&&window.__renderCube()},6.896);')
 for r in range(3):
     for c in range(4):
         t = 10.697 + (r*4+c)*0.06
@@ -349,7 +349,7 @@ const matEdge = new THREE.LineBasicMaterial({ color:0xbfe6ff, transparent:true, 
 function applyPose(){
   if(!cubeNode) return;
   const st = window.__cubeState || {yaw:0, pitch:0.18, drift:0};
-  cubeNode.rotation.set(st.pitch||0.18, st.yaw + (st.drift||0), 0);
+  cubeNode.rotation.set(st.pitch||0.18, st.yaw + (st.drift||0) + 0.30*Math.sin((st.drift||0)*2.2), 0);
   renderer.render(scene, camera);
 }
 window.__renderCube = applyPose;
