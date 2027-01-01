@@ -13,7 +13,10 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 .steplabel{font-size:12px;margin-top:5px;color:#9db4e8;opacity:0.75;text-align:center}
 .plane{position:absolute;inset:0;opacity:0}
 .chipTema{position:absolute;top:300px;left:50%;transform:translateX(-50%);border:2px solid #38b6ff;color:#9fd8ff;border-radius:999px;padding:10px 26px;font-size:24px;font-weight:700;letter-spacing:.14em}
-.portTitle{position:absolute;top:360px;left:0;right:0;text-align:center;font-size:52px;font-weight:900;white-space:nowrap}
+.portTitle{position:absolute;top:352px;left:0;right:0;text-align:center;font-weight:900;line-height:1.16}
+.portPre{display:block;font-size:28px;letter-spacing:.06em;color:#9db4e8}
+.portWord{display:block;font-size:64px;color:#eef2ff}
+.portSub2{display:block;font-size:28px;color:#38b6ff;font-weight:700}
 .portSub{position:absolute;top:455px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
 .passoBadge{position:absolute;top:248px;left:40px;display:flex;align-items:center;gap:16px}
 .badgeNum{background:#f2c14e;color:#14100a;font-weight:800;font-size:24px;border-radius:10px;padding:8px 16px}
@@ -70,7 +73,7 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
   <div id="hud"><div id="timeline"><div class="nodewrap"><div class="node" id="node0"></div><div class="steplabel" id="stepLbl0">Portada</div></div><div class="link" id="link1"></div><div class="nodewrap"><div class="node" id="node1"></div><div class="steplabel" id="stepLbl1">Planteo</div></div><div class="link" id="link2"></div><div class="nodewrap"><div class="node" id="node2"></div><div class="steplabel" id="stepLbl2">Matriz</div></div><div class="link" id="link3"></div><div class="nodewrap"><div class="node" id="node3"></div><div class="steplabel" id="stepLbl3">Eliminar</div></div><div class="link" id="link4"></div><div class="nodewrap"><div class="node" id="node4"></div><div class="steplabel" id="stepLbl4">Escalonar</div></div><div class="link" id="link5"></div><div class="nodewrap"><div class="node" id="node5"></div><div class="steplabel" id="stepLbl5">Sustituir</div></div><div class="link" id="link6"></div><div class="nodewrap"><div class="node" id="node6"></div><div class="steplabel" id="stepLbl6">Resumen</div></div></div></div>
 <section class="plane" id="p0">
   <div class="chipTema">ÁLGEBRA LINEAL</div>
-  <div class="portTitle">MÉTODO DE <span id="titleGauss">GAUSS</span></div>
+  <div class="portTitle"><span class="portPre">MÉTODO DE</span><span class="portWord"><span id="titleGauss">GAUSS</span></span><span class="portSub2">Sistema 3×3 paso a paso</span></div>
   <div class="portSub">Sistema 3×3 paso a paso</div>
 </section>
 <section class="plane" id="p1">
@@ -104,7 +107,7 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 </section>
 <section class="plane" id="p6">
   <div class="resumenTitle">PASOS FUNDAMENTALES</div>
-  <div class="grid22"><div class="sumCard"><div class="sumNum" style="color:#38b6ff">1</div><div class="sumTxt">Construir la matriz aumentada</div><div class="miniMat">1 1 1 | 6<br>2 3 1 | 11<br>1 2 3 | 14</div></div><div class="sumCard"><div class="sumNum" style="color:#f2c14e">2</div><div class="sumTxt">Generar ceros con el pivote</div><div class="miniMat">1 1 1 | 6<br><span style="color:#3ddc97">0</span> 1 −1 | −1<br><span style="color:#3ddc97">0</span> 1 2 | 8</div></div><div class="sumCard"><div class="sumNum" style="color:#ff5da2">3</div><div class="sumTxt">Obtener la forma escalonada</div><div class="miniMat">1 1 1 | 6<br><span style="color:#3ddc97">0</span> 1 −1 | −1<br><span style="color:#3ddc97">0</span> <span style="color:#3ddc97">0</span> 3 | 9</div></div><div class="sumCard"><div class="sumNum" style="color:#3ddc97">4</div><div class="sumTxt">Sustituir hacia atrás</div><div class="miniMat" style="color:#f2c14e">x=1 · y=2 · z=3</div></div></div>
+  <div class="grid22"><div class="sumCard"><div class="sumNum" style="color:#38b6ff">1</div><div class="sumTxt">Construir la matriz aumentada</div><div class="miniMat">1 1 1 6<br>2 3 1 11<br>1 2 3 14</div></div><div class="sumCard"><div class="sumNum" style="color:#f2c14e">2</div><div class="sumTxt">Generar ceros con el pivote</div><div class="miniMat">1 1 1 6<br><span style="color:#3ddc97">0</span> 1 −1 −1<br><span style="color:#3ddc97">0</span> 1 2 8</div></div><div class="sumCard"><div class="sumNum" style="color:#ff5da2">3</div><div class="sumTxt">Obtener la forma escalonada</div><div class="miniMat">1 1 1 6<br><span style="color:#3ddc97">0</span> 1 −1 −1<br><span style="color:#3ddc97">0</span> <span style="color:#3ddc97">0</span> 3 | 9</div></div><div class="sumCard"><div class="sumNum" style="color:#3ddc97">4</div><div class="sumTxt">Sustituir hacia atrás</div><div class="miniMat" style="color:#f2c14e">x=1 · y=2 · z=3</div></div></div>
 </section>
   <div id="subs" class="clip" data-start="0" data-duration="38.3" data-track-index="20" data-track-kind="captions"><div class="pill" id="subpill0"><span id="w0">Hoy</span> <span id="w1">resolvemos</span> <span id="w2">un</span> <span id="w3">sistema</span> <span id="w4">de</span> <span id="w5">tres</span></div>
 <div class="pill" id="subpill1"><span id="w6">ecuaciones</span> <span id="w7">con</span> <span id="w8">tres</span> <span id="w9">incógnitas</span> <span id="w10">usando</span> <span id="w11">el</span></div>
