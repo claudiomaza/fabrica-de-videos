@@ -1493,7 +1493,7 @@
             "sel": "#op1.opCard",
             "caja": {
               "x": 40,
-              "y": 736,
+              "y": 744,
               "w": 640,
               "h": 88
             },
@@ -1504,7 +1504,7 @@
             "sel": "#op2.opCard",
             "caja": {
               "x": 40,
-              "y": 840,
+              "y": 856,
               "w": 640,
               "h": 88
             },
@@ -1977,6 +1977,66 @@
           "stagger 60ms ya aplicado; falta origen por celda para el pop de ceros nuevos (origen centro celda)"
         ],
         "cards": "fade+y16 con origen 50% 100% (entra desde abajo) en vez de fade plano"
+      }
+    },
+    "sistema_espaciado_v11": {
+      "nota": "v11 (pedido de Claudio): las propiedades CSS de distancia viven en el JSON como tokens; el builder las consume y falla si faltan. Antes: padding/gaps/margins hardcodeados en el CSS del builder = el criterio de diseno no estaba en el mapa.",
+      "escala_px": {
+        "xs": 8,
+        "sm": 16,
+        "md": 24,
+        "lg": 32,
+        "xl": 48,
+        "separacion_bloques": 32
+      },
+      "tokens": {
+        "tarjeta": {
+          "padding": "20px 24px",
+          "radio_px": 16,
+          "gap_interno_px": 20,
+          "borde": "2px rgba(255,255,255,.18) ola sombra suave"
+        },
+        "titulo_badge": {
+          "padding": "10px 18px",
+          "gap_numero_texto_px": 12,
+          "radio_numero_px": 12
+        },
+        "opCard": {
+          "padding": "18px 24px",
+          "head_line_gap_px": 8,
+          "head_px": 28,
+          "line_px": 26
+        },
+        "objCard": {
+          "padding": "20px 24px",
+          "gap_px": 20
+        },
+        "eqcard": {
+          "padding": "0 24px",
+          "alto_px": 64
+        },
+        "matriz": {
+          "head_margin_bottom_px": 12,
+          "padding_interno": "14px 10px"
+        },
+        "subs": {
+          "padding_pill": "16px 20px"
+        }
+      },
+      "distancias_titulo_dibujo": {
+        "P1": {
+          "badge->cubo_px": 32,
+          "cubo->passoWords_px": 108,
+          "passoWords->subs_px": 140,
+          "nota": "el cubo es dibujo: alejado del badge (titulo) y del bloque de texto; antes pisaba el badge"
+        },
+        "P3": {
+          "badge->matriz_px": 36,
+          "matriz->objCard_px": 16,
+          "entre_tarjetas_px": 24,
+          "nota": "la matriz (dibujo) separada del titulo; las explicaciones con aire entre si"
+        },
+        "regla": "distancia titulo->dibujo >= 32px siempre; entre tarjetas >= 24px; nunca texto pegado al borde del dibujo"
       }
     }
   }

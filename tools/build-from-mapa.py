@@ -241,15 +241,15 @@ html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
 .zeroMark{position:absolute;width:@MARKW@;height:@MARKH@;border:@MARKB@ solid #ff5da2;border-radius:@MARKR@}
 #zero1{left:@Z1X@;top:@Z1Y@}
 #zero2{left:@Z2X@;top:@Z2Y@}
-.objCard{position:absolute;left:40px;top:624px;width:640px;height:96px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 22px;display:flex;align-items:center;gap:20px}
+.objCard{position:absolute;left:40px;top:624px;width:640px;height:100px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:24px}
 .objTitle{font-size:20px;font-weight:800;color:#ffb04d}
 .objCol{display:flex;flex-direction:column;font-size:24px;font-weight:700;color:#3ddc97}
 .objTxt{font-size:26px;font-weight:600}
-.opCard{position:absolute;left:40px;width:640px;height:88px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 22px}
-#op1{top:736px}#op2{top:840px}
+.opCard{position:absolute;left:40px;width:640px;height:92px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 24px}
+#op1{top:744px}#op2{top:856px}
 .opHead{font-size:28px;font-weight:800}
 #op2 .opHead{color:#ff5da2}
-.opLine{font-size:26px;font-weight:600;margin-top:6px}
+.opLine{font-size:26px;font-weight:600;margin-top:8px}
 .noteCard{position:absolute;left:40px;top:640px;width:640px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 22px;font-size:28px;font-weight:700;text-align:center}
 .noteCard span{color:#3ddc97}
 .despCard{position:absolute;left:40px;width:640px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 22px;font-size:30px;font-weight:700;text-align:center}
