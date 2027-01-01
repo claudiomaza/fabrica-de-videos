@@ -419,7 +419,8 @@
           "pos_px": {
             "cx": 360,
             "y": 348,
-            "h": 52
+            "h": 52,
+            "nota": "banda en dos lineas: respeta ancho texto; sin solape con matriz y=410"
           }
         },
         {
@@ -455,9 +456,9 @@
           "html": "card inferior OBJETIVO: columna 1/0/0 + texto ceros debajo del pivote",
           "pos_px": {
             "x": 40,
-            "y": 695,
+            "y": 705,
             "w": 640,
-            "h": 92
+            "h": 104
           }
         },
         {
@@ -473,9 +474,9 @@
           },
           "pos_px": {
             "x": 40,
-            "y": 805,
+            "y": 825,
             "w": 640,
-            "h": 96
+            "h": 88
           }
         },
         {
@@ -491,9 +492,9 @@
           },
           "pos_px": {
             "x": 40,
-            "y": 915,
+            "y": 929,
             "w": 640,
-            "h": 96
+            "h": 88
           }
         },
         {
@@ -525,36 +526,13 @@
       ],
       "animaciones": [
         {
-          "elemento": "pivoteTag",
-          "tipo": "fade+scale",
-          "desde": {
-            "opacity": 0,
-            "scale": 0.85
-          },
-          "hasta": {
-            "opacity": 1,
-            "scale": 1
-          },
-          "dispara_con_palabra": "pivote",
-          "t_s": 14.788,
-          "dur_s": 0.6,
-          "ease": "power2.out"
-        },
-        {
-          "elemento": "cajasObjetivo",
-          "tipo": "fade",
-          "dispara_con_palabra": "ceros",
-          "t_s": 17.125,
-          "dur_s": 0.4,
-          "ease": "power2.out"
-        },
-        {
           "elemento": "op1",
           "tipo": "fade-up",
           "dispara_con_palabra": "debajo",
           "t_s": 17.388,
           "dur_s": 0.4,
-          "ease": "power2.out"
+          "ease": "power2.out",
+          "selector": "#op1"
         },
         {
           "elemento": "op2",
@@ -562,7 +540,17 @@
           "dispara_con_palabra": "restando",
           "t_s": 18.1,
           "dur_s": 0.4,
-          "ease": "power2.out"
+          "ease": "power2.out",
+          "selector": "#op2"
+        },
+        {
+          "elemento": "objetivo",
+          "tipo": "fade-up",
+          "dispara_con_palabra": "ceros",
+          "t_s": 17.125,
+          "dur_s": 0.4,
+          "ease": "power2.out",
+          "selector": "#objCard"
         }
       ],
       "entra_con_palabra": "pivote"
@@ -657,15 +645,17 @@
           "dispara_con_palabra": "última",
           "t_s": 27.424,
           "dur_s": 0.4,
-          "ease": "power2.out"
+          "ease": "power2.out",
+          "selector": "#desp1"
         },
         {
-          "elemento": "resultado",
-          "tipo": "fade",
+          "elemento": "despeje2",
+          "tipo": "fade-up",
           "dispara_con_palabra": "regresiva",
           "t_s": 28.75,
           "dur_s": 0.4,
-          "ease": "power2.out"
+          "ease": "power2.out",
+          "selector": "#desp2"
         }
       ]
     },
@@ -707,7 +697,9 @@
     "Ceros nuevos siempre en verde; pivote siempre circulo+caja; operaciones escritas antes que el resultado cambie.",
     "Guion y voz PROPIOS sobre el mismo sistema (verificado x=1,y=2,z=3); nunca copiar la voz ni los textos del original.",
     "v2: sync y animaciones viven en el JSON (bloque sync_voz + animaciones[].dispara_con_palabra/t_s/tipo/dur/ease); el builder no estima angulos ni instantes.",
-    "Toda marca sobre una celda se computa de la geometria de la matriz (origen x=108, celda 96x84, marca 112x72 centrada): pivote (100,428), objetivo (100,512) y (100,596) con matriz_y=410."
+    "Toda marca sobre una celda se computa de la geometria de la matriz (origen x=108, celda 96x84, marca 112x72 centrada): pivote (100,428), objetivo (100,512) y (100,596) con matriz_y=410.",
+    "v2.1 (diagnose frame f-17/f-19): selectores nth-of-type sobre .opCard/.despCard apuntan al cubo esquina y a la banda, no a las cards -> los tweens no entran y las cards se ven desde el inicio del plano. Todo elemento animado lleva id propio en el HTML y selector #id en el JSON (animaciones[].selector).",
+    "v2.1: opCards h88 en y=825/929 (separacion 104=88+16, sin pisar); objCard h104 en y=705 (cierra 809 < 825). Banda ELIMINACION DE GAUSS en dos lineas dentro de su caja (bloquea el solape con el marco del pivote)."
   ],
   "sync_voz": {
     "fuente": "assets/wordtimings.json (Edge TTS por planos, 102 palabras); DUR composicion 38.3s",

@@ -39,7 +39,7 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 .objTitle{font-size:20px;font-weight:800;color:#ffb04d}
 .objCol{display:flex;flex-direction:column;font-size:24px;font-weight:700;color:#3ddc97}
 .objTxt{font-size:26px;font-weight:600}
-.opCard{position:absolute;left:40px;width:640px;height:96px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 22px}
+.opCard{position:absolute;left:40px;width:640px;height:88px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 22px}
 .opHead{font-size:28px;font-weight:800}
 .opLine{font-size:26px;font-weight:600;margin-top:6px}
 .noteCard{position:absolute;left:40px;top:800px;width:640px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 22px;font-size:28px;font-weight:700;text-align:center}
@@ -84,9 +84,9 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
   <div class="gaussBand">ELIMINACIÓN DE GAUSS</div>
   <div class="matrixZone" style="top:410px"><div class="matriz"><div class="mrow"><div class="cell related-(0, 0)" style="color:#3ddc97">1</div><div class="cell related-(0, 1)" style="color:#b18cff">1</div><div class="cell related-(0, 2)" style="color:#ffb04d">1</div><div class="cell related-(0, 3)" style="color:#f2c14e">6</div></div><div class="mrow"><div class="cell related-(1, 0)" style="color:#3ddc97">2</div><div class="cell related-(1, 1)" style="color:#b18cff">3</div><div class="cell related-(1, 2)" style="color:#ffb04d">1</div><div class="cell related-(1, 3)" style="color:#f2c14e">11</div></div><div class="mrow"><div class="cell related-(2, 0)" style="color:#3ddc97">1</div><div class="cell related-(2, 1)" style="color:#b18cff">2</div><div class="cell related-(2, 2)" style="color:#ffb04d">3</div><div class="cell related-(2, 3)" style="color:#f2c14e">14</div></div></div></div>
   <div class="pivotMark" id="pivotCircle"></div><div class="zeroMark" id="zero1" style="left:100px;top:512px"></div><div class="zeroMark" id="zero2" style="left:100px;top:596px"></div>
-  <div class="objCard"><div class="objTitle">OBJETIVO</div><div class="objCol"><span>1</span><span>0</span><span>0</span></div><div class="objTxt">ceros debajo del pivote</div></div>
-  <div class="opCard" style="top:805px"><div class="opHead" style="color:#f2c14e">F₂ ← F₂ − 2F₁</div><div class="opLine">2−2=0 · 3−2=1 · 1−2=−1 · 11−12=−1</div></div>
-  <div class="opCard" style="top:915px"><div class="opHead" style="color:#ff5da2">F₃ ← F₃ − F₁</div><div class="opLine">1−1=0 · 2−1=1 · 3−1=2 · 14−6=8</div></div>
+  <div class="objCard" id="objCard"><div class="objTitle">OBJETIVO</div><div class="objCol"><span>1</span><span>0</span><span>0</span></div><div class="objTxt">ceros debajo del pivote</div></div>
+  <div class="opCard" id="op1" style="top:825px"><div class="opHead" style="color:#f2c14e">F₂ ← F₂ − 2F₁</div><div class="opLine">2−2=0 · 3−2=1 · 1−2=−1 · 11−12=−1</div></div>
+  <div class="opCard" id="op2" style="top:929px"><div class="opHead" style="color:#ff5da2">F₃ ← F₃ − F₁</div><div class="opLine">1−1=0 · 2−1=1 · 3−1=2 · 14−6=8</div></div>
 </section>
 <section class="plane" id="p4">
   <div class="passoBadge"> <span class="badgeNum" style="background:#38b6ff">PASO 4</span> <span class="badgeTxt">Matriz escalonada</span></div>
@@ -96,8 +96,8 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 <section class="plane" id="p5">
   <div class="passoBadge"> <span class="badgeNum" style="background:#3ddc97">PASO 5</span> <span class="badgeTxt">Sustitución regresiva</span></div>
   <div class="matrixZone" style="top:410px"><div class="matriz"><div class="mrow"><div class="cell related-(0, 0)" style="color:#3ddc97">1</div><div class="cell related-(0, 1)" style="color:#b18cff">1</div><div class="cell related-(0, 2)" style="color:#ffb04d">1</div><div class="cell related-(0, 3)" style="color:#f2c14e">6</div></div><div class="mrow glow"><div class="cell related-(1, 0)" style="color:#3ddc97">0</div><div class="cell related-(1, 1)" style="color:#b18cff">1</div><div class="cell related-(1, 2)" style="color:#ffb04d">-1</div><div class="cell related-(1, 3)" style="color:#f2c14e">-1</div></div><div class="mrow"><div class="cell related-(2, 0)" style="color:#3ddc97">0</div><div class="cell related-(2, 1)" style="color:#3ddc97">0</div><div class="cell related-(2, 2)" style="color:#ffb04d">3</div><div class="cell related-(2, 3)" style="color:#f2c14e">9</div></div></div></div>
-  <div class="despCard" style="top:695px">3z = 9 &nbsp;→&nbsp; <span style="color:#ffb04d">z = 3</span></div>
-  <div class="despCard" style="top:785px">y − z = −1 &nbsp;→&nbsp; y = −1 + 3 = <span style="color:#b18cff">2</span></div>
+  <div class="despCard" id="desp1" style="top:695px">3z = 9 &nbsp;→&nbsp; <span style="color:#ffb04d">z = 3</span></div>
+  <div class="despCard" id="desp2" style="top:785px">y − z = −1 &nbsp;→&nbsp; y = −1 + 3 = <span style="color:#b18cff">2</span></div>
   <div class="resultChips" id="resultChips"><span class="rchip" style="border-color:#3ddc97">x = 1</span><span class="rchip" style="border-color:#b18cff">y = 2</span><span class="rchip" style="border-color:#ffb04d">z = 3</span></div>
 </section>
 <section class="plane" id="p6">
@@ -323,13 +323,13 @@ tl.fromTo("#p3",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},14.650);
 tl.fromTo("#pivotCircle",{opacity:0,scale:0.85},{opacity:1,scale:1,duration:0.6,ease:"power2.out"},14.788);
 tl.fromTo("#zero1",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},17.125);
 tl.fromTo("#zero2",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},17.325);
-tl.fromTo("#p3 .objCard",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},17.125);
-tl.fromTo("#p3 .opCard:nth-of-type(1)",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},17.388);
-tl.fromTo("#p3 .opCard:nth-of-type(2)",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},18.100);
+tl.fromTo("#objCard",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},17.125);
+tl.fromTo("#op1",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},17.388);
+tl.fromTo("#op2",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},18.100);
 tl.fromTo("#p4",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},20.726);
 tl.fromTo("#p5",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},26.199);
-tl.fromTo("#p5 .despCard:nth-of-type(1)",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},27.424);
-tl.fromTo("#p5 .despCard:nth-of-type(2)",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},28.750);
+tl.fromTo("#desp1",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},27.424);
+tl.fromTo("#desp2",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},28.750);
 tl.fromTo("#resultChips",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},28.750);
 tl.fromTo("#p6",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},31.814);
 window.__timelines["main"]=tl;
