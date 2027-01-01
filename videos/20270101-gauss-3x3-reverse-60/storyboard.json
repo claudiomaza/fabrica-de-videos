@@ -1847,6 +1847,25 @@
       ".ghostSym simbolos fantasma (retirados v1 por text_occluded)",
       "bordes de color por ecuacion en P2"
     ],
-    "regla_builder": "El builder lee SOLO este mapa: selector, caja, estilo, ventana y animacion salen de aca. Si falta un dato, se agrega al mapa primero (con su diagnose) y despues al HTML. Nunca se estima: ni una celda, ni un instante, ni un color."
+    "regla_builder": "El builder lee SOLO este mapa: selector, caja, estilo, ventana y animacion salen de aca. Si falta un dato, se agrega al mapa primero (con su diagnose) y despues al HTML. Nunca se estima: ni una celda, ni un instante, ni un color.",
+    "motion_v5": {
+      "fuente_criterio": "skills/user/motion-video-forense (Emil Kowalski via animate/emil-design-eng + LottieFiles/motion-design-skill + jakubkrehel better-motion/better-ui, GitHub 2027-01-01)",
+      "principios": [
+        "coreografia con stagger 30-80ms (nada entra todo junto)",
+        "sync por palabra medida de wordtimings",
+        "ease-out fuerte / back.out en confirmaciones; nunca ease-in ni scale(0)",
+        "solo transform+opacity",
+        "proposito nombrable por animacion"
+      ],
+      "recetas_aplicadas_por_el_builder": {
+        "P0": "titulo entra fade-up 0.45s power3.out con 'Gauss' (4.450)",
+        "P1": "cubo settle scale .94->1 + y16, back.out(1.4), 6.096",
+        "P2": "celdas de la matriz en stagger fila x fila 60ms desde 10.697 (la matriz se 'escribe')",
+        "P4": "ceros nuevos pop scale 1.18->1 back.out(2) en 24.846/24.946/25.046 ('escalonada')",
+        "P5": "fila marcada sweep .55->1 en 26.199; chips pop back.out(1.8) escalonados 180ms en 28.750+",
+        "P6": "sumCards stagger fade-up 22px power3.out 140ms desde 31.814"
+      },
+      "nota": "Las recetas viven en scratch/build-gauss-mapa.py (epilogo MOTION v5). Si un beat necesita otra coreografia, se declara aca primero y despues en el builder."
+    }
   }
 }
