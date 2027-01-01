@@ -6,10 +6,10 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 #root{position:relative;width:720px;height:1280px;margin:0 auto;overflow:hidden;background:linear-gradient(#0a1430,#1b2a6b);color:#fff}
 .bgGrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px 56px 56px}
 #hud{position:absolute;top:120px;left:40px;width:640px;z-index:30}
-#timeline{display:flex;align-items:flex-start;justify-content:space-between}
+#timeline{position:relative;height:44px}
 .nodewrap{display:flex;flex-direction:column;align-items:center;width:56px}
 .node{width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:rgba(10,18,48,.8)}
-.link{flex:1;height:2px;background:rgba(255,255,255,.22);margin-top:7px;min-width:8px}
+.link{position:absolute;height:2px;background:rgba(255,255,255,.22);margin-top:7px}
 .steplabel{font-size:12px;margin-top:5px;color:#9db4e8;opacity:0.75;text-align:center}
 .plane{position:absolute;inset:0;opacity:0}
 .chipTema{position:absolute;top:296px;left:50%;transform:translateX(-50%);border:2px solid #38b6ff;color:#9fd8ff;border-radius:999px;padding:10px 26px;font-size:24px;font-weight:700;letter-spacing:.14em}
@@ -19,7 +19,7 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 .passoBadge{position:absolute;top:248px;left:40px;display:flex;align-items:center;gap:16px}
 .badgeNum{background:#f2c14e;color:#14100a;font-weight:800;font-size:24px;border-radius:10px;padding:8px 16px}
 .badgeTxt{font-size:34px;font-weight:700}
-.cubeBig{position:absolute;top:296px;left:50%;transform:translateX(-50%);width:300px;height:300px;border:4px solid #38b6ff;border-radius:18px;background:rgba(56,182,255,.12);display:flex;align-items:center;justify-content:center}
+.cubeBig{position:absolute;border:4px solid #38b6ff;border-radius:18px;background:rgba(56,182,255,.12);display:flex;align-items:center;justify-content:center}
 .cubeNum{font-size:140px;font-weight:900;color:#fff}
 .passoWords{position:absolute;top:696px;left:0;right:0;text-align:center}
 .pwCyan{font-size:44px;font-weight:800;color:#38b6ff;letter-spacing:.06em}
@@ -68,7 +68,7 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="38.3" data-width="720" data-height="1280" data-fps="30">
   <div class="bgGrid"></div>
-  <div id="hud"><div id="timeline"><div class="nodewrap"><div class="node" id="node0"></div><div class="steplabel" id="stepLbl0">Portada</div></div><div class="link" id="link1"></div><div class="nodewrap"><div class="node" id="node1"></div><div class="steplabel" id="stepLbl1">Planteo</div></div><div class="link" id="link2"></div><div class="nodewrap"><div class="node" id="node2"></div><div class="steplabel" id="stepLbl2">Matriz</div></div><div class="link" id="link3"></div><div class="nodewrap"><div class="node" id="node3"></div><div class="steplabel" id="stepLbl3">Eliminar</div></div><div class="link" id="link4"></div><div class="nodewrap"><div class="node" id="node4"></div><div class="steplabel" id="stepLbl4">Escalonar</div></div><div class="link" id="link5"></div><div class="nodewrap"><div class="node" id="node5"></div><div class="steplabel" id="stepLbl5">Sustituir</div></div><div class="link" id="link6"></div><div class="nodewrap"><div class="node" id="node6"></div><div class="steplabel" id="stepLbl6">Resumen</div></div></div></div>
+  <div id="hud"><div id="timeline"><div class="nodewrap" style="position:absolute;left:32px;top:0"><div class="node" id="node0"></div><div class="steplabel" id="stepLbl0">Portada</div></div><div class="link" id="link1" style="left:68px;width:84px"></div><div class="nodewrap" style="position:absolute;left:132px;top:0"><div class="node" id="node1"></div><div class="steplabel" id="stepLbl1">Planteo</div></div><div class="link" id="link2" style="left:168px;width:84px"></div><div class="nodewrap" style="position:absolute;left:232px;top:0"><div class="node" id="node2"></div><div class="steplabel" id="stepLbl2">Matriz</div></div><div class="link" id="link3" style="left:268px;width:84px"></div><div class="nodewrap" style="position:absolute;left:332px;top:0"><div class="node" id="node3"></div><div class="steplabel" id="stepLbl3">Eliminar</div></div><div class="link" id="link4" style="left:368px;width:84px"></div><div class="nodewrap" style="position:absolute;left:432px;top:0"><div class="node" id="node4"></div><div class="steplabel" id="stepLbl4">Escalonar</div></div><div class="link" id="link5" style="left:468px;width:84px"></div><div class="nodewrap" style="position:absolute;left:532px;top:0"><div class="node" id="node5"></div><div class="steplabel" id="stepLbl5">Sustituir</div></div><div class="link" id="link6" style="left:568px;width:84px"></div><div class="nodewrap" style="position:absolute;left:632px;top:0"><div class="node" id="node6"></div><div class="steplabel" id="stepLbl6">Resumen</div></div></div></div>
 <section class="plane" id="p0">
   <div class="chipTema">ÁLGEBRA LINEAL</div>
   <div class="portTitle">MÉTODO DE <span style="color:#38b6ff">GAUSS</span></div>
@@ -76,7 +76,7 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 </section>
 <section class="plane" id="p1">
   <div class="passoBadge"><span class="badgeNum">PASO 1</span><span class="badgeTxt">Planteamiento del sistema</span></div>
-  <div class="cubeBig" id="cube1"><div class="cubeNum">1</div></div>
+  <div class="cubeBig" id="cube1" style="left:210px;top:300px;width:300px;height:300px"><div class="cubeNum">1</div></div>
   <div class="passoWords"><div class="pwCyan">PASO</div><div class="pwWhite">PLANTEAMIENTO</div><div class="pwCyan">DEL SISTEMA</div></div>
 </section>
 <section class="plane" id="p2">
@@ -289,24 +289,37 @@ tl.to("#w99",{opacity:1,duration:0.01},36.169);
 tl.to("#w100",{opacity:1,duration:0.01},36.646);
 tl.to("#w101",{opacity:1,duration:0.01},36.736);
 tl.set("#node0",{background:"#f2c14e",borderColor:"#f2c14e"},0.101);
+tl.fromTo("#node0",{scale:0.55},{scale:1,duration:0.35,ease:"back.out(2)",transformOrigin:"50% 50%"},0.101);
 tl.set("#stepLbl0",{color:"#ffffff",opacity:1},0.101);
 tl.set("#node1",{background:"#f2c14e",borderColor:"#f2c14e"},6.096);
+tl.fromTo("#node1",{scale:0.55},{scale:1,duration:0.35,ease:"back.out(2)",transformOrigin:"50% 50%"},6.096);
 tl.set("#link1",{background:"#f2c14e"},6.096);
+tl.fromTo("#link1",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out",transformOrigin:"0% 50%"},6.096);
 tl.set("#stepLbl1",{color:"#ffffff",opacity:1},6.096);
 tl.set("#node2",{background:"#f2c14e",borderColor:"#f2c14e"},8.697);
+tl.fromTo("#node2",{scale:0.55},{scale:1,duration:0.35,ease:"back.out(2)",transformOrigin:"50% 50%"},8.697);
 tl.set("#link2",{background:"#f2c14e"},8.697);
+tl.fromTo("#link2",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out",transformOrigin:"0% 50%"},8.697);
 tl.set("#stepLbl2",{color:"#ffffff",opacity:1},8.697);
 tl.set("#node3",{background:"#f2c14e",borderColor:"#f2c14e"},14.650);
+tl.fromTo("#node3",{scale:0.55},{scale:1,duration:0.35,ease:"back.out(2)",transformOrigin:"50% 50%"},14.650);
 tl.set("#link3",{background:"#f2c14e"},14.650);
+tl.fromTo("#link3",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out",transformOrigin:"0% 50%"},14.650);
 tl.set("#stepLbl3",{color:"#ffffff",opacity:1},14.650);
 tl.set("#node4",{background:"#f2c14e",borderColor:"#f2c14e"},20.726);
+tl.fromTo("#node4",{scale:0.55},{scale:1,duration:0.35,ease:"back.out(2)",transformOrigin:"50% 50%"},20.726);
 tl.set("#link4",{background:"#f2c14e"},20.726);
+tl.fromTo("#link4",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out",transformOrigin:"0% 50%"},20.726);
 tl.set("#stepLbl4",{color:"#ffffff",opacity:1},20.726);
 tl.set("#node5",{background:"#f2c14e",borderColor:"#f2c14e"},26.199);
+tl.fromTo("#node5",{scale:0.55},{scale:1,duration:0.35,ease:"back.out(2)",transformOrigin:"50% 50%"},26.199);
 tl.set("#link5",{background:"#f2c14e"},26.199);
+tl.fromTo("#link5",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out",transformOrigin:"0% 50%"},26.199);
 tl.set("#stepLbl5",{color:"#ffffff",opacity:1},26.199);
 tl.set("#node6",{background:"#f2c14e",borderColor:"#f2c14e"},31.814);
+tl.fromTo("#node6",{scale:0.55},{scale:1,duration:0.35,ease:"back.out(2)",transformOrigin:"50% 50%"},31.814);
 tl.set("#link6",{background:"#f2c14e"},31.814);
+tl.fromTo("#link6",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out",transformOrigin:"0% 50%"},31.814);
 tl.set("#stepLbl6",{color:"#ffffff",opacity:1},31.814);
 tl.set("#w14",{color:'#ffd23c',textDecoration:"underline",textDecorationColor:'#ffd23c',textUnderlineOffset:"6px",textDecorationThickness:"4px"},4.450);
 tl.set("#w14",{color:"#ffffff",textDecoration:"none"},5.018);

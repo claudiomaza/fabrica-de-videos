@@ -71,9 +71,10 @@ planes.append(f'''<section class="plane" id="p0">
   <div class="portTitle">MÉTODO DE <span style="color:#38b6ff">GAUSS</span></div>
   <div class="portSub">Sistema 3×3 paso a paso</div>
 </section>''')
+_cube = next(e for e in PLANOS["P1"]["elementos"] if "#cube1" in e["sel"])["caja"]
 planes.append(f'''<section class="plane" id="p1">
   {badge_html("P1")}
-  <div class="cubeBig" id="cube1"><div class="cubeNum">1</div></div>
+  <div class="cubeBig" id="cube1" style="left:{_cube['cx']-_cube['w']//2}px;top:{_cube['y']}px;width:{_cube['w']}px;height:{_cube['h']}px"><div class="cubeNum">1</div></div>
   <div class="passoWords"><div class="pwCyan">PASO</div><div class="pwWhite">PLANTEAMIENTO</div><div class="pwCyan">DEL SISTEMA</div></div>
 </section>''')
 eqs = "".join(f'<div class="eqcard" id="ec{i}">{eq_html(find_el("P2", f"#ec{i}")["texto"])}</div>' for i in range(3))
@@ -120,9 +121,10 @@ planes.append(f'''<section class="plane" id="p6">
 # ---------- HUD timeline ----------
 hud = CAP["hud_timeline"]; acts = hud["activaciones"]
 labels = ["Portada","Planteo","Matriz","Eliminar","Escalonar","Sustituir","Resumen"]
+_cx = hud["nodo"]["centros_x"]; _nd = hud["nodo"]["diam_px"]
 timeline = "".join(
-    (f'<div class="link" id="link{i}"></div>' if i > 0 else "") +
-    f'<div class="nodewrap"><div class="node" id="node{i}"></div><div class="steplabel" id="stepLbl{i}">{lab}</div></div>'
+    (f'<div class="link" id="link{i}" style="left:{_cx[i-1]+_nd//2}px;width:{_cx[i]-_cx[i-1]-( _nd)}px"></div>' if i > 0 else "") +
+    f'<div class="nodewrap" style="position:absolute;left:{_cx[i]-28}px;top:0"><div class="node" id="node{i}"></div><div class="steplabel" id="stepLbl{i}">{lab}</div></div>'
     for i, lab in enumerate(labels))
 
 # ---------- subtitulos ----------
@@ -158,7 +160,10 @@ for grp, s, e in chunks:
 for i in range(7):
     t0 = acts[f"node{i}"]
     js.append(f'tl.set("#node{i}",{{background:"{hud["nodo"]["fondo_activo"]}",borderColor:"{hud["nodo"]["fondo_activo"]}"}},{t0:.3f});')
-    if i > 0: js.append(f'tl.set("#link{i}",{{background:"{hud["hilo"]["color_completado"]}"}},{t0:.3f});')
+    js.append(f'tl.fromTo("#node{i}",{{scale:0.55}},{{scale:1,duration:0.35,ease:"back.out(2)",transformOrigin:"50% 50%"}},{t0:.3f});')
+    if i > 0:
+        js.append(f'tl.set("#link{i}",{{background:"{hud["hilo"]["color_completado"]}"}},{t0:.3f});')
+        js.append(f'tl.fromTo("#link{i}",{{scaleX:0}},{{scaleX:1,duration:0.3,ease:"power2.out",transformOrigin:"0% 50%"}},{t0:.3f});')
     js.append(f'tl.set("#stepLbl{i}",{{color:"{hud["label"]["color_activo"]}",opacity:1}},{t0:.3f});')
 for pk in M["palabras_clave_karaoke"]:
     a, b = pk["t"]; sel = pk["sel"]
@@ -201,10 +206,10 @@ html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
 #root{position:relative;width:@W@;height:@H@;margin:0 auto;overflow:hidden;background:linear-gradient(@G0@,@G1@);color:#fff}
 .bgGrid{position:absolute;inset:0;background-image:linear-gradient(@GRIDC@ 1px,transparent 1px),linear-gradient(90deg,@GRIDC@ 1px,transparent 1px);background-size:@GRILLAPX@ @GRILLAPX@}
 #hud{position:absolute;top:@HUDY@;left:@HUDX@;width:@HUDW@;z-index:@HUDZ@}
-#timeline{display:flex;align-items:flex-start;justify-content:space-between}
+#timeline{position:relative;height:44px}
 .nodewrap{display:flex;flex-direction:column;align-items:center;width:56px}
 .node{width:@NODOD@;height:@NODOD@;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:@NODOFONDO@}
-.link{flex:1;height:@HILOH@;background:@HILOPEND@;margin-top:@HILOMT@;min-width:8px}
+.link{position:absolute;height:@HILOH@;background:@HILOPEND@;margin-top:@HILOMT@}
 .steplabel{font-size:@LABFS@;margin-top:@LABMT@;color:@LABC@;opacity:@LABOP@;text-align:center}
 .plane{position:absolute;inset:0;opacity:0}
 .chipTema{position:absolute;top:296px;left:50%;transform:translateX(-50%);border:2px solid #38b6ff;color:#9fd8ff;border-radius:999px;padding:10px 26px;font-size:24px;font-weight:700;letter-spacing:.14em}
@@ -214,7 +219,7 @@ html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
 .passoBadge{position:absolute;top:@BADGEY@;left:@BADGEX@;display:flex;align-items:center;gap:@BADGEGAP@}
 .badgeNum{background:@BADGENUMBG@;color:@BADGENUMC@;font-weight:800;font-size:@BADGENUMFS@;border-radius:@BADGENUMR@;padding:8px 16px}
 .badgeTxt{font-size:@BADGETXTFS@;font-weight:700}
-.cubeBig{position:absolute;top:296px;left:50%;transform:translateX(-50%);width:300px;height:300px;border:4px solid #38b6ff;border-radius:18px;background:rgba(56,182,255,.12);display:flex;align-items:center;justify-content:center}
+.cubeBig{position:absolute;border:4px solid #38b6ff;border-radius:18px;background:rgba(56,182,255,.12);display:flex;align-items:center;justify-content:center}
 .cubeNum{font-size:140px;font-weight:900;color:#fff}
 .passoWords{position:absolute;top:696px;left:0;right:0;text-align:center}
 .pwCyan{font-size:44px;font-weight:800;color:#38b6ff;letter-spacing:.06em}

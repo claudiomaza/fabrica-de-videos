@@ -902,13 +902,13 @@
           "fondo_inactivo": "rgba(10,18,48,.8)",
           "fondo_activo": "#f2c14e",
           "centros_x": [
-            68,
-            170,
-            272,
-            374,
-            476,
-            578,
-            680
+            60,
+            160,
+            260,
+            360,
+            460,
+            560,
+            660
           ],
           "centro_y": 128
         },
@@ -934,6 +934,10 @@
           "node5": 26.199,
           "node6": 31.814,
           "linkN": "mismo t que nodeN"
+        },
+        "sim_360": {
+          "margenes": "40px de caja (x40 w640); centros simetricos 60..660 paso 100, centro=360 eje del lienzo",
+          "nota": "antes [68,170,272,374,476,578,680] centro 374: HUD corrido +14px a la derecha (detectado en frames de Claudio 2027-01-01)"
         }
       },
       "subtitulos": {
@@ -1911,6 +1915,31 @@
         "nota": "todo top multiplo de 8: hud 122->120, matriz 330->328, op2 856->848 (gap 24), desp2 730->728, chips 820->816, ec 338/418/498->336/416/496, resumenTitle 268->264, chipTema/cube 300->296, passoWords 700->696, portSub 455->456. Sin cambios de guion/voz/tiempos; origen y marcas recomputados (pivote 136/383)."
       }
     },
-    "fuente_de_verdad": "mapa_v4.diseno_v7 (incl. fix_titulo_expB) > motion_v5 > diseno_ui_v3 > resto"
+    "fuente_de_verdad": "mapa_v4.diseno_v7 (incl. fix_titulo_expB) > motion_v5 > diseno_ui_v3 > resto",
+    "animacion_v9_campos": {
+      "que_es": "campos minimos por elemento animado para que el builder no invente; el original se siente mejor porque cada entrada tiene origen, trayectoria y settle; aca estaban solo en recetas de prosa fuera del elemento",
+      "por_elemento": {
+        "origen": "transform-origin declarado (px o %) — sin esto GSAP usa centro y el 'pop' se ve distinto al original",
+        "desde": "{opacity,scale,x,y,rotation,blur} estado inicial exacto",
+        "hasta": "estado final exacto",
+        "ease_completa": "ease + duracion + delay/stagger declarados en el elemento, no en una receta global",
+        "dispara_con": "palabra de wordtimings + t_s medido",
+        "propósito": "verbo nombrable: escribe/marca/confirma/limpia (motion-video-forense)",
+        "persistencia": "si el elemento queda visible o sale, y con que fade de salida",
+        "capas_sombra": "sombra/glow animados como propiedad propia (boxShadow/filter) con su tween, no decorado fijo"
+      },
+      "por_plano": {
+        "coreografia": "orden de entrada de los elementos (hero primero), solapamientos permitidos y cuantos activos a la vez (max 1/3)",
+        "camara": "escala/traslacion del plano completo si aplica (zoom suave al detalle), declarada, no implicita"
+      },
+      "ejemplos_aplicados": {
+        "#cube1": "origen 50% 50%, desde {opacity:0,scale:.94,y:16} hasta {1,1,0} .5s back.out(1.4) @6.096 palabra planteamiento; proposito: asienta el paso",
+        "nodos HUD": "pop al activarse: scale .6->1 back.out(2) .35s origen centro en su t_s; hilo se dibuja (scaleX 0->1 origen izquierdo) en vez de cambiar de color de golpe",
+        "celdas": [
+          "stagger 60ms ya aplicado; falta origen por celda para el pop de ceros nuevos (origen centro celda)"
+        ],
+        "cards": "fade+y16 con origen 50% 100% (entra desde abajo) en vez de fade plano"
+      }
+    }
   }
 }
