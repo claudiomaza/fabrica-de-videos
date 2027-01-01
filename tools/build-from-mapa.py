@@ -206,20 +206,20 @@ html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
 .link{flex:1;height:@HILOH@;background:@HILOPEND@;margin-top:@HILOMT@;min-width:8px}
 .steplabel{font-size:@LABFS@;margin-top:@LABMT@;color:@LABC@;opacity:@LABOP@;text-align:center}
 .plane{position:absolute;inset:0;opacity:0}
-.chipTema{position:absolute;top:300px;left:50%;transform:translateX(-50%);border:2px solid #38b6ff;color:#9fd8ff;border-radius:999px;padding:10px 26px;font-size:24px;font-weight:700;letter-spacing:.14em}
+.chipTema{position:absolute;top:296px;left:50%;transform:translateX(-50%);border:2px solid #38b6ff;color:#9fd8ff;border-radius:999px;padding:10px 26px;font-size:24px;font-weight:700;letter-spacing:.14em}
 .portTitle{position:absolute;top:360px;left:0;right:0;text-align:center;font-size:58px;font-weight:900}
-.portSub{position:absolute;top:455px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
-.portSub{position:absolute;top:455px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
+.portSub{position:absolute;top:456px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
+.portSub{position:absolute;top:456px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
 .passoBadge{position:absolute;top:@BADGEY@;left:@BADGEX@;display:flex;align-items:center;gap:@BADGEGAP@}
 .badgeNum{background:@BADGENUMBG@;color:@BADGENUMC@;font-weight:800;font-size:@BADGENUMFS@;border-radius:@BADGENUMR@;padding:8px 16px}
 .badgeTxt{font-size:@BADGETXTFS@;font-weight:700}
-.cubeBig{position:absolute;top:300px;left:50%;transform:translateX(-50%);width:300px;height:300px;border:4px solid #38b6ff;border-radius:18px;background:rgba(56,182,255,.12);display:flex;align-items:center;justify-content:center}
+.cubeBig{position:absolute;top:296px;left:50%;transform:translateX(-50%);width:300px;height:300px;border:4px solid #38b6ff;border-radius:18px;background:rgba(56,182,255,.12);display:flex;align-items:center;justify-content:center}
 .cubeNum{font-size:140px;font-weight:900;color:#fff}
-.passoWords{position:absolute;top:700px;left:0;right:0;text-align:center}
+.passoWords{position:absolute;top:696px;left:0;right:0;text-align:center}
 .pwCyan{font-size:44px;font-weight:800;color:#38b6ff;letter-spacing:.06em}
 .pwWhite{font-size:54px;font-weight:900;margin:6px 0}
 .eqcard{position:absolute;left:40px;width:640px;height:64px;background:rgba(10,18,48,.72);border:2px solid rgba(255,255,255,.18);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:600}
-#ec0{top:338px}#ec1{top:418px}#ec2{top:498px}
+#ec0{top:336px}#ec1{top:416px}#ec2{top:496px}
 .matrixZone{position:absolute;left:@ZX@;top:@ZP2Y@;width:@ZW@}
 #p3 .matrixZone,#p4 .matrixZone,#p5 .matrixZone{top:@ZP345Y@}
 .matriz{display:flex;flex-direction:column;border-left:@BORDE@ solid rgba(255,255,255,.5);border-right:@BORDE@ solid rgba(255,255,255,.5);padding:@PADY@ @PADX@}
@@ -240,18 +240,18 @@ html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
 .objCol{display:flex;flex-direction:column;font-size:24px;font-weight:700;color:#3ddc97}
 .objTxt{font-size:26px;font-weight:600}
 .opCard{position:absolute;left:40px;width:640px;height:88px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 22px}
-#op1{top:752px}#op2{top:856px}
+#op1{top:752px}#op2{top:848px}
 .opHead{font-size:28px;font-weight:800}
 #op2 .opHead{color:#ff5da2}
 .opLine{font-size:26px;font-weight:600;margin-top:6px}
 .noteCard{position:absolute;left:40px;top:640px;width:640px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 22px;font-size:28px;font-weight:700;text-align:center}
 .noteCard span{color:#3ddc97}
 .despCard{position:absolute;left:40px;width:640px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 22px;font-size:30px;font-weight:700;text-align:center}
-#desp1{top:640px}#desp2{top:730px}
-.resultChips{position:absolute;left:0;right:0;top:820px;display:flex;justify-content:center;gap:16px}
+#desp1{top:640px}#desp2{top:728px}
+.resultChips{position:absolute;left:0;right:0;top:816px;display:flex;justify-content:center;gap:16px}
 .rchip{border:2px solid #fff;border-radius:14px;padding:12px 26px;font-size:28px;font-weight:800;background:rgba(10,18,48,.85)}
-.resumenTitle{position:absolute;top:268px;left:0;right:0;text-align:center;font-size:40px;font-weight:900;letter-spacing:.04em}
-.grid22{position:absolute;top:338px;left:44px;width:632px;display:grid;grid-template-columns:300px 300px;gap:20px}
+.resumenTitle{position:absolute;top:264px;left:0;right:0;text-align:center;font-size:40px;font-weight:900;letter-spacing:.04em}
+.grid22{position:absolute;top:344px;left:44px;width:632px;display:grid;grid-template-columns:300px 300px;gap:20px}
 .sumCard{background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:20px}
 .sumNum{font-size:44px;font-weight:900}
 .sumTxt{font-size:25px;font-weight:700;margin:6px 0 10px}
