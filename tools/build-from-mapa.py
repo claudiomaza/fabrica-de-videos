@@ -221,7 +221,7 @@ html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
 .badgeTxt{font-size:@BADGETXTFS@;font-weight:700}
 .cubeBig{position:absolute;background:none;border:none}
 .cubeNum{position:absolute;left:28px;top:28px;width:300px;height:300px;display:flex;align-items:center;justify-content:center;font-size:140px;font-weight:900;color:#fff}
-.passoWords{position:absolute;top:696px;left:0;right:0;text-align:center}
+.passoWords{position:absolute;top:760px;left:0;right:0;text-align:center}
 .pwCyan{font-size:44px;font-weight:800;color:#38b6ff;letter-spacing:.06em}
 .pwWhite{font-size:54px;font-weight:900;margin:6px 0}
 .eqcard{position:absolute;left:40px;width:640px;height:64px;background:rgba(10,18,48,.72);border:2px solid rgba(255,255,255,.18);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:600}
@@ -241,12 +241,12 @@ html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
 .zeroMark{position:absolute;width:@MARKW@;height:@MARKH@;border:@MARKB@ solid #ff5da2;border-radius:@MARKR@}
 #zero1{left:@Z1X@;top:@Z1Y@}
 #zero2{left:@Z2X@;top:@Z2Y@}
-.objCard{position:absolute;left:40px;top:640px;width:640px;height:96px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 22px;display:flex;align-items:center;gap:20px}
+.objCard{position:absolute;left:40px;top:624px;width:640px;height:96px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 22px;display:flex;align-items:center;gap:20px}
 .objTitle{font-size:20px;font-weight:800;color:#ffb04d}
 .objCol{display:flex;flex-direction:column;font-size:24px;font-weight:700;color:#3ddc97}
 .objTxt{font-size:26px;font-weight:600}
 .opCard{position:absolute;left:40px;width:640px;height:88px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 22px}
-#op1{top:752px}#op2{top:848px}
+#op1{top:736px}#op2{top:840px}
 .opHead{font-size:28px;font-weight:800}
 #op2 .opHead{color:#ff5da2}
 .opLine{font-size:26px;font-weight:600;margin-top:6px}

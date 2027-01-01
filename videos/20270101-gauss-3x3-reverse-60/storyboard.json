@@ -1263,7 +1263,7 @@
             "sel": "#cube1.cubeBig",
             "caja": {
               "cx": 360,
-              "y": 300,
+              "y": 324,
               "w": 300,
               "h": 300
             },
@@ -1285,7 +1285,7 @@
             "sel": ".passoWords",
             "caja": {
               "x": 0,
-              "y": 700,
+              "y": 760,
               "w": 720
             },
             "hijos": [
@@ -1472,7 +1472,7 @@
             "sel": "#objCard.objCard",
             "caja": {
               "x": 40,
-              "y": 640,
+              "y": 624,
               "w": 640,
               "h": 96
             },
@@ -1493,7 +1493,7 @@
             "sel": "#op1.opCard",
             "caja": {
               "x": 40,
-              "y": 752,
+              "y": 736,
               "w": 640,
               "h": 88
             },
@@ -1504,7 +1504,7 @@
             "sel": "#op2.opCard",
             "caja": {
               "x": 40,
-              "y": 848,
+              "y": 840,
               "w": 640,
               "h": 88
             },
@@ -1921,6 +1921,36 @@
       "fix_titulo_expB": "expB (53178594741): titulo como texto plano sin span#id ni tween se lee entero y centrado. El corte venia del par span#titleGauss + tween GSAP (cualquier fromTo sobre ese span lo corre en frames). Version final: titulo plano coloreado, sin tween.",
       "ritmo_v8": {
         "nota": "todo top multiplo de 8: hud 122->120, matriz 330->328, op2 856->848 (gap 24), desp2 730->728, chips 820->816, ec 338/418/498->336/416/496, resumenTitle 268->264, chipTema/cube 300->296, passoWords 700->696, portSub 455->456. Sin cambios de guion/voz/tiempos; origen y marcas recomputados (pivote 136/383)."
+      },
+      "bandas_verticales_v10": {
+        "nota": "v10: cada plano se compone en bandas con huecos declarados; antes las cards quedaban 'todas juntas' arriba y vacio abajo (medido en frames v9.3: P3 sin cards vacio 460px bajo la matriz; P1 badge pisado por el cubo)",
+        "bandas_px": {
+          "hud": "120-164",
+          "badge": "248-292",
+          "protagonista": "328-652 (matriz/cubo)",
+          "apoyo": "624-928 (tarjetas, gaps 16)",
+          "subs": "1070-1220"
+        },
+        "P1": {
+          "cubo_frontal_y": 324,
+          "passoWords_y": 760,
+          "huecos": {
+            "badge->cubo": 32,
+            "cubo->passoWords": 108,
+            "passoWords->subs": "~140"
+          }
+        },
+        "P3": {
+          "matriz_y": 328,
+          "objCard_y": 624,
+          "op1_y": 736,
+          "op2_y": 840,
+          "huecos": {
+            "matriz->obj": 16,
+            "entre_tarjetas": 16,
+            "fin->subs": 142
+          }
+        }
       }
     },
     "fuente_de_verdad": "mapa_v4.diseno_v7 (incl. fix_titulo_expB) > motion_v5 > diseno_ui_v3 > resto",

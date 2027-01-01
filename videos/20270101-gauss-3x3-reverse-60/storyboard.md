@@ -82,3 +82,7 @@ Contra la captura de Claudio: el recuadro del Paso 1 SI estaba centrado (medido 
 ## v9.3 render auditado por beats (2027-01-01, run 53184266588)
 38,4s 720x1280 h264+aac, 2.852.120 bytes, -15,94 LUFS TP -2,90, SHA-256 e86553ff (local=VM1). Frames leidos: v2 portada (HUD simetrico, oro en x=71,5); v7 cubo wireframe 3D centrado con cara posterior punteada — el "1" centrado en la cara frontal, ya no recuadro plano; v19 pivote/cajas exactos, encabezados op SIN (#hex) (fix v8.1 confirmado en MP4), OBJETIVO y operaciones en columna. HUD medido en cada frame: el borde dorado avanza 56->663 y el centro final 359,5 (simetria por pixeles en el MP4, no solo en snapshot).
 output.mp4 actualizado a la v9.3.
+
+## v10 bandas verticales (2027-01-01, por critica de Claudio: Paso 1 y 3 "todo junto")
+Diagnose con frames medidos de la v9.3: P1 el cubo pisaba el badge (frontal y300 vs badge hasta ~292: aire ~8px) y quedaba un vacio de ~200px entre passoWords y los subtitulos. P3: todo el bloque arriba (matriz+caps terminaba en 936) y, antes de que entren obj/op, ~460px vacios bajo la matriz.
+Fix v10 (declarado en mapa_v4.diseno_v7.bandas_verticales_v10): bandas HUD 120-164 / badge 248-292 / protagonista 328-652 / apoyo 624-928 gaps 16 / subs 1070. P1: cubo frontal y324 (aire badge->cubo 32), passoWords y760 (aire cubo->texto 108, texto->subs ~140). P3: objCard 624, op1 736, op2 840. Matriz P3-5 no se mueve (328) para no recomputar marcas ya verificadas.
