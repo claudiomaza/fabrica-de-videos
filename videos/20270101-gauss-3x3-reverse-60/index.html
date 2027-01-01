@@ -81,7 +81,7 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 </section>
 <section class="plane" id="p1">
   <div class="passoBadge"><span class="badgeNum">PASO 1</span><span class="badgeTxt">Planteamiento del sistema</span></div>
-  <div class="cubeBig" id="cube1" style="left:153px;top:335px;width:414px;height:414px"><div id="glCube" style="width:100%;height:100%"></div><div class="cubeNum" style="left:17px;top:17px;width:380px;height:380px">1</div></div>
+  <div class="cubeBig" id="cube1" style="left:153px;top:335px;width:414px;height:414px"><div id="glCube" style="width:100%;height:100%"></div></div>
   <div class="passoWords"><div class="pwCyan">PASO</div><div class="pwWhite">PLANTEAMIENTO</div><div class="pwCyan">DEL SISTEMA</div></div>
 </section>
 <section class="plane" id="p2">
@@ -355,9 +355,9 @@ tl.fromTo("#noteP4",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.ou
 tl.fromTo("#desp1",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},27.424);
 tl.fromTo("#desp2",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},28.750);
 tl.fromTo("#resultChips",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},28.750);
-window.__cubeState={yaw:-0.55,pitch:0.42,drift:0};
-tl.fromTo(window.__cubeState,{yaw:-0.55},{yaw:0,duration:0.9,ease:"back.out(1.4)",onUpdate:()=>window.__renderCube&&window.__renderCube()},6.096);
-tl.to(window.__cubeState,{drift:0.22,duration:1.6,ease:"none",onUpdate:()=>window.__renderCube&&window.__renderCube()},6.996);
+window.__cubeState={yaw:-0.38,pitch:0.18,drift:0};
+tl.fromTo(window.__cubeState,{yaw:-0.38},{yaw:0,duration:0.7,ease:"back.out(1.4)",onUpdate:()=>window.__renderCube&&window.__renderCube()},6.096);
+tl.to(window.__cubeState,{drift:0.10,duration:1.6,ease:"none",onUpdate:()=>window.__renderCube&&window.__renderCube()},6.896);
 tl.fromTo("#p2 .mrow:nth-of-type(2) .cell:nth-of-type(1)",{opacity:0,y:10},{opacity:1,y:0,duration:0.3,ease:"power2.out"},10.697);
 tl.fromTo("#p2 .mrow:nth-of-type(2) .cell:nth-of-type(2)",{opacity:0,y:10},{opacity:1,y:0,duration:0.3,ease:"power2.out"},10.757);
 tl.fromTo("#p2 .mrow:nth-of-type(2) .cell:nth-of-type(3)",{opacity:0,y:10},{opacity:1,y:0,duration:0.3,ease:"power2.out"},10.817);
@@ -383,6 +383,7 @@ tl.fromTo("#p6 .sumCard:nth-of-type(3)",{opacity:0,y:22},{opacity:1,y:0,duration
 tl.fromTo("#p6 .sumCard:nth-of-type(4)",{opacity:0,y:22},{opacity:1,y:0,duration:0.45,ease:"power3.out"},32.234);
 window.__timelines["main"]=tl;
 </script>
+
 <script type="module">
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -395,18 +396,25 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure
 cont.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(34, CW/CH, 0.1, 100);
-camera.position.set(0, 0.55, 3.4); camera.lookAt(0, 0, 0);
+camera.position.set(0, 0.32, 3.9); camera.lookAt(0, 0, 0);
 scene.add(new THREE.HemisphereLight(0xdfeaff, 0x0a1430, 0.9));
 const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(2.2, 3.2, 2.4); scene.add(key);
 const rim = new THREE.DirectionalLight(0x7fd0ff, 1.4); rim.position.set(-2.4, 0.8, -1.6); scene.add(rim);
 const glowPt = new THREE.PointLight(0x38b6ff, 12, 8); glowPt.position.set(0, 0.4, 1.6); scene.add(glowPt);
+const numCanvas = document.createElement("canvas"); numCanvas.width = numCanvas.height = 512;
+const nctx = numCanvas.getContext("2d"); nctx.clearRect(0,0,512,512);
+nctx.font = "900 340px system-ui, sans-serif"; nctx.textAlign = "center"; nctx.textBaseline = "middle";
+nctx.shadowColor = "rgba(0,0,0,.35)"; nctx.shadowBlur = 0; nctx.shadowOffsetY = 10;
+nctx.fillStyle = "#ffffff"; nctx.fillText("1", 256, 272);
+const numTex = new THREE.CanvasTexture(numCanvas); numTex.colorSpace = THREE.SRGBColorSpace;
+const numMat = new THREE.MeshBasicMaterial({ map:numTex, transparent:true });
 let cubeNode = null;
 const matRuntime = new THREE.MeshPhysicalMaterial({ color:0x1565b8, roughness:0.32, metalness:0.08, clearcoat:0.7, clearcoatRoughness:0.25, emissive:0x06263f, emissiveIntensity:0.55 });
 const matEdge = new THREE.LineBasicMaterial({ color:0xbfe6ff, transparent:true, opacity:0.9 });
 function applyPose(){
   if(!cubeNode) return;
-  const st = window.__cubeState || {yaw:0, drift:0};
-  cubeNode.rotation.set(0.42, st.yaw + (st.drift||0), 0);
+  const st = window.__cubeState || {yaw:0, pitch:0.18, drift:0};
+  cubeNode.rotation.set(st.pitch||0.18, st.yaw + (st.drift||0), 0);
   renderer.render(scene, camera);
 }
 window.__renderCube = applyPose;
@@ -415,7 +423,10 @@ try {
   gltf.scene.traverse((o)=>{
     if(o.isMesh){ o.material = matRuntime; const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry), matEdge); o.add(e); }
   });
-  cubeNode = gltf.scene; scene.add(cubeNode); applyPose();
+  cubeNode = gltf.scene; scene.add(cubeNode);
+  const decal = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.82), numMat);
+  decal.position.set(0, 0, 0.578); cubeNode.add(decal);
+  applyPose();
 } catch(err){ console.error("cubo.glb no cargo", err); }
 window.__renderCube && window.__renderCube();
 </script>

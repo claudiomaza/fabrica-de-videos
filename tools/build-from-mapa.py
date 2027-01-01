@@ -76,7 +76,7 @@ planes.append(f'''<section class="plane" id="p0">
 _cube = next(e for e in PLANOS["P1"]["elementos"] if "#cube1" in e["sel"])["caja"]
 planes.append(f'''<section class="plane" id="p1">
   {badge_html("P1")}
-  <div class="cubeBig" id="cube1" style="left:{_cube['cx']-_cube['w']//2-17}px;top:{_cube['y']-17}px;width:{_cube['w']+34}px;height:{_cube['h']+34}px"><div id="glCube" style="width:100%;height:100%"></div><div class="cubeNum" style="left:17px;top:17px;width:{_cube['w']}px;height:{_cube['h']}px">1</div></div>
+  <div class="cubeBig" id="cube1" style="left:{_cube['cx']-_cube['w']//2-17}px;top:{_cube['y']-17}px;width:{_cube['w']+34}px;height:{_cube['h']+34}px"><div id="glCube" style="width:100%;height:100%"></div></div>
   <div class="passoWords"><div class="pwCyan">PASO</div><div class="pwWhite">PLANTEAMIENTO</div><div class="pwCyan">DEL SISTEMA</div></div>
 </section>''')
 eqs = "".join(f'<div class="eqcard" id="ec{i}">{eq_html(find_el("P2", f"#ec{i}")["texto"])}</div>' for i in range(3))
@@ -186,9 +186,9 @@ for pid, pl in PLANOS.items():
         js += gsap_of(an)
 # MOTION epilogo (declarado en mapa_v4.motion_v5.recetas_aplicadas_por_el_builder)
 # titulo: texto plano, sin tween de span (diagnose v7.7/expB: el tween cortaba el titulo en frames)
-js.append('window.__cubeState={yaw:-0.55,pitch:0.42,drift:0};')
-js.append('tl.fromTo(window.__cubeState,{yaw:-0.55},{yaw:0,duration:0.9,ease:"back.out(1.4)",onUpdate:()=>window.__renderCube&&window.__renderCube()},6.096);')
-js.append('tl.to(window.__cubeState,{drift:0.22,duration:1.6,ease:"none",onUpdate:()=>window.__renderCube&&window.__renderCube()},6.996);')
+js.append('window.__cubeState={yaw:-0.38,pitch:0.18,drift:0};')
+js.append('tl.fromTo(window.__cubeState,{yaw:-0.38},{yaw:0,duration:0.7,ease:"back.out(1.4)",onUpdate:()=>window.__renderCube&&window.__renderCube()},6.096);')
+js.append('tl.to(window.__cubeState,{drift:0.10,duration:1.6,ease:"none",onUpdate:()=>window.__renderCube&&window.__renderCube()},6.896);')
 for r in range(3):
     for c in range(4):
         t = 10.697 + (r*4+c)*0.06
@@ -318,7 +318,55 @@ window.__timelines = window.__timelines || {{}};
 </script>
 </body></html>"""
 
-THREE_MODULE = '<script type="module">\nimport * as THREE from "three";\nimport { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";\nconst cont = document.getElementById("glCube");\nconst CW = cont.clientWidth || 414, CH = cont.clientHeight || 414;\nconst renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });\nrenderer.setPixelRatio(1); renderer.setSize(CW, CH);\nrenderer.outputColorSpace = THREE.SRGBColorSpace;\nrenderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;\ncont.appendChild(renderer.domElement);\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(34, CW/CH, 0.1, 100);\ncamera.position.set(0, 0.55, 3.4); camera.lookAt(0, 0, 0);\nscene.add(new THREE.HemisphereLight(0xdfeaff, 0x0a1430, 0.9));\nconst key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(2.2, 3.2, 2.4); scene.add(key);\nconst rim = new THREE.DirectionalLight(0x7fd0ff, 1.4); rim.position.set(-2.4, 0.8, -1.6); scene.add(rim);\nconst glowPt = new THREE.PointLight(0x38b6ff, 12, 8); glowPt.position.set(0, 0.4, 1.6); scene.add(glowPt);\nlet cubeNode = null;\nconst matRuntime = new THREE.MeshPhysicalMaterial({ color:0x1565b8, roughness:0.32, metalness:0.08, clearcoat:0.7, clearcoatRoughness:0.25, emissive:0x06263f, emissiveIntensity:0.55 });\nconst matEdge = new THREE.LineBasicMaterial({ color:0xbfe6ff, transparent:true, opacity:0.9 });\nfunction applyPose(){\n  if(!cubeNode) return;\n  const st = window.__cubeState || {yaw:0, drift:0};\n  cubeNode.rotation.set(0.42, st.yaw + (st.drift||0), 0);\n  renderer.render(scene, camera);\n}\nwindow.__renderCube = applyPose;\ntry {\n  const gltf = await new GLTFLoader().loadAsync("assets/cubo.glb");\n  gltf.scene.traverse((o)=>{\n    if(o.isMesh){ o.material = matRuntime; const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry), matEdge); o.add(e); }\n  });\n  cubeNode = gltf.scene; scene.add(cubeNode); applyPose();\n} catch(err){ console.error("cubo.glb no cargo", err); }\nwindow.__renderCube && window.__renderCube();\n</script>\n</body></html>'
+THREE_MODULE = r'''
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+const cont = document.getElementById("glCube");
+const CW = cont.clientWidth || 414, CH = cont.clientHeight || 414;
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+renderer.setPixelRatio(1); renderer.setSize(CW, CH);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+cont.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(34, CW/CH, 0.1, 100);
+camera.position.set(0, 0.32, 3.9); camera.lookAt(0, 0, 0);
+scene.add(new THREE.HemisphereLight(0xdfeaff, 0x0a1430, 0.9));
+const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(2.2, 3.2, 2.4); scene.add(key);
+const rim = new THREE.DirectionalLight(0x7fd0ff, 1.4); rim.position.set(-2.4, 0.8, -1.6); scene.add(rim);
+const glowPt = new THREE.PointLight(0x38b6ff, 12, 8); glowPt.position.set(0, 0.4, 1.6); scene.add(glowPt);
+const numCanvas = document.createElement("canvas"); numCanvas.width = numCanvas.height = 512;
+const nctx = numCanvas.getContext("2d"); nctx.clearRect(0,0,512,512);
+nctx.font = "900 340px system-ui, sans-serif"; nctx.textAlign = "center"; nctx.textBaseline = "middle";
+nctx.shadowColor = "rgba(0,0,0,.35)"; nctx.shadowBlur = 0; nctx.shadowOffsetY = 10;
+nctx.fillStyle = "#ffffff"; nctx.fillText("1", 256, 272);
+const numTex = new THREE.CanvasTexture(numCanvas); numTex.colorSpace = THREE.SRGBColorSpace;
+const numMat = new THREE.MeshBasicMaterial({ map:numTex, transparent:true });
+let cubeNode = null;
+const matRuntime = new THREE.MeshPhysicalMaterial({ color:0x1565b8, roughness:0.32, metalness:0.08, clearcoat:0.7, clearcoatRoughness:0.25, emissive:0x06263f, emissiveIntensity:0.55 });
+const matEdge = new THREE.LineBasicMaterial({ color:0xbfe6ff, transparent:true, opacity:0.9 });
+function applyPose(){
+  if(!cubeNode) return;
+  const st = window.__cubeState || {yaw:0, pitch:0.18, drift:0};
+  cubeNode.rotation.set(st.pitch||0.18, st.yaw + (st.drift||0), 0);
+  renderer.render(scene, camera);
+}
+window.__renderCube = applyPose;
+try {
+  const gltf = await new GLTFLoader().loadAsync("assets/cubo.glb");
+  gltf.scene.traverse((o)=>{
+    if(o.isMesh){ o.material = matRuntime; const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry), matEdge); o.add(e); }
+  });
+  cubeNode = gltf.scene; scene.add(cubeNode);
+  const decal = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.82), numMat);
+  decal.position.set(0, 0, 0.578); cubeNode.add(decal);
+  applyPose();
+} catch(err){ console.error("cubo.glb no cargo", err); }
+window.__renderCube && window.__renderCube();
+</script>
+</body></html>
+'''
 html = html.replace("</body></html>", THREE_MODULE)
 # validacion estructural ANTES de escribir: tags balanceados + sin tokens residuales
 from html.parser import HTMLParser

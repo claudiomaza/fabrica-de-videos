@@ -2242,7 +2242,14 @@
         "material_en_runtime": "se reemplaza el material del GLB por MeshPhysicalMaterial propio (azul profundo, clearcoat, borde luminoso via otra luz): leccion de la prueba 2026-12-31 = materiales Sculta apagados en Three.js",
         "camara": "fija, perspectiva 35, cubo centrado; rotacion seekable = funcion de t (settle back.out + deriva lenta de yaw dentro de la ventana P1 6.096-8.697)"
       },
-      "regla": "GLB externo como cualquier elemento temporizado: seekable y auditable por frames; si el snapshot falla, fallback al SVG v15 declarado, no se renderiza a ciegas."
+      "regla": "GLB externo como cualquier elemento temporizado: seekable y auditable por frames; si el snapshot falla, fallback al SVG v15 declarado, no se renderiza a ciegas.",
+      "ajuste_v17": {
+        "pedido": "Claudio 2027-01-01 18:52: ajustar camara y numero primero; el cubo SE MUEVE (settle back.out 6.096 + deriva lenta de yaw en ventana P1), no es fijo",
+        "camara": "PerspectiveCamera 34, posicion (0, 0.32, 3.9) mirando al origen (antes y=0.55, z=3.4): mas frontal y lejos, la cara superior se lee mas fina",
+        "pose": "pitch del nodo 0.42 -> 0.18 rad; settle yaw -0.55 -> -0.38 en 0.7s back.out(1.4) desde 6.096; deriva yaw 0.22 -> 0.10 rad (1.6s desde 6.896)",
+        "numero": "el '1' deja de ser overlay HTML: CanvasTexture 512x512 (900 340px blanco) en un PlaneGeometry 0.82x0.82 pegado a z=+0.578 (cara del box 1.15), hijo del nodo GLB: se mueve y se deforma con el cubo",
+        "fallback_si_falla": "si el decal no se ve en el snapshot, volver al overlay .cubeNum (CSS conservado en el builder)"
+      }
     }
   }
 }
