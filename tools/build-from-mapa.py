@@ -105,9 +105,9 @@ planes.append(f'''<section class="plane" id="p5">
   <div class="despCard" id="desp2">y − z = −1 &nbsp;→&nbsp; y = −1 + 3 = <span style="color:{CC["y"]}">2</span></div>
   <div class="resultChips" id="resultChips"><span class="rchip">x = 1</span><span class="rchip">y = 2</span><span class="rchip">z = 3</span></div>
 </section>''')
-cards = [("#38b6ff","1","Construir la matriz aumentada","1 1 1 6<br>2 3 1 11<br>1 2 3 14",""),
- ("#f2c14e","2","Generar ceros con el pivote",f'1 1 1 6<br><span style="color:{GEO["numeros"]["cero_nuevo"]}">0</span> 1 −1 −1<br><span style="color:{GEO["numeros"]["cero_nuevo"]}">0</span> 1 2 8',""),
- ("#ff5da2","3","Obtener la forma escalonada",f'1 1 1 6<br><span style="color:{GEO["numeros"]["cero_nuevo"]}">0</span> 1 −1 −1<br><span style="color:{GEO["numeros"]["cero_nuevo"]}">0</span> <span style="color:{GEO["numeros"]["cero_nuevo"]}">0</span> 3 | 9',""),
+cards = [("#38b6ff","1","Construir la matriz aumentada","1  1  1  6<br>2  3  1  11<br>1  2  3  14",""),
+ ("#f2c14e","2","Generar ceros con el pivote",f'1  1  1  6<br><span style="color:{GEO["numeros"]["cero_nuevo"]}">0</span>  1  −1  −1<br><span style="color:{GEO["numeros"]["cero_nuevo"]}">0</span>  1  2  8',""),
+ ("#ff5da2","3","Obtener la forma escalonada",f'1  1  1  6<br><span style="color:{GEO["numeros"]["cero_nuevo"]}">0</span>  1  −1  −1<br><span style="color:{GEO["numeros"]["cero_nuevo"]}">0</span>  <span style="color:{GEO["numeros"]["cero_nuevo"]}">0</span> 3  9',""),
  ("#3ddc97","4","Sustituir hacia atrás","x=1 · y=2 · z=3",f' style="color:{CC["b"]}"')]
 sumcards = "".join(f'<div class="sumCard"><div class="sumNum" style="color:{c}">{n}</div><div class="sumTxt">{t}</div><div class="miniMat"{st}>{m}</div></div>' for c,n,t,m,st in cards)
 planes.append(f'''<section class="plane" id="p6">
@@ -205,11 +205,11 @@ html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
 .link{flex:1;height:@HILOH@;background:@HILOPEND@;margin-top:@HILOMT@;min-width:8px}
 .steplabel{font-size:@LABFS@;margin-top:@LABMT@;color:@LABC@;opacity:@LABOP@;text-align:center}
 .plane{position:absolute;inset:0;opacity:0}
-.chipTema{position:absolute;top:300px;left:50%;transform:translateX(-50%);border:2px solid #38b6ff;color:#9fd8ff;border-radius:999px;padding:10px 26px;font-size:24px;font-weight:700;letter-spacing:.14em}
-.portTitle{position:absolute;top:352px;left:0;right:0;text-align:center;font-weight:900;line-height:1.16}
+.chipTema{position:absolute;top:272px;left:50%;transform:translateX(-50%);border:2px solid #38b6ff;color:#9fd8ff;border-radius:999px;padding:10px 26px;font-size:24px;font-weight:700;letter-spacing:.14em}
+.portTitle{position:absolute;top:344px;left:0;right:0;text-align:center;font-weight:900;line-height:1.16}
 .portPre{display:block;font-size:28px;letter-spacing:.06em;color:#9db4e8}
-.portWord{display:block;font-size:64px;color:#eef2ff}
-.portSub2{display:block;font-size:28px;color:#38b6ff;font-weight:700}
+.portWord{display:block;font-size:56px;color:#eef2ff}
+.portSub2{display:block;font-size:28px;margin-top:10px;color:#38b6ff;font-weight:700}
 .portSub{position:absolute;top:455px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
 .passoBadge{position:absolute;top:@BADGEY@;left:@BADGEX@;display:flex;align-items:center;gap:@BADGEGAP@}
 .badgeNum{background:@BADGENUMBG@;color:@BADGENUMC@;font-weight:800;font-size:@BADGENUMFS@;border-radius:@BADGENUMR@;padding:8px 16px}
