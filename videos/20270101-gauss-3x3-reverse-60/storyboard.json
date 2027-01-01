@@ -2267,7 +2267,7 @@
   },
   "rough_notation_v19_prueba": {
    "repo": "rough-stuff/rough-notation 0.5.1 (vendorizado assets/rough-notation.min.js, 10781 B, MIT)",
-   "consumo": "render estatico seekable: annotate(animate:false) SIN show() que dibuja solo; el dibujo entra/sale con GSAP (strokeDashoffset desde su longitud). Nunca show() con animate:true (usa setTimeout: no seekable).",
+   "consumo": "annotate(animate:false)+show() SINCRONICO en carga (el constructor solo crea el SVG vacio: sin show() no hay trazo, diagnose v19 snapshot 53215680914). animacion propia = tween GSAP fromTo sobre los <path> (strokeDashoffset desde getTotalLength()), seekable. Nunca show() con animate:true (setTimeout: no seekable).",
    "aplicaciones": [
     {
      "elemento": "#pivotCircle sobre celda (0,0)=1",

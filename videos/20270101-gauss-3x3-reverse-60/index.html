@@ -384,10 +384,10 @@ tl.fromTo("#p6 .sumCard:nth-of-type(2)",{opacity:0,y:22},{opacity:1,y:0,duration
 tl.fromTo("#p6 .sumCard:nth-of-type(3)",{opacity:0,y:22},{opacity:1,y:0,duration:0.45,ease:"power3.out"},32.094);
 tl.fromTo("#p6 .sumCard:nth-of-type(4)",{opacity:0,y:22},{opacity:1,y:0,duration:0.45,ease:"power3.out"},32.234);
 window.__roughPaths={};
-try{for(const [sel,col] of [["#pivotCircle","#ffb04d"],["#zero1","#ff5da2"],["#zero2","#ff5da2"]]){const el=document.querySelector(sel);const a=RoughNotation.annotate(el,{type:"circle",color:col,animate:false,roughness:1.1,strokeWidth:3.2});const svg=el.querySelector("svg");if(svg){const ps=svg.querySelectorAll("path");window.__roughPaths[sel]=[...ps];ps.forEach(pt=>{const L=pt.getTotalLength();pt.style.strokeDasharray=String(L);pt.setAttribute("data-len",String(L));});}}}catch(e){window.__roughError=String(e)}
-tl.fromTo("#pivotCircle path",{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:0.45,ease:"power2.out"},14.788);
-tl.fromTo("#zero1 path",{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:0.45,ease:"power2.out"},17.125);
-tl.fromTo("#zero2 path",{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:0.45,ease:"power2.out"},17.200);
+try{for(const [sel,col] of [["#pivotCircle","#ffb04d"],["#zero1","#ff5da2"],["#zero2","#ff5da2"]]){const el=document.querySelector(sel);const a=RoughNotation.annotate(el,{type:"circle",color:col,animate:false,roughness:1.1,strokeWidth:3.2});a.show();const svg=a._svg;if(svg){const ps=svg.querySelectorAll("path");window.__roughPaths[sel]=[...ps];ps.forEach(pt=>{const L=pt.getTotalLength();pt.style.strokeDasharray=String(L);});}}}catch(e){window.__roughError=String(e)}
+tl.fromTo(window.__roughPaths["#pivotCircle"],{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:0.45,ease:"power2.out"},14.788);
+tl.fromTo(window.__roughPaths["#zero1"],{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:0.45,ease:"power2.out"},17.125);
+tl.fromTo(window.__roughPaths["#zero2"],{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:0.45,ease:"power2.out"},17.200);
 window.__timelines["main"]=tl;
 </script>
 
