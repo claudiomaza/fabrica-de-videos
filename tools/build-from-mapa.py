@@ -175,7 +175,7 @@ for pid, pl in PLANOS.items():
         if an["sel"] == "#titleGauss": continue
         js += gsap_of(an)
 # MOTION epilogo (declarado en mapa_v4.motion_v5.recetas_aplicadas_por_el_builder)
-js.append('tl.fromTo("#titleGauss",{opacity:0,y:18},{opacity:1,y:0,duration:0.45,ease:"power3.out"},4.450);')
+js.append('tl.fromTo("#titleGauss",{opacity:0},{opacity:1,duration:0.45,ease:"power3.out"},4.450);')  # solo fade: el y:18 en span inline corria el titulo en frames (diagnose v7.7/expA)
 js.append('tl.fromTo("#cube1",{opacity:0,scale:0.94,y:16},{opacity:1,scale:1,y:0,duration:0.5,ease:"back.out(1.4)"},6.096);')
 for r in range(3):
     for c in range(4):

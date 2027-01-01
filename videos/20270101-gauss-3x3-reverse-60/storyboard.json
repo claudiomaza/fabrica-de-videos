@@ -1904,7 +1904,8 @@
         "pillo de subtitulos bottom:60 compite con chips resultado y grid resumen (warnings outside_safe_zone en v5)",
         "badgeTxt 34px en una linea larga puede desbordar en planos con titulo largo"
       ],
-      "nota": "v7 armoniza SOLO layout (posiciones/tamanos/radios/tipos). Sin cambios de guion, voz ni tiempos. Se verifica con snapshot antes de renderizar."
+      "nota": "v7 armoniza SOLO layout (posiciones/tamanos/radios/tipos). Sin cambios de guion, voz ni tiempos. Se verifica con snapshot antes de renderizar.",
+      "nota_fix_titulo": "v7.7->expA: el desplazamiento del titulo venia del tween y:18 sobre span inline (GSAP lo vuelve inline-block y rompe el centrado). Fix: tween solo opacity. Verificado por frame expA (53177733255, GAUSS centrado en celeste)."
     },
     "fuente_de_verdad": "mapa_v4.diseno_v7 > motion_v5 > diseno_ui_v3 > resto del JSON"
   }
