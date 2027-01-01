@@ -5,8 +5,8 @@
 html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 #root{position:relative;width:720px;height:1280px;margin:0 auto;overflow:hidden;background:linear-gradient(#0a1430,#1b2a6b);color:#fff}
 .bgGrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px}
-.ghostSym{position:absolute;font-size:88px;font-weight:800;color:#fff;opacity:.07}
-#hud{position:absolute;top:120px;left:40px;width:640px;z-index:30}
+.ghostSym{position:absolute;font-size:64px;font-weight:800;color:#fff;opacity:.06;z-index:0}
+#hud{position:absolute;top:190px;left:40px;width:640px;z-index:30}
 #timeline{display:flex;align-items:flex-start;justify-content:space-between}
 .nodewrap{display:flex;flex-direction:column;align-items:center;width:56px}
 .node{width:24px;height:24px;border-radius:50%;border:3px solid rgba(255,255,255,.5);background:rgba(10,18,48,.8)}
@@ -58,9 +58,9 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="38.3" data-width="720" data-height="1280" data-fps="30">
   <div class="bgGrid"></div>
-  <div class="ghostSym" style="left:36px;top:60px">π</div>
-  <div class="ghostSym" style="right:44px;top:120px">det</div>
-  <div class="ghostSym" style="left:60px;top:900px">x y z</div>
+  <div class="ghostSym" style="left:70px;top:230px">π</div>
+  <div class="ghostSym" style="right:80px;top:250px">det</div>
+  <div class="ghostSym" style="left:90px;top:880px">x y z</div>
   <div id="hud"><div id="timeline"><div class="nodewrap"><div class="node" id="node0"></div><div class="steplabel" id="stepLbl0">Portada</div></div><div class="link" id="link1"></div><div class="nodewrap"><div class="node" id="node1"></div><div class="steplabel" id="stepLbl1">Planteo</div></div><div class="link" id="link2"></div><div class="nodewrap"><div class="node" id="node2"></div><div class="steplabel" id="stepLbl2">Matriz</div></div><div class="link" id="link3"></div><div class="nodewrap"><div class="node" id="node3"></div><div class="steplabel" id="stepLbl3">Eliminar</div></div><div class="link" id="link4"></div><div class="nodewrap"><div class="node" id="node4"></div><div class="steplabel" id="stepLbl4">Escalonar</div></div><div class="link" id="link5"></div><div class="nodewrap"><div class="node" id="node5"></div><div class="steplabel" id="stepLbl5">Sustituir</div></div><div class="link" id="link6"></div><div class="nodewrap"><div class="node" id="node6"></div><div class="steplabel" id="stepLbl6">Resumen</div></div></div></div>
   <div id="cubeCorner"></div>
   
@@ -135,20 +135,6 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 </div>
 <script>
 window.__timelines = window.__timelines || {};
-tl.set("#p0",{opacity:1},0.000);
-tl.set("#p0",{opacity:0},6.096);
-tl.set("#p1",{opacity:1},6.096);
-tl.set("#p1",{opacity:0},8.697);
-tl.set("#p2",{opacity:1},8.697);
-tl.set("#p2",{opacity:0},14.650);
-tl.set("#p3",{opacity:1},14.650);
-tl.set("#p3",{opacity:0},20.726);
-tl.set("#p4",{opacity:1},20.726);
-tl.set("#p4",{opacity:0},26.199);
-tl.set("#p5",{opacity:1},26.199);
-tl.set("#p5",{opacity:0},31.814);
-tl.set("#p6",{opacity:1},31.814);
-tl.set("#p6",{opacity:0},38.300);
 const tl=gsap.timeline({paused:true});
 tl.fromTo("#subpill0",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},0.101);
 tl.to("#subpill0",{opacity:0,duration:0.01},1.830);
@@ -342,5 +328,19 @@ tl.fromTo("#p5",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},26.199);
 tl.fromTo("#resultChips",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},28.750);
 tl.fromTo("#p6",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},31.814);
 window.__timelines["main"]=tl;
+tl.set("#p0",{opacity:1},0.000);
+tl.set("#p0",{opacity:0},6.096);
+tl.set("#p1",{opacity:1},6.096);
+tl.set("#p1",{opacity:0},8.697);
+tl.set("#p2",{opacity:1},8.697);
+tl.set("#p2",{opacity:0},14.650);
+tl.set("#p3",{opacity:1},14.650);
+tl.set("#p3",{opacity:0},20.726);
+tl.set("#p4",{opacity:1},20.726);
+tl.set("#p4",{opacity:0},26.199);
+tl.set("#p5",{opacity:1},26.199);
+tl.set("#p5",{opacity:0},31.814);
+tl.set("#p6",{opacity:1},31.814);
+tl.set("#p6",{opacity:0},38.300);
 </script>
 </body></html>
