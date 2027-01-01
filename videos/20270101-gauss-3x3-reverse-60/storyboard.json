@@ -183,6 +183,95 @@
         "sep_terminos_px": 14
       },
       "etiquetas_fila": "F1/F2/F3 fuera a la izquierda, 24px bold color de fila, en x=-70 relativo"
+    },
+    "diseno_ui_v3": {
+      "criterio": "una sola cosa protagonista por plano; la matriz manda; el color vive SOLO en el encabezado x/y/z/b y en los ceros nuevos; numeros de la matriz blancos; sin bandas redundantes sobre la matriz",
+      "hud": {
+        "top": 122,
+        "nodo_r_px": 8,
+        "label_px": 12,
+        "activo": "relleno dorado + label blanca (sin scale)"
+      },
+      "badge_paso": {
+        "top": 248,
+        "color": "#f2c14e uniforme en todos los pasos"
+      },
+      "matriz": {
+        "caja_px": {
+          "x": 138,
+          "y_p2": 592,
+          "y_p345": 330,
+          "w": 444
+        },
+        "celda_px": {
+          "w": 96,
+          "h": 72
+        },
+        "encabezado": "fila x(#3ddc97) y(#b18cff) z(#ffb04d) | b(#f2c14e) sobre la matriz, 20px/800; el color NO tiñe las celdas",
+        "numeros": "blanco #eef2ff 32px/700; ceros nuevos #3ddc97",
+        "separador": "columna b con margen izquierdo 24px + corchetes laterales rgba(255,255,255,.5) 3px",
+        "origen_celdas": {
+          "x": 155,
+          "y_p345": 375,
+          "nota": "138+3+14 / 330+3+10+32 (borde 3 + padding 14/10 + encabezado 26+6)"
+        }
+      },
+      "marcas": {
+        "pivote": {
+          "x": 147,
+          "y": 379,
+          "w": 112,
+          "h": 64,
+          "sobre": "celda (0,0)"
+        },
+        "caja_objetivo_1": {
+          "x": 147,
+          "y": 451,
+          "w": 112,
+          "h": 64,
+          "sobre": "celda (1,0)"
+        },
+        "caja_objetivo_2": {
+          "x": 147,
+          "y": 523,
+          "w": 112,
+          "h": 64,
+          "sobre": "celda (2,0)"
+        }
+      },
+      "cards": {
+        "ancho": 560,
+        "x": 80,
+        "objCard": {
+          "y": 640,
+          "h": 96
+        },
+        "op1": {
+          "y": 752,
+          "h": 88
+        },
+        "op2": {
+          "y": 856,
+          "h": 88
+        },
+        "noteCard": {
+          "y": 640
+        },
+        "desp1": {
+          "y": 640
+        },
+        "desp2": {
+          "y": 730
+        },
+        "resultChips_y": 820
+      },
+      "fuera": [
+        "banda ELIMINACION DE GAUSS (ruido redundante sobre el pivote)",
+        "cuboEsquina persistente (asomaba detras de las cards op)",
+        "bordes de color por ecuacion en P2 (arcoiris sin jerarquia)",
+        "scale 1.5 permanente en el nodo activo"
+      ],
+      "fondo": "grilla 56px rgba(255,255,255,.035)"
     }
   },
   "planos": [
@@ -281,10 +370,10 @@
             "font_px": 30
           },
           "pos_px": {
-            "x": 90,
-            "y": 350,
-            "w": 540,
-            "h": 80
+            "x": 110,
+            "y": 338,
+            "w": 500,
+            "h": 64
           }
         },
         {
@@ -298,10 +387,10 @@
             "font_px": 30
           },
           "pos_px": {
-            "x": 90,
-            "y": 440,
-            "w": 540,
-            "h": 80
+            "x": 110,
+            "y": 418,
+            "w": 500,
+            "h": 64
           }
         },
         {
@@ -315,10 +404,10 @@
             "font_px": 30
           },
           "pos_px": {
-            "x": 90,
-            "y": 530,
-            "w": 540,
-            "h": 80
+            "x": 110,
+            "y": 498,
+            "w": 500,
+            "h": 64
           }
         },
         {
@@ -338,10 +427,10 @@
             "corchete_px": 4
           },
           "pos_px": {
-            "x": 90,
-            "y": 620,
-            "w": 540,
-            "h": 268
+            "x": 138,
+            "y": 592,
+            "w": 444,
+            "h": 244
           }
         },
         {
@@ -436,29 +525,31 @@
             "color_texto": "#14100a"
           },
           "pos_px": {
-            "x": 100,
-            "y": 428,
+            "x": 147,
+            "y": 379,
             "w": 112,
-            "h": 72,
-            "centro_celda": [
-              0,
-              0
-            ],
+            "h": 64,
             "sobre": "celda (0,0) = 1 de F1"
           }
         },
         {
           "id": "matriz",
-          "html": "misma matriz; col1 remarcada: circulo dorado en (F1) y cajas rosas en F2,F3"
+          "html": "misma matriz; col1 remarcada: circulo dorado en (F1) y cajas rosas en F2,F3",
+          "pos_px": {
+            "x": 138,
+            "y": 330,
+            "w": 444,
+            "h": 244
+          }
         },
         {
           "id": "objetivo",
           "html": "card inferior OBJETIVO: columna 1/0/0 + texto ceros debajo del pivote",
           "pos_px": {
-            "x": 40,
-            "y": 705,
-            "w": 640,
-            "h": 104
+            "x": 80,
+            "y": 640,
+            "w": 560,
+            "h": 96
           }
         },
         {
@@ -473,9 +564,9 @@
             "filas_ops": 4
           },
           "pos_px": {
-            "x": 40,
-            "y": 825,
-            "w": 640,
+            "x": 80,
+            "y": 752,
+            "w": 560,
             "h": 88
           }
         },
@@ -491,9 +582,9 @@
             "filas_ops": 4
           },
           "pos_px": {
-            "x": 40,
-            "y": 929,
-            "w": 640,
+            "x": 80,
+            "y": 856,
+            "w": 560,
             "h": 88
           }
         },
@@ -502,24 +593,16 @@
           "html": "divs .zeroMark borde rosa 3px sobre celdas (1,0) y (2,0)",
           "pos_px": {
             "celda_1_0": {
-              "x": 100,
-              "y": 512,
+              "x": 147,
+              "y": 451,
               "w": 112,
-              "h": 72,
-              "centro_celda": [
-                1,
-                0
-              ]
+              "h": 64
             },
             "celda_2_0": {
-              "x": 100,
-              "y": 596,
+              "x": 147,
+              "y": 523,
               "w": 112,
-              "h": 72,
-              "centro_celda": [
-                2,
-                0
-              ]
+              "h": 64
             }
           }
         }
@@ -571,7 +654,13 @@
         },
         {
           "id": "matriz",
-          "html": "[1 1 1|6; 0 1 -1|-1; 0 1 2|8] -> [1 1 1|6; 0 1 -1|-1; 0 0 3|9]"
+          "html": "[1 1 1|6; 0 1 -1|-1; 0 1 2|8] -> [1 1 1|6; 0 1 -1|-1; 0 0 3|9]",
+          "pos_px": {
+            "x": 138,
+            "y": 330,
+            "w": 444,
+            "h": 244
+          }
         },
         {
           "id": "escalera",
@@ -614,7 +703,13 @@
         },
         {
           "id": "matriz",
-          "html": "fila F2 remarcada con marco dorado"
+          "html": "fila F2 remarcada con marco dorado",
+          "pos_px": {
+            "x": 138,
+            "y": 330,
+            "w": 444,
+            "h": 244
+          }
         },
         {
           "id": "despeje1",
