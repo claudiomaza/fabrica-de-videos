@@ -68,7 +68,7 @@ planes = []
 e = PLANOS["P0"]["elementos"]
 planes.append(f'''<section class="plane" id="p0">
   <div class="chipTema">{e[0]["texto"]}</div>
-  <div class="portTitle">MÉTODO DE <span id="titleGauss" style="color:#38b6ff">GAUSS</span></div>
+  <div class="portTitle">MÉTODO DE <span style="color:#38b6ff">GAUSS</span></div>
   <div class="portSub">Sistema 3×3 paso a paso</div>
 </section>''')
 planes.append(f'''<section class="plane" id="p1">
@@ -172,10 +172,9 @@ def gsap_of(an):
 for pid, pl in PLANOS.items():
     for an in pl.get("animaciones", []):
         if an.get("tipo") == "fade" and an["sel"].startswith("#p"): continue
-        if an["sel"] == "#titleGauss": continue
         js += gsap_of(an)
 # MOTION epilogo (declarado en mapa_v4.motion_v5.recetas_aplicadas_por_el_builder)
-js.append('tl.fromTo("#titleGauss",{opacity:0},{opacity:1,duration:0.45,ease:"power3.out"},4.450);')  # solo fade: el y:18 en span inline corria el titulo en frames (diagnose v7.7/expA)
+/* titulo: texto plano, sin tween de span (diagnose v7.7/expB: el tween cortaba el titulo en frames) */
 js.append('tl.fromTo("#cube1",{opacity:0,scale:0.94,y:16},{opacity:1,scale:1,y:0,duration:0.5,ease:"back.out(1.4)"},6.096);')
 for r in range(3):
     for c in range(4):

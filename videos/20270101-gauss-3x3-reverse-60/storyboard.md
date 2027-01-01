@@ -49,3 +49,6 @@ Pendiente: fix de esos 2 + snapshot de planos intermedios (11/17/25s) antes de p
 
 ## v7.8 fix titulo (2027-01-01)
 Diagnose con experimento de una variable (expA, commit a421990, snapshot 53177733255): sin el tween de #titleGauss el titulo se lee entero y centrado ("METODO DE GAUSS" en una linea, GAUSS celeste). Causa raiz: el epilogo motion aplicaba y:18 sobre un <span> inline; GSAP al animar transform lo vuelve inline-block y rompe el centrado del bloque en los frames del snapshot (el lint no lo ve). Fix en tools/build-from-mapa.py: el tween de #titleGauss pasa a solo opacity. Las versiones v7.2-v7.7 (3 lineas, 56px, nowrap, margin-auto, transform) quedan descartadas — el layout de portada correcto ya existia en v5.
+
+## v7.9 fix titulo DEFINITIVO (2027-01-01)
+Experimentos de una variable: expA (sin tween, con span#id) = titulo entero pero ya corrido en v7.8?? no: expA leido OK; v7.8 (tween solo opacity) volvio a cortar. expB (53178594741, texto plano sin id ni tween) = titulo entero, centrado, GAUSS celeste. Conclusion: el par span#titleGauss + cualquier fromTo GSAP sobre el desplaza el texto en los frames del snapshot/render. Fix final en tools/build-from-mapa.py: el titulo nace como TEXTO PLANO coloreado (sin id, sin tween). Verificado por frame expB antes de generalizarlo al builder.

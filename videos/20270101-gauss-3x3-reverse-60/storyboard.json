@@ -1905,8 +1905,9 @@
         "badgeTxt 34px en una linea larga puede desbordar en planos con titulo largo"
       ],
       "nota": "v7 armoniza SOLO layout (posiciones/tamanos/radios/tipos). Sin cambios de guion, voz ni tiempos. Se verifica con snapshot antes de renderizar.",
-      "nota_fix_titulo": "v7.7->expA: el desplazamiento del titulo venia del tween y:18 sobre span inline (GSAP lo vuelve inline-block y rompe el centrado). Fix: tween solo opacity. Verificado por frame expA (53177733255, GAUSS centrado en celeste)."
+      "nota_fix_titulo": "v7.7->expA: el desplazamiento del titulo venia del tween y:18 sobre span inline (GSAP lo vuelve inline-block y rompe el centrado). Fix: tween solo opacity. Verificado por frame expA (53177733255, GAUSS centrado en celeste).",
+      "fix_titulo_expB": "expB (53178594741): titulo como texto plano sin span#id ni tween se lee entero y centrado. El corte venia del par span#titleGauss + tween GSAP (cualquier fromTo sobre ese span lo corre en frames). Version final: titulo plano coloreado, sin tween."
     },
-    "fuente_de_verdad": "mapa_v4.diseno_v7 > motion_v5 > diseno_ui_v3 > resto del JSON"
+    "fuente_de_verdad": "mapa_v4.diseno_v7 (incl. fix_titulo_expB) > motion_v5 > diseno_ui_v3 > resto"
   }
 }
