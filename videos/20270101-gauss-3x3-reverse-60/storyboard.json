@@ -972,30 +972,30 @@
     },
     "matriz_geometria": {
       "zona_px": {
-        "x": 123,
-        "w": 474,
+        "x": 58,
+        "w": 604,
         "y_por_plano": {
           "P2": 592,
           "P3": 328,
           "P4": 328,
           "P5": 328
         },
-        "nota_v7": "centrada al eje 360: ancho computado 474 = 2*3 borde + 2*14 pad + 4*104 celdas + 24 gap_b; alto 280"
+        "nota_v15": "medida contra el original (tinta x76-656): etiquetas F fuera a la izquierda (56px), corchetes 6px, celda 118x88, gap_b 32; ancho 604 = 56+12+32+472+32"
       },
-      "borde_lat_px": 3,
+      "borde_lat_px": 6,
       "padding": {
-        "x": 14,
+        "x": 16,
         "y": 10
       },
       "celda_px": {
-        "w": 104,
-        "h": 72
+        "w": 118,
+        "h": 88
       },
-      "gap_b_px": 24,
+      "gap_b_px": 32,
       "encabezado": {
         "h_px": 32,
-        "margin_bottom_px": 6,
-        "font_px": 20,
+        "margin_bottom_px": 12,
+        "font_px": 22,
         "weight": 800,
         "columnas": [
           {
@@ -1017,55 +1017,68 @@
         ]
       },
       "celda_origen_p345_px": {
-        "x": 140,
-        "y": 379,
-        "nota_v8": "ritmo 8: matriz y 330->328; resto recomputado desde origen"
+        "x": 136,
+        "y": 385,
+        "nota_v15": "136 = 58+56+6+16; 385 = 328+3+10+32+12"
       },
       "centros_celda_px": {
         "(0,0)": [
-          192,
-          415
+          195,
+          429
         ],
         "(1,0)": [
-          192,
-          487
+          195,
+          517
         ],
         "(2,0)": [
-          192,
-          559
+          195,
+          605
         ]
       },
       "marca_celda_px": {
-        "w": 112,
-        "h": 64,
-        "radio_px": 14,
+        "w": 130,
+        "h": 76,
+        "radio_px": 16,
         "borde_px": 3
       },
       "pivote_px": {
-        "x": 136,
-        "y": 383,
+        "x": 130,
+        "y": 391,
         "sobre": "celda (0,0)"
       },
       "cajas_objetivo_px": {
         "(1,0)": {
-          "x": 136,
-          "y": 455
+          "x": 130,
+          "y": 479
         },
         "(2,0)": {
-          "x": 136,
-          "y": 527
+          "x": 130,
+          "y": 567
         }
       },
-      "alto_total_px": 280,
+      "alto_total_px": 334,
       "numeros": {
-        "font_px": 32,
+        "font_px": 40,
         "weight": 700,
         "color": "#eef2ff",
         "cero_nuevo": "#3ddc97"
       },
       "glow_fila_v4": {
-        "fondo": "rgba(242,193,78,.07)",
-        "nota": "v3 usaba .18 y lavaba los numeros de F2 en P5; v4 baja a .07, solo marca la fila"
+        "fondo": "rgba(56,182,255,.10)",
+        "nota_v15": "relleno solido suave, numeros intactos"
+      },
+      "etiquetas_fila": {
+        "w_px": 56,
+        "colores": [
+          "#38b6ff",
+          "#f2c14e",
+          "#ff5da2"
+        ],
+        "texto": [
+          "F₁",
+          "F₂",
+          "F₃"
+        ]
       }
     },
     "matriz_por_plano": {
@@ -1264,8 +1277,8 @@
             "caja": {
               "cx": 360,
               "y": 352,
-              "w": 300,
-              "h": 300
+              "w": 380,
+              "h": 380
             },
             "estilo": {
               "borde": "4px #38b6ff",
@@ -1277,7 +1290,8 @@
                 "aristas": "4 conectores esquina frontal -> posterior",
                 "cara_posterior": "punteada tenue",
                 "nota": "v9.2: antes recuadro plano 2D; el original es cubo wireframe"
-              }
+              },
+              "material_v15": "cubo SOLIDO 3D: cara frontal con gradiente cyan y luz superior, cara superior e derecha visibles (desplazamiento +34,-34), aristas luminosas; numero 1 a 200px/900 blanco centrado en la frontal. Medido en el original: masa cyan 633px de ancho, numero 401x270."
             },
             "hijo": ".cubeNum 140px/900 #fff texto '1'"
           },
@@ -1285,7 +1299,7 @@
             "sel": ".passoWords",
             "caja": {
               "x": 0,
-              "y": 760,
+              "y": 784,
               "w": 720
             },
             "hijos": [
@@ -1356,9 +1370,9 @@
           {
             "sel": "#matriz.matrixZone",
             "caja": {
-              "x": 123,
+              "x": 58,
               "y": 592,
-              "w": 474
+              "w": 604
             },
             "contenido": "matriz_por_plano.P2 + encabezado"
           }
@@ -1423,19 +1437,19 @@
           {
             "sel": ".matrixZone",
             "caja": {
-              "x": 123,
+              "x": 58,
               "y": 328,
-              "w": 474
+              "w": 604
             },
             "contenido": "matriz_por_plano.P3"
           },
           {
             "sel": "#pivotCircle.pivotMark",
             "caja": {
-              "x": 147,
-              "y": 379,
-              "w": 112,
-              "h": 64
+              "x": 130,
+              "y": 391,
+              "w": 130,
+              "h": 76
             },
             "estilo": {
               "borde": "3px #ffb04d",
@@ -1445,10 +1459,10 @@
           {
             "sel": "#zero1.zeroMark",
             "caja": {
-              "x": 147,
-              "y": 451,
-              "w": 112,
-              "h": 64
+              "x": 130,
+              "y": 479,
+              "w": 130,
+              "h": 76
             },
             "estilo": {
               "borde": "3px #ff5da2",
@@ -1458,10 +1472,10 @@
           {
             "sel": "#zero2.zeroMark",
             "caja": {
-              "x": 147,
-              "y": 523,
-              "w": 112,
-              "h": 64
+              "x": 130,
+              "y": 567,
+              "w": 130,
+              "h": 76
             },
             "estilo": {
               "borde": "3px #ff5da2",
@@ -1472,9 +1486,9 @@
             "sel": "#objCard.objCard",
             "caja": {
               "x": 40,
-              "y": 624,
+              "y": 680,
               "w": 640,
-              "h": 96
+              "h": 92
             },
             "estilo": {
               "fondo": "rgba(10,18,48,.8)",
@@ -1493,9 +1507,9 @@
             "sel": "#op1.opCard",
             "caja": {
               "x": 40,
-              "y": 744,
+              "y": 792,
               "w": 640,
-              "h": 88
+              "h": 118
             },
             "texto_head": "F₂ ← F₂ − 2F₁ (#f2c14e)",
             "texto_line": "2−2=0 · 3−2=1 · 1−2=−1 · 11−12=−1"
@@ -1504,9 +1518,9 @@
             "sel": "#op2.opCard",
             "caja": {
               "x": 40,
-              "y": 856,
+              "y": 930,
               "w": 640,
-              "h": 88
+              "h": 118
             },
             "texto_head": "F₃ ← F₃ − F₁ (#ff5da2)",
             "texto_line": "1−1=0 · 2−1=1 · 3−1=2 · 14−6=8"
@@ -1611,9 +1625,9 @@
           {
             "sel": ".matrixZone",
             "caja": {
-              "x": 123,
+              "x": 58,
               "y": 328,
-              "w": 474
+              "w": 604
             },
             "contenido": "matriz_por_plano.P4"
           },
@@ -1666,9 +1680,9 @@
           {
             "sel": ".matrixZone",
             "caja": {
-              "x": 123,
+              "x": 58,
               "y": 328,
-              "w": 474
+              "w": 604
             },
             "contenido": "matriz_por_plano.P5 (fila F2 con .glow v4 .07)"
           },
@@ -2187,6 +2201,30 @@
         "atmosfera": "particulas (puntos) flotando, simbolos fantasma grandes (F1,F2,pi,det) a opacidad baja en los bordes, cubito dorado persistente arriba a la derecha y cubo wireframe abajo a la izquierda rotando de color por paso. Nuestro fondo es grilla plana sin vida"
       },
       "regla_v14": "medir contra el original en el mismo t ANTES de tocar CSS: tinta, masa de color y posiciones; si el dibujo no tiene la masa del original, no hay token de espaciado que lo arregle"
+    },
+    "material_y_escala_v15": {
+      "fuente": "protocolo_reverse_v14 (medicion contra el original del enlace de Claudio)",
+      "material": {
+        "cubo": "solido con gradiente y luz (no wireframe)",
+        "cajas_objetivo": "relleno de color de fila al 18% + borde 3px solido",
+        "matriz": "corchetes 6px luminosos cyan-blanco, numeros 40px/700",
+        "tarjetas": "fondo solido rgba(10,18,48,.85) con borde superior de luz 1px"
+      },
+      "escala": {
+        "dibujo": "matriz 604px (84% del ancho) con etiquetas F fuera; cubo 380px frontal (+34 de desplazamiento = 414 totales)",
+        "texto": "tarjetas de apoyo 640px debajo; subtitulos sin cambios"
+      },
+      "pasos_operacion": {
+        "P3_op1_F2": "micro-tarjetas de resta por columna antes del cambio: 2-2x1=0 | 3-2x1=1 | 1-2x1=-1 | 11-2x6=-1",
+        "P3_op2_F3": "1-1x1=0 | 2-1x1=1 | 3-1x1=2 | 14-1x6=8",
+        "regla": "la operacion se desarrolla (stagger 0.22s por columna) y RECIEN despues la matriz cambia; en la version corta de 38s los micro-pasos aparecen dentro de las tarjetas op1/op2 como fila de chips",
+        "layout": "con micro-pasos ambas tarjetas h118; banda apoyo: obj680 h92, op1 792, op2 930 fin1048 (gap a subs 22). Gaps de esta banda 20; el sistema_espaciado_v11 (24) rige el resto de planos."
+      },
+      "atmosfera": {
+        "particulas": "12 puntos tenues subiendo (CSS, transform finito, sin loop infinito sobre clips)",
+        "fantasmas": "F1/F2/F3/pi en bordes a opacidad .07 fuera de la zona de lectura",
+        "cubitos": "cubito dorado persistente arriba-derecha 36px (decorativo, dentro de zona segura)"
+      }
     }
   }
 }

@@ -32,9 +32,10 @@ DUR, W, H, FPS = LZ["dur_s"], LZ["w"], LZ["h"], LZ["fps"]
 COLS = GEO["encabezado"]["columnas"]; CC = {c["x"]: c["color"] for c in COLS}
 CEROS_NUEVOS = {(1,0),(2,0),(2,1)}  # declarado: celdas que nacen en el paso escalonado
 
+FILAS = GEO.get("etiquetas_fila", {"w_px": 56, "colores": ["#38b6ff","#f2c14e","#ff5da2"], "texto": ["F₁","F₂","F₃"]})
 def mat_html(pid, hlrow=None):
     m = MPP[pid]
-    head = '<div class="matHead">' + "".join(
+    head = f'<div class="matHead" style="margin-left:{FILAS["w_px"]}px">' + "".join(
         f'<span style="color:{c["color"]}">{c["x"]}</span>' for c in COLS) + "</div>"
     rows = head
     for ri, row in enumerate(m):
@@ -42,7 +43,8 @@ def mat_html(pid, hlrow=None):
         for ci, v in enumerate(row):
             cls = "cell new" if (ri,ci) in CEROS_NUEVOS and v == 0 and pid in ("P4","P5") else "cell"
             cells += f'<div class="{cls}">{v}</div>'
-        rows += f'<div class="mrow{" glow" if ri == hlrow else ""}">{cells}</div>'
+        lab = f'<div class="rowLab" style="width:{FILAS["w_px"]}px;color:{FILAS["colores"][ri]}">{FILAS["texto"][ri]}</div>'
+        rows += f'<div class="mrow{" glow" if ri == hlrow else ""}">{lab}{cells}</div>'
     return f'<div class="matriz">{rows}</div>'
 
 def find_el(pid, sub):
@@ -74,7 +76,7 @@ planes.append(f'''<section class="plane" id="p0">
 _cube = next(e for e in PLANOS["P1"]["elementos"] if "#cube1" in e["sel"])["caja"]
 planes.append(f'''<section class="plane" id="p1">
   {badge_html("P1")}
-  <div class="cubeBig" id="cube1" style="left:{_cube['cx']-_cube['w']//2-28}px;top:{_cube['y']-28}px;width:{_cube['w']+28}px;height:{_cube['h']+28}px"><svg viewBox="0 0 {_cube['w']+28} {_cube['h']+28}" width="100%" height="100%"><g stroke="#38b6ff" stroke-width="3" fill="rgba(56,182,255,.10)"><rect x="28" y="28" width="{_cube['w']}" height="{_cube['h']}" rx="6"/><rect x="0" y="0" width="{_cube['w']}" height="{_cube['h']}" rx="6" fill="none" stroke-dasharray="7 6" opacity=".65"/><path d="M28 28 L0 0 M{_cube['w']+28} 28 L{_cube['w']} 0 M28 {_cube['h']+28} L0 {_cube['h']} M{_cube['w']+28} {_cube['h']+28} L{_cube['w']} {_cube['h']}" fill="none"/></g></svg><div class="cubeNum">1</div></div>
+  <div class="cubeBig" id="cube1" style="left:{_cube['cx']-_cube['w']//2-34}px;top:{_cube['y']-34}px;width:{_cube['w']+34}px;height:{_cube['h']+34}px"><svg viewBox="0 0 {_cube['w']+34} {_cube['h']+34}" width="100%" height="100%"><defs><linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b7fd4"/><stop offset=".55" stop-color="#14548f"/><stop offset="1" stop-color="#0b3d6e"/></linearGradient></defs><polygon points="34,34 {34+_cube['w']},34 {_cube['w']},0 0,0" fill="#5fb2ff" stroke="#bfe6ff" stroke-width="2"/><polygon points="{34+_cube['w']},34 {34+_cube['w']},{34+_cube['h']} {_cube['w']},{_cube['h']}" fill="#0e4a82" stroke="#bfe6ff" stroke-width="2"/><rect x="34" y="34" width="{_cube['w']}" height="{_cube['h']}" rx="10" fill="url(#cf)" stroke="#dff3ff" stroke-width="3"/><rect x="34" y="34" width="{_cube['w']}" height="60" fill="rgba(255,255,255,.14)"/></svg><div class="cubeNum" style="left:34px;top:34px;width:{_cube['w']}px;height:{_cube['h']}px">1</div></div>
   <div class="passoWords"><div class="pwCyan">PASO</div><div class="pwWhite">PLANTEAMIENTO</div><div class="pwCyan">DEL SISTEMA</div></div>
 </section>''')
 eqs = "".join(f'<div class="eqcard" id="ec{i}">{eq_html(find_el("P2", f"#ec{i}")["texto"])}</div>' for i in range(3))
@@ -88,7 +90,9 @@ def opz(idx):
     import re as _re
     head = _re.sub(r"\s*\(#[0-9a-fA-F]{3,8}\)$", "", el["texto_head"]); line = el["texto_line"]
     color = CC["b"] if idx == 1 else "#ff5da2"
-    return f'<div class="opCard" id="op{idx}"><div class="opHead" style="color:{color}">{head}</div><div class="opLine">{line}</div></div>'
+    pasos = {1: ["2−2·1=0","3−2·1=1","1−2·1=−1","11−2·6=−1"], 2: ["1−1·1=0","2−1·1=1","3−1·1=2","14−1·6=8"]}[idx]
+    chips = "".join(f'<span class="opStep">{t}</span>' for t in pasos)
+    return f'<div class="opCard" id="op{idx}"><div class="opHead" style="color:{color}">{head}</div><div class="opLine">{line}</div><div class="opSteps">{chips}</div></div>'
 planes.append(f'''<section class="plane" id="p3">
   {badge_html("P3")}
   <div class="matrixZone">{mat_html("P3")}</div>
@@ -220,15 +224,16 @@ html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
 .badgeNum{background:@BADGENUMBG@;color:@BADGENUMC@;font-weight:800;font-size:@BADGENUMFS@;border-radius:@BADGENUMR@;padding:8px 16px}
 .badgeTxt{font-size:@BADGETXTFS@;font-weight:700}
 .cubeBig{position:absolute;background:none;border:none}
-.cubeNum{position:absolute;left:28px;top:28px;width:300px;height:300px;display:flex;align-items:center;justify-content:center;font-size:140px;font-weight:900;color:#fff}
-.passoWords{position:absolute;top:760px;left:0;right:0;text-align:center}
+.cubeNum{position:absolute;display:flex;align-items:center;justify-content:center;font-size:210px;font-weight:900;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.18),0 0 42px rgba(120,200,255,.35)}
+.passoWords{position:absolute;top:784px;left:0;right:0;text-align:center}
 .pwCyan{font-size:44px;font-weight:800;color:#38b6ff;letter-spacing:.06em}
 .pwWhite{font-size:54px;font-weight:900;margin:6px 0}
 .eqcard{position:absolute;left:40px;width:640px;height:64px;background:rgba(10,18,48,.72);border:2px solid rgba(255,255,255,.18);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:600}
 #ec0{top:336px}#ec1{top:416px}#ec2{top:496px}
 .matrixZone{position:absolute;left:@ZX@;top:@ZP2Y@;width:@ZW@}
 #p3 .matrixZone,#p4 .matrixZone,#p5 .matrixZone{top:@ZP345Y@}
-.matriz{display:flex;flex-direction:column;border-left:@BORDE@ solid rgba(255,255,255,.5);border-right:@BORDE@ solid rgba(255,255,255,.5);padding:@PADY@ @PADX@}
+.matriz{display:flex;flex-direction:column;border-left:@BORDE@ solid rgba(210,235,255,.9);border-right:@BORDE@ solid rgba(210,235,255,.9);padding:@PADY@ @PADX@;box-shadow:0 0 24px rgba(56,182,255,.18) inset}
+.rowLab{display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex:none}
 .matHead{display:flex;margin-bottom:@HEADMB@}
 .matHead span{width:@CELLW@;text-align:center;font-size:@HEADFS@;font-weight:800}
 .matHead span:last-child{margin-left:@GAPB@}
@@ -237,19 +242,21 @@ html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
 .cell{width:@CELLW@;height:@CELLH@;display:flex;align-items:center;justify-content:center;font-size:@NUMFS@;font-variant-numeric:tabular-nums;font-weight:700;color:@NUMC@}
 .cell.new{color:@NEWZERO@}
 .mrow.glow .cell{background:@GLOWBG@;border-radius:10px}
-.pivotMark{position:absolute;left:@PIVX@;top:@PIVY@;width:@MARKW@;height:@MARKH@;border:@MARKB@ solid #ffb04d;border-radius:@MARKR@}
-.zeroMark{position:absolute;width:@MARKW@;height:@MARKH@;border:@MARKB@ solid #ff5da2;border-radius:@MARKR@}
+.pivotMark{position:absolute;left:@PIVX@;top:@PIVY@;width:@MARKW@;height:@MARKH@;border:@MARKB@ solid #ffb04d;border-radius:@MARKR@;background:rgba(255,176,77,.12)}
+.zeroMark{position:absolute;width:@MARKW@;height:@MARKH@;border:@MARKB@ solid #ff5da2;border-radius:@MARKR@;background:rgba(255,93,162,.14)}
 #zero1{left:@Z1X@;top:@Z1Y@}
 #zero2{left:@Z2X@;top:@Z2Y@}
-.objCard{position:absolute;left:40px;top:624px;width:640px;height:100px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:24px}
+.objCard{position:absolute;left:40px;top:680px;width:640px;height:92px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:24px}
 .objTitle{font-size:20px;font-weight:800;color:#ffb04d}
 .objCol{display:flex;flex-direction:column;font-size:24px;font-weight:700;color:#3ddc97}
 .objTxt{font-size:26px;font-weight:600}
-.opCard{position:absolute;left:40px;width:640px;height:92px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 24px}
-#op1{top:744px}#op2{top:856px}
+.opCard{position:absolute;left:40px;width:640px;height:118px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 24px}
+#op1{top:792px}#op2{top:930px}
 .opHead{font-size:28px;font-weight:800}
 #op2 .opHead{color:#ff5da2}
-.opLine{font-size:26px;font-weight:600;margin-top:8px}
+.opLine{font-size:25px;font-weight:600;margin-top:6px}
+.opSteps{display:flex;gap:10px;margin-top:10px}
+.opStep{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:5px 6px;font-size:19px;font-weight:700;color:#cfe0ff;text-align:center;font-variant-numeric:tabular-nums}
 .noteCard{position:absolute;left:40px;top:640px;width:640px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 22px;font-size:28px;font-weight:700;text-align:center}
 .noteCard span{color:#3ddc97}
 .despCard{position:absolute;left:40px;width:640px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 22px;font-size:30px;font-weight:700;text-align:center}
