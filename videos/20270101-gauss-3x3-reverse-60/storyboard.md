@@ -40,3 +40,9 @@ Skill nueva: skills/user/motion-video-forense (criterio de motion destilado de L
 
 ## v6 builder generico (2027-01-01)
 **tools/build-from-mapa.py** (en el repo fabrica-de-videos, no en scratch): lee solo mapa_v4 + wordtimings, valida parseo HTML y balance de tags ANTES de escribir, y falla si falta un dato. Uso: `python3 tools/build-from-mapa.py --video-dir videos/<slug>`. Reconstruye el Gauss v5 sin tocar su salida (33449 bytes, 48 celdas, invariantes OK). A partir de ahora: video nuevo = storyboard.json (con mapa_v4) + voz por planos + este builder. El epilogo MOTION sigue declarado en mapa_v4.motion_v5.
+
+## v7 armonizacion de diseño (2027-01-01) — snapshot 53173250679 success, SIN renderizar
+Skill nueva skills/user/diseno-video-experto (better-layout/better-ui/better-typography/better-interface de jakubkrehel/skills + choreography de LottieFiles + ui-ux-pro-max propio).
+Criterio aplicado (bloque mapa_v4.diseno_v7): columna unica x=40/w=640, matriz centrada al eje (celda 104x72, zona 123/474 — correccion medida: 2*3+2*14+4*104+24=474), ritmo de 8, radio concentrico 16, tabular-nums en celdas, origen/cajas recomputados (pivote 136/385, cajas 457/529).
+Frames leidos (2s y 38.05s): portada y resumen alineados a la misma columna; timeline completa simetrica. **Defectos visibles nuevos**: (1) el titulo de portada parte en dos lineas ("METODO DE" / "GAUSS" fuera de cuadro) — el span #titleGauss ya no entra en una linea a 64px; fix: bajar portTitle a 56px o partir en dos lineas centradas declaradas; (2) miniMat del resumen se pega ("111|6") — los espacios colapsan; fix: &nbsp; entre numeros o celdas inline-block.
+Pendiente: fix de esos 2 + snapshot de planos intermedios (11/17/25s) antes de pedir aprobacion de diseño. Sin render hasta OK de Claudio.
