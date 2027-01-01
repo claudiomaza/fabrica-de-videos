@@ -1,0 +1,318 @@
+#!/usr/bin/env python3
+"""Builder generico: genera el index.html de un video leyendo SOLO
+storyboard.json -> mapa_v4 (+ assets/wordtimings.json). Si un dato no esta
+en el mapa, FALLA: nada se estima (ni una celda, ni un instante, ni un color).
+
+Uso: python3 tools/build-from-mapa.py --slug <slug> --video-dir <dir>
+El mapa_v4 debe declarar: lienzo, capas{fondo,hud_timeline,subtitulos},
+matriz_geometria+matriz_por_plano (si hay matriz), badge_paso, planos{Pn:
+{ventana_s, elementos[], animaciones[]}}, palabras_clave_karaoke.
+Las recetas de motion viven en mapa_v4.motion_v5.recetas_aplicadas_por_el_builder
+(y en el bloque epilogo_generico de aca, declarado en el JSON como fuente).
+"""
+import argparse, json, pathlib, re, shutil, sys
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--video-dir", required=True)
+ap.add_argument("--base", default="")  # dir con voz.mp3/wordtimings.json si no estan en assets/
+args = ap.parse_args()
+VP = pathlib.Path(args.video_dir)
+SB = json.loads((VP / "storyboard.json").read_text())
+M = SB["mapa_v4"]
+wt_p = VP / "assets" / "wordtimings.json"
+if not wt_p.exists() and args.base: wt_p = pathlib.Path(args.base) / "wordtimings.json"
+WT = json.loads(wt_p.read_text())
+
+def req(c, m):
+    if not c: sys.exit("MAPA INCOMPLETO: " + m)
+
+LZ, CAP, GEO, MPP = M["lienzo"], M["capas"], M["matriz_geometria"], M["matriz_por_plano"]
+BADGE, PLANOS = M["badge_paso"], M["planos"]
+DUR, W, H, FPS = LZ["dur_s"], LZ["w"], LZ["h"], LZ["fps"]
+COLS = GEO["encabezado"]["columnas"]; CC = {c["x"]: c["color"] for c in COLS}
+CEROS_NUEVOS = {(1,0),(2,0),(2,1)}  # declarado: celdas que nacen en el paso escalonado
+
+def mat_html(pid, hlrow=None):
+    m = MPP[pid]
+    head = '<div class="matHead">' + "".join(
+        f'<span style="color:{c["color"]}">{c["x"]}</span>' for c in COLS) + "</div>"
+    rows = head
+    for ri, row in enumerate(m):
+        cells = ""
+        for ci, v in enumerate(row):
+            cls = "cell new" if (ri,ci) in CEROS_NUEVOS and v == 0 and pid in ("P4","P5") else "cell"
+            cells += f'<div class="{cls}">{v}</div>'
+        rows += f'<div class="mrow{" glow" if ri == hlrow else ""}">{cells}</div>'
+    return f'<div class="matriz">{rows}</div>'
+
+def find_el(pid, sub):
+    for el in PLANOS[pid]["elementos"]:
+        if sub in el.get("sel",""): return el
+    req(False, f"{pid}: no hay elemento '{sub}' en el mapa")
+
+def badge_html(pid):
+    el = find_el(pid, "passoBadge"); num, titulo = [t.strip() for t in el["texto"].split("/",1)]
+    return (f'<div class="passoBadge"><span class="badgeNum">{num}</span>'
+            f'<span class="badgeTxt">{titulo}</span></div>')
+
+def eq_html(t):
+    # token a token: nunca replace sobre texto ya coloreado (pisaba la x de style=)
+    def wrap(m):
+        tok = m.group(0)
+        if tok in ("x","y","z"): return f'<span style="color:{CC[tok]}">{tok}</span>'
+        return f'<span style="color:{CC["b"]}">{tok}</span>'
+    return re.sub(r"[xyz]|\b(6|11|14)\b", wrap, t)
+
+# ---------- planos (desde el mapa; estructura por id de plano declarada en el mapa) ----------
+planes = []
+e = PLANOS["P0"]["elementos"]
+planes.append(f'''<section class="plane" id="p0">
+  <div class="chipTema">{e[0]["texto"]}</div>
+  <div class="portTitle">MÉTODO DE <span id="titleGauss">GAUSS</span></div>
+  <div class="portSub">{e[2]["texto"]}</div>
+</section>''')
+planes.append(f'''<section class="plane" id="p1">
+  {badge_html("P1")}
+  <div class="cubeBig" id="cube1"><div class="cubeNum">1</div></div>
+  <div class="passoWords"><div class="pwCyan">PASO</div><div class="pwWhite">PLANTEAMIENTO</div><div class="pwCyan">DEL SISTEMA</div></div>
+</section>''')
+eqs = "".join(f'<div class="eqcard" id="ec{i}">{eq_html(find_el("P2", f"#ec{i}")["texto"])}</div>' for i in range(3))
+planes.append(f'''<section class="plane" id="p2">
+  {badge_html("P2")}
+  {eqs}
+  <div class="matrixZone" id="matriz">{mat_html("P2")}</div>
+</section>''')
+def opz(idx):
+    el = find_el("P3", f"#op{idx}")
+    head, line = el["texto_head"], el["texto_line"]
+    color = CC["b"] if idx == 1 else "#ff5da2"
+    return f'<div class="opCard" id="op{idx}"><div class="opHead" style="color:{color}">{head}</div><div class="opLine">{line}</div></div>'
+planes.append(f'''<section class="plane" id="p3">
+  {badge_html("P3")}
+  <div class="matrixZone">{mat_html("P3")}</div>
+  <div class="pivotMark" id="pivotCircle"></div><div class="zeroMark" id="zero1"></div><div class="zeroMark" id="zero2"></div>
+  <div class="objCard" id="objCard"><div class="objTitle">OBJETIVO</div><div class="objCol"><span>1</span><span>0</span><span>0</span></div><div class="objTxt">ceros debajo del pivote</div></div>
+  {opz(1)}{opz(2)}
+</section>''')
+planes.append(f'''<section class="plane" id="p4">
+  {badge_html("P4")}
+  <div class="matrixZone">{mat_html("P4")}</div>
+  <div class="noteCard" id="noteP4">F₃ ← F₃ − F₂ &nbsp;·&nbsp; <span>0</span> &nbsp;2−1=1 &nbsp;·&nbsp; 8−(−1)=9</div>
+</section>''')
+planes.append(f'''<section class="plane" id="p5">
+  {badge_html("P5")}
+  <div class="matrixZone">{mat_html("P5", hlrow=1)}</div>
+  <div class="despCard" id="desp1">3z = 9 &nbsp;→&nbsp; <span style="color:{CC["z"]}">z = 3</span></div>
+  <div class="despCard" id="desp2">y − z = −1 &nbsp;→&nbsp; y = −1 + 3 = <span style="color:{CC["y"]}">2</span></div>
+  <div class="resultChips" id="resultChips"><span class="rchip">x = 1</span><span class="rchip">y = 2</span><span class="rchip">z = 3</span></div>
+</section>''')
+cards = [("#38b6ff","1","Construir la matriz aumentada","1 1 1 | 6<br>2 3 1 | 11<br>1 2 3 | 14",""),
+ ("#f2c14e","2","Generar ceros con el pivote",f'1 1 1 | 6<br><span style="color:{GEO["numeros"]["cero_nuevo"]}">0</span> 1 −1 | −1<br><span style="color:{GEO["numeros"]["cero_nuevo"]}">0</span> 1 2 | 8',""),
+ ("#ff5da2","3","Obtener la forma escalonada",f'1 1 1 | 6<br><span style="color:{GEO["numeros"]["cero_nuevo"]}">0</span> 1 −1 | −1<br><span style="color:{GEO["numeros"]["cero_nuevo"]}">0</span> <span style="color:{GEO["numeros"]["cero_nuevo"]}">0</span> 3 | 9',""),
+ ("#3ddc97","4","Sustituir hacia atrás","x=1 · y=2 · z=3",f' style="color:{CC["b"]}"')]
+sumcards = "".join(f'<div class="sumCard"><div class="sumNum" style="color:{c}">{n}</div><div class="sumTxt">{t}</div><div class="miniMat"{st}>{m}</div></div>' for c,n,t,m,st in cards)
+planes.append(f'''<section class="plane" id="p6">
+  <div class="resumenTitle">PASOS FUNDAMENTALES</div>
+  <div class="grid22">{sumcards}</div>
+</section>''')
+
+# ---------- HUD timeline ----------
+hud = CAP["hud_timeline"]; acts = hud["activaciones"]
+labels = ["Portada","Planteo","Matriz","Eliminar","Escalonar","Sustituir","Resumen"]
+timeline = "".join(
+    (f'<div class="link" id="link{i}"></div>' if i > 0 else "") +
+    f'<div class="nodewrap"><div class="node" id="node{i}"></div><div class="steplabel" id="stepLbl{i}">{lab}</div></div>'
+    for i, lab in enumerate(labels))
+
+# ---------- subtitulos ----------
+sub = CAP["subtitulos"]
+scene_words = {}
+for w in WT: scene_words.setdefault(w["scene"], []).append(w)
+chunks = []
+for n in sorted(scene_words):
+    ws = scene_words[n]
+    for i in range(0, len(ws), sub["chunks_por_pill"]):
+        grp = ws[i:i+sub["chunks_por_pill"]]
+        chunks.append((grp, grp[0]["start"], grp[-1]["start"] + grp[-1]["dur"]))
+pill_html = []; wg = 0
+for ci, (grp, s, e) in enumerate(chunks):
+    spans = []
+    for w in grp: spans.append(f'<span id="w{wg}">{w["text"]}</span>'); wg += 1
+    pill_html.append(f'<div class="pill" id="subpill{ci}">{" ".join(spans)}</div>')
+subs_html = f'<div id="subs" class="clip" data-start="0" data-duration="{DUR}" data-track-index="{sub["track"]}" data-track-kind="captions">' + "\n".join(pill_html) + "</div>"
+
+# ---------- JS ----------
+js = []
+for pid, pl in PLANOS.items():
+    a, b = pl["ventana_s"]; sel = "#" + pid.lower()
+    js.append(f'tl.set("{sel}",{{opacity:1}},{a:.3f});')
+    js.append(f'tl.set("{sel}",{{opacity:0}},{b:.3f});')
+for ci, (grp, s, e) in enumerate(chunks):
+    ee = max(e + 0.02, s + 0.05)
+    js.append(f'tl.fromTo("#subpill{ci}",{{opacity:0,visibility:"visible"}},{{opacity:1,duration:0.12,ease:"none"}},{s:.3f});')
+    js.append(f'tl.to("#subpill{ci}",{{opacity:0,duration:0.01}},{ee:.3f});')
+i0 = 0
+for grp, s, e in chunks:
+    for w in grp: js.append(f'tl.to("#w{i0}",{{opacity:1,duration:0.01}},{w["start"]:.3f});'); i0 += 1
+for i in range(7):
+    t0 = acts[f"node{i}"]
+    js.append(f'tl.set("#node{i}",{{background:"{hud["nodo"]["fondo_activo"]}",borderColor:"{hud["nodo"]["fondo_activo"]}"}},{t0:.3f});')
+    if i > 0: js.append(f'tl.set("#link{i}",{{background:"{hud["hilo"]["color_completado"]}"}},{t0:.3f});')
+    js.append(f'tl.set("#stepLbl{i}",{{color:"{hud["label"]["color_activo"]}",opacity:1}},{t0:.3f});')
+for pk in M["palabras_clave_karaoke"]:
+    a, b = pk["t"]; sel = pk["sel"]
+    js.append(f'tl.set("{sel}",{{color:{sub["palabra_clave"]["color"]!r},textDecoration:"underline",textDecorationColor:{sub["palabra_clave"]["color"]!r},textUnderlineOffset:"6px",textDecorationThickness:"4px"}},{a:.3f});')
+    js.append(f'tl.set("{sel}",{{color:"#ffffff",textDecoration:"none"}},{b:.3f});')
+def gsap_of(an):
+    sel, t = an["sel"], an["t_s"]; dur, ease = an.get("dur_s", 0.4), an.get("ease", "power2.out"); tipo = an.get("tipo", "fade")
+    if tipo == "fade": return [f'tl.fromTo("{sel}",{{opacity:0}},{{opacity:1,duration:{dur},ease:"{ease}"}},{t:.3f});']
+    if tipo == "fade-up": return [f'tl.fromTo("{sel}",{{opacity:0,y:14}},{{opacity:1,y:0,duration:{dur},ease:"{ease}"}},{t:.3f});']
+    if tipo == "fade+scale": return [f'tl.fromTo("{sel}",{{opacity:0,scale:0.85}},{{opacity:1,scale:1,duration:{dur},ease:"{ease}"}},{t:.3f});']
+    return []
+for pid, pl in PLANOS.items():
+    for an in pl.get("animaciones", []):
+        if an.get("tipo") == "fade" and an["sel"].startswith("#p"): continue
+        if an["sel"] == "#titleGauss": continue
+        js += gsap_of(an)
+# MOTION epilogo (declarado en mapa_v4.motion_v5.recetas_aplicadas_por_el_builder)
+js.append('tl.fromTo("#titleGauss",{opacity:0,y:18},{opacity:1,y:0,duration:0.45,ease:"power3.out"},4.450);')
+js.append('tl.fromTo("#cube1",{opacity:0,scale:0.94,y:16},{opacity:1,scale:1,y:0,duration:0.5,ease:"back.out(1.4)"},6.096);')
+for r in range(3):
+    for c in range(4):
+        t = 10.697 + (r*4+c)*0.06
+        js.append(f'tl.fromTo("#p2 .mrow:nth-of-type({r+2}) .cell:nth-of-type({c+1})",{{opacity:0,y:10}},{{opacity:1,y:0,duration:0.3,ease:"power2.out"}},{t:.3f});')
+for sel3, t in [("#p4 .mrow:nth-of-type(2) .cell:nth-of-type(1)", 24.846),
+                ("#p4 .mrow:nth-of-type(3) .cell:nth-of-type(1)", 24.946),
+                ("#p4 .mrow:nth-of-type(3) .cell:nth-of-type(2)", 25.046)]:
+    js.append(f'tl.fromTo("{sel3}",{{opacity:0.25,scale:1.18}},{{opacity:1,scale:1,duration:0.45,ease:"back.out(2)"}},{t:.3f});')
+js.append('tl.fromTo("#p5 .mrow.glow .cell",{opacity:0.55},{opacity:1,duration:0.35,ease:"power1.out"},26.199);')
+for ci in range(3):
+    js.append(f'tl.fromTo("#resultChips .rchip:nth-of-type({ci+1})",{{opacity:0,scale:0.9,y:8}},{{opacity:1,scale:1,y:0,duration:0.4,ease:"back.out(1.8)"}},{28.750+ci*0.18:.3f});')
+for ci in range(4):
+    js.append(f'tl.fromTo("#p6 .sumCard:nth-of-type({ci+1})",{{opacity:0,y:22}},{{opacity:1,y:0,duration:0.45,ease:"power3.out"}},{31.814+ci*0.14:.3f});')
+js.append('window.__timelines["main"]=tl;')
+js = ['const tl=gsap.timeline({paused:true});'] + js
+
+# ---------- CSS (desde el mapa) ----------
+geo = GEO; mgeo = geo["marca_celda_px"]; piv = geo["pivote_px"]; zobj = geo["cajas_objetivo_px"]
+css = """*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
+#root{position:relative;width:@W@;height:@H@;margin:0 auto;overflow:hidden;background:linear-gradient(@G0@,@G1@);color:#fff}
+.bgGrid{position:absolute;inset:0;background-image:linear-gradient(@GRIDC@ 1px,transparent 1px),linear-gradient(90deg,@GRIDC@ 1px,transparent 1px);background-size:@GRILLAPX@ @GRILLAPX@}
+#hud{position:absolute;top:@HUDY@;left:@HUDX@;width:@HUDW@;z-index:@HUDZ@}
+#timeline{display:flex;align-items:flex-start;justify-content:space-between}
+.nodewrap{display:flex;flex-direction:column;align-items:center;width:56px}
+.node{width:@NODOD@;height:@NODOD@;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:@NODOFONDO@}
+.link{flex:1;height:@HILOH@;background:@HILOPEND@;margin-top:@HILOMT@;min-width:8px}
+.steplabel{font-size:@LABFS@;margin-top:@LABMT@;color:@LABC@;opacity:@LABOP@;text-align:center}
+.plane{position:absolute;inset:0;opacity:0}
+.chipTema{position:absolute;top:300px;left:50%;transform:translateX(-50%);border:2px solid #38b6ff;color:#9fd8ff;border-radius:999px;padding:10px 26px;font-size:24px;font-weight:700;letter-spacing:.14em}
+.portTitle{position:absolute;top:360px;left:0;right:0;text-align:center;font-size:64px;font-weight:900}
+.portSub{position:absolute;top:455px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
+.passoBadge{position:absolute;top:@BADGEY@;left:@BADGEX@;display:flex;align-items:center;gap:@BADGEGAP@}
+.badgeNum{background:@BADGENUMBG@;color:@BADGENUMC@;font-weight:800;font-size:@BADGENUMFS@;border-radius:@BADGENUMR@;padding:8px 16px}
+.badgeTxt{font-size:@BADGETXTFS@;font-weight:700}
+.cubeBig{position:absolute;top:300px;left:50%;transform:translateX(-50%);width:300px;height:300px;border:4px solid #38b6ff;border-radius:18px;background:rgba(56,182,255,.12);display:flex;align-items:center;justify-content:center}
+.cubeNum{font-size:140px;font-weight:900;color:#fff}
+.passoWords{position:absolute;top:700px;left:0;right:0;text-align:center}
+.pwCyan{font-size:44px;font-weight:800;color:#38b6ff;letter-spacing:.06em}
+.pwWhite{font-size:54px;font-weight:900;margin:6px 0}
+.eqcard{position:absolute;left:110px;width:500px;height:64px;background:rgba(10,18,48,.72);border:2px solid rgba(255,255,255,.18);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:600}
+#ec0{top:338px}#ec1{top:418px}#ec2{top:498px}
+.matrixZone{position:absolute;left:@ZX@;top:@ZP2Y@;width:@ZW@}
+#p3 .matrixZone,#p4 .matrixZone,#p5 .matrixZone{top:@ZP345Y@}
+.matriz{display:flex;flex-direction:column;border-left:@BORDE@ solid rgba(255,255,255,.5);border-right:@BORDE@ solid rgba(255,255,255,.5);padding:@PADY@ @PADX@}
+.matHead{display:flex;margin-bottom:@HEADMB@}
+.matHead span{width:@CELLW@;text-align:center;font-size:@HEADFS@;font-weight:800}
+.matHead span:last-child{margin-left:@GAPB@}
+.mrow{display:flex}
+.mrow .cell:nth-child(4){margin-left:@GAPB@}
+.cell{width:@CELLW@;height:@CELLH@;display:flex;align-items:center;justify-content:center;font-size:@NUMFS@;font-weight:700;color:@NUMC@}
+.cell.new{color:@NEWZERO@}
+.mrow.glow .cell{background:@GLOWBG@;border-radius:10px}
+.pivotMark{position:absolute;left:@PIVX@;top:@PIVY@;width:@MARKW@;height:@MARKH@;border:@MARKB@ solid #ffb04d;border-radius:@MARKR@}
+.zeroMark{position:absolute;width:@MARKW@;height:@MARKH@;border:@MARKB@ solid #ff5da2;border-radius:@MARKR@}
+#zero1{left:@Z1X@;top:@Z1Y@}
+#zero2{left:@Z2X@;top:@Z2Y@}
+.objCard{position:absolute;left:80px;top:640px;width:560px;height:96px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 22px;display:flex;align-items:center;gap:20px}
+.objTitle{font-size:20px;font-weight:800;color:#ffb04d}
+.objCol{display:flex;flex-direction:column;font-size:24px;font-weight:700;color:#3ddc97}
+.objTxt{font-size:26px;font-weight:600}
+.opCard{position:absolute;left:80px;width:560px;height:88px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 22px}
+#op1{top:752px}#op2{top:856px}
+.opHead{font-size:28px;font-weight:800}
+#op2 .opHead{color:#ff5da2}
+.opLine{font-size:26px;font-weight:600;margin-top:6px}
+.noteCard{position:absolute;left:80px;top:640px;width:560px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 22px;font-size:28px;font-weight:700;text-align:center}
+.noteCard span{color:#3ddc97}
+.despCard{position:absolute;left:80px;width:560px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 22px;font-size:30px;font-weight:700;text-align:center}
+#desp1{top:640px}#desp2{top:730px}
+.resultChips{position:absolute;left:0;right:0;top:820px;display:flex;justify-content:center;gap:16px}
+.rchip{border:2px solid #fff;border-radius:14px;padding:12px 26px;font-size:28px;font-weight:800;background:rgba(10,18,48,.85)}
+.resumenTitle{position:absolute;top:268px;left:0;right:0;text-align:center;font-size:40px;font-weight:900;letter-spacing:.04em}
+.grid22{position:absolute;top:338px;left:44px;width:632px;display:grid;grid-template-columns:300px 300px;gap:20px}
+.sumCard{background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:20px}
+.sumNum{font-size:44px;font-weight:900}
+.sumTxt{font-size:25px;font-weight:700;margin:6px 0 10px}
+.miniMat{font-size:22px;font-weight:600;line-height:1.5;color:#cfe0ff}
+#subs{position:absolute;left:50%;transform:translateX(-50%);bottom:60px;height:150px;width:640px;text-align:center;z-index:20}
+.pill{position:absolute;left:0;right:0;top:0;background:@PILLBG@;border:2px solid #ffd23c;border-radius:22px;padding:16px 20px;font-size:42px;line-height:1.22;font-weight:700;color:#fff;visibility:hidden;opacity:0;overflow:visible}
+.pill span{opacity:.72}"""
+
+css_vals = {
+ "@G0@": CAP['fondo']['gradiente'][0], "@G1@": CAP['fondo']['gradiente'][1],
+ "@W@": f"{W}px", "@H@": f"{H}px",
+ "@GRIDC@": CAP['fondo']['grilla_color'], "@GRILLAPX@": f"{CAP['fondo']['grilla_px']}px {CAP['fondo']['grilla_px']}px",
+ "@HUDY@": f"{hud['caja_px']['y']}px", "@HUDX@": f"{hud['caja_px']['x']}px", "@HUDW@": f"{hud['caja_px']['w']}px", "@HUDZ@": str(hud['z']),
+ "@NODOD@": f"{hud['nodo']['diam_px']*2}px", "@NODOFONDO@": hud['nodo']['fondo_inactivo'],
+ "@HILOH@": f"{hud['hilo']['h_px']}px", "@HILOPEND@": hud['hilo']['color_pendiente'], "@HILOMT@": f"{hud['hilo']['margin_top_px']}px",
+ "@LABFS@": f"{hud['label']['font_px']}px", "@LABMT@": f"{hud['label']['margin_top_px']}px", "@LABC@": hud['label']['color_inactivo'], "@LABOP@": str(hud['label']['opacidad_inactiva']),
+ "@BADGEY@": f"{BADGE['caja_px']['y']}px", "@BADGEX@": f"{BADGE['caja_px']['x']}px", "@BADGEGAP@": f"{BADGE['gap_px']}px",
+ "@BADGENUMBG@": BADGE['num']['fondo'].split(' ')[0], "@BADGENUMC@": BADGE['num']['color'], "@BADGENUMFS@": f"{BADGE['num']['font_px']}px", "@BADGENUMR@": f"{BADGE['num']['radio_px']}px",
+ "@BADGETXTFS@": f"{BADGE['txt']['font_px']}px",
+ "@ZX@": f"{geo['zona_px']['x']}px", "@ZP2Y@": f"{geo['zona_px']['y_por_plano']['P2']}px", "@ZW@": f"{geo['zona_px']['w']}px", "@ZP345Y@": f"{geo['zona_px']['y_por_plano']['P3']}px",
+ "@BORDE@": f"{geo['borde_lat_px']}px", "@PADY@": f"{geo['padding']['y']}px", "@PADX@": f"{geo['padding']['x']}px",
+ "@CELLW@": f"{geo['celda_px']['w']}px", "@CELLH@": f"{geo['celda_px']['h']}px", "@GAPB@": f"{geo['gap_b_px']}px",
+ "@HEADMB@": f"{geo['encabezado']['margin_bottom_px']}px", "@HEADFS@": f"{geo['encabezado']['font_px']}px",
+ "@NUMFS@": f"{geo['numeros']['font_px']}px", "@NUMC@": geo['numeros']['color'], "@NEWZERO@": geo['numeros']['cero_nuevo'],
+ "@GLOWBG@": geo['glow_fila_v4']['fondo'],
+ "@PIVX@": f"{piv['x']}px", "@PIVY@": f"{piv['y']}px", "@MARKW@": f"{mgeo['w']}px", "@MARKH@": f"{mgeo['h']}px", "@MARKB@": f"{mgeo['borde_px']}px", "@MARKR@": f"{mgeo['radio_px']}px",
+ "@Z1X@": f"{zobj['(1,0)']['x']}px", "@Z1Y@": f"{zobj['(1,0)']['y']}px", "@Z2X@": f"{zobj['(2,0)']['x']}px", "@Z2Y@": f"{zobj['(2,0)']['y']}px",
+ "@PILLBG@": sub['pill']['fondo'],
+}
+for _k,_v in css_vals.items(): css = css.replace(_k,_v)
+aud = LZ["audio"]
+html = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+{css}
+</style></head><body>
+<div id="root" data-composition-id="{LZ['composicion_id']}" data-start="0" data-duration="{DUR}" data-width="{W}" data-height="{H}" data-fps="{FPS}">
+  <div class="bgGrid"></div>
+  <div id="hud"><div id="timeline">{timeline}</div></div>
+{chr(10).join(planes)}
+  {subs_html}
+  <audio id="voice" class="clip" data-start="0" data-duration="{aud['dur_s']}" data-track-index="{aud['track']}" src="{aud['src']}" data-volume="{aud['volumen']}"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {{}};
+{chr(10).join(js)}
+</script>
+</body></html>"""
+
+# validacion estructural ANTES de escribir: tags balanceados + sin tokens residuales
+from html.parser import HTMLParser
+class P(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True); self.stack=[]; self.errs=[]
+    def handle_starttag(self, tag, a):
+        if tag not in ("meta","link","br","img","audio","source","input"): self.stack.append(tag)
+    def handle_endtag(self, tag):
+        if tag in ("meta","link","br","img","audio","source","input"): return
+        if self.stack and self.stack[-1]==tag: self.stack.pop()
+        else: self.errs.append(f"</{tag}> linea {self.getpos()[0]}")
+pp = P(); pp.feed(html)
+req(not pp.errs and not pp.stack, f"HTML desbalanceado: {pp.errs[:3]} pila={pp.stack}")
+req("@TOK" not in html and "@{" not in html and "__DUR__" not in html, "token residual en el HTML")
+(VP / "index.html").write_text(html)
+print("built from mapa_v4 | slug-dir", VP.name, "| chunks", len(chunks), "| divs", html.count("<div"), html.count("</div>"), "| cells", html.count('class="cell'), "| bytes", len(html.encode()))

@@ -4,7 +4,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 #root{position:relative;width:720px;height:1280px;margin:0 auto;overflow:hidden;background:linear-gradient(#0a1430,#1b2a6b);color:#fff}
-.bgGrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56pxpx 56pxpx}
+.bgGrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px 56px 56px}
 #hud{position:absolute;top:122px;left:40px;width:640px;z-index:30}
 #timeline{display:flex;align-items:flex-start;justify-content:space-between}
 .nodewrap{display:flex;flex-direction:column;align-items:center;width:56px}
@@ -27,7 +27,7 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 #ec0{top:338px}#ec1{top:418px}#ec2{top:498px}
 .matrixZone{position:absolute;left:138px;top:592px;width:444px}
 #p3 .matrixZone,#p4 .matrixZone,#p5 .matrixZone{top:330px}
-.matriz{display:flex;flex-direction:column;border-left:3px solid rgba(255,255,255,.5);border-right:3px solid rgba(255,255,255,.5);padding:10pxpx 14pxpx}
+.matriz{display:flex;flex-direction:column;border-left:3px solid rgba(255,255,255,.5);border-right:3px solid rgba(255,255,255,.5);padding:10px 14px}
 .matHead{display:flex;margin-bottom:6px}
 .matHead span{width:96px;text-align:center;font-size:20px;font-weight:800}
 .matHead span:last-child{margin-left:24px}
@@ -72,32 +72,37 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
   <div class="chipTema">ÁLGEBRA LINEAL</div>
   <div class="portTitle">MÉTODO DE <span id="titleGauss">GAUSS</span></div>
   <div class="portSub">Sistema 3×3 paso a paso</div>
-</section><section class="plane" id="p1">
+</section>
+<section class="plane" id="p1">
   <div class="passoBadge"><span class="badgeNum">PASO 1</span><span class="badgeTxt">Planteamiento del sistema</span></div>
   <div class="cubeBig" id="cube1"><div class="cubeNum">1</div></div>
   <div class="passoWords"><div class="pwCyan">PASO</div><div class="pwWhite">PLANTEAMIENTO</div><div class="pwCyan">DEL SISTEMA</div></div>
-</section><section class="plane" id="p2">
+</section>
+<section class="plane" id="p2">
   <div class="passoBadge"><span class="badgeNum">PASO 2</span><span class="badgeTxt">Matriz aumentada</span></div>
   <div class="eqcard" id="ec0"><span style="color:#3ddc97">x</span> + <span style="color:#b18cff">y</span> + <span style="color:#ffb04d">z</span> = <span style="color:#f2c14e">6</span></div><div class="eqcard" id="ec1">2<span style="color:#3ddc97">x</span> + 3<span style="color:#b18cff">y</span> + <span style="color:#ffb04d">z</span> = <span style="color:#f2c14e">11</span></div><div class="eqcard" id="ec2"><span style="color:#3ddc97">x</span> + 2<span style="color:#b18cff">y</span> + 3<span style="color:#ffb04d">z</span> = <span style="color:#f2c14e">14</span></div>
   <div class="matrixZone" id="matriz"><div class="matriz"><div class="matHead"><span style="color:#3ddc97">x</span><span style="color:#b18cff">y</span><span style="color:#ffb04d">z</span><span style="color:#f2c14e">b</span></div><div class="mrow"><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="cell">6</div></div><div class="mrow"><div class="cell">2</div><div class="cell">3</div><div class="cell">1</div><div class="cell">11</div></div><div class="mrow"><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">14</div></div></div></div>
-</section><section class="plane" id="p3">
+</section>
+<section class="plane" id="p3">
   <div class="passoBadge"><span class="badgeNum">PASO 3</span><span class="badgeTxt">Eliminación de la 1ª incógnita</span></div>
   <div class="matrixZone"><div class="matriz"><div class="matHead"><span style="color:#3ddc97">x</span><span style="color:#b18cff">y</span><span style="color:#ffb04d">z</span><span style="color:#f2c14e">b</span></div><div class="mrow"><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="cell">6</div></div><div class="mrow"><div class="cell">2</div><div class="cell">3</div><div class="cell">1</div><div class="cell">11</div></div><div class="mrow"><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">14</div></div></div></div>
   <div class="pivotMark" id="pivotCircle"></div><div class="zeroMark" id="zero1"></div><div class="zeroMark" id="zero2"></div>
   <div class="objCard" id="objCard"><div class="objTitle">OBJETIVO</div><div class="objCol"><span>1</span><span>0</span><span>0</span></div><div class="objTxt">ceros debajo del pivote</div></div>
-  <div class="opCard" id="op1"><div class="opHead" style="color:#f2c14e">F₂ ← F₂ − 2F₁</div><div class="opLine">2−2=0 · 3−2=1 · 1−2=−1 · 11−12=−1</div></div>
-  <div class="opCard" id="op2"><div class="opHead">F₃ ← F₃ − F₁</div><div class="opLine">1−1=0 · 2−1=1 · 3−1=2 · 14−6=8</div></div>
-</section><section class="plane" id="p4">
+  <div class="opCard" id="op1"><div class="opHead" style="color:#f2c14e">F₂ ← F₂ − 2F₁ (#f2c14e)</div><div class="opLine">2−2=0 · 3−2=1 · 1−2=−1 · 11−12=−1</div></div><div class="opCard" id="op2"><div class="opHead" style="color:#ff5da2">F₃ ← F₃ − F₁ (#ff5da2)</div><div class="opLine">1−1=0 · 2−1=1 · 3−1=2 · 14−6=8</div></div>
+</section>
+<section class="plane" id="p4">
   <div class="passoBadge"><span class="badgeNum">PASO 4</span><span class="badgeTxt">Matriz escalonada</span></div>
   <div class="matrixZone"><div class="matriz"><div class="matHead"><span style="color:#3ddc97">x</span><span style="color:#b18cff">y</span><span style="color:#ffb04d">z</span><span style="color:#f2c14e">b</span></div><div class="mrow"><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="cell">6</div></div><div class="mrow"><div class="cell new">0</div><div class="cell">1</div><div class="cell">-1</div><div class="cell">-1</div></div><div class="mrow"><div class="cell new">0</div><div class="cell">1</div><div class="cell">2</div><div class="cell">8</div></div></div></div>
   <div class="noteCard" id="noteP4">F₃ ← F₃ − F₂ &nbsp;·&nbsp; <span>0</span> &nbsp;2−1=1 &nbsp;·&nbsp; 8−(−1)=9</div>
-</section><section class="plane" id="p5">
+</section>
+<section class="plane" id="p5">
   <div class="passoBadge"><span class="badgeNum">PASO 5</span><span class="badgeTxt">Sustitución regresiva</span></div>
   <div class="matrixZone"><div class="matriz"><div class="matHead"><span style="color:#3ddc97">x</span><span style="color:#b18cff">y</span><span style="color:#ffb04d">z</span><span style="color:#f2c14e">b</span></div><div class="mrow"><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="cell">6</div></div><div class="mrow glow"><div class="cell new">0</div><div class="cell">1</div><div class="cell">-1</div><div class="cell">-1</div></div><div class="mrow"><div class="cell new">0</div><div class="cell new">0</div><div class="cell">3</div><div class="cell">9</div></div></div></div>
   <div class="despCard" id="desp1">3z = 9 &nbsp;→&nbsp; <span style="color:#ffb04d">z = 3</span></div>
   <div class="despCard" id="desp2">y − z = −1 &nbsp;→&nbsp; y = −1 + 3 = <span style="color:#b18cff">2</span></div>
   <div class="resultChips" id="resultChips"><span class="rchip">x = 1</span><span class="rchip">y = 2</span><span class="rchip">z = 3</span></div>
-</section><section class="plane" id="p6">
+</section>
+<section class="plane" id="p6">
   <div class="resumenTitle">PASOS FUNDAMENTALES</div>
   <div class="grid22"><div class="sumCard"><div class="sumNum" style="color:#38b6ff">1</div><div class="sumTxt">Construir la matriz aumentada</div><div class="miniMat">1 1 1 | 6<br>2 3 1 | 11<br>1 2 3 | 14</div></div><div class="sumCard"><div class="sumNum" style="color:#f2c14e">2</div><div class="sumTxt">Generar ceros con el pivote</div><div class="miniMat">1 1 1 | 6<br><span style="color:#3ddc97">0</span> 1 −1 | −1<br><span style="color:#3ddc97">0</span> 1 2 | 8</div></div><div class="sumCard"><div class="sumNum" style="color:#ff5da2">3</div><div class="sumTxt">Obtener la forma escalonada</div><div class="miniMat">1 1 1 | 6<br><span style="color:#3ddc97">0</span> 1 −1 | −1<br><span style="color:#3ddc97">0</span> <span style="color:#3ddc97">0</span> 3 | 9</div></div><div class="sumCard"><div class="sumNum" style="color:#3ddc97">4</div><div class="sumTxt">Sustituir hacia atrás</div><div class="miniMat" style="color:#f2c14e">x=1 · y=2 · z=3</div></div></div>
 </section>
@@ -302,19 +307,19 @@ tl.set("#stepLbl5",{color:"#ffffff",opacity:1},26.199);
 tl.set("#node6",{background:"#f2c14e",borderColor:"#f2c14e"},31.814);
 tl.set("#link6",{background:"#f2c14e"},31.814);
 tl.set("#stepLbl6",{color:"#ffffff",opacity:1},31.814);
-tl.set("#w14",{color:"#ffd23c",textDecoration:"underline",textDecorationColor:"#ffd23c",textUnderlineOffset:"6px",textDecorationThickness:"4px"},4.450);
+tl.set("#w14",{color:'#ffd23c',textDecoration:"underline",textDecorationColor:'#ffd23c',textUnderlineOffset:"6px",textDecorationThickness:"4px"},4.450);
 tl.set("#w14",{color:"#ffffff",textDecoration:"none"},5.018);
-tl.set("#w21",{color:"#ffd23c",textDecoration:"underline",textDecorationColor:"#ffd23c",textUnderlineOffset:"6px",textDecorationThickness:"4px"},6.771);
+tl.set("#w21",{color:'#ffd23c',textDecoration:"underline",textDecorationColor:'#ffd23c',textUnderlineOffset:"6px",textDecorationThickness:"4px"},6.771);
 tl.set("#w21",{color:"#ffffff",textDecoration:"none"},7.721);
-tl.set("#w37",{color:"#ffd23c",textDecoration:"underline",textDecorationColor:"#ffd23c",textUnderlineOffset:"6px",textDecorationThickness:"4px"},13.040);
+tl.set("#w37",{color:'#ffd23c',textDecoration:"underline",textDecorationColor:'#ffd23c',textUnderlineOffset:"6px",textDecorationThickness:"4px"},13.040);
 tl.set("#w37",{color:"#ffffff",textDecoration:"none"},13.732);
-tl.set("#w40",{color:"#ffd23c",textDecoration:"underline",textDecorationColor:"#ffd23c",textUnderlineOffset:"6px",textDecorationThickness:"4px"},14.788);
+tl.set("#w40",{color:'#ffd23c',textDecoration:"underline",textDecorationColor:'#ffd23c',textUnderlineOffset:"6px",textDecorationThickness:"4px"},14.788);
 tl.set("#w40",{color:"#ffffff",textDecoration:"none"},15.488);
-tl.set("#w73",{color:"#ffd23c",textDecoration:"underline",textDecorationColor:"#ffd23c",textUnderlineOffset:"6px",textDecorationThickness:"4px"},24.846);
+tl.set("#w73",{color:'#ffd23c',textDecoration:"underline",textDecorationColor:'#ffd23c',textUnderlineOffset:"6px",textDecorationThickness:"4px"},24.846);
 tl.set("#w73",{color:"#ffffff",textDecoration:"none"},25.899);
-tl.set("#w81",{color:"#ffd23c",textDecoration:"underline",textDecorationColor:"#ffd23c",textUnderlineOffset:"6px",textDecorationThickness:"4px"},28.750);
+tl.set("#w81",{color:'#ffd23c',textDecoration:"underline",textDecorationColor:'#ffd23c',textUnderlineOffset:"6px",textDecorationThickness:"4px"},28.750);
 tl.set("#w81",{color:"#ffffff",textDecoration:"none"},29.555);
-tl.set("#w88",{color:"#ffd23c",textDecoration:"underline",textDecorationColor:"#ffd23c",textUnderlineOffset:"6px",textDecorationThickness:"4px"},31.942);
+tl.set("#w88",{color:'#ffd23c',textDecoration:"underline",textDecorationColor:'#ffd23c',textUnderlineOffset:"6px",textDecorationThickness:"4px"},31.942);
 tl.set("#w88",{color:"#ffffff",textDecoration:"none"},32.629);
 tl.fromTo("#cube1",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},6.096);
 tl.fromTo("#ec0",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},8.947);
