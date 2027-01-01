@@ -207,7 +207,7 @@ html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
 .steplabel{font-size:@LABFS@;margin-top:@LABMT@;color:@LABC@;opacity:@LABOP@;text-align:center}
 .plane{position:absolute;inset:0;opacity:0}
 .chipTema{position:absolute;top:300px;left:50%;transform:translateX(-50%);border:2px solid #38b6ff;color:#9fd8ff;border-radius:999px;padding:10px 26px;font-size:24px;font-weight:700;letter-spacing:.14em}
-.portTitle{position:absolute;top:360px;left:0;right:0;text-align:center;font-size:64px;font-weight:900}
+.portTitle{position:absolute;top:360px;left:0;right:0;text-align:center;font-size:52px;font-weight:900;white-space:nowrap}
 .portSub{position:absolute;top:455px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
 .passoBadge{position:absolute;top:@BADGEY@;left:@BADGEX@;display:flex;align-items:center;gap:@BADGEGAP@}
 .badgeNum{background:@BADGENUMBG@;color:@BADGENUMC@;font-weight:800;font-size:@BADGENUMFS@;border-radius:@BADGENUMR@;padding:8px 16px}
@@ -254,7 +254,7 @@ html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
 .sumCard{background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:20px}
 .sumNum{font-size:44px;font-weight:900}
 .sumTxt{font-size:25px;font-weight:700;margin:6px 0 10px}
-.miniMat{font-size:22px;font-weight:600;line-height:1.5;color:#cfe0ff}
+.miniMat{font-size:22px;font-weight:600;line-height:1.5;color:#cfe0ff;white-space:pre}
 #subs{position:absolute;left:50%;transform:translateX(-50%);bottom:60px;height:150px;width:640px;text-align:center;z-index:20}
 .pill{position:absolute;left:0;right:0;top:0;background:@PILLBG@;border:2px solid #ffd23c;border-radius:22px;padding:16px 20px;font-size:42px;line-height:1.22;font-weight:700;color:#fff;visibility:hidden;opacity:0;overflow:visible}
 .pill span{opacity:.72}"""
