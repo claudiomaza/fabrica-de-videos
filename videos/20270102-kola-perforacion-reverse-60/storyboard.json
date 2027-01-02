@@ -139,7 +139,7 @@
   "planos": [
    {
     "plano": "P1",
-    "protagonista": "#brocaIni",
+    "protagonista": "#brocaIniFig",
     "guion": "La broca detuvo el pozo de Kola a doce kilómetros bajo la corteza",
     "accion": {
      "verbo": "bajar",
@@ -169,7 +169,7 @@
    },
    {
     "plano": "P4",
-    "protagonista": "#grietaG",
+    "protagonista": "#grietaCyan",
     "guion": "A doce kilómetros apareció agua entre las grietas de la roca",
     "accion": {
      "verbo": "dibujarse",
@@ -179,7 +179,7 @@
    },
    {
     "plano": "P5",
-    "protagonista": "#hornoG",
+    "protagonista": "#serpentina",
     "guion": "Más abajo rondaba los doscientos grados como un horno encendido",
     "accion": {
      "verbo": "encenderse",
@@ -189,7 +189,7 @@
    },
    {
     "plano": "P6",
-    "protagonista": "#brocaFinal",
+    "protagonista": "#brocaFinFig",
     "guion": "La broca llegó a los doce mil doscientos sesenta y dos metros",
     "accion": {
      "verbo": "bajar",
@@ -313,145 +313,73 @@
   "nota": "v2 vigente; guion_propio_v1 queda como historial y NO se usa"
  },
  "tabla_escena_objeto_v4": {
-  "fuente": "build-kola.py BANDAS+CAMY verificados en build (pantalla peor-caso dentro de 300..1120)",
+  "fuente": "v7 varios HTML por escena: viewBox por escena, sin CAMY/BANDAS",
   "filas": {
    "1": {
-    "protagonista": "#brocaIni",
-    "mundo_y": [
-     700,
-     1215
-    ],
-    "cam": [
-     340,
-     390
-    ],
-    "pantalla_peor_caso": [
-     310,
-     875
-    ]
+    "escena": 1,
+    "modo": "arte-separado",
+    "y0_viewbox": 340,
+    "protagonista": "#brocaIniFig",
+    "regla": "el arte de la escena existe solo dentro de #pN; fuera de su ventana no se renderiza"
    },
    "2": {
+    "escena": 2,
+    "modo": "arte-separado",
+    "y0_viewbox": 300,
     "protagonista": "#torreG",
-    "mundo_y": [
-     656,
-     1400
-    ],
-    "cam": [
-     300,
-     340
-    ],
-    "pantalla_peor_caso": [
-     316,
-     1100
-    ]
+    "regla": "el arte de la escena existe solo dentro de #pN; fuera de su ventana no se renderiza"
    },
    "3": {
+    "escena": 3,
+    "modo": "arte-separado",
+    "y0_viewbox": 1130,
     "protagonista": "#sensorG",
-    "mundo_y": [
-     1490,
-     1816
-    ],
-    "cam": [
-     1130,
-     1180
-    ],
-    "pantalla_peor_caso": [
-     310,
-     686
-    ]
+    "regla": "el arte de la escena existe solo dentro de #pN; fuera de su ventana no se renderiza"
    },
    "4": {
-    "protagonista": "#grietaG",
-    "mundo_y": [
-     2245,
-     2574
-    ],
-    "cam": [
-     1880,
-     1930
-    ],
-    "pantalla_peor_caso": [
-     315,
-     694
-    ]
+    "escena": 4,
+    "modo": "arte-separado",
+    "y0_viewbox": 1880,
+    "protagonista": "#grietaCyan",
+    "regla": "el arte de la escena existe solo dentro de #pN; fuera de su ventana no se renderiza"
    },
    "5": {
-    "protagonista": "#hornoG",
-    "mundo_y": [
-     2960,
-     3420
-    ],
-    "cam": [
-     2600,
-     2650
-    ],
-    "pantalla_peor_caso": [
-     310,
-     820
-    ]
+    "escena": 5,
+    "modo": "arte-separado",
+    "y0_viewbox": 2600,
+    "protagonista": "#serpentina",
+    "regla": "el arte de la escena existe solo dentro de #pN; fuera de su ventana no se renderiza"
    },
    "6": {
-    "protagonista": "#brocaFinal",
-    "mundo_y": [
-     3720,
-     4110
-    ],
-    "cam": [
-     3320,
-     3370
-    ],
-    "pantalla_peor_caso": [
-     350,
-     790
-    ]
+    "escena": 6,
+    "modo": "arte-separado",
+    "y0_viewbox": 3320,
+    "protagonista": "#brocaFinFig",
+    "regla": "el arte de la escena existe solo dentro de #pN; fuera de su ventana no se renderiza"
    },
    "7": {
+    "escena": 7,
+    "modo": "arte-separado",
+    "y0_viewbox": 3350,
     "protagonista": "#everestG",
-    "mundo_y": [
-     3800,
-     4120
-    ],
-    "cam": [
-     3350,
-     3400
-    ],
-    "pantalla_peor_caso": [
-     400,
-     770
-    ]
+    "regla": "el arte de la escena existe solo dentro de #pN; fuera de su ventana no se renderiza"
    },
    "8": {
+    "escena": 8,
+    "modo": "arte-separado",
+    "y0_viewbox": 3130,
     "protagonista": "#corteG",
-    "mundo_y": [
-     3948,
-     4108
-    ],
-    "cam": [
-     3130,
-     3180
-    ],
-    "pantalla_peor_caso": [
-     768,
-     978
-    ]
+    "regla": "el arte de la escena existe solo dentro de #pN; fuera de su ventana no se renderiza"
    },
    "9": {
+    "escena": 9,
+    "modo": "arte-separado",
+    "y0_viewbox": 3130,
     "protagonista": "#geoFig",
-    "mundo_y": [
-     3498,
-     3978
-    ],
-    "cam": [
-     3130,
-     3180
-    ],
-    "pantalla_peor_caso": [
-     318,
-     848
-    ]
+    "regla": "el arte de la escena existe solo dentro de #pN; fuera de su ventana no se renderiza"
    }
   },
-  "regla": "un protagonista por escena; todo grupo arranca opacity=0 y el JS lo enciende/apaga en sus beats; v5: ambiente propio por escena dentro del grupo; fondo continuo solo de transicion"
+  "regla": "cada arte vive solo dentro de su #pN; continuidad por narracion + transicion fundido 0.45s entre artes; beats internos por onoff"
  },
  "gate_autonomo": {
   "capas": "1 accion declarada (build falla sin ella) | 2 auditoria-visual.py (movimiento medible + congruencia) | 3 informe-visual.md por plano antes de renderizar",

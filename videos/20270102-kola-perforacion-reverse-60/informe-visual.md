@@ -15,3 +15,10 @@ Formato por plano: PASS/FAIL con frame de evidencia comparado contra el original
 - Capa 2b (congruencia): beats en storyboard (sensor 10,03 · grieta 14,25 · serpentina 19,8 · regla 24,65 · everest 26,56 · geonauta 35,24). Frame 24,2s (antes del beat 24,65): regla aún no entró — correcto.
 - Capa 3 (este informe): PASS visual en P1/P6 contra el original (broca cónica vertical entre paredes, luz cálida abajo, descenso visible). Ambiente por plano ya verificado en v5.
 - Render: SOLO tras este PASS (regla del gate).
+
+## v7 varios HTML por escena (2027-01-02, pedido de Claudio)
+- Análisis del original (64,8s, 720x1280@30): 7 planos en secuencia — broca con varillaje entre rocas · superficie con torre · sensor con arcos · horno 200°C · llegada 12 262m · Everest invertido · CORTEZA/MANTO+Geonauta. La animación vive dentro del plano (broca gira/baja, serpentina, arcos).
+- Arquitectura nueva: SIN mundo continuo (se eliminan #mundoWrap, CAMY, BANDAS y la tabla de bandas). Cada escena es un bloque HTML propio (#pN con su .arte > svg viewBox "0 Y0 720 1280"): el grupo v5/v6 conserva coordenadas de mundo y la ventana se desplaza por viewBox. Cada arte existe solo dentro de su plano -> una superposición incongruente es imposible por construcción.
+- Continuidad: la narración (una voz, 9 escenas cortas) + TRANSICIÓN entre artes: fundido cruzado 0,45s declarado por defecto (mapa_v4.transiciones puede declarar otra por borde). Beats internos (sensor con "saber", grieta con "agua", etc.) se conservan dentro de cada arte.
+- Verificación estructural local: 9 artes, 9 planos, 0 referencias a mundoWrap/CAMY; build idempotente; capa 1 del gate (acciones) intacta.
+- Pendiente: snapshot por beats + 2 instantes en P1/P6 -> auditoría capa 2 -> este informe -> render.
