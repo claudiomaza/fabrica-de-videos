@@ -70,7 +70,7 @@ def mundo_svg():
     # luz calida bajo la zona de broca inicial
     g.append(f'<circle cx="360" cy="760" r="300" fill="url(#glowAmbar)"/>')
     # TABLA v4: un protagonista por escena; todo grupo arranca opacity=0
-    teeth="".join(f'<path d="M{x} 1010 L{x+20} 1090 L{x+40} 1010 Z" fill="#e8c87a"/>' for x in range(270,440,40))
+    teeth="".join(f'<path d="M{x} 820 L{x+20} 900 L{x+40} 820 Z" fill="#e8c87a"/>' for x in range(270,440,40))
     g.append(f'<g id="brocaIni" opacity="0"><path d="M280 740 L440 740 L428 824 L292 824 Z" fill="#c9a86a"/><path d="M296 750 L424 750 L416 812 L304 812 Z" fill="#8a6a30"/>{teeth}<circle cx="360" cy="890" r="190" fill="url(#glowAmbar)"/><path d="M330 740 L330 700 L390 700 L390 740 Z" fill="#8a97a3"/></g>')
     g.append(f'<g id="grietaG" opacity="0"><polyline points="24,2430 150,2340 250,2460 360,2390 470,2480 580,2410 696,2510" fill="none" stroke="#0b3b42" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>'
              f'<polyline id="grietaCyan" points="24,2430 150,2340 250,2460 360,2390 470,2480 580,2410 696,2510" fill="none" stroke="#35c8d8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
@@ -87,7 +87,7 @@ def mundo_svg():
              f'<path id="serpentina" d="{coil}" fill="none" stroke="#fff3d6" stroke-width="9" stroke-linecap="round"/>'
              f'<circle cx="540" cy="3315" r="10" fill="#ffb04d"/><circle cx="572" cy="3315" r="10" fill="#e8641e"/>'
              f'<rect x="150" y="3380" width="26" height="40" fill="#120a18"/><rect x="544" y="3380" width="26" height="40" fill="#120a18"/></g>')
-    stri2="".join(f'<line x1="{x}" y1="3760" x2="{x-16}" y2="3880" stroke="#3d2c1c" stroke-width="6" opacity=".55"/>' for x in range(290,440,20))
+    stri2="".join(f'<line x1="{x}" y1="3830" x2="{x-16}" y2="3930" stroke="#3d2c1c" stroke-width="6" opacity=".55"/>' for x in range(290,440,20))
     g.append(f'<g id="brocaFinal" opacity="0"><path d="M240 3800 Q360 3720 480 3800 L464 3940 Q360 4030 256 3940 Z" fill="#5b4a2a"/><path d="M282 3826 Q360 3768 438 3826 L430 3922 Q360 3984 290 3922 Z" fill="#a8843f"/>{stri2}</g>')
     braces="".join(f'<line x1="{300+i*16}" y1="{1320-i*64}" x2="{420-i*16}" y2="{1320-(i+1)*64}" stroke="#c8ccd4" stroke-width="5"/>' for i in range(9))
     braces2="".join(f'<line x1="{420-i*16}" y1="{1320-i*64}" x2="{300+i*16}" y2="{1320-(i+1)*64}" stroke="#c8ccd4" stroke-width="5"/>' for i in range(9))
@@ -97,7 +97,7 @@ def mundo_svg():
              f'<rect x="322" y="700" width="76" height="92" rx="8" fill="#e8641e"/><circle cx="360" cy="682" r="26" fill="none" stroke="#e8ecf2" stroke-width="7"/>'
              f'<rect x="90" y="1120" width="170" height="140" rx="6" fill="#241a33" stroke="#8fa8d8" stroke-width="3"/><path d="M80 1120 L255 1120 L172 1060 Z" fill="#3a2438"/>{win}'
              f'<line x1="575" y1="760" x2="575" y2="1320" stroke="#e8ecf2" stroke-width="6"/><path d="M575 780 L655 802 L575 832 Z" fill="#f2f2f2"/><path d="M575 794 L632 810 L575 824 Z" fill="#35b6ff"/></g>')
-    g.append(f'<g id="everestG" opacity="0"><path d="M150 4030 L360 3710 L570 4030 Z" fill="#cfe8ff"/><path d="M300 3940 L360 3730 L420 3940 L382 3906 L360 3946 L334 3916 Z" fill="#ffffff" opacity=".95"/></g>')
+    g.append(f'<g id="everestG" opacity="0"><path d="M150 3710 L360 4030 L570 3710 Z" fill="#cfe8ff"/><path d="M300 3780 L360 4010 L420 3780 L382 3814 L360 3774 L334 3804 Z" fill="#ffffff" opacity=".95"/></g>')
     g.append(f'<g id="corteG" opacity="0"><line x1="30" y1="3978" x2="690" y2="3978" stroke="#f2c14e" stroke-width="5" stroke-dasharray="18 12"/></g>')
     gg = '<g id="geoFig" opacity="0">\n<path d="M180 3978 L540 3978 L500 3852 L220 3852 Z" fill="#6d4450"/>\n<circle cx="360" cy="3560" r="62" fill="#f2f2f2"/>\n<path d="M314 3566 Q360 3528 406 3566 L402 3600 Q360 3622 318 3600 Z" fill="#14507a"/>\n<rect x="304" y="3620" width="112" height="140" rx="30" fill="#f2f2f2"/>\n<rect x="326" y="3640" width="68" height="60" rx="12" fill="#e8641e"/>\n<path d="M306 3642 L258 3720 L286 3744 L318 3690 Z" fill="#f2f2f2"/>\n<path d="M414 3642 L462 3716 L434 3740 L404 3690 Z" fill="#f2f2f2"/>\n<rect x="320" y="3756" width="34" height="96" rx="13" fill="#f2f2f2"/>\n<rect x="366" y="3756" width="34" height="96" rx="13" fill="#f2f2f2"/>\n<path d="M458 3712 L548 3622" stroke="#8a97a3" stroke-width="11" stroke-linecap="round"/>\n<path d="M534 3608 L570 3640 L538 3650 L520 3622 Z" fill="#5b6a7a"/>\n<rect x="412" y="3646" width="28" height="78" rx="10" fill="#8fa8d8"/>\n</g>'
     g.append(gg)
@@ -148,8 +148,8 @@ html,body{height:100%;background:#241a33;font-family:system-ui,sans-serif}
 
 js=[]
 # camara: desciende por el mundo segun la escena (y del viewport en coords de mundo)
-CAMY = {1:(380,430), 2:(300,340), 3:(1150,1200), 4:(1900,1950), 5:(2600,2650), 6:(3350,3400), 7:(3350,3400), 8:(3130,3180), 9:(3130,3180)}
-BANDAS = {1:("#brocaIni",740,1060),2:("#torreG",656,1320),3:("#sensorG",1500,1880),4:("#grietaG",2260,2590),5:("#hornoG",2960,3420),6:("#brocaFinal",3720,4030),7:("#everestG",3710,4030),8:("#corteG",3940,4020),9:("#geoFig",3498,3978)}
+CAMY = {1:(340,390), 2:(300,340), 3:(1150,1200), 4:(1900,1950), 5:(2600,2650), 6:(3350,3400), 7:(3350,3400), 8:(3130,3180), 9:(3130,3180)}
+BANDAS = {1:("#brocaIni",700,1080),2:("#torreG",656,1320),3:("#sensorG",1500,1880),4:("#grietaG",2260,2590),5:("#hornoG",2960,3420),6:("#brocaFinal",3720,4030),7:("#everestG",3710,4030),8:("#corteG",3940,4020),9:("#geoFig",3498,3978)}
 TABLA = {}
 for _n,(_sel,_y0,_y1) in BANDAS.items():
     _c0,_c1 = CAMY[_n]
@@ -196,7 +196,7 @@ js.append(f'tl.fromTo("#grietaCyan",{{strokeDashoffset:900}},{{strokeDashoffset:
 onoff("#gotasG", t_agua+0.5, 5)
 js.append(f'tl.fromTo("#gotasG",{{opacity:0,y:-60}},{{opacity:1,y:0,duration:1.2,ease:"power1.out"}},{t_agua+0.5:.3f});')
 t_horno=anchor("horno",5); t_200=anchor("doscientos",5)
-onoff("#hornoG", t_horno, 6)
+onoff("#hornoG", S[5][0], 6)
 js.append('document.querySelectorAll("#serpentina").forEach(function(p){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;});')
 js.append(f'tl.fromTo("#serpentina",{{strokeDashoffset:(i,el)=>el.getTotalLength()}},{{strokeDashoffset:0,duration:1.6,ease:"none"}},{t_horno:.3f});')
 js.append(f'tl.fromTo("#dato200",{{opacity:0,scale:0.75}},{{opacity:1,scale:1,duration:0.5,ease:"back.out(1.8)"}},{t_200:.3f});')
