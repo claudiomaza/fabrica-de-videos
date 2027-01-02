@@ -1,0 +1,6 @@
+Melo is a free open-source music player for Android, built in Kotlin.
+It brings YouTube Music, Spotify, and local files all into one.
+One liquid glass app, with word-synced lyrics and dynamic album colors.
+Zero ads, forever.
+NFC listening rooms with friends.
+Comment MELO, and we’ll pin the link.

@@ -1,0 +1,22 @@
+{
+ "video": "Melo — open-source music player (reverse IG DhsirQlBfpB, copia identica pedida por Claudio)",
+ "referencia": {"url": "https://www.instagram.com/reel/DhsirQlBfpB/", "archivo": "referencia/original-igDhsirQlBfpB.mp4", "sha256": "d2f2422d3070fd8ee9fe62e4a4e3418f84dbf5f81c2aede8d5a5a4f2c04b3cc9", "medido": "VP9+aac 360x640@30 (descarga), 13.377 s, audio musica ~-13.8 LUFS sin voz hablada detectada"},
+ "tipografia": {"titular": "sans bold ~64px; palabra clave en serif italic con caja azul (rough-notation box, stroke #5b8fd6); resto gris/blanco", "chips": "sans 20-24px dentro de pills oscuras con borde", "tarjetas": "sans bold 34-46px"},
+ "paleta": {"fondo": "negro #020608 con resplandores azules (glow radial #1663a0/#0d2f52)", "acento": "#5b8fd6", "verde_mint": "#7fe8c8", "rojo_ads": "#e8483f", "tarjeta_clara": "#eaf6f0"},
+ "mapa_v4": {
+  "lienzo": {"w": 720, "h": 1280, "fps": 30, "dur_s": 27.2, "composicion_id": "main", "audio": {"selector": "#voice", "src": "assets/voz.mp3", "track": 30, "dur_s": 27.2, "volumen": 1}},
+  "transiciones": {},
+  "planos": [
+   {"plano": "P1", "protagonista": "#logoMELO", "guion": "Melo is a free open-source music player for Android, built in Kotlin.", "accion": {"verbo": "entrar", "objeto": "#logoMELO", "magnitud": "logo+MELO punteado entra con 'Melo'; chips FREE/OPEN SOURCE y ANDROID/KOTLIN en beats de palabra; titular a 2 lineas como el original (0.3-2.4s)"}},
+   {"plano": "P2", "protagonista": "#chipsFuentes", "guion": "It brings YouTube Music, Spotify, and local files all into one.", "accion": {"verbo": "entrar", "objeto": "#chipsFuentes", "magnitud": "chips YT Music/Spotify/Local Files entran uno por beat (YouTube/Spotify/local); tarjeta clara con mockups crece con 'one'; titular 'brings all three into one'"}},
+   {"plano": "P3", "protagonista": "#tarjetaLyrics", "guion": "One liquid glass app, with word-synced lyrics and dynamic album colors.", "accion": {"verbo": "encenderse", "objeto": "#tarjetaLyrics", "magnitud": "tarjeta lyrics aparece con 'liquid'; lineas se encienden con word-synced/lyrics y disco dinamico con 'dynamic album colors' (borde cambia a violeta); barra de progreso avanza seekable"}},
+   {"plano": "P4", "protagonista": "#tarjetaAds", "guion": "Zero ads, forever.", "accion": {"verbo": "crecer", "objeto": "#tarjetaAds", "magnitud": "tarjeta roja con X crece con 'Zero'; chip ZERO ADS FOREVER con 'forever' (como 9.6s)"}},
+   {"plano": "P5", "protagonista": "#telefonosNFC", "guion": "NFC listening rooms with friends.", "accion": {"verbo": "entrar", "objeto": "#telefonosNFC", "magnitud": "dos telefonos You/Friend entran con 'NFC'; ondas entre ellos con 'listening'; chip NFC LISTENING ROOM con 'rooms' (como 10.8-12s)"}},
+   {"plano": "P6", "protagonista": "#tarjetaComment", "guion": "Comment MELO, and we will pin the link.", "accion": {"verbo": "dibujarse", "objeto": "#tarjetaComment", "magnitud": "tarjeta COMMENT dibuja su marco con 'Comment'; texto MELO se tipea con 'MELO' y boton de envio azul; flecha abajo (como 13.0s); titular Comment + MELO en caja"}}
+  ]
+ },
+ "sync_voz": {"fuente": "assets/wordtimings.json (es-MX-JorgeNeural unica, rate -8%, WordBoundary real, silencios 0.9s entre escenas; verificado por silencedetect)"},
+ "guion_propio_v2": {"escenas": {"1": "Melo is a free open-source music player for Android, built in Kotlin.", "2": "It brings YouTube Music, Spotify, and local files all into one.", "3": "One liquid glass app, with word-synced lyrics and dynamic album colors.", "4": "Zero ads, forever.", "5": "NFC listening rooms with friends.", "6": "Comment MELO, and we will pin the link."}, "nota": "titulares en pantalla = guion; los beats usan las palabras de este guion en wordtimings"},
+ "gate_autonomo": {"capas": "1 accion declarada | 2 auditoria-visual.py | 3 informe-visual.md antes de renderizar"},
+ "diagnostico_calidad_v8": {"nota": "copia identica del original DhsirQlBfpB: mismo ritmo (titular 2 lineas arriba, tarjeta centro, chips), paleta y beats; mockups de telefono genericos (sin capturas reales ni logos de terceros)"}
+}
