@@ -78,20 +78,53 @@ def _fix_escenas():
 _fix_escenas()
 
 
-# --- fix-ups v8.1: claridad conceptual + sinergia (medido vs original) ---
+# --- fix-ups v8.2: claridad conceptual + sinergia (medido vs original) ---
 def _fix_v8():
     import re as _re
-    # P1/P6: agregar varillaje vertical con acoples sobre la broca (antes flotaba)
-    for esc, ytop, ybroca in ((1, 0, 700), (6, 3290, 3720)):
-        inner = ESCENAS[esc]["inner"]
-        var = (f'<g id="varillaje{esc}"><rect x="334" y="{ytop}" width="52" height="{ybroca-ytop}" fill="url(#acero)"/>'
-               + "".join(f'<rect x="324" y="{y}" width="72" height="18" rx="5" fill="#5b6a7a"/>' for y in range(ytop+80, ybroca-40, 170))
-               + '</g>')
-        ESCENAS[esc]["inner"] = var + inner
-    # P4: grieta mas gruesa y brillante (concepto: canal de agua luminoso)
+    def varillaje(y0, y1, step=140):
+        coupl = "".join(f'<rect x="324" y="{y}" width="72" height="18" rx="5" fill="#5b6a7a"/>' for y in range(y0+40, y1-30, step))
+        return (f'<rect x="334" y="{y0}" width="52" height="{y1-y0}" fill="url(#acero)"/>'
+                f'<rect x="342" y="{y0}" width="14" height="{y1-y0}" fill="#ffffff" opacity=".18"/>{coupl}')
+    def broca_egg(x0, ytop, ybot, var_top):
+        # silueta tipo huevo/fruta del original (t40): ancha arriba, punta abajo, 3 canales curvos
+        w = x0[1]-x0[0]; cx = (x0[0]+x0[1])//2; hw = w//2
+        body = (f'M{cx-hw} {ytop} L{cx+hw} {ytop} '
+                f'C{cx+hw+18} {ytop+90} {cx+hw-5} {ybot-110} {cx} {ybot} '
+                f'C{cx-hw+5} {ybot-110} {cx-hw-18} {ytop+90} {cx-hw} {ytop} Z')
+        flutes = ""
+        for dx in (-hw//3, 0, hw//3):
+            flutes += (f'<path d="M{cx+dx} {ytop+18} C{cx+dx-int(dx*0.5)} {ytop+(ybot-ytop)//2} '
+                       f'{cx+int(dx*0.4)} {ybot-80} {cx} {ybot-8}" stroke="#3d2c1c" stroke-width="7" fill="none" opacity=".55"/>')
+        groove = (f'<path d="M{cx-hw+8} {ytop+95} Q{cx} {ytop+120} {cx+hw-8} {ytop+95}" stroke="#3d2c1c" '
+                  f'stroke-width="8" fill="none" opacity=".55"/>')
+        return (f'{varillaje(var_top, ytop)}'
+                f'<rect x="{cx-46}" y="{ytop-40}" width="92" height="40" rx="8" fill="#8a97a3"/>'
+                f'<path d="{body}" fill="url(#acero)"/>{flutes}{groove}')
+    def bandas(y0, y1):
+        cols = ["#6d4450", "#8a5a3c", "#7a4a3a", "#5b3a52"]
+        out = ""
+        for k, y in enumerate(range(y0, y1-80, 140)):
+            c = cols[k % len(cols)]
+            out += f'<path d="M0 {y} L252 {y-18} L208 {y+62} L256 {y+118} L0 {y+140} Z" fill="{c}" opacity=".5"/>'
+            out += f'<path d="M720 {y} L468 {y-18} L512 {y+62} L464 {y+118} L720 {y+140} Z" fill="{c}" opacity=".5"/>'
+        return out
+    # P1: broca huevo con varillaje DENTRO de la figura (se mueve con ella) + bandas de roca
+    inner = ESCENAS[1]["inner"]
+    inner = _re.sub(r'<g id="brocaIniFig">.*?</g>', f'<g id="brocaIniFig">{broca_egg((292,428),740,1060,340)}</g>', inner, flags=_re.S)
+    inner = inner.replace('<g id="brocaIniFig">', bandas(700,1700) + '<g id="brocaIniFig">', 1)
+    ESCENAS[1]["inner"] = inner
+    # P6: idem
+    inner = ESCENAS[6]["inner"]
+    inner = _re.sub(r'<g id="brocaFinFig">.*?</g>', f'<g id="brocaFinFig">{broca_egg((268,452),3760,4030,3320)}</g>', inner, flags=_re.S)
+    inner = inner.replace('<g id="brocaFinFig">', bandas(3720,4600) + '<g id="brocaFinFig">', 1)
+    ESCENAS[6]["inner"] = inner
+    # P4: grieta fina tipo original (canal cian dentro de fisura oscura), sin tubo vertical, gotas legibles
     inner = ESCENAS[4]["inner"]
-    inner = inner.replace('stroke="#35c8d8" stroke-width="11"', 'stroke="#35c8d8" stroke-width="16"')
-    inner = inner.replace('stroke="#9fe8f5" opacity=".9"', 'stroke="#9fe8f5" stroke-width="0" fill="#9fe8f5" opacity="1"')
+    inner = inner.replace('<rect x="334" y="1840" width="52" height="1450" fill="url(#acero)" opacity=".55"/>', '')
+    inner = inner.replace('stroke="#35c8d8" stroke-width="30"', 'stroke="#35c8d8" stroke-width="18"')
+    inner = inner.replace('stroke="#0a1418" stroke-width="34"', 'stroke="#0a1418" stroke-width="20"')
+    inner = inner.replace('stroke="#35c8d8" stroke-width="16"', 'stroke="#35c8d8" stroke-width="10"')
+    inner = inner.replace('r="4"', 'r="7"')
     ESCENAS[4]["inner"] = inner
 _fix_v8()
 
