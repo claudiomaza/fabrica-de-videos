@@ -8,7 +8,7 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 #stage{position:absolute;left:0;top:0;width:720px;height:1280px}
 .lbl{position:absolute;left:0;right:0;top:1080px;text-align:center;font-size:30px;font-weight:700;color:#cfe0ff}
 </style></head><body>
-<div id="root" data-composition-id="ply2d-prueba" data-start="0" data-duration="3" data-width="720" data-height="1280" data-fps="30">
+<div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="720" data-height="1280" data-fps="30">
   <canvas id="stage"></canvas>
   <div class="lbl">ply2d — cubo voxel seekable (prueba aislada)</div>
   <audio id="voice" class="clip" data-start="0" data-duration="3" data-track-index="30" src="assets/silencio.mp3" data-volume="0"></audio>
@@ -26,7 +26,7 @@ import { buildCubito } from "./assets/cubo-procedural.js";
 const canvas=document.getElementById("stage");
 let ctrl=null;
 try{
-  ctrl=createSpriteStack(canvas,{volume:buildCubito({createVolume}),scale:28,interactive:false,autoSpin:0,reducedMotion:false,background:"transparent",outline:"#bfe6ff"});
+  ctrl=createSpriteStack(canvas,{volume:buildCubito({createVolume}),scale:28,interactive:false,autoSpin:0,reducedMotion:false,paused:true,background:"transparent",outline:"#bfe6ff"});
   window.__plyTick=()=>{ if(ctrl){ ctrl.setPose({yaw:window.__plyState.yaw,pitch:0.25}); ctrl.render(); } };
   window.__plyTick();
 }catch(e){ window.__plyError=String(e); }

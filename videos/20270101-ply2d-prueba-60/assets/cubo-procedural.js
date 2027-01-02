@@ -1,4 +1,4 @@
-function buildCubito(P){
+export function buildCubito(P){
   const vols = {};
   // cubo 12x12x12 con borde luminoso: caja principal azul, cara frontal +Z con "1" blanco
   let b = P.createVolume(12,12,12)
