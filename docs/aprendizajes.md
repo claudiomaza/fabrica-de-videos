@@ -686,3 +686,9 @@ Pedido de Claudio con la leccion de Sculta: no descartar por prejuicio; probar a
 - Snapshot `53220424906` success: frames 24.95 s (2->0 difuminandose, 1 aun nitido), 25.05 s (0 fijado en verde, 1->0 en curso), 25.4 s (tres ceros verdes cerrados). El intermedio existe y es fijable por t: SEEKABLE confirmado.
 - Mejora vs el pop anterior (scale back.out): el digito se TRANSFORMA en su celda en vez de aparecer; el ojo sigue el valor viejo hasta el nuevo sin perder la fila. Sin libreria externa, sin setTimeout.
 - Molde pizarra: rough-notation (v19b) + morph propio (v21) quedan como recetas del builder generico.
+
+## Prueba aislada ply2d (slug 20270101-ply2d-prueba-60, 2027-01-02)
+- Diagnose: ply2d 0.1.1 MIT, 0 deps runtime (React opcional solo para el adapter /react). Core vanilla: index/volume/controller/raster/stage/math (~88 KB sin minificar, ~112 KB con style.css; renderer anunciado 6.9 KiB gzip). Sin WebGL: rasteriza en canvas 2D desde un Volume voxel.
+- Hipotesis seekable: `createSpriteStack(canvas,{volume, interactive:false, autoSpin:0, reducedMotion:false})` + `ctrl.setPose({yaw,pitch})` desde un proxy GSAP `window.__plyState`. El controller trae dampedSpring/explode (tiempo real) pero con interactive:false y pose por setPose no deberia necesitar rAF.
+- Volumen procedural de prueba: cubo 12^3 azul con "1" blanco en la cara +Z (buildCubito con fillBox/bevel), scale 28, sin scene/fx/rig (fuera del core vanilla).
+- Gate: snapshot en t=0.5/1.5/2.5 debe mostrar el cubo rotando con el 1 deformandose con la cara. Si el check falla o el frame no se fija, NO ADOPTAR (misma familia de descarte que torph).
