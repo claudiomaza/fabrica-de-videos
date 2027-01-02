@@ -1,0 +1,247 @@
+{
+ "video": "20270102-kola-perforacion-reverse-60",
+ "referencia": {
+  "url": "https://www.facebook.com/reel/2590671458109769/",
+  "id": "2590671458109769",
+  "sha256": "d88f024ab68e923f8e8b2290768fe4db8294e869dae54f62d69525398d44d929",
+  "formato": "720x1280@30 AV1+aac, 64.8s, 1944 frames, 3.6MB",
+  "lufs": -14.17,
+  "nota": "se recrea el PROCEDIMIENTO y la estructura con guion/voz/materiales propios; no se copian voz, textos quemados, marca ni frames del original"
+ },
+ "tipografia": {
+  "lectura_principal": "sans bold ~52px; palabra activa en blanco puro + peso, resto gris #aab4c8 (molde Motivamente: una sola capa de lectura, sin pill abajo)",
+  "rotulos_dato": "26px 800 blanco con sombra (12 262 m, CORTEZA, MANTO, EVEREST)",
+  "dato_dorada": "200 C en dorado dentro del horno"
+ },
+ "paleta": {
+  "fondo": "gradiente #241a33 -> #4a2b3d (calido oscuro)",
+  "capas_tierra": [
+   "#8a5a3c",
+   "#6d4450",
+   "#5b3a52",
+   "#7a4a3a"
+  ],
+  "roca": "#9a6a55/#b97f4f con grano cuadrado",
+  "acero": "#d8d2c4 -> #8a97a3",
+  "dorado_dato": "#f2c14e",
+  "verde_corte": "#35c8d8",
+  "naranja_horno": "#e8641e -> #ffb04d",
+  "geonauta": "traje blanco/naranja, visor #14507a"
+ },
+ "mapa_v4": {
+  "lienzo": {
+   "w": 720,
+   "h": 1280,
+   "fps": 30,
+   "dur_s": 65.0,
+   "composicion_id": "main",
+   "audio": {
+    "selector": "#voice",
+    "src": "assets/voz.mp3",
+    "track": 30,
+    "dur_s": 65.0,
+    "volumen": 1
+   }
+  },
+  "capas": {
+   "fondo": {
+    "selector": "#root + .bgCapas",
+    "gradiente": [
+     "#241a33",
+     "#4a2b3d"
+    ],
+    "siempre_visible": true
+   },
+   "lectura": {
+    "frase_central": "si el molde lleva frase, ES la lectura; sin pill duplicada"
+   },
+   "cortes_medidos_diff_frames": {
+    "nota": "miniatura 90x160 gris, diff medio entre frames consecutivos; los 5 cortes duros >24 (el resto es deriva continua <10)",
+    "cortes": [
+     {
+      "t": 10.4,
+      "frame": 312,
+      "score": 38.48
+     },
+     {
+      "t": 26.1,
+      "frame": 783,
+      "score": 26.79
+     },
+     {
+      "t": 34.0,
+      "frame": 1020,
+      "score": 24.93
+     },
+     {
+      "t": 37.07,
+      "frame": 1112,
+      "score": 30.1
+     },
+     {
+      "t": 42.97,
+      "frame": 1289,
+      "score": 36.4
+     }
+    ]
+   }
+  },
+  "diseno_v24_preparacion": {
+   "molde": "historia animada 2D SVG/GSAP por capas horizontales (capas geologicas) — NO pizarra, NO mundo 3D: el original es ilustracion 2D vectorial con camara que desciende",
+   "builder": "propio del molde (videos/<slug>/build-kola.py, mismo contrato: lee SOLO mapa_v4 + wordtimings, falla si falta un dato) — a construir en la fase de clonacion, NO en esta preparacion",
+   "componentes_a_construir": [
+    {
+     "nombre": "perforadora (broca+varillaje)",
+     "spec": "SVG: tubo vertical con anillos, broca oval con estrías; deriva continua de la camara (y) = sensacion de descenso"
+    },
+    {
+     "nombre": "torre de perforacion + caseta + bandera",
+     "spec": "SVG: celosia rombos, cabina triangular naranja, caseta con 3 ventanas encendidas, bandera tricolor (blanco/azul/rojo)"
+    },
+    {
+     "nombre": "columnas de roca",
+     "spec": "SVG: bandas irregulares con grano (rects 4-6px), tonos calidos; dos columnas laterales en el plano broca"
+    },
+    {
+     "nombre": "horno-analogia",
+     "spec": "SVG/CSS: caja con ventana, serpentina naranja animada (stroke), display 200 C dorado"
+    },
+    {
+     "nombre": "corte transversal (capas)",
+     "spec": "SVG: bandas wavy horizontales + moteado; etiquetas CORTEZA/MANTO; regla de profundidad 12 262 m"
+    },
+    {
+     "nombre": "everest invertido",
+     "spec": "SVG poligonal celeste/blanco, etiqueta EVEREST gris"
+    },
+    {
+     "nombre": "geonauta",
+     "spec": "SVG personaje: casco esfera visor oscuro, traje blanco+pechera naranja, mochila, pico; entra por scale/translate y queda de pie sobre el manto"
+    },
+    {
+     "nombre": "sensor/terremoto",
+     "spec": "cilindro estriado + arcos concentricos que se expanden (scale) sobre las capas"
+    },
+    {
+     "nombre": "grieta luminosa",
+     "spec": "polilinea cyan #35c8d8 con glow que se dibuja por strokeDashoffset"
+    }
+   ],
+   "guion_propio_pendiente": "fase 0 de la skill: guion revisado con Claudio ANTES de generar voz (la transcripcion del original NO se usa como voz; faster-whisper no se instalo por limite de sandbox sin internet de modelo — los textos quemados leidos por frame alcanzan para el plan)",
+   "pendiente_antes_de_construir": [
+    "guion propio aprobado por Claudio",
+    "voz por planos + wordtimings medidos",
+    "builder del molde historia-2d",
+    "snapshot QA por beats + diff temporal",
+    "render solo via Actions -> Telegram"
+   ]
+  },
+  "planos": [
+   {
+    "plano": "P1",
+    "ventana_s": [
+     0,
+     10.4
+    ],
+    "titulo": "La broca en la roca (apertura)",
+    "guion_instruccion": "plano continuo: broca centrada entre columnas de roca; la camara deriva hacia abajo todo el plano; lectura arriba en 2 lineas, palabra activa en blanco",
+    "elementos_reales": [
+     "broca+varillaje cx360",
+     "columnas de roca L/R con grano",
+     "resplandor calido bajo la broca",
+     "lectura 2 lineas (arriba-izq)"
+    ]
+   },
+   {
+    "plano": "P2",
+    "ventana_s": [
+     10.4,
+     26.1
+    ],
+    "titulo": "Torre en superficie + descenso",
+    "guion_instruccion": "torre con celosia, caseta y bandera sobre el horizonte; el varillaje baja atravesando las capas; a mitad de plano el sensor con arcos de onda",
+    "elementos_reales": [
+     "torre cx360 con cabina naranja",
+     "caseta izq con ventanas",
+     "bandera derecha",
+     "varillaje vertical continuo",
+     "capas calidas con moteado"
+    ]
+   },
+   {
+    "plano": "P3",
+    "ventana_s": [
+     26.1,
+     34.0
+    ],
+    "titulo": "El sensor y la grieta luminosa",
+    "guion_instruccion": "sensor cilindrico inclinado junto al varillaje; la grieta negra se vuelve cyan luminosa de izquierda a derecha",
+    "elementos_reales": [
+     "sensor estriado inclinado",
+     "grieta polilinea",
+     "glow cyan sobre la grieta"
+    ]
+   },
+   {
+    "plano": "P4",
+    "ventana_s": [
+     34.0,
+     37.07
+    ],
+    "titulo": "El horno de los 200 grados",
+    "guion_instruccion": "analogia del horno: caja con ventana naranja, serpentina animada, display 200 C; lectura arriba en 2 lineas",
+    "elementos_reales": [
+     "caja horno centrada",
+     "display dorado",
+     "serpentina ondulante",
+     "lectura 2 lineas"
+    ]
+   },
+   {
+    "plano": "P5",
+    "ventana_s": [
+     37.07,
+     42.97
+    ],
+    "titulo": "La broca llega a los 12 262 m",
+    "guion_instruccion": "vuelve el plano de la broca entre rocas; la camara sigue bajando; al final el varillaje se lee como regla vertical",
+    "elementos_reales": [
+     "broca entre columnas",
+     "deriva de camara continua"
+    ]
+   },
+   {
+    "plano": "P6",
+    "ventana_s": [
+     42.97,
+     52.5
+    ],
+    "titulo": "La comparacion con el Everest",
+    "guion_instruccion": "corte de capas con regla 12 262 m a la izquierda; el Everest aparece INVERTIDO a la derecha; etiqueta EVEREST",
+    "elementos_reales": [
+     "capas horizontales",
+     "regla de profundidad",
+     "everest invertido",
+     "rotulo EVEREST"
+    ]
+   },
+   {
+    "plano": "P7",
+    "ventana_s": [
+     52.5,
+     65.0
+    ],
+    "titulo": "Corteza, manto y el Geonauta (cierre)",
+    "guion_instruccion": "rotulos CORTEZA y MANTO; el Geonauta entra y queda de pie sobre el manto con su pico; la palabra clave de cierre se subraya con caja (rough-notation); la sonda queda como agujero arriba",
+    "elementos_reales": [
+     "rotulos CORTEZA/MANTO",
+     "geonauta personaje",
+     "pico",
+     "caja sobre palabra clave (rough)"
+    ]
+   }
+  ],
+  "fuente_de_verdad": "mapa_v4 > resto del storyboard.json",
+  "regla_builder": "lo que no esta en el mapa no se dibuja; si falta una medida se mide en el original y se declara aqui primero"
+ }
+}

@@ -1,0 +1,1 @@
+historia-animada-2d (molde nuevo: camara que desciende por capas; builder propio por construir)
