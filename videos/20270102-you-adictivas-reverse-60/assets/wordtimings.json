@@ -1,0 +1,782 @@
+[
+ {
+  "text": "Estas",
+  "start": 0.15,
+  "dur": 0.419,
+  "scene": 1
+ },
+ {
+  "text": "son",
+  "start": 0.569,
+  "dur": 0.279,
+  "scene": 1
+ },
+ {
+  "text": "las",
+  "start": 0.848,
+  "dur": 0.279,
+  "scene": 1
+ },
+ {
+  "text": "diez",
+  "start": 1.127,
+  "dur": 0.349,
+  "scene": 1
+ },
+ {
+  "text": "series",
+  "start": 1.477,
+  "dur": 0.489,
+  "scene": 1
+ },
+ {
+  "text": "mas",
+  "start": 1.965,
+  "dur": 0.279,
+  "scene": 1
+ },
+ {
+  "text": "adictivas",
+  "start": 2.245,
+  "dur": 0.698,
+  "scene": 1
+ },
+ {
+  "text": "de",
+  "start": 2.943,
+  "dur": 0.209,
+  "scene": 1
+ },
+ {
+  "text": "la",
+  "start": 3.152,
+  "dur": 0.209,
+  "scene": 1
+ },
+ {
+  "text": "historia",
+  "start": 3.362,
+  "dur": 0.628,
+  "scene": 1
+ },
+ {
+  "text": "Al",
+  "start": 4.89,
+  "dur": 0.217,
+  "scene": 2
+ },
+ {
+  "text": "menos",
+  "start": 5.107,
+  "dur": 0.434,
+  "scene": 2
+ },
+ {
+  "text": "una",
+  "start": 5.541,
+  "dur": 0.29,
+  "scene": 2
+ },
+ {
+  "text": "te",
+  "start": 5.831,
+  "dur": 0.217,
+  "scene": 2
+ },
+ {
+  "text": "quita",
+  "start": 6.048,
+  "dur": 0.434,
+  "scene": 2
+ },
+ {
+  "text": "el",
+  "start": 6.483,
+  "dur": 0.217,
+  "scene": 2
+ },
+ {
+  "text": "sueno,",
+  "start": 6.7,
+  "dur": 0.507,
+  "scene": 2
+ },
+ {
+  "text": "y",
+  "start": 7.206,
+  "dur": 0.145,
+  "scene": 2
+ },
+ {
+  "text": "terminas",
+  "start": 7.351,
+  "dur": 0.651,
+  "scene": 2
+ },
+ {
+  "text": "viendo",
+  "start": 8.003,
+  "dur": 0.507,
+  "scene": 2
+ },
+ {
+  "text": "el",
+  "start": 8.509,
+  "dur": 0.217,
+  "scene": 2
+ },
+ {
+  "text": "amanecer",
+  "start": 8.727,
+  "dur": 0.651,
+  "scene": 2
+ },
+ {
+  "text": "Empezamos",
+  "start": 10.278,
+  "dur": 1.004,
+  "scene": 3
+ },
+ {
+  "text": "del",
+  "start": 11.282,
+  "dur": 0.402,
+  "scene": 3
+ },
+ {
+  "text": "diez",
+  "start": 11.684,
+  "dur": 0.502,
+  "scene": 3
+ },
+ {
+  "text": "al",
+  "start": 12.186,
+  "dur": 0.301,
+  "scene": 3
+ },
+ {
+  "text": "seis",
+  "start": 12.488,
+  "dur": 0.502,
+  "scene": 3
+ },
+ {
+  "text": "Numero",
+  "start": 13.89,
+  "dur": 0.74,
+  "scene": 4
+ },
+ {
+  "text": "diez,",
+  "start": 14.63,
+  "dur": 0.635,
+  "scene": 4
+ },
+ {
+  "text": "el",
+  "start": 15.265,
+  "dur": 0.317,
+  "scene": 4
+ },
+ {
+  "text": "mentalista",
+  "start": 15.582,
+  "dur": 1.164,
+  "scene": 4
+ },
+ {
+  "text": "Patrick",
+  "start": 17.646,
+  "dur": 0.658,
+  "scene": 5
+ },
+ {
+  "text": "Jane",
+  "start": 18.304,
+  "dur": 0.411,
+  "scene": 5
+ },
+ {
+  "text": "fingia",
+  "start": 18.715,
+  "dur": 0.575,
+  "scene": 5
+ },
+ {
+  "text": "ser",
+  "start": 19.29,
+  "dur": 0.329,
+  "scene": 5
+ },
+ {
+  "text": "vidente",
+  "start": 19.619,
+  "dur": 0.658,
+  "scene": 5
+ },
+ {
+  "text": "en",
+  "start": 20.276,
+  "dur": 0.247,
+  "scene": 5
+ },
+ {
+  "text": "vivo",
+  "start": 20.523,
+  "dur": 0.411,
+  "scene": 5
+ },
+ {
+  "text": "Hasta",
+  "start": 21.834,
+  "dur": 0.435,
+  "scene": 6
+ },
+ {
+  "text": "que",
+  "start": 22.269,
+  "dur": 0.29,
+  "scene": 6
+ },
+ {
+  "text": "se",
+  "start": 22.559,
+  "dur": 0.217,
+  "scene": 6
+ },
+ {
+  "text": "burlo",
+  "start": 22.776,
+  "dur": 0.435,
+  "scene": 6
+ },
+ {
+  "text": "en",
+  "start": 23.211,
+  "dur": 0.217,
+  "scene": 6
+ },
+ {
+  "text": "vivo",
+  "start": 23.429,
+  "dur": 0.362,
+  "scene": 6
+ },
+ {
+  "text": "y",
+  "start": 23.791,
+  "dur": 0.145,
+  "scene": 6
+ },
+ {
+  "text": "perdio",
+  "start": 23.936,
+  "dur": 0.507,
+  "scene": 6
+ },
+ {
+  "text": "a",
+  "start": 24.444,
+  "dur": 0.145,
+  "scene": 6
+ },
+ {
+  "text": "su",
+  "start": 24.589,
+  "dur": 0.217,
+  "scene": 6
+ },
+ {
+  "text": "familia",
+  "start": 24.806,
+  "dur": 0.58,
+  "scene": 6
+ },
+ {
+  "text": "Su",
+  "start": 26.286,
+  "dur": 0.257,
+  "scene": 7
+ },
+ {
+  "text": "persecucion",
+  "start": 26.543,
+  "dur": 1.028,
+  "scene": 7
+ },
+ {
+  "text": "duro",
+  "start": 27.571,
+  "dur": 0.428,
+  "scene": 7
+ },
+ {
+  "text": "mas",
+  "start": 27.999,
+  "dur": 0.343,
+  "scene": 7
+ },
+ {
+  "text": "de",
+  "start": 28.341,
+  "dur": 0.257,
+  "scene": 7
+ },
+ {
+  "text": "cinco",
+  "start": 28.598,
+  "dur": 0.514,
+  "scene": 7
+ },
+ {
+  "text": "temporadas",
+  "start": 29.112,
+  "dur": 0.942,
+  "scene": 7
+ },
+ {
+  "text": "Numero",
+  "start": 30.954,
+  "dur": 0.588,
+  "scene": 8
+ },
+ {
+  "text": "nueve,",
+  "start": 31.542,
+  "dur": 0.588,
+  "scene": 8
+ },
+ {
+  "text": "Joe",
+  "start": 32.13,
+  "dur": 0.336,
+  "scene": 8
+ },
+ {
+  "text": "trabaja",
+  "start": 32.466,
+  "dur": 0.672,
+  "scene": 8
+ },
+ {
+  "text": "en",
+  "start": 33.138,
+  "dur": 0.252,
+  "scene": 8
+ },
+ {
+  "text": "una",
+  "start": 33.39,
+  "dur": 0.336,
+  "scene": 8
+ },
+ {
+  "text": "libreria",
+  "start": 33.726,
+  "dur": 0.756,
+  "scene": 8
+ },
+ {
+  "text": "Sabe",
+  "start": 35.382,
+  "dur": 0.394,
+  "scene": 9
+ },
+ {
+  "text": "lo",
+  "start": 35.776,
+  "dur": 0.237,
+  "scene": 9
+ },
+ {
+  "text": "que",
+  "start": 36.013,
+  "dur": 0.315,
+  "scene": 9
+ },
+ {
+  "text": "llama",
+  "start": 36.328,
+  "dur": 0.473,
+  "scene": 9
+ },
+ {
+  "text": "amor,",
+  "start": 36.801,
+  "dur": 0.473,
+  "scene": 9
+ },
+ {
+  "text": "pero",
+  "start": 37.275,
+  "dur": 0.394,
+  "scene": 9
+ },
+ {
+  "text": "Joe",
+  "start": 37.669,
+  "dur": 0.315,
+  "scene": 9
+ },
+ {
+  "text": "no",
+  "start": 37.984,
+  "dur": 0.237,
+  "scene": 9
+ },
+ {
+  "text": "es",
+  "start": 38.221,
+  "dur": 0.237,
+  "scene": 9
+ },
+ {
+  "text": "romantico",
+  "start": 38.457,
+  "dur": 0.789,
+  "scene": 9
+ },
+ {
+  "text": "Explotó",
+  "start": 40.146,
+  "dur": 0.756,
+  "scene": 10
+ },
+ {
+  "text": "en",
+  "start": 40.902,
+  "dur": 0.283,
+  "scene": 10
+ },
+ {
+  "text": "streaming",
+  "start": 41.185,
+  "dur": 0.945,
+  "scene": 10
+ },
+ {
+  "text": "en",
+  "start": 42.13,
+  "dur": 0.283,
+  "scene": 10
+ },
+ {
+  "text": "Netflix",
+  "start": 42.414,
+  "dur": 0.756,
+  "scene": 10
+ },
+ {
+  "text": "Numero",
+  "start": 44.07,
+  "dur": 0.549,
+  "scene": 11
+ },
+ {
+  "text": "ocho,",
+  "start": 44.619,
+  "dur": 0.471,
+  "scene": 11
+ },
+ {
+  "text": "un",
+  "start": 45.09,
+  "dur": 0.235,
+  "scene": 11
+ },
+ {
+  "text": "grupo",
+  "start": 45.325,
+  "dur": 0.471,
+  "scene": 11
+ },
+ {
+  "text": "entra",
+  "start": 45.795,
+  "dur": 0.471,
+  "scene": 11
+ },
+ {
+  "text": "a",
+  "start": 46.266,
+  "dur": 0.157,
+  "scene": 11
+ },
+ {
+  "text": "imprimir",
+  "start": 46.423,
+  "dur": 0.706,
+  "scene": 11
+ },
+ {
+  "text": "su",
+  "start": 47.129,
+  "dur": 0.235,
+  "scene": 11
+ },
+ {
+  "text": "propio",
+  "start": 47.364,
+  "dur": 0.549,
+  "scene": 11
+ },
+ {
+  "text": "dinero",
+  "start": 47.913,
+  "dur": 0.549,
+  "scene": 11
+ },
+ {
+  "text": "Estuvo",
+  "start": 49.362,
+  "dur": 0.557,
+  "scene": 12
+ },
+ {
+  "text": "casi",
+  "start": 49.919,
+  "dur": 0.398,
+  "scene": 12
+ },
+ {
+  "text": "cancelada,",
+  "start": 50.317,
+  "dur": 0.875,
+  "scene": 12
+ },
+ {
+  "text": "pero",
+  "start": 51.192,
+  "dur": 0.398,
+  "scene": 12
+ },
+ {
+  "text": "volvio",
+  "start": 51.59,
+  "dur": 0.557,
+  "scene": 12
+ },
+ {
+  "text": "como",
+  "start": 52.147,
+  "dur": 0.398,
+  "scene": 12
+ },
+ {
+  "text": "fenomeno",
+  "start": 52.545,
+  "dur": 0.716,
+  "scene": 12
+ },
+ {
+  "text": "mundial",
+  "start": 53.261,
+  "dur": 0.637,
+  "scene": 12
+ },
+ {
+  "text": "Numero",
+  "start": 54.798,
+  "dur": 0.597,
+  "scene": 13
+ },
+ {
+  "text": "siete,",
+  "start": 55.395,
+  "dur": 0.597,
+  "scene": 13
+ },
+ {
+  "text": "para",
+  "start": 55.992,
+  "dur": 0.426,
+  "scene": 13
+ },
+ {
+  "text": "sacar",
+  "start": 56.418,
+  "dur": 0.512,
+  "scene": 13
+ },
+ {
+  "text": "a",
+  "start": 56.93,
+  "dur": 0.171,
+  "scene": 13
+ },
+ {
+  "text": "su",
+  "start": 57.1,
+  "dur": 0.256,
+  "scene": 13
+ },
+ {
+  "text": "hermano",
+  "start": 57.356,
+  "dur": 0.682,
+  "scene": 13
+ },
+ {
+  "text": "Tatuo",
+  "start": 58.938,
+  "dur": 0.429,
+  "scene": 14
+ },
+ {
+  "text": "los",
+  "start": 59.367,
+  "dur": 0.286,
+  "scene": 14
+ },
+ {
+  "text": "planos",
+  "start": 59.653,
+  "dur": 0.5,
+  "scene": 14
+ },
+ {
+  "text": "de",
+  "start": 60.153,
+  "dur": 0.214,
+  "scene": 14
+ },
+ {
+  "text": "la",
+  "start": 60.367,
+  "dur": 0.214,
+  "scene": 14
+ },
+ {
+  "text": "prision",
+  "start": 60.581,
+  "dur": 0.572,
+  "scene": 14
+ },
+ {
+  "text": "en",
+  "start": 61.153,
+  "dur": 0.214,
+  "scene": 14
+ },
+ {
+  "text": "su",
+  "start": 61.367,
+  "dur": 0.214,
+  "scene": 14
+ },
+ {
+  "text": "cuerpo",
+  "start": 61.582,
+  "dur": 0.5,
+  "scene": 14
+ },
+ {
+  "text": "Netflix",
+  "start": 62.982,
+  "dur": 0.635,
+  "scene": 15
+ },
+ {
+  "text": "lo",
+  "start": 63.617,
+  "dur": 0.238,
+  "scene": 15
+ },
+ {
+  "text": "rechazo,",
+  "start": 63.856,
+  "dur": 0.715,
+  "scene": 15
+ },
+ {
+  "text": "pero",
+  "start": 64.57,
+  "dur": 0.397,
+  "scene": 15
+ },
+ {
+  "text": "los",
+  "start": 64.967,
+  "dur": 0.318,
+  "scene": 15
+ },
+ {
+  "text": "fans",
+  "start": 65.285,
+  "dur": 0.397,
+  "scene": 15
+ },
+ {
+  "text": "lo",
+  "start": 65.682,
+  "dur": 0.238,
+  "scene": 15
+ },
+ {
+  "text": "volvieron",
+  "start": 65.92,
+  "dur": 0.794,
+  "scene": 15
+ },
+ {
+  "text": "a",
+  "start": 66.715,
+  "dur": 0.159,
+  "scene": 15
+ },
+ {
+  "text": "subir",
+  "start": 66.873,
+  "dur": 0.477,
+  "scene": 15
+ },
+ {
+  "text": "Un",
+  "start": 68.25,
+  "dur": 0.27,
+  "scene": 16
+ },
+ {
+  "text": "capitulo",
+  "start": 68.52,
+  "dur": 0.81,
+  "scene": 16
+ },
+ {
+  "text": "mas,",
+  "start": 69.33,
+  "dur": 0.45,
+  "scene": 16
+ },
+ {
+  "text": "y",
+  "start": 69.78,
+  "dur": 0.18,
+  "scene": 16
+ },
+ {
+  "text": "amanece",
+  "start": 69.96,
+  "dur": 0.72,
+  "scene": 16
+ },
+ {
+  "text": "en",
+  "start": 70.68,
+  "dur": 0.27,
+  "scene": 16
+ },
+ {
+  "text": "el",
+  "start": 70.95,
+  "dur": 0.27,
+  "scene": 16
+ },
+ {
+  "text": "sillon",
+  "start": 71.22,
+  "dur": 0.63,
+  "scene": 16
+ }
+]

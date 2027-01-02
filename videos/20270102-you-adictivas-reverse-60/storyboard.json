@@ -1,0 +1,347 @@
+{
+ "tema": "Las 10 series mas adictivas de la historia (reverse IG DhoTab2hwzz, 87.3s)",
+ "mapa_v4": {
+  "planos": [
+   {
+    "plano": "P1",
+    "ventana_s": [
+     0.15,
+     3.99
+    ],
+    "guion_instruccion": "",
+    "elementos_reales": [
+     "#piramide"
+    ],
+    "accion": {
+     "verbo": "aparecer",
+     "objeto": "#piramide",
+     "magnitud": "piramide de 10 TVs con el #1 dorado en la cima"
+    }
+   },
+   {
+    "plano": "P2",
+    "ventana_s": [
+     4.89,
+     9.38
+    ],
+    "guion_instruccion": "",
+    "elementos_reales": [
+     "#sillonNoche"
+    ],
+    "accion": {
+     "verbo": "aparecer",
+     "objeto": "#sillonNoche",
+     "magnitud": "sillon con reloj 3:53 AM y ventana con luna"
+    }
+   },
+   {
+    "plano": "P3",
+    "ventana_s": [
+     10.28,
+     12.99
+    ],
+    "guion_instruccion": "",
+    "elementos_reales": [
+     "#titDiezSeis"
+    ],
+    "accion": {
+     "verbo": "aparecer",
+     "objeto": "#titDiezSeis",
+     "magnitud": "titulo Empezamos del diez al seis sobre la piramide"
+    }
+   },
+   {
+    "plano": "P4",
+    "ventana_s": [
+     13.89,
+     16.75
+    ],
+    "guion_instruccion": "",
+    "elementos_reales": [
+     "#tv10"
+    ],
+    "accion": {
+     "verbo": "resaltar",
+     "objeto": "#tv10",
+     "magnitud": "TV #10 se engrandece: EL MENTALISTA"
+    }
+   },
+   {
+    "plano": "P5",
+    "ventana_s": [
+     17.65,
+     20.93
+    ],
+    "guion_instruccion": "",
+    "elementos_reales": [
+     "#bolaCristal"
+    ],
+    "accion": {
+     "verbo": "bajar",
+     "objeto": "#bolaCristal",
+     "magnitud": "Patrick finge ser vidente EN VIVO con bola de cristal"
+    }
+   },
+   {
+    "plano": "P6",
+    "ventana_s": [
+     21.83,
+     25.39
+    ],
+    "guion_instruccion": "",
+    "elementos_reales": [
+     "#fotoFamilia"
+    ],
+    "accion": {
+     "verbo": "aparecer",
+     "objeto": "#fotoFamilia",
+     "magnitud": "foto familiar: perdio a su familia"
+    }
+   },
+   {
+    "plano": "P7",
+    "ventana_s": [
+     26.29,
+     30.05
+    ],
+    "guion_instruccion": "",
+    "elementos_reales": [
+     "#tablero"
+    ],
+    "accion": {
+     "verbo": "aparecer",
+     "objeto": "#tablero",
+     "magnitud": "tablero de fotos ? + sello +5 TEMPORADAS"
+    }
+   },
+   {
+    "plano": "P8",
+    "ventana_s": [
+     30.95,
+     34.48
+    ],
+    "guion_instruccion": "",
+    "elementos_reales": [
+     "#libreriaFig"
+    ],
+    "accion": {
+     "verbo": "aparecer",
+     "objeto": "#libreriaFig",
+     "magnitud": "Joe en la libreria con libro rojo abierto"
+    }
+   },
+   {
+    "plano": "P9",
+    "ventana_s": [
+     35.38,
+     39.25
+    ],
+    "guion_instruccion": "",
+    "elementos_reales": [
+     "#placaJoe"
+    ],
+    "accion": {
+     "verbo": "dibujarse",
+     "objeto": "#placaJoe",
+     "magnitud": "letrero JOE NO ES ROMANTICO con corazones rotos"
+    }
+   },
+   {
+    "plano": "P10",
+    "ventana_s": [
+     40.15,
+     43.17
+    ],
+    "guion_instruccion": "",
+    "elementos_reales": [
+     "#netflixFig"
+    ],
+    "accion": {
+     "verbo": "aparecer",
+     "objeto": "#netflixFig",
+     "magnitud": "pantalla STREAMING NETFLIX con butacas de fans"
+    }
+   },
+   {
+    "plano": "P11",
+    "ventana_s": [
+     44.07,
+     48.46
+    ],
+    "guion_instruccion": "",
+    "elementos_reales": [
+     "#enmascarado"
+    ],
+    "accion": {
+     "verbo": "aparecer",
+     "objeto": "#enmascarado",
+     "magnitud": "enmascarado rojo con billetes y boveda detras"
+    }
+   },
+   {
+    "plano": "P12",
+    "ventana_s": [
+     49.36,
+     53.9
+    ],
+    "guion_instruccion": "",
+    "elementos_reales": [
+     "#globoFig"
+    ],
+    "accion": {
+     "verbo": "aparecer",
+     "objeto": "#globoFig",
+     "magnitud": "TV casi cancelada -> globo terraqueo fenomeno mundial"
+    }
+   },
+   {
+    "plano": "P13",
+    "ventana_s": [
+     54.8,
+     58.04
+    ],
+    "guion_instruccion": "",
+    "elementos_reales": [
+     "#presoFig"
+    ],
+    "accion": {
+     "verbo": "aparecer",
+     "objeto": "#presoFig",
+     "magnitud": "preso 94941 contra pared de ladrillos"
+    }
+   },
+   {
+    "plano": "P14",
+    "ventana_s": [
+     58.94,
+     62.08
+    ],
+    "guion_instruccion": "",
+    "elementos_reales": [
+     "#planosTorso"
+    ],
+    "accion": {
+     "verbo": "dibujarse",
+     "objeto": "#planosTorso",
+     "magnitud": "planos FOX RIVER tatuados en el torso"
+    }
+   },
+   {
+    "plano": "P15",
+    "ventana_s": [
+     62.98,
+     67.35
+    ],
+    "guion_instruccion": "",
+    "elementos_reales": [
+     "#sobresRech"
+    ],
+    "accion": {
+     "verbo": "aparecer",
+     "objeto": "#sobresRech",
+     "magnitud": "sobres RECHAZADA cayendo"
+    }
+   },
+   {
+    "plano": "P16",
+    "ventana_s": [
+     68.25,
+     71.85
+    ],
+    "guion_instruccion": "",
+    "elementos_reales": [
+     "#sillonFinal"
+    ],
+    "accion": {
+     "verbo": "aparecer",
+     "objeto": "#sillonFinal",
+     "magnitud": "dos amigos en sillon a las 6:00 AM con pochoclos"
+    }
+   }
+  ],
+  "beats_objeto": {},
+  "transiciones": {},
+  "lienzo": {
+   "dur_s": 73.4,
+   "audio": {
+    "dur_s": 73.4
+   }
+  }
+ },
+ "diagnostico_calidad_v8": {
+  "nota": "estetica medida del original: flat cartoon contorno grueso, TVs retro, ambiente por escena (regla v7: varios HTML por escena + transicion fundido 0.45s)"
+ },
+ "gate_autonomo": {
+  "capas": "1 accion declarada | 2 auditoria-visual.py | 3 informe-visual.md",
+  "herramienta": "tools/auditoria-visual.py"
+ },
+ "sync_voz": {
+  "fuente": "assets/wordtimings.json (16 escenas, JorgeNeural unica, silencios 0.9s entre escenas)",
+  "escenas_s": {
+   "1": [
+    0.15,
+    3.99
+   ],
+   "2": [
+    4.89,
+    9.378
+   ],
+   "3": [
+    10.278,
+    12.99
+   ],
+   "4": [
+    13.89,
+    16.746
+   ],
+   "5": [
+    17.646,
+    20.934
+   ],
+   "6": [
+    21.834,
+    25.386
+   ],
+   "7": [
+    26.286,
+    30.054
+   ],
+   "8": [
+    30.954,
+    34.482
+   ],
+   "9": [
+    35.382,
+    39.246
+   ],
+   "10": [
+    40.146,
+    43.17
+   ],
+   "11": [
+    44.07,
+    48.462
+   ],
+   "12": [
+    49.362,
+    53.898
+   ],
+   "13": [
+    54.798,
+    58.038
+   ],
+   "14": [
+    58.938,
+    62.082
+   ],
+   "15": [
+    62.982,
+    67.35
+   ],
+   "16": [
+    68.25,
+    71.85
+   ]
+  }
+ }
+}
