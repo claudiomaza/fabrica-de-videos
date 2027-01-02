@@ -103,7 +103,7 @@ def escena(n):
           + f'<g id="chipKotlin"><rect x="352" y="768" width="130" height="104" rx="18" fill="#0d1620" stroke="#2c4a66" stroke-width="2"/><text x="417" y="826" text-anchor="middle" font-size="34" fill="#c084fc" {F_SANS}>K</text><text x="417" y="858" text-anchor="middle" font-size="21" font-weight="800" fill="#dfe9f5" {F_SANS}>KOTLIN</text></g>'
           + '</g>'
         )
-        tit1 = (titularSeg([("Melo is a", "sans", 0), (" free", "key", 0), (" open-source music player", "sans", 0)], 360, "middle", 36, 232)
+        tit1 = (titularSeg([("Melo is a&#160;", "sans", 0), ("free", "key", 0), ("&#160;open-source music player", "sans", 0)], 360, "middle", 36, 232)
 
                 + '<path id="cajaFree" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>')
         return fondo(1) + f'<g id="tit1">{tit1}</g>' + inner
@@ -151,7 +151,7 @@ def escena(n):
         inner = inner.replace('height="226"', 'height="252"')
         tit3a = titularSeg([("liquid glass", "key", 0), (" app", "sans", 0)], 360, "middle", 40, 238) + '<path id="cajaGlass" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>'
         tit3b = titularSeg([("word-synced", "key", 0), (" lyrics", "sans", 0)], 360, "middle", 36, 238) + '<path id="cajaWs" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>'
-        tit3c = titularSeg([("dynamic", "gray", 0), (" album colors", "key", 0)], 360, "middle", 36, 238) + '<path id="cajaDyn" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>'
+        tit3c = titularSeg([("dynamic&#160;", "gray", 0), ("album colors", "key", 0)], 360, "middle", 36, 238) + '<path id="cajaDyn" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>'
         return (fondo(3)
                 + f'<g id="tit3a">{tit3a}</g><g id="tit3b" opacity="0">{tit3b}</g><g id="tit3c" opacity="0">{tit3c}</g>'
                 + inner)
@@ -192,7 +192,7 @@ def escena(n):
       '</g>'
       '<path id="flechaAbajo" d="M360 800 L360 836 M344 822 L360 838 L376 822" stroke="#2a8fe8" stroke-width="6" fill="none" stroke-linecap="round"/>'
     )
-    tit6 = titularSeg([("Comment", "sans", 0), (" “MELO”", "key", 0)], 360, "middle", 36, 238) + '<path id="cajaMELO" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>'
+    tit6 = titularSeg([("Comment&#160;", "sans", 0), ("“MELO”", "key", 0)], 360, "middle", 36, 238) + '<path id="cajaMELO" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>'
     return fondo(6) + f'<g id="tit6">{tit6}</g>' + inner
 
 planos = ""
@@ -281,7 +281,7 @@ _add("#flechaAbajo", "opacity:0,y:-10", "opacity:1,y:0,duration:0.4,ease:power1.
 _add("#tit6", "opacity:0,y:-20", "opacity:1,y:0,duration:0.5,ease:power2.out", "Comment", 6)
 
 # cajas por medicion real del browser (seekable: se setean al cargar el script, antes de cualquier frame)
-js.append('document.querySelectorAll(".titkey").forEach(function(k){var b=k.getBBox();var g=k.closest("g");var p=g?g.querySelector("path[id^=caja]"):null;if(p&&b.width>0){var x=b.x+2,y=b.y-2,w=b.width-4,h=b.height+4;p.setAttribute("d","M"+x+" "+(y+4)+" L"+(x+w-2)+" "+(y+1)+" L"+(x+w+1)+" "+(y+h-3)+" L"+(x+3)+" "+(y+h)+" Z");}});')
+js.append('document.querySelectorAll(".titkey").forEach(function(k){var b=k.getBBox();var g=k.closest("g");var p=g?g.querySelector("path[id^=caja]"):null;if(p&&b.width>0){var x=b.x-3,y=b.y-3,w=b.width+6,h=b.height+6;p.setAttribute("d","M"+x+" "+(y+4)+" L"+(x+w-2)+" "+(y+1)+" L"+(x+w+1)+" "+(y+h-3)+" L"+(x+3)+" "+(y+h)+" Z");}});')
 js.append('window.__timelines["main"]=tl;')
 js = [re.sub(r'ease:((?:power[12]|sine|bounce|back|elastic|circ|expo)\.(?:in|out|inOut)(?:\([^)]*\))?)', r'ease:"\1"', _j) for _j in js]
 js = ['gsap.registerPlugin(DrawSVGPlugin);', 'const tl=gsap.timeline({paused:true});'] + js
