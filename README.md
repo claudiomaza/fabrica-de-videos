@@ -94,6 +94,37 @@ Ejemplo real ya creado y verificado (§6.3): `20261229-prueba-hyperframes`.
 
 ---
 
+### 2.2 Estructura nueva (2027-01-02): skills, libs y especificación en el repo
+
+Todo lo adoptado y las librerías con pequeños forks viven en este repo.
+Los moldes existentes no cambian (cada video vendoriza su copia en `assets/`);
+`libs/` es la fuente de verdad para copiar/actualizar.
+
+```text
+fabrica-de-videos/
+├── skills/                 ← fuente canónica de las skills de la fábrica
+│   ├── html-vid/           ← método por etapas + bundle oficial HyperFrames
+│   ├── motion-video-forense/
+│   └── diseno-video-experto/
+├── libs/                   ← librerías adoptadas (fuente única)
+│   ├── rough-notation/     ← 0.5.1 MIT (Gauss v19b)
+│   └── ply2d-fork/         ← fork mínimo seekable de ply2d 0.1.1 (MIT)
+├── techniques/
+│   └── morph-propio.md     ← receta de morph como función de t (sin JS)
+├── tools/
+│   └── build-from-mapa.py  ← builder genérico del molde pizarra (JSON→HTML)
+├── docs/
+│   ├── especificacion-mapa-json.md  ← contrato formal del storyboard/mapa
+│   ├── moldes-y-builders.md         ← registro molde→builder (bases comunes)
+│   └── aprendizajes.md              ← bitácora de aprendizajes
+└── videos/<slug>/          ← storyboard.json + storyboard.md por video
+```
+
+La especificación del mapa JSON (bloques, reglas duras, precedencia) está en
+`docs/especificacion-mapa-json.md`; el registro de qué builder consume cada
+molde, en `docs/moldes-y-builders.md`. Las skills en `skills/` deben coincidir
+por SHA-256 con VM1 (`/skills/skills-zapia/`) y con `zapia-skills`.
+
 ## 3. El molde (`molde/marca.json`)
 
 Es la “regla” del Reel: le das tu color, tu letra y tu ritmo una sola vez, y
