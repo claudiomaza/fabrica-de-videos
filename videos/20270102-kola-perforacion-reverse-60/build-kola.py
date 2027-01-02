@@ -49,23 +49,23 @@ TURB = '''<filter id="turbRock" x="0" y="0" width="100%" height="100%">
 # ---------- mundo continuo: una sola columna de 720x4200, camara desciende ----------
 def mundo_svg():
     g = []
-    g.append(f'<rect x="0" y="0" width="720" height="5200" fill="#2a1c33"/>')
+    g.append(f'<rect x="0" y="0" width="720" height="6400" fill="#2a1c33"/>')
     # capas geologicas (gestor desplazado continuo)
-    layers=[(0,430,"#3a2438"),(430,900,"#5b3a52"),(900,1400,"#6d4450"),(1400,2000,"#8a5a3c"),(2000,2700,"#7a4a3a"),(2700,3400,"#6d4450"),(3400,5200,"#5b3a52")]
+    layers=[(0,430,"#3a2438"),(430,900,"#5b3a52"),(900,1400,"#6d4450"),(1400,2000,"#8a5a3c"),(2000,2700,"#7a4a3a"),(2700,3400,"#6d4450"),(3400,6400,"#5b3a52")]
     for i,(y0,y1,c) in enumerate(layers):
         g.append(f'<path d="M0 {y0} Q180 {y0+26} 360 {y0+8} T720 {y0+22} L720 {y1} L0 {y1} Z" fill="{c}"/>')
     # grano de roca pesado (1 variable por capa, no 10 rects sueltos)
     g.append(f'<g filter="url(#turbRock)" opacity=".5"><rect x="0" y="430" width="720" height="3770"/></g>')
-    g.append(grain(51,0,720,430,5200,1100,["#b97f4f","#8a5a3c","#c98a5a","#4a2b3d"]))
+    g.append(grain(51,0,720,430,6400,1250,["#b97f4f","#8a5a3c","#c98a5a","#4a2b3d"]))
     # columnas laterales de roca (paredes del pozo)
     g.append(f'<path d="M0 430 L205 430 L238 1100 L212 1900 L232 2700 L214 5200 L0 5200 Z" fill="url(#rocaL)"/>')
     g.append(f'<path d="M720 430 L515 430 L482 1100 L508 1900 L488 2700 L506 5200 L720 5200 Z" fill="url(#rocaR)"/>')
-    g.append(grain(61,0,240,430,5200,850,["#c98a5a","#b97f4f","#6d4450"]))
-    g.append(grain(71,480,720,430,5200,850,["#c98a5a","#b97f4f","#6d4450"]))
+    g.append(grain(61,0,240,430,6400,1000,["#c98a5a","#b97f4f","#6d4450"]))
+    g.append(grain(71,480,720,430,6400,1000,["#c98a5a","#b97f4f","#6d4450"]))
     # varillaje continuo (tubo) con anillos periodicos
-    rings="".join(f'<rect x="322" y="{y}" width="76" height="14" rx="5" fill="#5b6a7a"/>' for y in range(560,5150,150))
-    g.append(f'<rect x="334" y="430" width="52" height="4770" fill="url(#acero)"/>')
-    g.append(f'<rect x="334" y="430" width="14" height="4770" fill="#ffffff" opacity=".18"/>')
+    rings="".join(f'<rect x="322" y="{y}" width="76" height="14" rx="5" fill="#5b6a7a"/>' for y in range(560,6350,150))
+    g.append(f'<rect x="334" y="430" width="52" height="5970" fill="url(#acero)"/>')
+    g.append(f'<rect x="334" y="430" width="14" height="5970" fill="#ffffff" opacity=".18"/>')
     g.append(rings)
     # luz calida bajo la zona de broca inicial
     g.append(f'<circle cx="360" cy="760" r="300" fill="url(#glowAmbar)"/>')
@@ -80,13 +80,13 @@ def mundo_svg():
     stri="".join(f'<line x1="{x}" y1="1900" x2="{x}" y2="2020" stroke="#3d2c1c" stroke-width="6"/>' for x in range(430,600,26))
     g.append(f'<g id="sensorG"><g transform="rotate(-18 520 1960)"><rect x="420" y="1890" width="200" height="130" rx="20" fill="url(#acero)"/><rect x="420" y="1890" width="200" height="32" rx="16" fill="#8a97a3"/>{stri}<circle cx="520" cy="2086" r="30" fill="#e8641e"/></g></g>')
     # horno-analogia (S5): caja con ventana, serpentina, display
-    coil="M120 4580 q40 -34 80 0 t80 0 t80 0 t80 0 t80 0 t80 0"
-    g.append(f'<g id="hornoG"><rect x="110" y="4300" width="500" height="430" rx="26" fill="#2e2033" stroke="#ffb04d" stroke-width="6"/>'
-             f'<rect x="150" y="4340" width="420" height="240" rx="16" fill="#e8641e"/><rect x="150" y="4340" width="420" height="240" rx="16" fill="#ffb04d" opacity=".35"/>'
-             f'<line x1="170" y1="4390" x2="550" y2="4390" stroke="#7a2d08" stroke-width="7" opacity=".8"/><line x1="170" y1="4440" x2="550" y2="4440" stroke="#7a2d08" stroke-width="7" opacity=".8"/><line x1="170" y1="4490" x2="550" y2="4490" stroke="#7a2d08" stroke-width="7" opacity=".8"/>'
+    coil="M120 5780 q40 -34 80 0 t80 0 t80 0 t80 0 t80 0 t80 0"
+    g.append(f'<g id="hornoG"><rect x="110" y="5500" width="500" height="430" rx="26" fill="#2e2033" stroke="#ffb04d" stroke-width="6"/>'
+             f'<rect x="150" y="5540" width="420" height="240" rx="16" fill="#e8641e"/><rect x="150" y="5540" width="420" height="240" rx="16" fill="#ffb04d" opacity=".35"/>'
+             f'<line x1="170" y1="5590" x2="550" y2="5590" stroke="#7a2d08" stroke-width="7" opacity=".8"/><line x1="170" y1="5640" x2="550" y2="5640" stroke="#7a2d08" stroke-width="7" opacity=".8"/><line x1="170" y1="5690" x2="550" y2="5690" stroke="#7a2d08" stroke-width="7" opacity=".8"/>'
              f'<path id="serpentina" d="{coil}" fill="none" stroke="#fff3d6" stroke-width="9" stroke-linecap="round"/>'
-             f'<circle cx="540" cy="4655" r="10" fill="#ffb04d"/><circle cx="572" cy="4655" r="10" fill="#e8641e"/>'
-             f'<rect x="150" y="4720" width="26" height="40" fill="#120a18"/><rect x="544" y="4720" width="26" height="40" fill="#120a18"/></g>')
+             f'<circle cx="540" cy="5855" r="10" fill="#ffb04d"/><circle cx="572" cy="5855" r="10" fill="#e8641e"/>'
+             f'<rect x="150" y="5920" width="26" height="40" fill="#120a18"/><rect x="544" y="5920" width="26" height="40" fill="#120a18"/></g>')
     # broca final (S6) a gran escala en la zona de llegada
     stri2="".join(f'<line x1="{x}" y1="3520" x2="{x-16}" y2="3620" stroke="#3d2c1c" stroke-width="6" opacity=".55"/>' for x in range(310,420,20))
     g.append(f'<g id="brocaFinal"><path d="M280 3560 Q360 3510 440 3560 L430 3640 Q360 3690 290 3640 Z" fill="#5b4a2a"/><path d="M310 3574 Q360 3548 410 3574 L404 3628 Q360 3660 316 3628 Z" fill="#a8843f"/>{stri2}</g>')
@@ -119,7 +119,7 @@ def mundo_svg():
     # gotas de agua (S4): caen como funcion de t dentro de la camara (y absoluta)
     drops="".join(f'<circle cx="{x}" cy="{y}" r="3.2" fill="#9fe8f5" opacity=".85"/>' for x,y in [(250,1640),(360,1660),(470,1620),(180,1690),(540,1680)])
     g.append(f'<g id="gotasG" opacity="0">{drops}</g>')
-    return f'<svg class="mundo" viewBox="0 0 720 5200" preserveAspectRatio="none"><defs>{TURB}</defs>{"".join(g)}</svg>'
+    return f'<svg class="mundo" viewBox="0 0 720 6400" preserveAspectRatio="none"><defs>{TURB}</defs>{"".join(g)}</svg>'
 
 # ---------- lectura corta: max 2 lineas, activa con caja rough ----------
 def frase_line(scene, words_line):
@@ -154,7 +154,7 @@ html,body{height:100%;background:#241a33;font-family:system-ui,sans-serif}
 #root{position:relative;width:720px;height:1280px;margin:0 auto;overflow:hidden;background:linear-gradient(180deg,#241a33,#4a2b3d);color:#fff}
 .plane{position:absolute;inset:0;opacity:0;pointer-events:none}
 .camWrap{position:absolute;left:0;top:0;width:720px;height:1280px;overflow:hidden}
-.mundo{position:absolute;left:0;top:0;width:720px;height:5200px}
+.mundo{position:absolute;left:0;top:0;width:720px;height:6400px}
 .frase{position:absolute;left:56px;right:56px;top:150px;text-align:left;font-size:46px;line-height:1.22;font-weight:800;color:#8b96ad;text-shadow:0 3px 14px rgba(0,0,0,.65);z-index:5}
 .frase span{color:#8b96ad}
 .datoBig{position:absolute;text-align:center;font-size:92px;font-weight:900;color:#f2c14e;text-shadow:0 0 30px rgba(242,193,78,.5);z-index:6}
@@ -166,7 +166,7 @@ html,body{height:100%;background:#241a33;font-family:system-ui,sans-serif}
 
 js=[]
 # camara: desciende por el mundo segun la escena (y del viewport en coords de mundo)
-CAMY = {1:(400,440), 2:(320,400), 3:(1000,1080), 4:(1020,1080), 5:(3450,3530), 6:(3220,3300), 7:(3300,3380), 8:(3180,3300), 9:(3180,3300)}
+CAMY = {1:(400,440), 2:(320,400), 3:(1000,1080), 4:(1020,1080), 5:(4650,4730), 6:(3220,3300), 7:(3300,3380), 8:(3180,3300), 9:(3180,3300)}
 js.append('const cam={y:0};')
 t0=S[1][0]
 js.append(f'tl.set("#mundoWrap",{{y:{-(CAMY[1][0] if isinstance(CAMY[1],tuple) else CAMY[1])}}},{0:.3f});')
@@ -221,7 +221,7 @@ js.append(f'tl.set("#rotEverest",{{opacity:0}},{S[8][0]:.3f});')
 js.append('window.__timelines["main"]=tl;')
 js = ['const tl=gsap.timeline({paused:true});'] + js
 
-cover = f'''<div id="mundoWrap" data-layout-allow-overflow="true" style="position:absolute;left:0;top:0;width:720px;height:5200px">{mundo}</div>'''
+cover = f'''<div id="mundoWrap" data-layout-allow-overflow="true" style="position:absolute;left:0;top:0;width:720px;height:6400px">{mundo}</div>'''
 
 html = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
