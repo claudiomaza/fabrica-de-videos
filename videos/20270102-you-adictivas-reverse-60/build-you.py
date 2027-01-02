@@ -380,8 +380,8 @@ for n in range(1, N+1):
     if b < DUR: js.append(f'tl.set("#p{n}",{{opacity:0}},{b:.3f});')
     tr = TRANS.get(f"{n-1}->{n}", TRANS_DEFAULT)
     if n > 1 and tr.get("tipo") == "fundido":
-        js.append(f'tl.fromTo("#arte{n}",{{opacity:0}},{{opacity:1,duration:{tr.get("dur",0.45):.2f},ease:"power1.out"}},{max(a,0):.3f});')
-        js.append(f'tl.fromTo("#arte{n-1}",{{opacity:1}},{{opacity:0,duration:{tr.get("dur",0.45):.2f},ease:"power1.in"}},{max(a,0):.3f});')
+        js.append(f'tl.fromTo("#arte{n}",{{opacity:0}},{{opacity:1,duration:{tr.get("dur",0.45):.2f},ease:power1.out}},{max(a,0):.3f});')
+        js.append(f'tl.fromTo("#arte{n-1}",{{opacity:1}},{{opacity:0,duration:{tr.get("dur",0.45):.2f},ease:power1.in}},{max(a,0):.3f});')
 for n in range(1, N+1):
     ws = [w for w in WT if w["scene"] == n]
     for i, w in enumerate(ws):
@@ -401,18 +401,18 @@ for _esc, _rig in RIGS.items():
     _mi = 0
     for _w in _ws[::2]:
         _dx = 5 if (_mi % 2 == 0) else -5; _mi += 1
-        js.append(f'tl.to("#{ _rig}-gaze",{{x:{_dx},duration:0.18,ease:"power1.out"}},{_w["start"]:.3f});')
+        js.append(f'tl.to("#{ _rig}-gaze",{{x:{_dx},duration:0.18,ease:power1.out}},{_w["start"]:.3f});')
     # parpadeo: cada ~3s, escalaY de ojos con origen en el ojo
     _bt = _t0 + 1.4
     while _bt < _t1 - 0.3:
-        js.append(f'tl.fromTo("#{ _rig}-eyes",{{scaleY:1,svgOrigin:"{_cx} {_cy-8}"}},{{scaleY:0.12,svgOrigin:"{_cx} {_cy-8}",duration:0.07,ease:"power1.in"}},{_bt:.3f});')
-        js.append(f'tl.to("#{ _rig}-eyes",{{scaleY:1,svgOrigin:"{_cx} {_cy-8}",duration:0.09,ease:"power1.out"}},{_bt+0.09:.3f});')
+        js.append(f'tl.fromTo("#{ _rig}-eyes",{{scaleY:1,svgOrigin:"{_cx} {_cy-8}"}},{{scaleY:0.12,svgOrigin:"{_cx} {_cy-8}",duration:0.07,ease:power1.in}},{_bt:.3f});')
+        js.append(f'tl.to("#{ _rig}-eyes",{{scaleY:1,svgOrigin:"{_cx} {_cy-8}",duration:0.09,ease:power1.out}},{_bt+0.09:.3f});')
         _bt += 3.1
     # boca por palabra: se abre/cierra con cada palabra de la voz
     for _w in _ws:
         _d = max(_w["dur"], 0.12)
-        js.append(f'tl.fromTo("#{ _rig}-mouth",{{scaleY:0.45,svgOrigin:"{_cx} {_cy+26}"}},{{scaleY:1,svgOrigin:"{_cx} {_cy+26}",duration:{_d*0.45:.3f},ease:"power1.out"}},{_w["start"]:.3f});')
-        js.append(f'tl.to("#{ _rig}-mouth",{{scaleY:0.45,svgOrigin:"{_cx} {_cy+26}",duration:{_d*0.55:.3f},ease:"power1.in"}},{_w["start"]+_d*0.45:.3f});')
+        js.append(f'tl.fromTo("#{ _rig}-mouth",{{scaleY:0.45,svgOrigin:"{_cx} {_cy+26}"}},{{scaleY:1,svgOrigin:"{_cx} {_cy+26}",duration:{_d*0.45:.3f},ease:power1.out}},{_w["start"]:.3f});')
+        js.append(f'tl.to("#{ _rig}-mouth",{{scaleY:0.45,svgOrigin:"{_cx} {_cy+26}",duration:{_d*0.55:.3f},ease:power1.in}},{_w["start"]+_d*0.45:.3f});')
 # acciones especiales por plano (gate capa 2: movimiento medible)
 try:
     t_men = anchor("mentalista", 4)
@@ -429,7 +429,7 @@ try:
 except SystemExit: pass
 try:
     t_sob = anchor("rechazo", 15)
-    js.append(f'tl.fromTo("#sobresRech",{{y:-160,opacity:0}},{{y:0,opacity:1,duration:1.1,ease:"power2.out"}},{t_sob:.3f});')
+    js.append(f'tl.fromTo("#sobresRech",{{y:-160,opacity:0}},{{y:0,opacity:1,duration:1.1,ease:power2.out}},{t_sob:.3f});')
 except SystemExit: pass
 # acciones medibles fix B (verbos del mapa declarados en storyboard.json)
 def _add(sel, frm, to, word, scene, fmt="{:.3f}"):
@@ -438,21 +438,21 @@ def _add(sel, frm, to, word, scene, fmt="{:.3f}"):
         js.append('tl.fromTo("' + sel + '",{' + frm + '},{' + to + '},' + format(_t, ".3f") + ');')
     except SystemExit:
         pass
-_add("#piramideP1", "y:-140,opacity:0", "y:0,opacity:1,duration:0.9,ease:"power2.out", "diez", 1)
-_add("#sillonNocheFig", "x:-720", "x:0,duration:0.9,ease:"power2.out", "sueno", 2)
-_add("#titDiezSeis", "y:-90,opacity:0", "y:0,opacity:1,duration:0.6,ease:"power2.out", "diez", 3)
-_add("#fotoFamilia", "y:120,opacity:0", "y:0,opacity:1,duration:0.7,ease:"power2.out", "perdio", 6)
-_add("#tablero", "y:-160", "y:0,duration:0.8,ease:"power2.out", "persecucion", 7)
-_add("#joeLibreria", "x:-720", "x:0,duration:0.9,ease:"power2.out", "joe", 8)
-_add("#netflixSign", "y:-160,opacity:0", "y:0,opacity:1,duration:0.6,ease:"power2.out", "netflix", 10)
-_add("#billetesCaen", "y:-420,opacity:0", "y:0,opacity:1,duration:1.2,ease:"power1.out", "dinero", 11)
+_add("#piramideP1", "y:-140,opacity:0", "y:0,opacity:1,duration:0.9,ease:power2.out", "diez", 1)
+_add("#sillonNocheFig", "x:-720", "x:0,duration:0.9,ease:power2.out", "sueno", 2)
+_add("#titDiezSeis", "y:-90,opacity:0", "y:0,opacity:1,duration:0.6,ease:power2.out", "diez", 3)
+_add("#fotoFamilia", "y:120,opacity:0", "y:0,opacity:1,duration:0.7,ease:power2.out", "perdio", 6)
+_add("#tablero", "y:-160", "y:0,duration:0.8,ease:power2.out", "persecucion", 7)
+_add("#joeLibreria", "x:-720", "x:0,duration:0.9,ease:power2.out", "joe", 8)
+_add("#netflixSign", "y:-160,opacity:0", "y:0,opacity:1,duration:0.6,ease:power2.out", "netflix", 10)
+_add("#billetesCaen", "y:-420,opacity:0", "y:0,opacity:1,duration:1.2,ease:power1.out", "dinero", 11)
 _add("#globoTerraqueo", "rotation:0,svgOrigin:\"360 640\"", "rotation:7,svgOrigin:\"360 640\",duration:0.55,ease:sine.inOut", "volvio", 12)
 try:
     _t = anchor("volvio", 12)
     js.append(f'tl.to("#globoTerraqueo",{{rotation:0,svgOrigin:"360 640",duration:0.55,ease:"sine.inOut"}},{_t+0.7:.3f});')
 except SystemExit: pass
-_add("#presoFig", "x:-260", "x:0,duration:0.9,ease:"power2.out", "hermano", 13)
-_add("#sillonFinal", "x:720", "x:0,duration:0.9,ease:"power2.out", "capitulo", 16)
+_add("#presoFig", "x:-260", "x:0,duration:0.9,ease:power2.out", "hermano", 13)
+_add("#sillonFinal", "x:720", "x:0,duration:0.9,ease:power2.out", "capitulo", 16)
 js.append('window.__timelines["main"]=tl;')
 js = ['const tl=gsap.timeline({paused:true});'] + js
 
