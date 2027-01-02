@@ -97,7 +97,7 @@ def mundo_svg():
     g.append(f'<g id="torreG"><path d="M24 610 L62 430 L106 430 L144 610 Z" fill="none" stroke="#e8ecf2" stroke-width="7"/>'
              f'<path d="M46 610 L72 470 M122 610 L96 470" stroke="#c8ccd4" stroke-width="5"/>{lat2}'
              f'<path d="M54 470 L114 470 L84 408 Z" fill="#e8641e"/>'
-             f'<rect x="70" y="640" width="150" height="88" rx="6" fill="#241a33" stroke="#8fa8d8" stroke-width="3"/>{win}'
+             f'<rect x="70" y="380" width="150" height="88" rx="6" fill="#241a33" stroke="#8fa8d8" stroke-width="3"/>{win}'
              f'<path d="M84 380 L128 392 L84 404 Z" fill="#f2f2f2"/><path d="M84 388 L114 396 L84 404 Z" fill="#35b6ff"/></g>')
     # Everest invertido (S7)
     g.append(f'<g id="everestG" opacity="0"><path d="M480 4020 L610 3760 L740 4020 Z" fill="#cfe8ff"/><path d="M520 3980 L610 3780 L660 3890 L610 3870 L575 3910 Z" fill="#ffffff" opacity=".9"/></g>')
@@ -166,7 +166,7 @@ html,body{height:100%;background:#241a33;font-family:system-ui,sans-serif}
 
 js=[]
 # camara: desciende por el mundo segun la escena (y del viewport en coords de mundo)
-CAMY = {1:(400,440), 2:(320,400), 3:(1000,1080), 4:(1020,1080), 5:(2520,2600), 6:(3220,3300), 7:(3300,3380), 8:(3180,3300), 9:(3180,3300)}
+CAMY = {1:(140,180), 2:(60,140), 3:(1000,1080), 4:(1020,1080), 5:(2520,2600), 6:(3220,3300), 7:(3300,3380), 8:(3180,3300), 9:(3180,3300)}
 js.append('const cam={y:0};')
 t0=S[1][0]
 js.append(f'tl.set("#mundoWrap",{{y:{-(CAMY[1][0] if isinstance(CAMY[1],tuple) else CAMY[1])}}},{0:.3f});')
