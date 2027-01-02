@@ -212,8 +212,8 @@ def escena(n):
         return mundo(1, "#38565a", "#1c2c2c", foco_cy=620) + '<g id="piramideP1">' + pyramid() + '</g><g id="piramide"></g>' + cierre_mundo(1)
     if n == 2:
         return (mundo(2, "#3a5c60", "#1c2c2c", foco_cy=700) + WALL
-          + '<circle cx="168" cy="300" r="78" fill="#e8dcc8" stroke="#111" stroke-width="6"/><line x1="168" y1="300" x2="168" y2="240" stroke="#111" stroke-width="6"/><line x1="168" y1="300" x2="204" y2="270" stroke="#111" stroke-width="6"/><rect x="104" y="392" width="128" height="36" rx="10" fill="#274a7a"/><text x="168" y="418" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">3:53 AM</text>'
-          + '<rect x="470" y="206" width="180" height="168" rx="8" fill="#16263f" stroke="#8a6a3a" stroke-width="8"/><path d="M610 250 A34 34 0 1 0 610 318 A26 26 0 1 1 610 250" fill="#f2e8b0"/>'
+          + '<circle cx="168" cy="402" r="78" fill="#e8dcc8" stroke="#111" stroke-width="6"/><line x1="168" y1="402" x2="168" y2="342" stroke="#111" stroke-width="6"/><line x1="168" y1="402" x2="204" y2="372" stroke="#111" stroke-width="6"/><rect x="104" y="494" width="128" height="36" rx="10" fill="#274a7a"/><text x="168" y="520" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">3:53 AM</text>'
+          + '<rect x="470" y="308" width="180" height="168" rx="8" fill="#16263f" stroke="#8a6a3a" stroke-width="8"/><path d="M610 352 A34 34 0 1 0 610 420 A26 26 0 1 1 610 352" fill="#f2e8b0"/>'
           + '<g id="sillonNocheFig">' + sombra(2, 360, 1188, 250) + sofa(130, 880, 460, 300) + person(360, 968, hair="#2b1a10", shirt="#2e8b57", expr="surprise", scale=1.15, collar="hoodie", glasses=True, iris="#5b3a2b", rig="p2watch")
           + '</g>' + cierre_mundo(2))
     if n == 3:
@@ -397,22 +397,23 @@ for _esc, _rig in RIGS.items():
     _t0 = _ws[0]["start"]; _t1 = _ws[-1]["start"] + _ws[-1]["dur"]
     # respiracion: vaiven suave del cuerpo (funcion de t, seekable)
     js.append(f'tl.fromTo("#{ _rig}-body",{{y:0}},{{y:-4,duration:1.1,ease:"sine.inOut",yoyo:true,repeat:{max(0,int((_t1-_t0)/2.2))}}},{_t0:.3f});')
-    # mirada: drift con saltos entre palabras
-    _mi = 0
-    for _w in _ws[::2]:
-        _dx = 5 if (_mi % 2 == 0) else -5; _mi += 1
-        js.append(f'tl.to("#{ _rig}-gaze",{{x:{_dx},duration:0.18,ease:power1.out}},{_w["start"]:.3f});')
+    # mirada: drift suave y esparso (calmo, no erratico)
+    _mi = 0; _gt = _t0 + 1.6
+    while _gt < _t1 - 0.5:
+        _gx = 3 if (_mi % 2 == 0) else -3; _mi += 1
+        js.append(f'tl.to("#{ _rig}-gaze",{{x:{_gx},duration:0.45,ease:"sine.inOut"}},{_gt:.3f});')
+        _gt += 2.8
     # parpadeo: cada ~3s, escalaY de ojos con origen en el ojo
     _bt = _t0 + 1.4
     while _bt < _t1 - 0.3:
         js.append(f'tl.fromTo("#{ _rig}-eyes",{{scaleY:1,svgOrigin:"{_cx} {_cy-8}"}},{{scaleY:0.12,svgOrigin:"{_cx} {_cy-8}",duration:0.07,ease:power1.in}},{_bt:.3f});')
         js.append(f'tl.to("#{ _rig}-eyes",{{scaleY:1,svgOrigin:"{_cx} {_cy-8}",duration:0.09,ease:power1.out}},{_bt+0.09:.3f});')
         _bt += 3.1
-    # boca por palabra: se abre/cierra con cada palabra de la voz
+    # boca por palabra calma: recorrido menor (0.72->1), sin saltos bruscos
     for _w in _ws:
         _d = max(_w["dur"], 0.12)
-        js.append(f'tl.fromTo("#{ _rig}-mouth",{{scaleY:0.45,svgOrigin:"{_cx} {_cy+26}"}},{{scaleY:1,svgOrigin:"{_cx} {_cy+26}",duration:{_d*0.45:.3f},ease:power1.out}},{_w["start"]:.3f});')
-        js.append(f'tl.to("#{ _rig}-mouth",{{scaleY:0.45,svgOrigin:"{_cx} {_cy+26}",duration:{_d*0.55:.3f},ease:power1.in}},{_w["start"]+_d*0.45:.3f});')
+        js.append(f'tl.fromTo("#{ _rig}-mouth",{{scaleY:0.72,svgOrigin:"{_cx} {_cy+26}"}},{{scaleY:1,svgOrigin:"{_cx} {_cy+26}",duration:{_d*0.45:.3f},ease:"sine.out"}},{_w["start"]:.3f});')
+        js.append(f'tl.to("#{ _rig}-mouth",{{scaleY:0.72,svgOrigin:"{_cx} {_cy+26}",duration:{_d*0.55:.3f},ease:"sine.in"}},{_w["start"]+_d*0.45:.3f});')
 # acciones especiales por plano (gate capa 2: movimiento medible)
 try:
     t_men = anchor("mentalista", 4)

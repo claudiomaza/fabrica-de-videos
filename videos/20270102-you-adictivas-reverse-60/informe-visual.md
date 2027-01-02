@@ -88,3 +88,15 @@
 - P14 57,9s: marcoFox dibujándose + boca O del preso (morph con "tatuó" 57,25) — PASS.
 - P16 66,6s: boca O del espectador con "capítulo" — PASS.
 - Sin page_error por plugins en todo el check. MorphSVG/DrawSVG quedan integrados como técnica permanente del molde.
+
+## v7 rig calmo + P2 reloj/cuadro (pendiente snapshot capa 3)
+- Mirada: de saltos de ±5px cada 2 palabras a drift sine ±3px cada ~2,8s. Boca: recorrido scaleY 0,45→1 con power a 0,72→1 con sine (menos errática).
+- P2: reloj 3:53 AM y cuadro-ventana bajados 102px, fuera de la banda de frase. Ídem cuadro del cierre P16 (337) NO tocado: ya está a y=206 sin frase larga encima... verificar en snapshot.
+- Pronunciaciones (Yein/Iu/Néflix): regeneración de voz intentada y DESCARTADA en esta pasada (concat 31 entradas roto + WordBoundary con basura inicial). Voz v6 restaurada intacta desde GitHub (69,144s, SHA verificado). Pendiente con método limpio.
+
+## Reels de referencia para moldes (2027-01-02, pedidos por Claudio)
+- DhVsNFtB2AX (74s, Cíclope/"California"): host persistente con corona, sol-pantalla con rayas, chats, palmeras. Moldes: mascota-host, chat-bubble, personaje-con-prop (rayo láser).
+- DhseZp-Byvm (78s): stickman hueso-simple en ambientes completos (living con sillón/gato, supermercado, camas, casas). Split-screen binoculares, domino de escenas. Moldes: ambiente-tienda, ambiente-living, split-óptico.
+- DhsfMI1BlbQ (98s): data-viz — banderas, barras, globos, edificios, "137". Molde data: objeto-firma + número grande + barra.
+- DhnmE5fBzOp (55s): anatomía kawaii — garganta/paleta/virus con cara, abuela con anteojos. Moldes: objeto-personificado (órgano/virus/paleta con ojos-boca), interior corporal en capas.
+- Conclusión: sí, con el stack actual se pueden prediseñar librerías de moldes de cuerpo (host, stickman, abuela, niño) y de objetos (sillón, globo, paleta, casa, supermercado) como componentes SVG parametrizados en libs/moldes/, reutilizables por builder con mapa JSON.
