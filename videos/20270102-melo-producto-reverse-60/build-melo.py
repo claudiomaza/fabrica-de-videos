@@ -179,7 +179,7 @@ def escena(n):
           + chip(212, 796, 296, "NFC LISTENING ROOM", "chipNFC", col="#9fe8c8", dot="#2fae72", bg="#0a2016", stroke="#1e5c3e", fs=19))
         tit5 = (titularSeg([("NFC", "key", 0), ("&#160;listening rooms", "sans", 0), ("&#160;with friends", "gray", 0)], 360, "middle", 36, 238)
                 + '<path id="cajaNFC" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>'
-                + f'<text id="tit5b" x="452" y="238" font-size="28" fill="#9fb0c0" {F_SANS}> with friends</text>')
+                + '')
         return fondo(5) + f'<g id="tit5">{tit5}</g>' + inner
     # n == 6
     inner = (
