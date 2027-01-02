@@ -716,3 +716,8 @@ Pedido de Claudio con la leccion de Sculta: no descartar por prejuicio; probar a
 - `docs/moldes-y-builders.md`: registro molde→builder con las bases comunes (referencia medida, mapa fuente de verdad, voz por planos, QA snapshot+temporal, render Actions→Telegram, aprendizajes) y el estado de cada molde.
 - El builder generico del molde pizarra ya vivia en `tools/build-from-mapa.py`; los builders de Nelito/Motivamente quedan por video en `videos/<slug>/` (viajan con su molde, no en tools/).
 - README §2.2 documenta la estructura nueva (skills/libs/techniques/tools/docs/videos).
+
+## Gauss v22/v23 — comas en el guion y circulos rough uniformes (2027-01-01)
+- Guion escena 7 corregido por dictamen de Claudio: "En resumen, construir la matriz, generar ceros, escalonar y sustituir hacia atras, resuelve el sistema" (comas de enumeracion = pausas del TTS). Voz regenerada SOLO escena 7 (Dalila -3% -2Hz, mismas escenas 1-6), DUR de composicion 38.3 -> 40.1, anclas reales nuevas (resumen 31.968-32.484).
+- Regla generalizada en la skill html-vid (repo skills/): enumeraciones de 3+ items llevan coma entre items; verificar con el audio si suena encadenado.
+- Circulos rough-notation: diagnose v22 — padding:10 del annotate AGRANDA la elipse inscrita (los dos rosas se fusionaron en un cluster). Fix v23: sin padding, caja de marca 118x72 centrada en la celda (centros 429/517/605), seed:7 fija (trazo identico por corrida). Verificado por pixeles: pivote 118x71 (136,393)-(254,464), rosas 136x80 y 129x83, separados, uniformes. Snapshot 53224792489.
