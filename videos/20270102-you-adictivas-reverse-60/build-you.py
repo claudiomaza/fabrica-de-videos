@@ -454,6 +454,8 @@ except SystemExit: pass
 _add("#presoFig", "x:-260", "x:0,duration:0.9,ease:power2.out", "hermano", 13)
 _add("#sillonFinal", "x:720", "x:0,duration:0.9,ease:power2.out", "capitulo", 16)
 js.append('window.__timelines["main"]=tl;')
+# normalizar eases: GSAP exige string ("power1.out"); pelado => ReferenceError en runtime
+js = [re.sub(r'ease:(power[12]\.(?:in|out|inOut)|sine\.(?:in|out|inOut))(?=[,}])', r'ease:"\1"', _j) for _j in js]
 js = ['const tl=gsap.timeline({paused:true});'] + js
 
 html = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/>

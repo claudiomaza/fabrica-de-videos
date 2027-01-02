@@ -843,3 +843,7 @@ Comparación de los 9 beats nuestros (snapshot mismo HEAD salvo v4.2) contra fra
 - Capa de mundo por escena (gradiente+foco+viñeta+grano+sombra difuminada, todo estático/seekable) sube la calidad percibida sin plugins nuevos: ataca la planitud de origen (0 gradients/filtros en v3).
 - Verbos medibles en el mapa + gate que falla con verbo débil: el diff temporal por fin puede refutar "nada se mueve". 12 "aparecer" -> 0.
 - Componente reutilizado entre escenas (pyramid en P1/P3) = ids duplicados silenciosos; parametrizar sufijo y asertar unicidad en el build.
+
+## YOU v4 page_error eases (2027-01-02)
+- Los eases GSAP SIN comillas (ease:power1.out) son ReferenceError en runtime: el check de HyperFrames los marca page_error y aborta. En v3.1 salían CITADOS; mis parches de comillas dentro de strings Python los rompieron y un "revert" ingenuo los des-citó todos (307 tweens).
+- Arreglo durable: normalizar al emitir en el builder (regex ease:power/sine -> ease:"..." antes de armar el HTML). Verificado: 0 pelados, 319 citados, build idempotente. Nunca parchar comillas JS dentro de strings Python a mano: o van escapadas o se normalizan al final.
