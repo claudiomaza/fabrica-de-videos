@@ -125,6 +125,49 @@ La especificación del mapa JSON (bloques, reglas duras, precedencia) está en
 molde, en `docs/moldes-y-builders.md`. Las skills en `skills/` deben coincidir
 por SHA-256 con VM1 (`/skills/skills-zapia/`) y con `zapia-skills`.
 
+### 2.3 Cómo agregar un molde nuevo (paso a paso, completo)
+
+Un video nuevo de un molde que todavía no existe se suma así, sin tocar los
+moldes anteriores:
+
+1. **Crear la carpeta**: `videos/<AAAAAAAAMDD>-<slug>/` con `guion.txt`,
+   `storyboard.json` (el mapa, ver `docs/especificacion-mapa-json.md`),
+   `storyboard.md` (bitácora), `molde.txt` (una línea: el molde registrado)
+   y `assets/` (voz.mp3, wordtimings.json, librerías copiadas desde `libs/`).
+2. **Declarar el mapa primero**: planos con guion_instruccion, elementos con
+   pos/spec, animaciones con palabra ancla, tipografía y paleta con rol.
+   Sin entrada en el mapa, el plano no se construye.
+3. **Voz por planos**: un guion de una oración encadenada por plano (sin
+   `.`/`!`/`?` intermedios), una llamada TTS por escena (Elena por defecto),
+   y `assets/wordtimings.json` como reloj real de las anclas.
+4. **Builder del molde**: si el molde ya existe, se reutiliza su builder
+   (`tools/build-from-mapa.py` para pizarra; el builder propio del molde en
+   su carpeta para 3D/historia). Si es un molde nuevo, se escribe SU builder
+   con el mismo contrato (lee solo el mapa, valida tags/tokens, falla si
+   falta un dato, nunca inventa medidas) y se registra en
+   `docs/moldes-y-builders.md`.
+5. **Librerías**: si el molde usa una librería adoptada, se copia desde
+   `libs/` a `assets/` del video y se registra la versión en el storyboard.
+   Si es una librería nueva, primero se prueba aislada (snapshot gate) y
+   recién después se suma a `libs/` con su licencia.
+6. **Composición**: `index.html` generado por el builder (no a mano).
+7. **package.json del video**: copiar el de un video vigente (scripts
+   `check`/`render` con `hyperframes@0.10.82`).
+8. **QA**: snapshot en Actions en los beats clave (`mode=snapshot`, input
+   `at`) + diff temporal entre frames consecutivos. Snapshot verde solo
+   prueba que HyperFrames no se rompe; el diseño se aprueba con frames.
+9. **Render**: `mode=render` en Actions → el MP4 llega a Telegram (ver §12).
+   El artefacto de Actions (90 días) es respaldo; el video vive en Telegram.
+   Nunca bajar el MP4 al sandbox como paso intermedio.
+10. **Registrar**: aprendizajes en `storyboard.md` del video y en
+    `docs/aprendizajes.md`; commit por cambio (el repo es el versionado).
+
+Checklist de lo que necesita un video para renderizar: `index.html` +
+`package.json` en su carpeta, `assets/voz.mp3` referenciado por el audio
+(`data-track-index="30"`), y los assets que la composición carga (GLB, JS de
+`libs/` copiado, etc.) dentro de `assets/`. Sin eso, el paso “Resolver
+carpeta del video” del workflow corta con error claro.
+
 ## 3. El molde (`molde/marca.json`)
 
 Es la “regla” del Reel: le das tu color, tu letra y tu ritmo una sola vez, y
@@ -586,7 +629,8 @@ con el bot, con caption. VM1 no se entera (cero disco, cero RAM).
 
 - Workflow escrito y revisado a mano; **repo publicado** 2026-12-30:
   https://github.com/claudiomaza/fabrica-de-videos (público, `main` = `535425f`).
-  Falta cargar los dos secrets (ver tabla arriba) para probarlo en vivo.
+  Los dos secrets ya están cargados y probados en vivo (ver abajo).
+  https://github.com/claudiomaza/fabrica-de-videos — secrets cargados y flujo probado.
 - **PROBADO EN VIVO 2026-12-30** (corrida 52764518878): con los dos secrets
   cargados, Actions renderizó en ~1 min (vs 4m24s en VM1) y Telegram aceptó
   el `sendVideo` (`{"ok":true}`, message_id 217, archivo
