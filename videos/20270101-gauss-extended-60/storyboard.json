@@ -1,0 +1,2441 @@
+{
+ "video": "20270101-gauss-3x3-reverse-60",
+ "referencia": {
+  "fb_id": "30114172581540320",
+  "titulo": "Sistema de Ecuaciones lineales de 3x3 Metodo Gauss",
+  "canal": "Matematica Segura Con Excelencia",
+  "formato": {
+   "w": 720,
+   "h": 1280,
+   "fps": 24,
+   "dur_s": 441.5
+  },
+  "audio": "voz corrida sin silencios >0.4s (narracion continua); para la recreacion: voz por planos propia"
+ },
+ "nuestra_version": {
+  "formato": {
+   "w": 720,
+   "h": 1280,
+   "fps": 30,
+   "dur_target_s": "45-60 (prueba) luego escalar"
+  },
+  "molde": "Pizarra matematica secuencial con progreso por pasos (timeline superior persistente). NO es mundo 3D.",
+  "capas_persistentes": [
+   {
+    "id": "fondo",
+    "tipo": "CSS",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "w": 720,
+     "h": 1280
+    },
+    "desc": "gradiente azul oscuro #0a1430->#1b2a6b + grilla fina + particulas tenues + simbolos fantasma (pi, det, x,y,z,F1..F3) baja opacidad",
+    "spec": {
+     "grilla_px": 48,
+     "simbolos": [
+      "π",
+      "det",
+      "x",
+      "y",
+      "z",
+      "F1",
+      "F2",
+      "F3"
+     ],
+     "simbolo_opacidad": 0.08
+    }
+   },
+   {
+    "id": "timeline",
+    "tipo": "HTML",
+    "pos": {
+     "x": 40,
+     "y": 150,
+     "w": 640,
+     "h": 24
+    },
+    "desc": "hilo horizontal con 7 nodos; nodo activo dorado grande; tramo completado dorado; octaedro wireframe dorado en esquina sup. derecha",
+    "spec": {
+     "nodos": 7,
+     "nodo_r_px": 12,
+     "nodo_activo_r_px": 18,
+     "hilo_h_px": 3,
+     "colores_tramo": "completado #f2c14e / pendiente rgba(255,255,255,.25)"
+    }
+   },
+   {
+    "id": "cuboEsquina",
+    "tipo": "SVG",
+    "pos": {
+     "x": 8,
+     "y": 1000,
+     "w": 120,
+     "h": 120
+    },
+    "desc": "cubo wireframe en esquina inferior izquierda, color del paso activo"
+   }
+  ],
+  "sistema": {
+   "ecuaciones": [
+    "x + y + z = 6",
+    "2x + 3y + z = 11",
+    "x + 2y + 3z = 14"
+   ],
+   "matriz_aumentada": [
+    [
+     1,
+     1,
+     1,
+     6
+    ],
+    [
+     2,
+     3,
+     1,
+     11
+    ],
+    [
+     1,
+     2,
+     3,
+     14
+    ]
+   ],
+   "colores_incognitas": {
+    "x": "#3ddc97",
+    "y": "#b18cff",
+    "z": "#ffb04d",
+    "terminos": "#f2c14e"
+   },
+   "colores_filas": {
+    "F1": "#38b6ff",
+    "F2": "#f2c14e",
+    "F3": "#ff5da2"
+   },
+   "solucion_verificada": {
+    "x": 1,
+    "y": 2,
+    "z": 3
+   }
+  },
+  "tipografia": {
+   "titulo_paso": {
+    "font_px": 34,
+    "weight": 700,
+    "color": "#ffffff"
+   },
+   "ecuacion_card": {
+    "font_px": 30,
+    "weight": 600
+   },
+   "celda_matriz": {
+    "font_px": 34,
+    "weight": 700,
+    "color": "#ffffff"
+   },
+   "celda_cero_nuevo": {
+    "color": "#3ddc97"
+   },
+   "operacion_card": {
+    "font_px": 26,
+    "weight": 600
+   },
+   "objetivo_label": {
+    "font_px": 20,
+    "weight": 800,
+    "color": "#ffffff"
+   },
+   "chip_resultado": {
+    "font_px": 28,
+    "weight": 800
+   }
+  },
+  "paleta": {
+   "fondo_gradiente": [
+    "#0a1430",
+    "#1b2a6b"
+   ],
+   "x": "#3ddc97",
+   "y": "#b18cff",
+   "z": "#ffb04d",
+   "termino": "#f2c14e",
+   "F1": "#38b6ff",
+   "F2": "#f2c14e",
+   "F3": "#ff5da2",
+   "cero_nuevo": "#3ddc97",
+   "borde_card": "rgba(255,255,255,.18)",
+   "card_bg": "rgba(10,18,48,.72)"
+  },
+  "matriz_spec": {
+   "caja_px": {
+    "x": 90,
+    "y": 560,
+    "w": 540,
+    "h": 300
+   },
+   "corchetes": "SVG brackets left/right 4px stroke blanco",
+   "celdas": {
+    "cols_xyzb": 4,
+    "filas": 3,
+    "celda_w_px": 96,
+    "celda_h_px": 84,
+    "sep_terminos_px": 14
+   },
+   "etiquetas_fila": "F1/F2/F3 fuera a la izquierda, 24px bold color de fila, en x=-70 relativo"
+  },
+  "diseno_ui_v3": {
+   "criterio": "una sola cosa protagonista por plano; la matriz manda; el color vive SOLO en el encabezado x/y/z/b y en los ceros nuevos; numeros de la matriz blancos; sin bandas redundantes sobre la matriz",
+   "hud": {
+    "top": 122,
+    "nodo_r_px": 8,
+    "label_px": 12,
+    "activo": "relleno dorado + label blanca (sin scale)"
+   },
+   "badge_paso": {
+    "top": 248,
+    "color": "#f2c14e uniforme en todos los pasos"
+   },
+   "matriz": {
+    "caja_px": {
+     "x": 138,
+     "y_p2": 592,
+     "y_p345": 330,
+     "w": 444
+    },
+    "celda_px": {
+     "w": 96,
+     "h": 72
+    },
+    "encabezado": "fila x(#3ddc97) y(#b18cff) z(#ffb04d) | b(#f2c14e) sobre la matriz, 20px/800; el color NO tiñe las celdas",
+    "numeros": "blanco #eef2ff 32px/700; ceros nuevos #3ddc97",
+    "separador": "columna b con margen izquierdo 24px + corchetes laterales rgba(255,255,255,.5) 3px",
+    "origen_celdas": {
+     "x": 155,
+     "y_p345": 375,
+     "nota": "138+3+14 / 330+3+10+32 (borde 3 + padding 14/10 + encabezado 26+6)"
+    }
+   },
+   "marcas": {
+    "pivote": {
+     "x": 147,
+     "y": 379,
+     "w": 112,
+     "h": 64,
+     "sobre": "celda (0,0)"
+    },
+    "caja_objetivo_1": {
+     "x": 147,
+     "y": 451,
+     "w": 112,
+     "h": 64,
+     "sobre": "celda (1,0)"
+    },
+    "caja_objetivo_2": {
+     "x": 147,
+     "y": 523,
+     "w": 112,
+     "h": 64,
+     "sobre": "celda (2,0)"
+    }
+   },
+   "cards": {
+    "ancho": 560,
+    "x": 80,
+    "objCard": {
+     "y": 640,
+     "h": 96
+    },
+    "op1": {
+     "y": 752,
+     "h": 88
+    },
+    "op2": {
+     "y": 856,
+     "h": 88
+    },
+    "noteCard": {
+     "y": 640
+    },
+    "desp1": {
+     "y": 640
+    },
+    "desp2": {
+     "y": 730
+    },
+    "resultChips_y": 820
+   },
+   "fuera": [
+    "banda ELIMINACION DE GAUSS (ruido redundante sobre el pivote)",
+    "cuboEsquina persistente (asomaba detras de las cards op)",
+    "bordes de color por ecuacion en P2 (arcoiris sin jerarquia)",
+    "scale 1.5 permanente en el nodo activo"
+   ],
+   "fondo": "grilla 56px rgba(255,255,255,.035)"
+  },
+  "fuente_de_verdad": "mapa_v4 (completo) > diseno_ui_v3 > resto del JSON. Ante conflicto manda mapa_v4."
+ },
+ "planos": [
+  {
+   "id": "P0",
+   "t_ref_s": [
+    0,
+    12
+   ],
+   "titulo": "Portada",
+   "guion_instruccion": "Presentar el tema: sistema de ecuaciones 3x3 y metodo de Gauss, en una frase.",
+   "voz_esperada": "Hoy resolvemos un sistema de tres ecuaciones con tres incognitas usando el metodo de Gauss",
+   "elementos": [
+    {
+     "id": "chipTema",
+     "html": "div",
+     "pos": {
+      "cx": 360,
+      "y": 200
+     },
+     "desc": "pill borde cian, texto ALGEGRA LINEAL (nuestro texto: ALGEBRA LINEAL)"
+    },
+    {
+     "id": "titulo",
+     "html": "div",
+     "pos": {
+      "cx": 360,
+      "y": 280
+     },
+     "desc": "METODO DE GAUSS blanco 900, ~64px, centrado"
+    },
+    {
+     "id": "subtitulo",
+     "html": "div",
+     "pos": {
+      "cx": 360,
+      "y": 360
+     },
+     "desc": "Sistema 3x3 paso a paso (cian)"
+    }
+   ],
+   "entra_con_palabra": "Gauss"
+  },
+  {
+   "id": "P1",
+   "t_ref_s": [
+    12,
+    30
+   ],
+   "titulo": "Intro paso 1",
+   "guion_instruccion": "Anunciar el paso 1 con cubo grande y numero.",
+   "voz_esperada": "Paso uno planteamiento del sistema",
+   "elementos": [
+    {
+     "id": "cubo",
+     "svg": "cubo wireframe turquesa w300 en (360,420)"
+    },
+    {
+     "id": "num",
+     "html": "div 1 blanco 120px centro del cubo"
+    },
+    {
+     "id": "pasoTxt",
+     "html": "PASO (cian) / PLANTEAMIENTO (blanco) / DEL SISTEMA (cian) + linea"
+    }
+   ],
+   "entra_con_palabra": "planteamiento"
+  },
+  {
+   "id": "P2",
+   "t_ref_s": [
+    30,
+    95
+   ],
+   "titulo": "Paso 2 matriz aumentada",
+   "guion_instruccion": "Mostrar las 3 ecuaciones y construir la matriz aumentada a partir de coeficientes e independientes.",
+   "voz_esperada": "Cada ecuacion aporta sus coeficientes y su termino independiente y juntos forman la matriz aumentada",
+   "elementos": [
+    {
+     "id": "pasoBadge",
+     "html": "pill PASO 2 dorada (x40,y150) + texto Matriz aumentada",
+     "pos_px": {
+      "x": 40,
+      "y": 285,
+      "h": 50
+     }
+    },
+    {
+     "id": "ec1",
+     "html": "card (90,240,540x80) x+y+z=6 borde cian",
+     "spec": {
+      "card_px": {
+       "w": 540,
+       "h": 80
+      },
+      "font_px": 30
+     },
+     "pos_px": {
+      "x": 110,
+      "y": 338,
+      "w": 500,
+      "h": 64
+     }
+    },
+    {
+     "id": "ec2",
+     "html": "card (90,340) 2x+3y+z=11 borde dorado",
+     "spec": {
+      "card_px": {
+       "w": 540,
+       "h": 80
+      },
+      "font_px": 30
+     },
+     "pos_px": {
+      "x": 110,
+      "y": 418,
+      "w": 500,
+      "h": 64
+     }
+    },
+    {
+     "id": "ec3",
+     "html": "card (90,440) x+2y+3z=14 borde rosa",
+     "spec": {
+      "card_px": {
+       "w": 540,
+       "h": 80
+      },
+      "font_px": 30
+     },
+     "pos_px": {
+      "x": 110,
+      "y": 498,
+      "w": 500,
+      "h": 64
+     }
+    },
+    {
+     "id": "matriz",
+     "html": "matriz [1 1 1|6; 2 3 1|11; 1 2 3|14] en (90,560,540x300), etiquetas F1/F2/F3 coloreadas a la izquierda",
+     "spec": {
+      "pos_px": {
+       "x": 90,
+       "y": 560,
+       "w": 540,
+       "h": 300
+      },
+      "celda_px": {
+       "w": 96,
+       "h": 84
+      },
+      "corchete_px": 4
+     },
+     "pos_px": {
+      "x": 138,
+      "y": 592,
+      "w": 444,
+      "h": 244
+     }
+    },
+    {
+     "id": "separador",
+     "html": "linea punteada vertical entre col3 y terminos"
+    }
+   ],
+   "animaciones": [
+    {
+     "elemento": "ec1",
+     "tipo": "fade",
+     "dispara_con_palabra": "Cada",
+     "t_s": 8.697,
+     "dur_s": 0.4,
+     "ease": "power2.out"
+    },
+    {
+     "elemento": "ec2",
+     "tipo": "fade",
+     "dispara_con_palabra": "Cada",
+     "t_s": 9.197,
+     "dur_s": 0.4,
+     "ease": "power2.out"
+    },
+    {
+     "elemento": "ec3",
+     "tipo": "fade",
+     "dispara_con_palabra": "Cada",
+     "t_s": 9.697,
+     "dur_s": 0.4,
+     "ease": "power2.out"
+    },
+    {
+     "elemento": "matriz",
+     "tipo": "fade",
+     "dispara_con_palabra": "matriz",
+     "t_s": 13.04,
+     "dur_s": 0.4,
+     "ease": "power2.out"
+    },
+    {
+     "elemento": "matriz .cell",
+     "tipo": "stagger-fade-up",
+     "dispara_con_palabra": "matriz",
+     "t_s": 13.04,
+     "step_s": 0.08,
+     "dur_s": 0.3,
+     "ease": "power1.out"
+    }
+   ],
+   "entra_con_palabra": "matriz aumentada"
+  },
+  {
+   "id": "P3",
+   "t_ref_s": [
+    95,
+    210
+   ],
+   "titulo": "Paso 3 eliminar 1a incognita",
+   "guion_instruccion": "Marcar el pivote (1 de F1), mostrar el objetivo (ceros debajo del pivote) y ejecutar F2-2F1 y F3-F1 con las operaciones escritas.",
+   "voz_esperada": "El pivote es el uno de la primera fila y el objetivo es crear ceros debajo de el restando multiplos de la primera fila",
+   "elementos": [
+    {
+     "id": "pasoBadge",
+     "html": "pill PASO 3 rosa + Eliminar 1a incognita",
+     "pos_px": {
+      "x": 40,
+      "y": 285,
+      "h": 50
+     }
+    },
+    {
+     "id": "bandaGauss",
+     "html": "pill ELIMINACION DE GAUSS dorada sobre la matriz",
+     "pos_px": {
+      "cx": 360,
+      "y": 348,
+      "h": 52,
+      "nota": "banda en dos lineas: respeta ancho texto; sin solape con matriz y=410"
+     }
+    },
+    {
+     "id": "pivoteTag",
+     "html": "badge PIVOTE sobre col1",
+     "spec": {
+      "badge_px": {
+       "w": 120,
+       "h": 32
+      },
+      "font_px": 18,
+      "color_fondo": "#ffb04d",
+      "color_texto": "#14100a"
+     },
+     "pos_px": {
+      "x": 147,
+      "y": 379,
+      "w": 112,
+      "h": 64,
+      "sobre": "celda (0,0) = 1 de F1"
+     }
+    },
+    {
+     "id": "matriz",
+     "html": "misma matriz; col1 remarcada: circulo dorado en (F1) y cajas rosas en F2,F3",
+     "pos_px": {
+      "x": 138,
+      "y": 330,
+      "w": 444,
+      "h": 244
+     }
+    },
+    {
+     "id": "objetivo",
+     "html": "card inferior OBJETIVO: columna 1/0/0 + texto ceros debajo del pivote",
+     "pos_px": {
+      "x": 80,
+      "y": 640,
+      "w": 560,
+      "h": 96
+     }
+    },
+    {
+     "id": "op1",
+     "html": "card F2 <- F2-2F1 con operaciones 2-2=0, 3-2=1, 1-2=-1, 11-12=-1",
+     "spec": {
+      "card_px": {
+       "w": 540,
+       "h": 110
+      },
+      "font_px": 26,
+      "filas_ops": 4
+     },
+     "pos_px": {
+      "x": 80,
+      "y": 752,
+      "w": 560,
+      "h": 88
+     }
+    },
+    {
+     "id": "op2",
+     "html": "card F3 <- F3-F1 con operaciones 1-1=0, 2-1=1, 3-1=2, 14-6=8",
+     "spec": {
+      "card_px": {
+       "w": 540,
+       "h": 110
+      },
+      "font_px": 26,
+      "filas_ops": 4
+     },
+     "pos_px": {
+      "x": 80,
+      "y": 856,
+      "w": 560,
+      "h": 88
+     }
+    },
+    {
+     "id": "cajasObjetivo",
+     "html": "divs .zeroMark borde rosa 3px sobre celdas (1,0) y (2,0)",
+     "pos_px": {
+      "celda_1_0": {
+       "x": 147,
+       "y": 451,
+       "w": 112,
+       "h": 64
+      },
+      "celda_2_0": {
+       "x": 147,
+       "y": 523,
+       "w": 112,
+       "h": 64
+      }
+     }
+    }
+   ],
+   "animaciones": [
+    {
+     "elemento": "op1",
+     "tipo": "fade-up",
+     "dispara_con_palabra": "debajo",
+     "t_s": 17.388,
+     "dur_s": 0.4,
+     "ease": "power2.out",
+     "selector": "#op1"
+    },
+    {
+     "elemento": "op2",
+     "tipo": "fade-up",
+     "dispara_con_palabra": "restando",
+     "t_s": 18.1,
+     "dur_s": 0.4,
+     "ease": "power2.out",
+     "selector": "#op2"
+    },
+    {
+     "elemento": "objetivo",
+     "tipo": "fade-up",
+     "dispara_con_palabra": "ceros",
+     "t_s": 17.125,
+     "dur_s": 0.4,
+     "ease": "power2.out",
+     "selector": "#objCard"
+    }
+   ],
+   "entra_con_palabra": "pivote"
+  },
+  {
+   "id": "P4",
+   "t_ref_s": [
+    210,
+    270
+   ],
+   "titulo": "Paso 4 matriz escalonada",
+   "guion_instruccion": "Segunda eliminacion sobre la columna 2: F3 <- F3-F2, escalera resultante.",
+   "voz_esperada": "Repetimos el procedimiento en la segunda columna y al terminar la matriz queda escalonada",
+   "elementos": [
+    {
+     "id": "pasoBadge",
+     "html": "pill PASO 4 + texto"
+    },
+    {
+     "id": "matriz",
+     "html": "[1 1 1|6; 0 1 -1|-1; 0 1 2|8] -> [1 1 1|6; 0 1 -1|-1; 0 0 3|9]",
+     "pos_px": {
+      "x": 138,
+      "y": 330,
+      "w": 444,
+      "h": 244
+     }
+    },
+    {
+     "id": "escalera",
+     "html": "trazo escalonado dorado sobre los ceros (como el resumen final)"
+    }
+   ],
+   "entra_con_palabra": "escalonada",
+   "animaciones": [
+    {
+     "elemento": "matriz .cell nueva (0 en (2,1))",
+     "tipo": "fade",
+     "dispara_con_palabra": "escalonada",
+     "t_s": 24.846,
+     "dur_s": 0.4,
+     "ease": "power1.out"
+    },
+    {
+     "elemento": "escalera",
+     "tipo": "stroke-dash",
+     "dispara_con_palabra": "escalonada",
+     "t_s": 24.846,
+     "dur_s": 0.8,
+     "ease": "power1.out"
+    }
+   ]
+  },
+  {
+   "id": "P5",
+   "t_ref_s": [
+    270,
+    360
+   ],
+   "titulo": "Paso 5 sustitucion regresiva",
+   "guion_instruccion": "Desde la ultima fila: z=3, luego y, luego x, escribiendo cada despeje.",
+   "voz_esperada": "Empezamos por la ultima ecuacion y subimos despejando una incognita por vez",
+   "elementos": [
+    {
+     "id": "pasoBadge",
+     "html": "pill PASO 5 verde + Sustitucion regresiva"
+    },
+    {
+     "id": "matriz",
+     "html": "fila F2 remarcada con marco dorado",
+     "pos_px": {
+      "x": 138,
+      "y": 330,
+      "w": 444,
+      "h": 244
+     }
+    },
+    {
+     "id": "despeje1",
+     "html": "card 3z=9 -> z=3"
+    },
+    {
+     "id": "despeje2",
+     "html": "cards y-z=-1 / y-3=-1 / y-3+3=-1+3 / y=2"
+    },
+    {
+     "id": "resultado",
+     "html": "tres chips x=? y=? z=3 naranja, se completan a x=1,y=2",
+     "spec": {
+      "chip_px": {
+       "w": 150,
+       "h": 64
+      },
+      "gap_px": 16,
+      "font_px": 28
+     }
+    }
+   ],
+   "entra_con_palabra": "regresiva",
+   "animaciones": [
+    {
+     "elemento": "despeje1",
+     "tipo": "fade-up",
+     "dispara_con_palabra": "última",
+     "t_s": 27.424,
+     "dur_s": 0.4,
+     "ease": "power2.out",
+     "selector": "#desp1"
+    },
+    {
+     "elemento": "despeje2",
+     "tipo": "fade-up",
+     "dispara_con_palabra": "regresiva",
+     "t_s": 28.75,
+     "dur_s": 0.4,
+     "ease": "power2.out",
+     "selector": "#desp2"
+    }
+   ]
+  },
+  {
+   "id": "P6",
+   "t_ref_s": [
+    360,
+    441
+   ],
+   "titulo": "Cierre resumen",
+   "guion_instruccion": "Resumen en 4 tarjetas de los pasos fundamentales y cierre.",
+   "voz_esperada": "En resumen, construir la matriz, generar ceros, escalonar y sustituir hacia atrás, resuelve el sistema",
+   "elementos": [
+    {
+     "id": "titulo",
+     "html": "PASOS FUNDAMENTALES"
+    },
+    {
+     "id": "cards",
+     "html": "grid 2x2: 1 construir matriz / 2 generar ceros / 3 escalonada / 4 sustitucion con mini-matrices",
+     "spec": {
+      "grid": "2x2",
+      "card_px": {
+       "w": 300,
+       "h": 260
+      },
+      "gap_px": 20,
+      "font_num_px": 44
+     }
+    }
+   ],
+   "entra_con_palabra": "resumen"
+  }
+ ],
+ "reglas_recreacion": [
+  "Texto siempre HTML de la composicion (nunca horneado en una imagen); numeros de la matriz son celdas HTML.",
+  "Timeline superior persistente en TODOS los planos (contexto de progreso); nodo activo = paso actual.",
+  "Palabra-clave con su elemento: el elemento entra con su palabra medida (wordtimings), no a ojo.",
+  "Ceros nuevos siempre en verde; pivote siempre circulo+caja; operaciones escritas antes que el resultado cambie.",
+  "Guion y voz PROPIOS sobre el mismo sistema (verificado x=1,y=2,z=3); nunca copiar la voz ni los textos del original.",
+  "v2: sync y animaciones viven en el JSON (bloque sync_voz + animaciones[].dispara_con_palabra/t_s/tipo/dur/ease); el builder no estima angulos ni instantes.",
+  "Toda marca sobre una celda se computa de la geometria de la matriz (origen x=108, celda 96x84, marca 112x72 centrada): pivote (100,428), objetivo (100,512) y (100,596) con matriz_y=410.",
+  "v2.1 (diagnose frame f-17/f-19): selectores nth-of-type sobre .opCard/.despCard apuntan al cubo esquina y a la banda, no a las cards -> los tweens no entran y las cards se ven desde el inicio del plano. Todo elemento animado lleva id propio en el HTML y selector #id en el JSON (animaciones[].selector).",
+  "v2.1: opCards h88 en y=825/929 (separacion 104=88+16, sin pisar); objCard h104 en y=705 (cierra 809 < 825). Banda ELIMINACION DE GAUSS en dos lineas dentro de su caja (bloquea el solape con el marco del pivote)."
+ ],
+ "sync_voz": {
+  "fuente": "assets/wordtimings.json extendido (escenas viejas S1-S7 reutilizadas + 5 aclaraciones A2/A4a/A4b/A5/A6, gaps 1.2s); DUR 76.3",
+  "escenas_s": {
+   "S1": [
+    0.0,
+    5.646
+   ],
+   "S2": [
+    6.846,
+    9.096
+   ],
+   "A-A2": [
+    10.296,
+    15.058
+   ],
+   "S3": [
+    16.258,
+    21.862
+   ],
+   "S4": [
+    23.062,
+    28.787
+   ],
+   "A-A4a": [
+    29.987,
+    35.15
+   ],
+   "A-A4b": [
+    36.35,
+    41.474
+   ],
+   "S5": [
+    42.674,
+    47.798
+   ],
+   "A-A5": [
+    48.998,
+    53.905
+   ],
+   "S6": [
+    55.105,
+    60.368
+   ],
+   "A-A6": [
+    61.568,
+    66.351
+   ],
+   "S7": [
+    67.551,
+    74.98
+   ]
+  },
+  "anclas": {
+   "Gauss": [
+    4.45,
+    4.718
+   ],
+   "planteamiento": [
+    7.621,
+    8.271
+   ],
+   "matriz": [
+    20.703,
+    21.094
+   ],
+   "pivote_S4": [
+    23.3,
+    23.7
+   ],
+   "circulo": [
+    33.112,
+    33.55
+   ],
+   "escalonada": [
+    46.896,
+    47.648
+   ],
+   "regresiva": [
+    57.756,
+    58.261
+   ],
+   "resumen": [
+    67.807,
+    68.323
+   ],
+   "zeta": [
+    63.31,
+    63.562
+   ],
+   "despejamos": [
+    64.118,
+    64.648
+   ]
+  },
+  "regla": "toda animacion declara dispara_con_palabra + t_s medido; holds tras reveals via ventanas extendidas (el plano sigue visible con la aclaracion de voz encima)"
+ },
+ "mapa_v4": {
+  "version": "v4 — mapa completo: cada elemento visible con selector, texto, caja px, estilo, ventana y animacion. Si no esta en el mapa, no existe en pantalla.",
+  "lienzo": {
+   "w": 720,
+   "h": 1280,
+   "fps": 30,
+   "dur_s": 76.3,
+   "composicion_id": "main",
+   "audio": {
+    "selector": "#voice",
+    "src": "assets/voz.mp3",
+    "track": 30,
+    "dur_s": 76.3,
+    "volumen": 1
+   }
+  },
+  "capas": {
+   "fondo": {
+    "selector": "#root + .bgGrid",
+    "gradiente": [
+     "#0a1430",
+     "#1b2a6b"
+    ],
+    "grilla_px": 56,
+    "grilla_color": "rgba(255,255,255,.035)",
+    "siempre_visible": true
+   },
+   "hud_timeline": {
+    "selector": "#hud",
+    "caja_px": {
+     "x": 40,
+     "y": 120,
+     "w": 640
+    },
+    "z": 30,
+    "nodo": {
+     "diam_px": 16,
+     "borde": "2px rgba(255,255,255,.45)",
+     "fondo_inactivo": "rgba(10,18,48,.8)",
+     "fondo_activo": "#f2c14e",
+     "centros_x": [
+      72,
+      168,
+      264,
+      360,
+      456,
+      552,
+      648
+     ],
+     "centro_y": 128
+    },
+    "label": {
+     "font_px": 12,
+     "color_inactivo": "#9db4e8",
+     "opacidad_inactiva": 0.75,
+     "color_activo": "#ffffff",
+     "margin_top_px": 5
+    },
+    "hilo": {
+     "h_px": 2,
+     "color_pendiente": "rgba(255,255,255,.22)",
+     "color_completado": "#f2c14e",
+     "margin_top_px": 7
+    },
+    "activaciones": {
+     "node0": 0.101,
+     "node1": 6.846,
+     "node2": 16.258,
+     "node3": 23.062,
+     "node4": 42.674,
+     "node5": 55.105,
+     "node6": 67.551,
+     "linkN": "mismo t que nodeN"
+    },
+    "sim_360": {
+     "margenes": "40px de caja (x40 w640); centros simetricos 60..660 paso 100, centro=360 eje del lienzo",
+     "nota": "antes [68,170,272,374,476,578,680] centro 374: HUD corrido +14px a la derecha (detectado en frames de Claudio 2027-01-01)",
+     "nota_v9_fix": "centros [72, 168, 264, 360, 456, 552, 648] paso 96 centro 360; 'Resumen' (53px) en 648+27=675 dentro del lienzo; el paso 100 sacaba la ultima etiqueta 6px (snapshot 53182437718)"
+    }
+   },
+   "subtitulos": {
+    "selector": "#subs",
+    "caja_px": {
+     "x": 40,
+     "y": 1070,
+     "w": 640,
+     "h": 150
+    },
+    "track": 20,
+    "pill": {
+     "fondo": "rgba(8,10,14,.88)",
+     "borde": "2px #ffd23c",
+     "radio_px": 22,
+     "padding": "16px 20px",
+     "font_px": 42,
+     "lh": 1.22,
+     "weight": 700,
+     "span_opacidad": 0.72,
+     "span_activo_opacidad": 1
+    },
+    "palabra_clave": {
+     "color": "#ffd23c",
+     "subrayado": "4px offset 6px",
+     "duracion": "su propio t_start..t_end de wordtimings"
+    },
+    "chunks_por_pill": 6,
+    "pills": 20
+   }
+  },
+  "matriz_geometria": {
+   "zona_px": {
+    "x": 58,
+    "w": 604,
+    "y_por_plano": {
+     "P2": 592,
+     "P3": 328,
+     "P4": 328,
+     "P5": 328
+    },
+    "nota_v15": "medida contra el original (tinta x76-656): etiquetas F fuera a la izquierda (56px), corchetes 6px, celda 118x88, gap_b 32; ancho 604 = 56+12+32+472+32"
+   },
+   "borde_lat_px": 6,
+   "padding": {
+    "x": 16,
+    "y": 10
+   },
+   "celda_px": {
+    "w": 118,
+    "h": 88
+   },
+   "gap_b_px": 32,
+   "encabezado": {
+    "h_px": 32,
+    "margin_bottom_px": 12,
+    "font_px": 22,
+    "weight": 800,
+    "columnas": [
+     {
+      "x": "x",
+      "color": "#3ddc97"
+     },
+     {
+      "x": "y",
+      "color": "#b18cff"
+     },
+     {
+      "x": "z",
+      "color": "#ffb04d"
+     },
+     {
+      "x": "b",
+      "color": "#f2c14e"
+     }
+    ]
+   },
+   "celda_origen_p345_px": {
+    "x": 136,
+    "y": 385,
+    "nota_v15": "136 = 58+56+6+16; 385 = 328+3+10+32+12"
+   },
+   "centros_celda_px": {
+    "(0,0)": [
+     195,
+     429
+    ],
+    "(1,0)": [
+     195,
+     517
+    ],
+    "(2,0)": [
+     195,
+     605
+    ]
+   },
+   "marca_celda_px": {
+    "w": 118,
+    "h": 72,
+    "radio_px": 16,
+    "borde_px": 3,
+    "nota_v23": "circulo rough inscrito en 118x72 centrado en la celda (centros (195,429/517/605)): ya no desborda ni toca al vecino (gap vertical entre cajas 36px); seed 7 fija para trazo identico por corrida"
+   },
+   "pivote_px": {
+    "x": 136,
+    "y": 393,
+    "sobre": "celda (0,0)",
+    "nota_v23": "centrado: 429-36=393"
+   },
+   "cajas_objetivo_px": {
+    "(1,0)": {
+     "x": 136,
+     "y": 481
+    },
+    "(2,0)": {
+     "x": 136,
+     "y": 569
+    }
+   },
+   "alto_total_px": 334,
+   "numeros": {
+    "font_px": 40,
+    "weight": 700,
+    "color": "#eef2ff",
+    "cero_nuevo": "#3ddc97"
+   },
+   "glow_fila_v4": {
+    "fondo": "rgba(56,182,255,.10)",
+    "nota_v15": "relleno solido suave, numeros intactos"
+   },
+   "etiquetas_fila": {
+    "w_px": 56,
+    "colores": [
+     "#38b6ff",
+     "#f2c14e",
+     "#ff5da2"
+    ],
+    "texto": [
+     "F₁",
+     "F₂",
+     "F₃"
+    ]
+   }
+  },
+  "matriz_por_plano": {
+   "P2": [
+    [
+     1,
+     1,
+     1,
+     6
+    ],
+    [
+     2,
+     3,
+     1,
+     11
+    ],
+    [
+     1,
+     2,
+     3,
+     14
+    ]
+   ],
+   "P3": [
+    [
+     1,
+     1,
+     1,
+     6
+    ],
+    [
+     2,
+     3,
+     1,
+     11
+    ],
+    [
+     1,
+     2,
+     3,
+     14
+    ]
+   ],
+   "P4": [
+    [
+     1,
+     1,
+     1,
+     6
+    ],
+    [
+     0,
+     1,
+     -1,
+     -1
+    ],
+    [
+     0,
+     1,
+     2,
+     8
+    ]
+   ],
+   "P5": [
+    [
+     1,
+     1,
+     1,
+     6
+    ],
+    [
+     0,
+     1,
+     -1,
+     -1
+    ],
+    [
+     0,
+     0,
+     3,
+     9
+    ]
+   ]
+  },
+  "badge_paso": {
+   "caja_px": {
+    "x": 40,
+    "y": 248
+   },
+   "gap_px": 16,
+   "num": {
+    "fondo": "#f2c14e (uniforme, !important sobre inline)",
+    "color": "#14100a",
+    "font_px": 24,
+    "weight": 800,
+    "radio_px": 10,
+    "padding": "8px 16px"
+   },
+   "txt": {
+    "font_px": 34,
+    "weight": 700
+   }
+  },
+  "planos": {
+   "P0": {
+    "ventana_s": [
+     0.0,
+     6.846
+    ],
+    "protagonista": "titulo",
+    "elementos": [
+     {
+      "sel": ".chipTema",
+      "texto": "ÁLGEBRA LINEAL",
+      "caja": {
+       "cx": 360,
+       "y": 300
+      },
+      "estilo": {
+       "font_px": 24,
+       "weight": 700,
+       "color": "#9fd8ff",
+       "borde": "2px #38b6ff",
+       "radio": 999,
+       "padding": "10px 26px",
+       "ls": ".14em"
+      }
+     },
+     {
+      "sel": ".portTitle",
+      "texto": "MÉTODO DE GAUSS (span#titleGauss #38b6ff)",
+      "caja": {
+       "x": 0,
+       "y": 360,
+       "w": 720
+      },
+      "estilo": {
+       "font_px": 64,
+       "weight": 900,
+       "align": "center"
+      }
+     },
+     {
+      "sel": ".portSub",
+      "texto": "Sistema 3×3 paso a paso",
+      "caja": {
+       "x": 0,
+       "y": 455,
+       "w": 720
+      },
+      "estilo": {
+       "font_px": 32,
+       "weight": 600,
+       "color": "#38b6ff",
+       "align": "center"
+      }
+     }
+    ],
+    "animaciones": [
+     {
+      "sel": "#p0",
+      "tipo": "fade",
+      "t_s": 0.0,
+      "dur_s": 0.4,
+      "ease": "power2.out",
+      "desde": {
+       "opacity": 0
+      },
+      "hasta": {
+       "opacity": 1
+      }
+     },
+     {
+      "sel": "#titleGauss",
+      "tipo": "fade",
+      "dispara_con_palabra": "Gauss",
+      "t_s": 4.45,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     }
+    ]
+   },
+   "P1": {
+    "ventana_s": [
+     6.846,
+     16.258
+    ],
+    "protagonista": "cubo con numero 1",
+    "elementos": [
+     {
+      "sel": ".passoBadge",
+      "texto": "PASO 1 / Planteamiento del sistema"
+     },
+     {
+      "sel": "#cube1.cubeBig",
+      "caja": {
+       "cx": 360,
+       "y": 352,
+       "w": 380,
+       "h": 380
+      },
+      "estilo": {
+       "borde": "4px #38b6ff",
+       "radio_px": 18,
+       "fondo": "rgba(56,182,255,.12)",
+       "wireframe_3d": {
+        "dx_px": 28,
+        "dy_px": -28,
+        "aristas": "4 conectores esquina frontal -> posterior",
+        "cara_posterior": "punteada tenue",
+        "nota": "v9.2: antes recuadro plano 2D; el original es cubo wireframe"
+       },
+       "material_v15": "cubo SOLIDO 3D: cara frontal con gradiente cyan y luz superior, cara superior e derecha visibles (desplazamiento +34,-34), aristas luminosas; numero 1 a 200px/900 blanco centrado en la frontal. Medido en el original: masa cyan 633px de ancho, numero 401x270.",
+       "material_v16_sculta": "cubo.glb de Sculta dentro de #cube1 (WebGL). Material runtime MeshPhysicalMaterial azul; numero '1' sigue como overlay HTML centrado sobre el canvas. Rotacion: proxy GSAP t -> yaw del nodo (settle + deriva lenta), seekable."
+      },
+      "hijo": ".cubeNum 140px/900 #fff texto '1'"
+     },
+     {
+      "sel": ".passoWords",
+      "caja": {
+       "x": 0,
+       "y": 784,
+       "w": 720
+      },
+      "hijos": [
+       ".pwCyan 'PASO' 44/800 #38b6ff ls.06em",
+       ".pwWhite 'PLANTEAMIENTO' 54/900 margen 6px 0",
+       ".pwCyan 'DEL SISTEMA'"
+      ]
+     }
+    ],
+    "animaciones": [
+     {
+      "sel": "#p1",
+      "tipo": "fade",
+      "t_s": 6.096,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     },
+     {
+      "sel": "#cube1",
+      "tipo": "fade",
+      "t_s": 6.096,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     }
+    ]
+   },
+   "P2": {
+    "ventana_s": [
+     16.258,
+     23.062
+    ],
+    "protagonista": "matriz aumentada",
+    "elementos": [
+     {
+      "sel": ".passoBadge",
+      "texto": "PASO 2 / Matriz aumentada"
+     },
+     {
+      "sel": "#ec0.eqcard",
+      "texto": "x + y + z = 6",
+      "caja": {
+       "x": 40,
+       "y": 338,
+       "w": 640,
+       "h": 64
+      }
+     },
+     {
+      "sel": "#ec1.eqcard",
+      "texto": "2x + 3y + z = 11",
+      "caja": {
+       "x": 40,
+       "y": 418,
+       "w": 640,
+       "h": 64
+      }
+     },
+     {
+      "sel": "#ec2.eqcard",
+      "texto": "x + 2y + 3z = 14",
+      "caja": {
+       "x": 40,
+       "y": 498,
+       "w": 640,
+       "h": 64
+      }
+     },
+     {
+      "sel": "#matriz.matrixZone",
+      "caja": {
+       "x": 58,
+       "y": 592,
+       "w": 604
+      },
+      "contenido": "matriz_por_plano.P2 + encabezado"
+     }
+    ],
+    "eqcards_estilo": {
+     "fondo": "rgba(10,18,48,.72)",
+     "borde": "2px rgba(255,255,255,.18) NEUTRO (sin color por ecuacion)",
+     "radio_px": 14,
+     "font_px": 30,
+     "weight": 600,
+     "incognitas": "x #3ddc97 / y #b18cff / z #ffb04d; termino #f2c14e"
+    },
+    "animaciones": [
+     {
+      "sel": "#p2",
+      "tipo": "fade",
+      "t_s": 8.697,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     },
+     {
+      "sel": "#ec0",
+      "tipo": "fade",
+      "t_s": 16.358,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     },
+     {
+      "sel": "#ec1",
+      "tipo": "fade",
+      "t_s": 9.447,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     },
+     {
+      "sel": "#ec2",
+      "tipo": "fade",
+      "t_s": 9.947,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     },
+     {
+      "sel": "#matriz",
+      "tipo": "fade",
+      "t_s": 20.703,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     }
+    ]
+   },
+   "P3": {
+    "ventana_s": [
+     23.062,
+     42.674
+    ],
+    "protagonista": "matriz + pivote/cajas objetivo",
+    "elementos": [
+     {
+      "sel": ".passoBadge",
+      "texto": "PASO 3 / Eliminación de la 1ª incógnita"
+     },
+     {
+      "sel": ".matrixZone",
+      "caja": {
+       "x": 58,
+       "y": 328,
+       "w": 604
+      },
+      "contenido": "matriz_por_plano.P3"
+     },
+     {
+      "sel": "#pivotCircle.pivotMark",
+      "caja": {
+       "x": 130,
+       "y": 391,
+       "w": 130,
+       "h": 76
+      },
+      "estilo": {
+       "borde": "3px #ffb04d",
+       "radio_px": 14
+      }
+     },
+     {
+      "sel": "#zero1.zeroMark",
+      "caja": {
+       "x": 130,
+       "y": 479,
+       "w": 130,
+       "h": 76
+      },
+      "estilo": {
+       "borde": "3px #ff5da2",
+       "radio_px": 14
+      }
+     },
+     {
+      "sel": "#zero2.zeroMark",
+      "caja": {
+       "x": 130,
+       "y": 567,
+       "w": 130,
+       "h": 76
+      },
+      "estilo": {
+       "borde": "3px #ff5da2",
+       "radio_px": 14
+      }
+     },
+     {
+      "sel": "#objCard.objCard",
+      "caja": {
+       "x": 40,
+       "y": 680,
+       "w": 640,
+       "h": 92
+      },
+      "estilo": {
+       "fondo": "rgba(10,18,48,.8)",
+       "borde": "2px rgba(255,255,255,.18)",
+       "radio_px": 16,
+       "padding": "16px 22px",
+       "display": "flex gap20"
+      },
+      "hijos": [
+       ".objTitle 'OBJETIVO' 20/800 #ffb04d",
+       ".objCol '1 0 0' columna 24/700 #3ddc97",
+       ".objTxt 'ceros debajo del pivote' 26/600"
+      ]
+     },
+     {
+      "sel": "#op1.opCard",
+      "caja": {
+       "x": 40,
+       "y": 792,
+       "w": 640,
+       "h": 118
+      },
+      "texto_head": "F₂ ← F₂ − 2F₁ (#f2c14e)",
+      "texto_line": "2−2=0 · 3−2=1 · 1−2=−1 · 11−12=−1"
+     },
+     {
+      "sel": "#op2.opCard",
+      "caja": {
+       "x": 40,
+       "y": 930,
+       "w": 640,
+       "h": 118
+      },
+      "texto_head": "F₃ ← F₃ − F₁ (#ff5da2)",
+      "texto_line": "1−1=0 · 2−1=1 · 3−1=2 · 14−6=8"
+     }
+    ],
+    "opcards_estilo": {
+     "padding": "14px 22px",
+     "radio_px": 16,
+     "head": {
+      "font_px": 28,
+      "weight": 800
+     },
+     "line": {
+      "font_px": 26,
+      "weight": 600,
+      "margin_top_px": 6
+     }
+    },
+    "animaciones": [
+     {
+      "sel": "#p3",
+      "tipo": "fade",
+      "t_s": 14.65,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     },
+     {
+      "sel": "#pivotCircle",
+      "tipo": "fade+scale",
+      "desde": {
+       "opacity": 0,
+       "scale": 0.85
+      },
+      "hasta": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "dispara_con_palabra": "pivote",
+      "t_s": 33.112,
+      "dur_s": 0.6,
+      "ease": "power2.out"
+     },
+     {
+      "sel": "#zero1",
+      "tipo": "fade",
+      "dispara_con_palabra": "ceros",
+      "t_s": 36.65,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     },
+     {
+      "sel": "#zero2",
+      "tipo": "fade",
+      "t_s": 37.15,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     },
+     {
+      "sel": "#objCard",
+      "tipo": "fade-up",
+      "desde": {
+       "opacity": 0,
+       "y": 14
+      },
+      "hasta": {
+       "opacity": 1,
+       "y": 0
+      },
+      "t_s": 36.65,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     },
+     {
+      "sel": "#op1",
+      "tipo": "fade-up",
+      "dispara_con_palabra": "debajo",
+      "t_s": 37.55,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     },
+     {
+      "sel": "#op2",
+      "tipo": "fade-up",
+      "dispara_con_palabra": "restando",
+      "t_s": 38.95,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     }
+    ]
+   },
+   "P4": {
+    "ventana_s": [
+     42.674,
+     55.105
+    ],
+    "protagonista": "matriz escalonada (ceros nuevos verdes: (1,0),(2,0),(2,1))",
+    "elementos": [
+     {
+      "sel": ".passoBadge",
+      "texto": "PASO 4 / Matriz escalonada"
+     },
+     {
+      "sel": ".matrixZone",
+      "caja": {
+       "x": 58,
+       "y": 328,
+       "w": 604
+      },
+      "contenido": "matriz_por_plano.P4"
+     },
+     {
+      "sel": "#noteP4.noteCard",
+      "caja": {
+       "x": 40,
+       "y": 640,
+       "w": 640
+      },
+      "texto": "F₃ ← F₃ − F₂ · 0 2−1=1 · 8−(−1)=9",
+      "estilo": {
+       "font_px": 28,
+       "weight": 700,
+       "align": "center",
+       "padding": "18px 22px"
+      }
+     }
+    ],
+    "animaciones": [
+     {
+      "sel": "#p4",
+      "tipo": "fade",
+      "t_s": 20.726,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     },
+     {
+      "sel": "#noteP4",
+      "tipo": "fade-up",
+      "dispara_con_palabra": "restando",
+      "t_s": 49.498,
+      "dur_s": 0.4,
+      "ease": "power2.out",
+      "nota": "v4 agrega este tween: en v3 la noteCard se veia desde que entraba el plano"
+     }
+    ]
+   },
+   "P5": {
+    "ventana_s": [
+     55.105,
+     67.551
+    ],
+    "protagonista": "despejes + chips de resultado",
+    "elementos": [
+     {
+      "sel": ".passoBadge",
+      "texto": "PASO 5 / Sustitución regresiva"
+     },
+     {
+      "sel": ".matrixZone",
+      "caja": {
+       "x": 58,
+       "y": 328,
+       "w": 604
+      },
+      "contenido": "matriz_por_plano.P5 (fila F2 con .glow v4 .07)"
+     },
+     {
+      "sel": "#desp1.despCard",
+      "caja": {
+       "x": 40,
+       "y": 640,
+       "w": 640
+      },
+      "texto": "3z = 9 → z = 3 (z #ffb04d)"
+     },
+     {
+      "sel": "#desp2.despCard",
+      "caja": {
+       "x": 40,
+       "y": 728,
+       "w": 640
+      },
+      "texto": "y − z = −1 → y = −1 + 3 = 2 (2 #b18cff)"
+     },
+     {
+      "sel": "#resultChips",
+      "caja": {
+       "x": 0,
+       "y": 816,
+       "w": 720
+      },
+      "estilo": {
+       "display": "flex centro gap16"
+      },
+      "hijos": ".rchip padding 12px 26px 28/800 radio14 borde2 #fff fondo rgba(10,18,48,.85); textos 'x = 1','y = 2','z = 3'"
+     }
+    ],
+    "animaciones": [
+     {
+      "sel": "#p5",
+      "tipo": "fade",
+      "t_s": 26.199,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     },
+     {
+      "sel": "#desp1",
+      "tipo": "fade-up",
+      "dispara_con_palabra": "última",
+      "t_s": 63.31,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     },
+     {
+      "sel": "#desp2",
+      "tipo": "fade-up",
+      "dispara_con_palabra": "regresiva",
+      "t_s": 56.105,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     },
+     {
+      "sel": "#resultChips",
+      "tipo": "fade",
+      "t_s": 64.118,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     },
+     {
+      "sel": "#p5 .mrow.glow .cell",
+      "tipo": "glow",
+      "t_s": 55.105,
+      "dispara_con_palabra": "inicio de P5 extendida",
+      "dur_s": 0.35,
+      "ease": "power1.out"
+     }
+    ]
+   },
+   "P6": {
+    "ventana_s": [
+     67.551,
+     76.3
+    ],
+    "protagonista": "grilla resumen 2x2",
+    "elementos": [
+     {
+      "sel": ".resumenTitle",
+      "texto": "PASOS FUNDAMENTALES",
+      "caja": {
+       "x": 0,
+       "y": 268,
+       "w": 720
+      },
+      "estilo": {
+       "font_px": 40,
+       "weight": 900,
+       "align": "center",
+       "ls": ".04em"
+      }
+     },
+     {
+      "sel": ".grid22",
+      "caja": {
+       "x": 44,
+       "y": 338,
+       "w": 632
+      },
+      "estilo": {
+       "grid": "2 columnas 300px gap20"
+      }
+     },
+     {
+      "sel": ".sumCard x4",
+      "estilo": {
+       "fondo": "rgba(10,18,48,.8)",
+       "borde": "2px rgba(255,255,255,.18)",
+       "radio_px": 18,
+       "padding": "20px"
+      },
+      "hijos": [
+       ".sumNum 44/900 colores por card #38b6ff/#f2c14e/#ff5da2/#3ddc97",
+       ".sumTxt 25/700 margen 6px 0 10px",
+       ".miniMat 22/600 lh1.45 #cfe0ff (card4: dorada, texto x=1 · y=2 · z=3)"
+      ]
+     }
+    ],
+    "animaciones": [
+     {
+      "sel": "#p6",
+      "tipo": "fade",
+      "dispara_con_palabra": "resumen (en t_s)",
+      "t_s": 31.814,
+      "dur_s": 0.4,
+      "ease": "power2.out"
+     }
+    ]
+   }
+  },
+  "palabras_clave_karaoke": [
+   {
+    "palabra": "Gauss",
+    "sel": "#w14",
+    "t": [
+     4.45,
+     4.718
+    ]
+   },
+   {
+    "palabra": "planteamiento",
+    "sel": "#w21",
+    "t": [
+     7.621,
+     8.271
+    ]
+   },
+   {
+    "palabra": "matriz",
+    "sel": "#w37",
+    "t": [
+     20.703,
+     21.094
+    ]
+   },
+   {
+    "palabra": "pivote",
+    "sel": "#w40",
+    "t": [
+     23.3,
+     23.7
+    ]
+   },
+   {
+    "palabra": "escalonada",
+    "sel": "#w73",
+    "t": [
+     46.896,
+     47.648
+    ]
+   },
+   {
+    "palabra": "regresiva",
+    "sel": "#w81",
+    "t": [
+     57.756,
+     58.261
+    ]
+   },
+   {
+    "palabra": "resumen",
+    "sel": "#w88",
+    "t": [
+     67.807,
+     68.323
+    ],
+    "ventana_s": [
+     31.968,
+     32.484
+    ]
+   }
+  ],
+  "fuera_del_mapa_no_se_dibuja": [
+   "banda .gaussBand (CSS residual, sin div en v3+)",
+   "#cubeCorner (CSS residual, sin div)",
+   ".ghostSym simbolos fantasma (retirados v1 por text_occluded)",
+   "bordes de color por ecuacion en P2"
+  ],
+  "regla_builder": "El builder lee SOLO este mapa: selector, caja, estilo, ventana y animacion salen de aca. Si falta un dato, se agrega al mapa primero (con su diagnose) y despues al HTML. Nunca se estima: ni una celda, ni un instante, ni un color.",
+  "motion_v5": {
+   "fuente_criterio": "skills/user/motion-video-forense (Emil Kowalski via animate/emil-design-eng + LottieFiles/motion-design-skill + jakubkrehel better-motion/better-ui, GitHub 2027-01-01)",
+   "principios": [
+    "coreografia con stagger 30-80ms (nada entra todo junto)",
+    "sync por palabra medida de wordtimings",
+    "ease-out fuerte / back.out en confirmaciones; nunca ease-in ni scale(0)",
+    "solo transform+opacity",
+    "proposito nombrable por animacion"
+   ],
+   "recetas_aplicadas_por_el_builder": {
+    "P0": "titulo entra fade-up 0.45s power3.out con 'Gauss' (4.450)",
+    "P1": "cubo settle scale .94->1 + y16, back.out(1.4), 6.096",
+    "P2": "celdas de la matriz en stagger fila x fila 60ms desde 10.697 (la matriz se 'escribe')",
+    "P4": "ceros nuevos pop scale 1.18->1 back.out(2) en 24.846/24.946/25.046 ('escalonada')",
+    "P5": "fila marcada sweep .55->1 en 26.199; chips pop back.out(1.8) escalonados 180ms en 28.750+",
+    "P6": "sumCards stagger fade-up 22px power3.out 140ms desde 31.814"
+   },
+   "nota": "Las recetas viven en scratch/build-gauss-mapa.py (epilogo MOTION v5). Si un beat necesita otra coreografia, se declara aca primero y despues en el builder."
+  },
+  "diseno_v7": {
+   "fuente_criterio": "skills/user/diseno-video-experto (better-layout/better-ui/better-typography/better-interface de jakubkrehel/skills + choreography de LottieFiles/motion-design-skill + ui-ux-pro-max propio)",
+   "grilla": {
+    "lienzo": [
+     720,
+     1280
+    ],
+    "margen_x": 40,
+    "columna": "unica, borde izquierdo x=40; bloques centrados van al eje 360",
+    "ritmo_px": 8,
+    "gap_intra_grupo": [
+     8,
+     16
+    ],
+    "gap_entre_grupos_min": 32,
+    "bandas_y": {
+     "hud": 122,
+     "badge": 248,
+     "p3_matriz": 330,
+     "cards_p3": "640/752/856 (revisar simetria)",
+     "subs": "bottom 60 (y1070 h150)"
+    }
+   },
+   "reglas": [
+    "toda tarjeta x=40 w=640 (misma columna que HUD y badge) o centrada al eje — nada en x=80/110/138 suelto",
+    "radios concentricos: tarjeta 16, chip 12, badge 10 (exterior = interior + padding)",
+    "escala tipografica: 20/24/28/32/44/64 — pesos 600-800 — tabular-nums en celdas",
+    "color solo con rol: datos x/y/z/b, cero nuevo verde, pivote ambar, objetivo rosa",
+    "una protagonista por plano; el resto en contexto silencioso"
+   ],
+   "problema_a_corregir_v7": [
+    "matriz x=138 w=444 desalinea con cards x=80 w=560 y eqcards x=110 w=500: tres bordes izquierdos distintos",
+    "cards op/desp/nota en x=80 (no 40): rompen la columna unica",
+    "pillo de subtitulos bottom:60 compite con chips resultado y grid resumen (warnings outside_safe_zone en v5)",
+    "badgeTxt 34px en una linea larga puede desbordar en planos con titulo largo"
+   ],
+   "nota": "v7 armoniza SOLO layout (posiciones/tamanos/radios/tipos). Sin cambios de guion, voz ni tiempos. Se verifica con snapshot antes de renderizar.",
+   "nota_fix_titulo": "v7.7->expA: el desplazamiento del titulo venia del tween y:18 sobre span inline (GSAP lo vuelve inline-block y rompe el centrado). Fix: tween solo opacity. Verificado por frame expA (53177733255, GAUSS centrado en celeste).",
+   "fix_titulo_expB": "expB (53178594741): titulo como texto plano sin span#id ni tween se lee entero y centrado. El corte venia del par span#titleGauss + tween GSAP (cualquier fromTo sobre ese span lo corre en frames). Version final: titulo plano coloreado, sin tween.",
+   "ritmo_v8": {
+    "nota": "todo top multiplo de 8: hud 122->120, matriz 330->328, op2 856->848 (gap 24), desp2 730->728, chips 820->816, ec 338/418/498->336/416/496, resumenTitle 268->264, chipTema/cube 300->296, passoWords 700->696, portSub 455->456. Sin cambios de guion/voz/tiempos; origen y marcas recomputados (pivote 136/383)."
+   },
+   "bandas_verticales_v10": {
+    "nota": "v10: cada plano se compone en bandas con huecos declarados; antes las cards quedaban 'todas juntas' arriba y vacio abajo (medido en frames v9.3: P3 sin cards vacio 460px bajo la matriz; P1 badge pisado por el cubo)",
+    "bandas_px": {
+     "hud": "120-164",
+     "badge": "248-292",
+     "protagonista": "328-652 (matriz/cubo)",
+     "apoyo": "624-928 (tarjetas, gaps 16)",
+     "subs": "1070-1220"
+    },
+    "P1": {
+     "cubo_frontal_y": 324,
+     "passoWords_y": 760,
+     "huecos": {
+      "badge->cubo": 32,
+      "cubo->passoWords": 108,
+      "passoWords->subs": "~140"
+     }
+    },
+    "P3": {
+     "matriz_y": 328,
+     "objCard_y": 624,
+     "op1_y": 736,
+     "op2_y": 840,
+     "huecos": {
+      "matriz->obj": 16,
+      "entre_tarjetas": 16,
+      "fin->subs": 142
+     }
+    }
+   }
+  },
+  "fuente_de_verdad": "mapa_v4.diseno_v7 (incl. fix_titulo_expB) > motion_v5 > diseno_ui_v3 > resto",
+  "animacion_v9_campos": {
+   "que_es": "campos minimos por elemento animado para que el builder no invente; el original se siente mejor porque cada entrada tiene origen, trayectoria y settle; aca estaban solo en recetas de prosa fuera del elemento",
+   "por_elemento": {
+    "origen": "transform-origin declarado (px o %) — sin esto GSAP usa centro y el 'pop' se ve distinto al original",
+    "desde": "{opacity,scale,x,y,rotation,blur} estado inicial exacto",
+    "hasta": "estado final exacto",
+    "ease_completa": "ease + duracion + delay/stagger declarados en el elemento, no en una receta global",
+    "dispara_con": "palabra de wordtimings + t_s medido",
+    "propósito": "verbo nombrable: escribe/marca/confirma/limpia (motion-video-forense)",
+    "persistencia": "si el elemento queda visible o sale, y con que fade de salida",
+    "capas_sombra": "sombra/glow animados como propiedad propia (boxShadow/filter) con su tween, no decorado fijo"
+   },
+   "por_plano": {
+    "coreografia": "orden de entrada de los elementos (hero primero), solapamientos permitidos y cuantos activos a la vez (max 1/3)",
+    "camara": "escala/traslacion del plano completo si aplica (zoom suave al detalle), declarada, no implicita"
+   },
+   "ejemplos_aplicados": {
+    "#cube1": "origen 50% 50%, desde {opacity:0,scale:.94,y:16,rotation:-2} hasta {1,1,0,0} .5s back.out(1.4) @6.096; proposito: asienta el paso; wireframe 3D SVG",
+    "nodos HUD": "pop al activarse: scale .6->1 back.out(2) .35s origen centro en su t_s; hilo se dibuja (scaleX 0->1 origen izquierdo) en vez de cambiar de color de golpe",
+    "celdas": [
+     "stagger 60ms ya aplicado; falta origen por celda para el pop de ceros nuevos (origen centro celda)"
+    ],
+    "cards": "fade+y16 con origen 50% 100% (entra desde abajo) en vez de fade plano"
+   }
+  },
+  "sistema_espaciado_v11": {
+   "nota": "v11 (pedido de Claudio): las propiedades CSS de distancia viven en el JSON como tokens; el builder las consume y falla si faltan. Antes: padding/gaps/margins hardcodeados en el CSS del builder = el criterio de diseno no estaba en el mapa.",
+   "escala_px": {
+    "xs": 8,
+    "sm": 16,
+    "md": 24,
+    "lg": 32,
+    "xl": 48,
+    "separacion_bloques": 32
+   },
+   "tokens": {
+    "tarjeta": {
+     "padding": "20px 24px",
+     "radio_px": 16,
+     "gap_interno_px": 20,
+     "borde": "2px rgba(255,255,255,.18) ola sombra suave"
+    },
+    "titulo_badge": {
+     "padding": "10px 18px",
+     "gap_numero_texto_px": 12,
+     "radio_numero_px": 12
+    },
+    "opCard": {
+     "padding": "18px 24px",
+     "head_line_gap_px": 8,
+     "head_px": 28,
+     "line_px": 26
+    },
+    "objCard": {
+     "padding": "20px 24px",
+     "gap_px": 20
+    },
+    "eqcard": {
+     "padding": "0 24px",
+     "alto_px": 64
+    },
+    "matriz": {
+     "head_margin_bottom_px": 12,
+     "padding_interno": "14px 10px"
+    },
+    "subs": {
+     "padding_pill": "16px 20px"
+    }
+   },
+   "distancias_titulo_dibujo": {
+    "P1": {
+     "badge->cubo_px": 32,
+     "cubo->passoWords_px": 108,
+     "passoWords->subs_px": 140,
+     "nota": "v13: 32px a la cara POSTERIOR del cubo (frontal a 60px); el wireframe desplaza -28px y ese borde es el que manda"
+    },
+    "P3": {
+     "badge->matriz_px": 36,
+     "matriz->objCard_px": 16,
+     "entre_tarjetas_px": 24,
+     "nota": "la matriz (dibujo) separada del titulo; las explicaciones con aire entre si"
+    },
+    "regla": "distancia titulo->dibujo >= 32px siempre; entre tarjetas >= 24px; nunca texto pegado al borde del dibujo"
+   }
+  },
+  "protocolo_reverse_v12": {
+   "fuente": "skills/user/html-vid/references/hyperframes-official/reverse-any-video (SKILL.md + references/start|animated|match) — capado a manual: sin reverse start/Pro, sin HeyGen, sin CLI pago; el metodo de medicion si aplica",
+   "que_aporta_que_no_teniamos": [
+    "cortes medidos por frame (measure cuts): punch-ins dentro de un plano cuentan como corte; nuestro JSON solo tiene ventanas de plano por escena de voz, no cortes visuales del original",
+    "frames consecutivos en cada cambio (no hojas cada 1/4 s): las entradas/salidas de 1-3 frames se pierden en snapshots; el 'se siente mejor animado' vive ahi",
+    "texto medido por su tinta (ink box): tamano/letter-spacing se comparan contra el recorte del original en px, no a ojo — explica por que nuestros titulos 'parecen' bien pero las tarjetas no cierran",
+    "diff contra el original (--at t,t): lado a lado en los mismos instantes; nuestro QA es solo sobre nuestro MP4, nunca contra la referencia en el mismo t",
+    "cada palabra grande mirada en TODA su vida: como entra, como cambia en pantalla (barrido de color, brillo), como sale — nuestro JSON declara entrada pero no 'vida en pantalla' ni salida",
+    "motion craft con numeros (motion.md): llegada cola larga (expo/power4.out), salida 40-50% mas corta que la entrada, solape 30-50% entre elementos (nada secuencial puro), blur de movimiento 6-12px en texto; nuestro motion_v5 usa power2.out uniforme = 'se ve generado'",
+    "look.md: el diseno se cierra ANTES de la primera escena como numeros (LOOK line) y la referencia da la gramatica (planos, entradas, paleta de roles), nunca el contenido"
+   ],
+   "campos_nuevos_en_el_mapa": {
+    "cortes_originales": "[{t_s, frame, tipo: corte|punch-in|transicion}] medidos sobre el original; cada plano nuestro empieza en un corte medido, no en la escena de voz",
+    "vida_en_pantalla": "por elemento grande: entra_como / cambia_como / sale_como (con duracion y ease) — la salida tambien se declara",
+    "medicion_tinta": "{sel, ink_box_px_original, ink_box_px_nuestro, delta} por linea de texto protagonista",
+    "diff_contra_original": "[{t_s, resultado}] instantes comparados lado a lado; el QA cierra contra la referencia, no contra nuestro render solo"
+   },
+   "regla": "sin medicion contra el original en el mismo t, no se declara 'reproducido'; el snapshot verde prueba que HyperFrames no se rompe, no que copia el video",
+   "metodo_clonacion_adaptado": {
+    "fuente": "memoria fabrica-reverse-html-protocolo (Claudio 2027-01-01): AI Website Cloner y afines (inspectar con browser, extraer tokens, componentizar, diff visual)",
+    "no_es": "el clonador Next.js/Tailwind en si: salida descarta; se transfiere el METODO",
+    "pasos": {
+     "1_inspeccionar": "frames consecutivos del original en cada cambio (equivale a abrir la pagina real con --chrome)",
+     "2_extraer_tokens": "colores/tipografia/espaciados/radios MEDIDOS del original -> sistema_espaciado_v11, paleta, tipografia",
+     "3_componentizar": "cada elemento = componente del molde con su caja/spec en el mapa; nada suelto en el builder",
+     "4_diff_visual": "lado a lado contra el original en los mismos t (equivale al diff de Playwright); iterar hasta cerrar"
+    },
+    "fix_v13_cubo": "gap badge->cubo medido a la cara posterior punteada (frontal y352, posterior y324, gap 32); antes se media a la frontal y la posterior rozaba el titulo"
+   },
+   "v14_aplicada": "medicion real contra el original del enlace (cortes 18, tintas por segmento, vidas portada/operacion, diff lado a lado P1/P2/P3/P4/P6). Ver protocolo_reverse_v14."
+  },
+  "protocolo_reverse_v14": {
+   "fuente": "original bajado del enlace de Claudio (FB reel 30114172581540320) 2027-01-01: 720x1280@24 AV1, 441,5s, 10596 frames",
+   "cortes_originales_medidos": [
+    {
+     "frame": 142,
+     "t_s": 5.917,
+     "score": 11.5
+    },
+    {
+     "frame": 1544,
+     "t_s": 64.333,
+     "score": 12.4
+    },
+    {
+     "frame": 1636,
+     "t_s": 68.167,
+     "score": 10.0
+    },
+    {
+     "frame": 2650,
+     "t_s": 110.417,
+     "score": 10.1
+    },
+    {
+     "frame": 2934,
+     "t_s": 122.25,
+     "score": 10.9
+    },
+    {
+     "frame": 3832,
+     "t_s": 159.667,
+     "score": 10.1
+    },
+    {
+     "frame": 3845,
+     "t_s": 160.208,
+     "score": 10.3
+    },
+    {
+     "frame": 4669,
+     "t_s": 194.542,
+     "score": 14.9
+    },
+    {
+     "frame": 5051,
+     "t_s": 210.458,
+     "score": 11.0
+    },
+    {
+     "frame": 5452,
+     "t_s": 227.167,
+     "score": 18.1
+    },
+    {
+     "frame": 5994,
+     "t_s": 249.75,
+     "score": 12.0
+    },
+    {
+     "frame": 6699,
+     "t_s": 279.125,
+     "score": 10.4
+    },
+    {
+     "frame": 7365,
+     "t_s": 306.875,
+     "score": 14.6
+    },
+    {
+     "frame": 7378,
+     "t_s": 307.417,
+     "score": 10.3
+    },
+    {
+     "frame": 8375,
+     "t_s": 348.958,
+     "score": 11.7
+    },
+    {
+     "frame": 9572,
+     "t_s": 398.833,
+     "score": 13.7
+    },
+    {
+     "frame": 10392,
+     "t_s": 433.0,
+     "score": 14.1
+    },
+    {
+     "frame": 10405,
+     "t_s": 433.542,
+     "score": 27.4
+    }
+   ],
+   "nota_cortes": "18 picos de diferencia entre frames consecutivos (miniatura 90x160 gris). El original es de planos largos: la animacion vive DENTRO del plano (cubo que gira, operaciones que se escriben), no en cortes. Los picos marcan entradas de bloque (portada->paso1 t5.92, matriz t110/122, ops t159/194/210/249, cierre t433).",
+   "muestras_tinta": {
+    "portada_titulo": "ORIG 'METODO DE' x133-587 (w454,h133, cx360) y206-339 | NUESTRO x79-423 (w344,h54, corrida a la izq por el span) => titulo original ~1,9x mas alto y centrado; el nuestro sale de la banda y se corre",
+    "paso1_numero": "ORIG '1' puro x180-581 (w401,h270) sobre cubo SOLIDO cyan x63-696 (633x489, masa 100k px) | NUESTRO '1' x335-384 (w49,h100) sobre wireframe (masa cyan 4,8k px) => el original es un solido 3D con numero gigante; el nuestro es un recuadro de lineas con numero chico. DIFERENCIA CENTRAL de calidad",
+    "matriz": "ORIG columnas de tinta x76-656 (celdas ~88px de ancho de numero, corchetes a los bordes 76 y 640) | NUESTRO x184-546 (numeros de 15px de tinta) => la matriz original ocupa el 80% del ancho; la nuestra el 50%",
+    "textos_paso1": "ORIG 'PLANTEAMIENTO' centrado cx360 w458 | NUESTRO cx360 w476 (parejo) — los textos SI estan a escala; lo que falta es escala del DIBUJO"
+   },
+   "vida_en_pantalla_leida": {
+    "portada": "titulo en 2 lineas (METODO DE / GAUSS dorado con brillo) + subline + 3 planos x/y/z que se despliegan abajo; salida con blur/dissolve (~6.0-6.3) hacia el cubo",
+    "paso1": "el cubo aparece como solido que gira/asienta; el numero 1 es el protagonista (401px); texto PASO/PLANTEAMIENTO/DEL SISTEMA con linea cyan debajo",
+    "operaciones (o180)": "cada operacion se DESARROLLA en 4 tarjetas de resta columna por columna (1-1=0, 2-1=1...) ANTES de que cambie la matriz; la fila afectada se marca con glow de color de fila. Esto es exactamente el beat que quedo pendiente escalar: operacion escrita antes del cambio"
+   },
+   "diff_contra_original": {
+    "P1": "izq original solido vs der nuestro wireframe: la brecha es de MATERIAL (solido con luz vs lineas), no de posicion. Posiciones y textos parejos.",
+    "P3": "original: matriz grande con corchetes luminosos, etiquetas F1/F2/F3 de color a la izquierda AFUERA, pivote con circulo+chip, cajas de objetivo SOLIDAS con relleno de color de fila, tarjeta OBJETIVO unica con titulo cyan centrado. Nuestro: matriz chica centrada sin corchetes, sin etiquetas F (van en el encabezado x/y/z/b), operaciones en tarjetas planas. La composicion original pone el DIBUJO primero y el texto despues"
+   },
+   "campos_que_faltan_v14": {
+    "material": "superficie del dibujo: solido/fill+borde luminoso vs wireframe; el original usa solidos con gradiente y glow en TODO (cubo, cajas, tarjetas)",
+    "escala_dibujo_contra_texto": "el dibujo ocupa 80% del ancho, el texto de apoyo va en tarjetas debajo; nuestro reparto es 50/50",
+    "pasos_operacion": "cada eliminacion = secuencia de micro-tarjetas de resta por columna antes del cambio de matriz (ver vida o180)",
+    "atmosfera": "particulas (puntos) flotando, simbolos fantasma grandes (F1,F2,pi,det) a opacidad baja en los bordes, cubito dorado persistente arriba a la derecha y cubo wireframe abajo a la izquierda rotando de color por paso. Nuestro fondo es grilla plana sin vida"
+   },
+   "regla_v14": "medir contra el original en el mismo t ANTES de tocar CSS: tinta, masa de color y posiciones; si el dibujo no tiene la masa del original, no hay token de espaciado que lo arregle"
+  },
+  "material_y_escala_v15": {
+   "fuente": "protocolo_reverse_v14 (medicion contra el original del enlace de Claudio)",
+   "material": {
+    "cubo": "v16: solido modelado en Sculta (GLB) renderizado en Three.js seekable; el SVG v15 queda como fallback documentado",
+    "cajas_objetivo": "relleno de color de fila al 18% + borde 3px solido",
+    "matriz": "corchetes 6px luminosos cyan-blanco, numeros 40px/700",
+    "tarjetas": "fondo solido rgba(10,18,48,.85) con borde superior de luz 1px"
+   },
+   "escala": {
+    "dibujo": "matriz 604px (84% del ancho) con etiquetas F fuera; cubo 380px frontal (+34 de desplazamiento = 414 totales)",
+    "texto": "tarjetas de apoyo 640px debajo; subtitulos sin cambios"
+   },
+   "pasos_operacion": {
+    "P3_op1_F2": "micro-tarjetas de resta por columna antes del cambio: 2-2x1=0 | 3-2x1=1 | 1-2x1=-1 | 11-2x6=-1",
+    "P3_op2_F3": "1-1x1=0 | 2-1x1=1 | 3-1x1=2 | 14-1x6=8",
+    "regla": "la operacion se desarrolla (stagger 0.22s por columna) y RECIEN despues la matriz cambia; en la version corta de 38s los micro-pasos aparecen dentro de las tarjetas op1/op2 como fila de chips",
+    "layout": "con micro-pasos ambas tarjetas h118; banda apoyo: obj680 h92, op1 792, op2 930 fin1048 (gap a subs 22). Gaps de esta banda 20; el sistema_espaciado_v11 (24) rige el resto de planos."
+   },
+   "atmosfera": {
+    "particulas": "12 puntos tenues subiendo (CSS, transform finito, sin loop infinito sobre clips)",
+    "fantasmas": "F1/F2/F3/pi en bordes a opacidad .07 fuera de la zona de lectura",
+    "cubitos": "cubito dorado persistente arriba-derecha 36px (decorativo, dentro de zona segura)"
+   }
+  },
+  "sculta_cubo_v16": {
+   "decision": "Claudio 2027-01-01 18:43: hacer los 3D con Sculta. Tecnica aislada ya probada el 2026-12-31 (brazo GLB seekable en Three.js, corrida 53042901232), ahora aplicada al cubo del Paso 1.",
+   "pieza": {
+    "repo": "wrong-nebula/sculta v0.6.0 (MIT, Rust, binario linux x86_64 musl 7.3 MB, no versionado en el repo)",
+    "sculta_script": "videos/.../assets/cubo.sculta",
+    "comando": "sculta eval --scene --out assets/cubo.glb --render cubo-preview.png --size 900 cubo.sculta",
+    "modelo": "box(1.15,1.15,1.15) | mat glass color=(0.10,0.42,0.82) metallic=0.25; V=8 F=6 WT=ok vol=1.521",
+    "glb": "assets/cubo.glb (2.4 KB, estatico, sin clip: la rotacion la conduce GSAP sobre el nodo del GLB)"
+   },
+   "consumo": {
+    "loader": "GLTFLoader (three 0.160.0, importmap CDN ya probado en la prueba Sculta)",
+    "canvas": "contenedor #cube1 414x414 en P1 (caja del mapa sin cambios de layout)",
+    "material_en_runtime": "se reemplaza el material del GLB por MeshPhysicalMaterial propio (azul profundo, clearcoat, borde luminoso via otra luz): leccion de la prueba 2026-12-31 = materiales Sculta apagados en Three.js",
+    "camara": "fija, perspectiva 35, cubo centrado; rotacion seekable = funcion de t (settle back.out + deriva lenta de yaw dentro de la ventana P1 6.096-8.697)"
+   },
+   "regla": "GLB externo como cualquier elemento temporizado: seekable y auditable por frames; si el snapshot falla, fallback al SVG v15 declarado, no se renderiza a ciegas.",
+   "ajuste_v17": {
+    "pedido": "Claudio 2027-01-01 18:52: ajustar camara y numero primero; el cubo SE MUEVE (settle back.out 6.096 + deriva lenta de yaw en ventana P1), no es fijo",
+    "camara": "PerspectiveCamera 34, posicion (0, 0.32, 3.9) mirando al origen (antes y=0.55, z=3.4): mas frontal y lejos, la cara superior se lee mas fina",
+    "pose": "pitch del nodo 0.42 -> 0.18 rad; settle yaw -0.55 -> -0.38 en 0.7s back.out(1.4) desde 6.096; deriva yaw 0.22 -> 0.10 rad (1.6s desde 6.896)",
+    "numero": "el '1' deja de ser overlay HTML: CanvasTexture 512x512 (900 340px blanco) en un PlaneGeometry 0.82x0.82 pegado a z=+0.578 (cara del box 1.15), hijo del nodo GLB: se mueve y se deforma con el cubo",
+    "fallback_si_falla": "si el decal no se ve en el snapshot, volver al overlay .cubeNum (CSS conservado en el builder)"
+   }
+  },
+  "qa_v18_diagnose_20270101": {
+   "dictamen_Claudio": "18:57/19:10 el cubo no se mueve de forma permanente como animado; en el Paso 3 hay boxes superpuestas. Confirmado por medicion, QA anterior mal hecho (frames sueltos en vez de diff temporal).",
+   "cubo_medicion": {
+    "nuestro_v17": "diff entre frames del MP4 en zona cubo: 7.0->7.5s = 4.179px (1.9% de la zona); centroide del '1' se mueve (358,563)->(371,565) en 1.5s = deriva de 0.10 rad en 1.6s y se detiene. Movimiento real pero imperceptible: settle corto + una sola deriva que termina.",
+    "original": "diff entre frames a 10s de distancia en Paso 1/2: 191.323 / 136.096 / 79.877 px (35-87% de la zona): el cubo wireframe del original ROTA DE FORMA PERMANENTE Y CONTINUA todo el video (esquina inferior izquierda + cubito dorado arriba a la derecha girando). No es un settle: es rotacion continua.",
+    "fix_v18": "ROTACION PERMANENTE: en el modulo Three, el yaw no viene solo de tweens de GSAP que terminan: se suma una oscilacion continua como funcion de t de composicion (yaw_extra = 0.35*sin(2*pi*t/6.0)) evaluada en cada render seekable, mas el settle de entrada. Nunca se detiene mientras P1 vive; al salir el plano, el canvas deja de verse. Amplitud 0.35 rad: el cubo se balancea mostrando caras laterales sin que el numero 1 se esconda del todo (el frente vuelve cada 6s). El tiempo de composicion se deriva del proxy GSAP existente (drift avanza con t real del timeline)."
+   },
+   "paso3_medicion": {
+    "declarado_en_JSON": "matriz fin 662; objCard y680 h92 fin772; op1 y792 h118 fin910; op2 y930 h118 fin1048; subs top1070. Gaps 18/20/20/22.",
+    "contenido_real_opCard": "padding 18x2=36 + head(28px, lh~1.2=34) + margin6 + opLine(25px lh~30) + opSteps margin10 + chip(19px+padding10=~29) = ~145px > caja 118px => overflow de ~27px por tarjeta.",
+    "efecto": "op1 desborda sobre el gap con op2 y op2 desborda sobre la zona de subs: en el frame 19s las 3 bandas (obj/op1/op2) se leen pegadas, sin el aire de 20-24px declarado. No es solape de cajas en el papel: es contenido que excede la caja.",
+    "fix_v18": "opLine ELIMINADA del builder (duplicaba los chips; el original desarrolla solo en micro-tarjetas). Contenido real de opCard = padding 36 + head 34 + margin 10 + chips 29 = ~109px < caja 118px: la caja declarada pasa a ser cierta y los gaps 20/20/22 se respetan."
+   }
+  },
+  "rough_notation_v19_prueba": {
+   "repo": "rough-stuff/rough-notation 0.5.1 (vendorizado assets/rough-notation.min.js, 10781 B, MIT)",
+   "consumo": "annotate(animate:false)+show() SINCRONICO en carga (el constructor solo crea el SVG vacio: sin show() no hay trazo, diagnose v19 snapshot 53215680914). animacion propia = tween GSAP fromTo sobre los <path> (strokeDashoffset desde getTotalLength()), seekable. Nunca show() con animate:true (setTimeout: no seekable).",
+   "aplicaciones": [
+    {
+     "elemento": "#pivotCircle sobre celda (0,0)=1",
+     "tipo": "circle",
+     "color": "#ffb04d",
+     "dispara": "pivote t=14.788 (misma ancla que el anillo reutilizado actual)",
+     "nota": "sustituye al anillo CSS .pivotMark: trazo mano-alzada"
+    },
+    {
+     "elemento": "#zero1 sobre celda (1,0) nuevo 0",
+     "tipo": "circle",
+     "color": "#ff5da2",
+     "dispara": "caja objetivo t=17.125",
+     "nota": "sustituye a .zeroMark CSS"
+    },
+    {
+     "elemento": "#zero2 sobre celda (2,0) nuevo 0",
+     "tipo": "circle",
+     "color": "#ff5da2",
+     "dispara": "caja objetivo t=17.2",
+     "nota": "sustituye a .zeroMark CSS"
+    }
+   ],
+   "criterio": "si el snapshot en P3 se lee mas pizarra-real y el lint no marca errores nuevos, se adopta; si el SVG tapa numeros o el check lo marca, revertir a marcas CSS (fallback declarado).",
+   "rutas": "ventana P3 14.788-20.275; angulo 0.85 (trazos levemente irregulares, sellados por semilla fija 7)"
+  },
+  "torph_v20_prueba": {
+   "repo": "lochie/torph 0.2.0 (modulocore dist/index.mjs, 56416 B, MIT) — SOLO PRUEBA AISLADA, no adoptada",
+   "diagnose_seekable": "El core anima con Web Animations (element.animate) + setTimeout(45047/49269) + play() con setTimeout por frame (i.at): NO es seekable por t arbitrario. En snapshot/render el estado intermedio no se puede fijar: el motor corre en tiempo real.",
+   "aplicacion_prueba": "Un solo contenedor #torphCell en P3/P4 superpuesto a la celda cambiada (F2 col0: 2 en P3 -> 0 en P4), morph lanzado por el proxy GSAP __torphState {from:'2',to:'0'} con onUpdate que llama controller.setText cuando cruza 0.5 (una sola vez). El resto de la matriz sigue siendo HTML estatico del mapa.",
+   "criterio": "APTO solo si: (a) el snapshot en t del morph muestra el digito a mitad de camino (no texto plano teletransportado), (b) el check de HyperFrames no marca errores nuevos, (c) el diff temporal P3->P4 difiere del teletransporte. Si no, NO ADOPTAR: el efecto se recrea como funcion de t con spans por caracter (misma familia que rough-notation).",
+   "ventana": "morph en t=20.9 (inicio P4) para repetir la prueba en cualquier snapshot posterior",
+   "diagnose_api_v20": "La primera llamada uso new MorphController(el,'2',opts) + setText(): el check de Actions (run 53217187487) fallo con page_error replaceWith/Unexpected identifier 'type'. El constructor real del bundle es MorphController({element, ...opts}) y el metodo updater es update(text). Corregido a esa API; el error fue de uso, no de la libreria.",
+   "veredicto": "DESCARTADO para este stack (2027-01-01). Dos corridas de check en Actions (53217187487 y 53217468032) fallaron con page_error replaceWith/'Unexpected identifier type' aun con la API corregida MorphController({element})+update(); el bundle torph no contiene replaceWith -> el choque es del entorno headless/HyperFrames sobre el modulo. Sumado al diagnose previo (setTimeout en play()/closeUp: no seekable por t). La tecnica (morph entre caracteres) se recrea como funcion de t con spans GSAP, familia rough-notation."
+  },
+  "morph_propio_v21": {
+   "tecnica": "Morph de celda como FUNCION DE T con spans GSAP (recreacion propia de la tecnica torph, sin la libreria). En P4, cada celda que cambia de valor lleva dos spans apilados: viejo (valor P3) y nuevo (valor P4). El viejo sale (opacity 1->0, y 0->-12, scale 1->.92, blur 0->3px) y el nuevo entra (opacity 0->1, y 12->0, scale 1.08->1, blur 3->0), dur 0.45 power2.out, en el instante ancla de cada cero (24.846/24.946/25.046, ya declarados). Seekable: snapshot en t del morph muestra el estado intermedio exacto.",
+   "celdas": [
+    {
+     "plano": "P4",
+     "fila": 1,
+     "col": 0,
+     "de": "2",
+     "a": "0",
+     "t_s": 24.846,
+     "sel_old": "#morphOld10",
+     "sel_new": "#morphNew10"
+    },
+    {
+     "plano": "P4",
+     "fila": 2,
+     "col": 0,
+     "de": "1",
+     "a": "0",
+     "t_s": 24.946,
+     "sel_old": "#morphOld20",
+     "sel_new": "#morphNew20"
+    },
+    {
+     "plano": "P4",
+     "fila": 2,
+     "col": 1,
+     "de": "2",
+     "a": "0",
+     "t_s": 25.046,
+     "sel_old": "#morphOld21",
+     "sel_new": "#morphNew21"
+    }
+   ],
+   "invariante": "El morph solo aplica en P4 (donde nacen los ceros nuevos). P2/P3/P5 siguen con celdas estaticas; el pop existente de las celdas nuevas en P4 pasa a ser el propio morph (no se duplica). Si el snapshot en t del morph no muestra el intermedio, no se adopta.",
+   "herencia": "Sustituye a torph (descartado en v20): misma intencion visual (el digito se transforma en su celda), distinto motor (GSAP seekable, familia rough-notation v19)."
+  },
+  "circulos_rough_v22_fix": {
+   "diagnose_20270101_21_38": "Frame 15s: circulo del pivote centrado en la celda (0,0) pero el trazo rough se abre a la izquierda y roza la etiqueta F1; a 19s el circulo de (1,0) desborda hacia abajo de la celda y casi toca el de (2,0): los tres comparten @MARKW@/@MARKH@ del mapa pero el default de rough-notation dibuja la elipse inscrita con strokeWidth 3.2 y roughness 1.1 sin margen, variable por semilla (sin semilla fija activa, el trazo varia por carga).",
+   "fix": "Mismo tamano declarado para los tres: caja 118x88 (= celda), centrada en el centro de la celda, con padding de seguridad 10px (caja del div 138x108, svg inset 10px) para que el trazo nunca salga de la celda ni se solape con el vecino. roughness 0.9 y strokeWidth 3 (mas parejo). SEMILLA FIJA obligatoria en annotate({seed}) para que el trazo sea identico en cada corrida (rough-notation acepta seed).",
+   "invariante": "Los tres circulos comparten EXACTAMENTE la misma caja y los mismos parametros; solo cambia el centro (celda) y el color (pivote ambar, ceros objetivo rosa).",
+   "fix_v23": "Diagnose v22 (snapshot 53224456457): el padding:10 del annotate AGRANDA la elipse inscrita; los dos circulos rosa se fusionaron en un solo cluster (111,468)-(271,652): solape real. Fix: sin padding en el annotate y caja de marca achicada a 118x72 centrada en la celda (@MARKW@/@MARKH@ del mapa): la elipse queda dentro de la celda con 36px de aire entre vecinos."
+  },
+  "guion_resumen_v22": "Escena 7 corregida por dictamen de Claudio: 'En resumen, construir la matriz, generar ceros, escalonar y sustituir hacia atrás, resuelve el sistema' (comas de enumeracion = pausas del TTS). Regla generalizada de la fabrica: en guiones, las enumeraciones largas llevan coma entre items para que la voz respire; sin coma el TTS encadena todo de corrido.",
+  "extendida_v1": {
+   "dictamen": "Claudio 21:55: v23 bien en lo estetico pero muy rapida; prototipo aprobado. Esta version suma RITMO (gaps 1.2s, holds con aclaracion sobre el plano) y ACLARACIONES de voz (5 lineas propias por plano), sin tocar la matriz ni el diseño v23.",
+   "aclaraciones": {
+    "A2": "tras P1: El pivote es el uno de arriba a la izquierda porque vale uno y no hay que dividir nada",
+    "A4a": "en P3: El pivote es el uno de la primera fila y lo encerramos en un circulo para no perderlo de vista",
+    "A4b": "en P3: Restamos dos veces la primera fila de la segunda para que aparezca el cero debajo del pivote",
+    "A5": "en P4: Repetimos el mismo truco con la segunda fila para borrar el numero de abajo a la izquierda",
+    "A6": "en P5: La ultima ecuacion solo tiene zeta asi que la despejamos primero y subimos con ella"
+   },
+   "recursos_de_las_pruebas": {
+    "glow_fila": "banda viajera opcional declarada (ver builder epilogo_generico) — en esta version NO se activa por defecto: se declara lista para activarse con un flag en el mapa"
+   },
+   "ritmo": "ventana de cada plano extendida hasta el fin de su aclaracion (+1.2s de aire); DUR 40.1 -> 76.3"
+  },
+  "epilogo_tiempos": {
+   "cubo_drift_desde": 7.646,
+   "cubo_drift_dur_s": 1.801,
+   "celdas_ec_t0": 20.703,
+   "glow_fila_t": 55.105,
+   "nota_v24": "mismos offsets relativos que la v23, corridos por las aclaraciones (ver extendida_v1)."
+  },
+  "morph_v21_celdas": {
+   "(1,0)": {
+    "viejo": "2",
+    "nuevo": "0",
+    "t_s": 46.896,
+    "sel_viejo": "#morphOld10",
+    "sel_nuevo": "#morphNew10"
+   },
+   "(2,0)": {
+    "viejo": "1",
+    "nuevo": "0",
+    "t_s": 46.996,
+    "sel_viejo": "#morphOld20",
+    "sel_nuevo": "#morphNew20"
+   },
+   "(2,1)": {
+    "viejo": "2",
+    "nuevo": "0",
+    "t_s": 47.096,
+    "sel_viejo": "#morphOld21",
+    "sel_nuevo": "#morphNew21"
+   }
+  }
+ }
+}

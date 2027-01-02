@@ -9,6 +9,9 @@ matriz_geometria+matriz_por_plano (si hay matriz), badge_paso, planos{Pn:
 {ventana_s, elementos[], animaciones[]}}, palabras_clave_karaoke.
 Las recetas de motion viven en mapa_v4.motion_v5.recetas_aplicadas_por_el_builder
 (y en el bloque epilogo_generico de aca, declarado en el JSON como fuente).
+Desde la version extendida (v24) el epilogo lee TODOS sus instantes del mapa
+(mapas[].animaciones[] + mapa_v4.epilogo_tiempos + anclas de sync_voz): ningun
+instante vive solo en este builder. El mapa es la unica fuente de tiempos.
 """
 import argparse, json, pathlib, re, shutil, sys
 
@@ -33,7 +36,11 @@ COLS = GEO["encabezado"]["columnas"]; CC = {c["x"]: c["color"] for c in COLS}
 CEROS_NUEVOS = {(1,0),(2,0),(2,1)}  # declarado: celdas que nacen en el paso escalonado
 
 FILAS = GEO.get("etiquetas_fila", {"w_px": 56, "colores": ["#38b6ff","#f2c14e","#ff5da2"], "texto": ["F₁","F₂","F₃"]})
-MORPH_V21 = {(1,0): ("2","0",24.846,"#morphOld10","#morphNew10"), (2,0): ("1","0",24.946,"#morphOld20","#morphNew20"), (2,1): ("2","0",25.046,"#morphOld21","#morphNew21")}
+_morph_map = M.get("morph_v21_celdas")
+if _morph_map:
+    MORPH_V21 = {(int(k.split(",")[0].strip("()")), int(k.split(",")[1].strip("()"))): (v["viejo"], v["nuevo"], float(v["t_s"]), v["sel_viejo"], v["sel_nuevo"]) for k, v in _morph_map.items()}
+else:
+    MORPH_V21 = {(1,0): ("2","0",24.846,"#morphOld10","#morphNew10"), (2,0): ("1","0",24.946,"#morphOld20","#morphNew20"), (2,1): ("2","0",25.046,"#morphOld21","#morphNew21")}
 def mat_html(pid, morph=False, hlrow=None):
     m = MPP[pid]
     head = f'<div class="matHead" style="margin-left:{FILAS["w_px"]}px">' + "".join(
@@ -189,30 +196,51 @@ for pid, pl in PLANOS.items():
         if an["sel"] == "#titleGauss": continue  # titulo plano sin tween (expB)
         if an.get("tipo") == "fade" and an["sel"].startswith("#p"): continue
         js += gsap_of(an)
+
+# --- tiempos del epilogo: SOLO desde el mapa (v24) ---
+def _tan(sel, pid=None):
+    """t_s declarado para un selector en las animaciones del mapa; falla si no esta."""
+    pools = [PLANOS[pid]] if pid else list(PLANOS.values())
+    for pl in pools:
+        for an in pl.get("animaciones", []):
+            if an.get("sel") == sel and "t_s" in an: return float(an["t_s"])
+    req(False, f"epilogo: falta t_s declarado para {sel} en el mapa")
+EP = M.get("epilogo_tiempos", {})
+def _ep(key):
+    req(key in EP, f"epilogo_tiempos: falta '{key}' en el mapa")
+    return EP[key]
+def _cells_t0():
+    req("celdas_ec_t0" in EP, "epilogo_tiempos: falta 'celdas_ec_t0' (inicio del stagger de celdas P2)")
+    return float(EP["celdas_ec_t0"])
 # MOTION epilogo (declarado en mapa_v4.motion_v5.recetas_aplicadas_por_el_builder)
 # titulo: texto plano, sin tween de span (diagnose v7.7/expB: el tween cortaba el titulo en frames)
 js.append('window.__cubeState={yaw:-0.38,pitch:0.18,drift:0};')
-js.append('tl.fromTo(window.__cubeState,{yaw:-0.38},{yaw:0,duration:0.7,ease:"back.out(1.4)",onUpdate:()=>window.__renderCube&&window.__renderCube()},6.096);')
-js.append('tl.to(window.__cubeState,{drift:0.85,duration:1.801,ease:"none",onUpdate:()=>window.__renderCube&&window.__renderCube()},6.896);')
+_cube_settle = _tan("#cube1", "P1"); _cube_drift0 = _ep("cubo_drift_desde"); _cube_drift_dur = _ep("cubo_drift_dur_s")
+js.append(f'tl.fromTo(window.__cubeState,{{yaw:-0.38}},{{yaw:0,duration:0.7,ease:"back.out(1.4)",onUpdate:()=>window.__renderCube&&window.__renderCube()}},{_cube_settle:.3f});')
+js.append(f'tl.to(window.__cubeState,{{drift:0.85,duration:{_cube_drift_dur},ease:"none",onUpdate:()=>window.__renderCube&&window.__renderCube()}},{_cube_drift0:.3f});')
 for r in range(3):
     for c in range(4):
-        t = 10.697 + (r*4+c)*0.06
+        t = _cells_t0() + (r*4+c)*0.06
         js.append(f'tl.fromTo("#p2 .mrow:nth-of-type({r+2}) .cell:nth-of-type({c+1})",{{opacity:0,y:10}},{{opacity:1,y:0,duration:0.3,ease:"power2.out"}},{t:.3f});')
 # MORPH v21 (declarado en mapa_v4.morph_propio_v21): viejo sale / nuevo entra como funcion de t, seekable.
-for _rc, _t in [((1,0),24.846),((2,0),24.946),((2,1),25.046)]:
+for _rc, _t in [((1,0), MORPH_V21[(1,0)][2]),((2,0), MORPH_V21[(2,0)][2]),((2,1), MORPH_V21[(2,1)][2])]:
     _o,_n,_tt,_so,_sn = MORPH_V21[_rc]
     js.append(f'tl.fromTo("{_so}",{{opacity:1,y:0,scale:1,filter:"blur(0px)"}},{{opacity:0,y:-12,scale:0.92,filter:"blur(3px)",duration:0.45,ease:"power2.out"}},{_t:.3f});')
     js.append(f'tl.fromTo("{_sn}",{{opacity:0,y:12,scale:1.08,filter:"blur(3px)"}},{{opacity:1,y:0,scale:1,filter:"blur(0px)",duration:0.45,ease:"power2.out"}},{_t:.3f});')
-js.append('tl.fromTo("#p5 .mrow.glow .cell",{opacity:0.55},{opacity:1,duration:0.35,ease:"power1.out"},26.199);')
+_glow_t = _tan("#p5 .mrow.glow .cell", "P5") if any(a.get("sel") == "#p5 .mrow.glow .cell" for a in PLANOS["P5"].get("animaciones", [])) else float(EP.get("glow_fila_t", PLANOS["P5"]["ventana_s"][0]))
+js.append(f'tl.fromTo("#p5 .mrow.glow .cell",{{opacity:0.55}},{{opacity:1,duration:0.35,ease:"power1.out"}},{_glow_t:.3f});')
+_chips_t0 = _tan("#resultChips", "P5")
 for ci in range(3):
-    js.append(f'tl.fromTo("#resultChips .rchip:nth-of-type({ci+1})",{{opacity:0,scale:0.9,y:8}},{{opacity:1,scale:1,y:0,duration:0.4,ease:"back.out(1.8)"}},{28.750+ci*0.18:.3f});')
+    js.append(f'tl.fromTo("#resultChips .rchip:nth-of-type({ci+1})",{{opacity:0,scale:0.9,y:8}},{{opacity:1,scale:1,y:0,duration:0.4,ease:"back.out(1.8)"}},{_chips_t0+ci*0.18:.3f});')
+_sum_t0 = float(PLANOS["P6"]["ventana_s"][0])
 for ci in range(4):
-    js.append(f'tl.fromTo("#p6 .sumCard:nth-of-type({ci+1})",{{opacity:0,y:22}},{{opacity:1,y:0,duration:0.45,ease:"power3.out"}},{31.814+ci*0.14:.3f});')
+    js.append(f'tl.fromTo("#p6 .sumCard:nth-of-type({ci+1})",{{opacity:0,y:22}},{{opacity:1,y:0,duration:0.45,ease:"power3.out"}},{_sum_t0+ci*0.14:.3f});')
 # ROUGH-NOTATION v19 (declarado en mapa_v4.rough_notation_v19_prueba): anotacion estatica annotate(animate:false),
 # SIN show(): el SVG queda dibujado y GSAP anima strokeDashoffset (seekable). Nunca show() con animate:true (setTimeout).
 js.append('window.__roughPaths={};')
 js.append('''try{for(const [sel,col] of [["#pivotCircle","#ffb04d"],["#zero1","#ff5da2"],["#zero2","#ff5da2"]]){const el=document.querySelector(sel);const a=RoughNotation.annotate(el,{type:"circle",color:col,animate:false,roughness:0.9,strokeWidth:3,seed:7});a.show();const svg=a._svg;if(svg){const ps=svg.querySelectorAll("path");window.__roughPaths[sel]=[...ps];ps.forEach(pt=>{const L=pt.getTotalLength();pt.style.strokeDasharray=String(L);});}}}catch(e){window.__roughError=String(e)}''')
-for _sel,_t0 in [("#pivotCircle",14.788),("#zero1",17.125),("#zero2",17.200)]:
+for _sel in ["#pivotCircle","#zero1","#zero2"]:
+    _t0 = _tan(_sel, "P3")
     js.append(f'tl.fromTo(window.__roughPaths["{_sel}"],{{strokeDashoffset:(i,el)=>el.getTotalLength()}},{{strokeDashoffset:0,duration:0.45,ease:"power2.out"}},{_t0:.3f});')
 js.append('window.__timelines["main"]=tl;')
 js = ['const tl=gsap.timeline({paused:true});'] + js

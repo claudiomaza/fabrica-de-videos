@@ -1754,6 +1754,14 @@
       "t_s": 28.75,
       "dur_s": 0.4,
       "ease": "power2.out"
+     },
+     {
+      "sel": "#p5 .mrow.glow .cell",
+      "tipo": "glow",
+      "t_s": 26.199,
+      "dispara_con_palabra": "escalonada (inicio de P5)",
+      "dur_s": 0.35,
+      "ease": "power1.out"
      }
     ]
    },
@@ -2356,6 +2364,36 @@
    "invariante": "Los tres circulos comparten EXACTAMENTE la misma caja y los mismos parametros; solo cambia el centro (celda) y el color (pivote ambar, ceros objetivo rosa).",
    "fix_v23": "Diagnose v22 (snapshot 53224456457): el padding:10 del annotate AGRANDA la elipse inscrita; los dos circulos rosa se fusionaron en un solo cluster (111,468)-(271,652): solape real. Fix: sin padding en el annotate y caja de marca achicada a 118x72 centrada en la celda (@MARKW@/@MARKH@ del mapa): la elipse queda dentro de la celda con 36px de aire entre vecinos."
   },
-  "guion_resumen_v22": "Escena 7 corregida por dictamen de Claudio: 'En resumen, construir la matriz, generar ceros, escalonar y sustituir hacia atrás, resuelve el sistema' (comas de enumeracion = pausas del TTS). Regla generalizada de la fabrica: en guiones, las enumeraciones largas llevan coma entre items para que la voz respire; sin coma el TTS encadena todo de corrido."
+  "guion_resumen_v22": "Escena 7 corregida por dictamen de Claudio: 'En resumen, construir la matriz, generar ceros, escalonar y sustituir hacia atrás, resuelve el sistema' (comas de enumeracion = pausas del TTS). Regla generalizada de la fabrica: en guiones, las enumeraciones largas llevan coma entre items para que la voz respire; sin coma el TTS encadena todo de corrido.",
+  "epilogo_tiempos": {
+   "cubo_drift_desde": 6.896,
+   "cubo_drift_dur_s": 1.801,
+   "celdas_ec_t0": 10.697,
+   "glow_fila_t": 26.199,
+   "nota_v24": "tiempos del epilogo del builder declarados en el mapa; el builder FALLA si falta alguno (antes vivian hardcodeados en build-from-mapa.py)."
+  },
+  "morph_v21_celdas": {
+   "(1,0)": {
+    "viejo": "2",
+    "nuevo": "0",
+    "t_s": 24.846,
+    "sel_viejo": "#morphOld10",
+    "sel_nuevo": "#morphNew10"
+   },
+   "(2,0)": {
+    "viejo": "1",
+    "nuevo": "0",
+    "t_s": 24.946,
+    "sel_viejo": "#morphOld20",
+    "sel_nuevo": "#morphNew20"
+   },
+   "(2,1)": {
+    "viejo": "2",
+    "nuevo": "0",
+    "t_s": 25.046,
+    "sel_viejo": "#morphOld21",
+    "sel_nuevo": "#morphNew21"
+   }
+  }
  }
 }

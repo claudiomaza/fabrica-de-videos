@@ -1,0 +1,584 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/rough-notation.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
+#root{position:relative;width:720px;height:1280px;margin:0 auto;overflow:hidden;background:linear-gradient(#0a1430,#1b2a6b);color:#fff}
+.bgGrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px 56px 56px}
+#hud{position:absolute;top:120px;left:40px;width:640px;z-index:30}
+#timeline{position:relative;height:44px}
+.nodewrap{display:flex;flex-direction:column;align-items:center;width:56px}
+.node{width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:rgba(10,18,48,.8)}
+.link{position:absolute;height:2px;background:rgba(255,255,255,.22);margin-top:7px}
+.steplabel{font-size:12px;margin-top:5px;color:#9db4e8;opacity:0.75;text-align:center}
+.plane{position:absolute;inset:0;opacity:0}
+.chipTema{position:absolute;top:296px;left:50%;transform:translateX(-50%);border:2px solid #38b6ff;color:#9fd8ff;border-radius:999px;padding:10px 26px;font-size:24px;font-weight:700;letter-spacing:.14em}
+.portTitle{position:absolute;top:360px;left:0;right:0;text-align:center;font-size:58px;font-weight:900}
+.portSub{position:absolute;top:456px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
+.portSub{position:absolute;top:456px;left:0;right:0;text-align:center;font-size:32px;color:#38b6ff;font-weight:600}
+.passoBadge{position:absolute;top:248px;left:40px;display:flex;align-items:center;gap:16px}
+.badgeNum{background:#f2c14e;color:#14100a;font-weight:800;font-size:24px;border-radius:10px;padding:8px 16px}
+.badgeTxt{font-size:34px;font-weight:700}
+.cubeBig{position:absolute;background:none;border:none}
+#glCube canvas{display:block}
+.cubeNum{position:absolute;display:flex;align-items:center;justify-content:center;font-size:210px;font-weight:900;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.18),0 0 42px rgba(120,200,255,.35)}
+.passoWords{position:absolute;top:784px;left:0;right:0;text-align:center}
+.pwCyan{font-size:44px;font-weight:800;color:#38b6ff;letter-spacing:.06em}
+.pwWhite{font-size:54px;font-weight:900;margin:6px 0}
+.eqcard{position:absolute;left:40px;width:640px;height:64px;background:rgba(10,18,48,.72);border:2px solid rgba(255,255,255,.18);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:600}
+#ec0{top:336px}#ec1{top:416px}#ec2{top:496px}
+.matrixZone{position:absolute;left:58px;top:592px;width:604px}
+#p3 .matrixZone,#p4 .matrixZone,#p5 .matrixZone{top:328px}
+.matriz{display:flex;flex-direction:column;border-left:6px solid rgba(210,235,255,.9);border-right:6px solid rgba(210,235,255,.9);padding:10px 16px;box-shadow:0 0 24px rgba(56,182,255,.18) inset}
+.rowLab{display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex:none}
+.matHead{display:flex;margin-bottom:12px}
+.matHead span{width:118px;text-align:center;font-size:22px;font-weight:800}
+.matHead span:last-child{margin-left:32px}
+.mrow{display:flex}
+.mrow .cell:nth-child(4){margin-left:32px}
+.cell{width:118px;height:88px;display:flex;align-items:center;justify-content:center;font-size:40px;font-variant-numeric:tabular-nums;font-weight:700;color:#eef2ff}
+.cell.new{color:#3ddc97}
+.morphCell{position:relative}
+.morphCell .morphOld,.morphCell .morphNew{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.morphCell .morphNew{opacity:0}
+.mrow.glow .cell{background:rgba(56,182,255,.10);border-radius:10px}
+.roughMark{position:absolute;width:118px;height:72px;pointer-events:none}
+.roughMark svg{width:100%;height:100%;display:block;overflow:visible}
+#pivotCircle{left:136px;top:393px}
+#zero1{left:136px;top:481px}
+#zero2{left:136px;top:569px}
+.objCard{position:absolute;left:40px;top:680px;width:640px;height:92px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:24px}
+.objTitle{font-size:20px;font-weight:800;color:#ffb04d}
+.objCol{display:flex;flex-direction:column;font-size:24px;font-weight:700;color:#3ddc97}
+.objTxt{font-size:26px;font-weight:600}
+.opCard{position:absolute;left:40px;width:640px;height:118px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 24px}
+#op1{top:792px}#op2{top:930px}
+.opHead{font-size:28px;font-weight:800}
+#op2 .opHead{color:#ff5da2}
+.opLine{font-size:25px;font-weight:600;margin-top:6px}
+.opSteps{display:flex;gap:10px;margin-top:10px}
+.opStep{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:5px 6px;font-size:19px;font-weight:700;color:#cfe0ff;text-align:center;font-variant-numeric:tabular-nums}
+.noteCard{position:absolute;left:40px;top:640px;width:640px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 22px;font-size:28px;font-weight:700;text-align:center}
+.noteCard span{color:#3ddc97}
+.despCard{position:absolute;left:40px;width:640px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 22px;font-size:30px;font-weight:700;text-align:center}
+#desp1{top:640px}#desp2{top:728px}
+.resultChips{position:absolute;left:0;right:0;top:816px;display:flex;justify-content:center;gap:16px}
+.rchip{border:2px solid #fff;border-radius:14px;padding:12px 26px;font-size:28px;font-weight:800;background:rgba(10,18,48,.85)}
+.resumenTitle{position:absolute;top:264px;left:0;right:0;text-align:center;font-size:40px;font-weight:900;letter-spacing:.04em}
+.grid22{position:absolute;top:344px;left:44px;width:632px;display:grid;grid-template-columns:300px 300px;gap:20px}
+.sumCard{background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:20px}
+.sumNum{font-size:44px;font-weight:900}
+.sumTxt{font-size:25px;font-weight:700;margin:6px 0 10px}
+.miniMat{font-size:22px;font-weight:600;line-height:1.5;color:#cfe0ff;white-space:pre}
+#subs{position:absolute;left:50%;transform:translateX(-50%);bottom:60px;height:150px;width:640px;text-align:center;z-index:20}
+.pill{position:absolute;left:0;right:0;top:0;background:rgba(8,10,14,.88);border:2px solid #ffd23c;border-radius:22px;padding:16px 20px;font-size:42px;line-height:1.22;font-weight:700;color:#fff;visibility:hidden;opacity:0;overflow:visible}
+.pill span{opacity:.72}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="76.3" data-width="720" data-height="1280" data-fps="30">
+  <div class="bgGrid"></div>
+  <div id="hud"><div id="timeline"><div class="nodewrap" style="position:absolute;left:4px;top:0"><div class="node" id="node0"></div><div class="steplabel" id="stepLbl0">Portada</div></div><div class="link" id="link1" style="left:40px;width:80px"></div><div class="nodewrap" style="position:absolute;left:100px;top:0"><div class="node" id="node1"></div><div class="steplabel" id="stepLbl1">Planteo</div></div><div class="link" id="link2" style="left:136px;width:80px"></div><div class="nodewrap" style="position:absolute;left:196px;top:0"><div class="node" id="node2"></div><div class="steplabel" id="stepLbl2">Matriz</div></div><div class="link" id="link3" style="left:232px;width:80px"></div><div class="nodewrap" style="position:absolute;left:292px;top:0"><div class="node" id="node3"></div><div class="steplabel" id="stepLbl3">Eliminar</div></div><div class="link" id="link4" style="left:328px;width:80px"></div><div class="nodewrap" style="position:absolute;left:388px;top:0"><div class="node" id="node4"></div><div class="steplabel" id="stepLbl4">Escalonar</div></div><div class="link" id="link5" style="left:424px;width:80px"></div><div class="nodewrap" style="position:absolute;left:484px;top:0"><div class="node" id="node5"></div><div class="steplabel" id="stepLbl5">Sustituir</div></div><div class="link" id="link6" style="left:520px;width:80px"></div><div class="nodewrap" style="position:absolute;left:580px;top:0"><div class="node" id="node6"></div><div class="steplabel" id="stepLbl6">Resumen</div></div></div></div>
+<section class="plane" id="p0">
+  <div class="chipTema">ÁLGEBRA LINEAL</div>
+  <div class="portTitle">MÉTODO DE <span style="color:#38b6ff">GAUSS</span></div>
+  <div class="portSub">Sistema 3×3 paso a paso</div>
+</section>
+<section class="plane" id="p1">
+  <div class="passoBadge"><span class="badgeNum">PASO 1</span><span class="badgeTxt">Planteamiento del sistema</span></div>
+  <div class="cubeBig" id="cube1" style="left:153px;top:335px;width:414px;height:414px"><div id="glCube" style="width:100%;height:100%"></div></div>
+  <div class="passoWords"><div class="pwCyan">PASO</div><div class="pwWhite">PLANTEAMIENTO</div><div class="pwCyan">DEL SISTEMA</div></div>
+</section>
+<section class="plane" id="p2">
+  <div class="passoBadge"><span class="badgeNum">PASO 2</span><span class="badgeTxt">Matriz aumentada</span></div>
+  <div class="eqcard" id="ec0"><span style="color:#3ddc97">x</span> + <span style="color:#b18cff">y</span> + <span style="color:#ffb04d">z</span> = <span style="color:#f2c14e">6</span></div><div class="eqcard" id="ec1">2<span style="color:#3ddc97">x</span> + 3<span style="color:#b18cff">y</span> + <span style="color:#ffb04d">z</span> = <span style="color:#f2c14e">11</span></div><div class="eqcard" id="ec2"><span style="color:#3ddc97">x</span> + 2<span style="color:#b18cff">y</span> + 3<span style="color:#ffb04d">z</span> = <span style="color:#f2c14e">14</span></div>
+  <div class="matrixZone" id="matriz"><div class="matriz"><div class="matHead" style="margin-left:56px"><span style="color:#3ddc97">x</span><span style="color:#b18cff">y</span><span style="color:#ffb04d">z</span><span style="color:#f2c14e">b</span></div><div class="mrow"><div class="rowLab" style="width:56px;color:#38b6ff">F₁</div><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="cell">6</div></div><div class="mrow"><div class="rowLab" style="width:56px;color:#f2c14e">F₂</div><div class="cell">2</div><div class="cell">3</div><div class="cell">1</div><div class="cell">11</div></div><div class="mrow"><div class="rowLab" style="width:56px;color:#ff5da2">F₃</div><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">14</div></div></div></div>
+</section>
+<section class="plane" id="p3">
+  <div class="passoBadge"><span class="badgeNum">PASO 3</span><span class="badgeTxt">Eliminación de la 1ª incógnita</span></div>
+  <div class="matrixZone"><div class="matriz"><div class="matHead" style="margin-left:56px"><span style="color:#3ddc97">x</span><span style="color:#b18cff">y</span><span style="color:#ffb04d">z</span><span style="color:#f2c14e">b</span></div><div class="mrow"><div class="rowLab" style="width:56px;color:#38b6ff">F₁</div><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="cell">6</div></div><div class="mrow"><div class="rowLab" style="width:56px;color:#f2c14e">F₂</div><div class="cell">2</div><div class="cell">3</div><div class="cell">1</div><div class="cell">11</div></div><div class="mrow"><div class="rowLab" style="width:56px;color:#ff5da2">F₃</div><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">14</div></div></div></div>
+  <div class="roughMark" id="pivotCircle"></div><div class="roughMark" id="zero1"></div><div class="roughMark" id="zero2"></div>
+  <div class="objCard" id="objCard"><div class="objTitle">OBJETIVO</div><div class="objCol"><span>1</span><span>0</span><span>0</span></div><div class="objTxt">ceros debajo del pivote</div></div>
+  <div class="opCard" id="op1"><div class="opHead" style="color:#f2c14e">F₂ ← F₂ − 2F₁</div><div class="opSteps"><span class="opStep">2−2·1=0</span><span class="opStep">3−2·1=1</span><span class="opStep">1−2·1=−1</span><span class="opStep">11−2·6=−1</span></div></div><div class="opCard" id="op2"><div class="opHead" style="color:#ff5da2">F₃ ← F₃ − F₁</div><div class="opSteps"><span class="opStep">1−1·1=0</span><span class="opStep">2−1·1=1</span><span class="opStep">3−1·1=2</span><span class="opStep">14−1·6=8</span></div></div>
+</section>
+<section class="plane" id="p4">
+  <div class="passoBadge"><span class="badgeNum">PASO 4</span><span class="badgeTxt">Matriz escalonada</span></div>
+  <div class="matrixZone"><div class="matriz"><div class="matHead" style="margin-left:56px"><span style="color:#3ddc97">x</span><span style="color:#b18cff">y</span><span style="color:#ffb04d">z</span><span style="color:#f2c14e">b</span></div><div class="mrow"><div class="rowLab" style="width:56px;color:#38b6ff">F₁</div><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="cell">6</div></div><div class="mrow"><div class="rowLab" style="width:56px;color:#f2c14e">F₂</div><div class="cell new morphCell"><span class="morphOld" id="morphOld10">2</span><span class="morphNew" id="morphNew10">0</span></div><div class="cell">1</div><div class="cell">-1</div><div class="cell">-1</div></div><div class="mrow"><div class="rowLab" style="width:56px;color:#ff5da2">F₃</div><div class="cell new morphCell"><span class="morphOld" id="morphOld20">1</span><span class="morphNew" id="morphNew20">0</span></div><div class="cell morphCell"><span class="morphOld" id="morphOld21">2</span><span class="morphNew" id="morphNew21">0</span></div><div class="cell">2</div><div class="cell">8</div></div></div></div>
+  <div class="noteCard" id="noteP4">F₃ ← F₃ − F₂ &nbsp;·&nbsp; <span>0</span> &nbsp;2−1=1 &nbsp;·&nbsp; 8−(−1)=9</div>
+</section>
+<section class="plane" id="p5">
+  <div class="passoBadge"><span class="badgeNum">PASO 5</span><span class="badgeTxt">Sustitución regresiva</span></div>
+  <div class="matrixZone"><div class="matriz"><div class="matHead" style="margin-left:56px"><span style="color:#3ddc97">x</span><span style="color:#b18cff">y</span><span style="color:#ffb04d">z</span><span style="color:#f2c14e">b</span></div><div class="mrow"><div class="rowLab" style="width:56px;color:#38b6ff">F₁</div><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="cell">6</div></div><div class="mrow glow"><div class="rowLab" style="width:56px;color:#f2c14e">F₂</div><div class="cell new">0</div><div class="cell">1</div><div class="cell">-1</div><div class="cell">-1</div></div><div class="mrow"><div class="rowLab" style="width:56px;color:#ff5da2">F₃</div><div class="cell new">0</div><div class="cell new">0</div><div class="cell">3</div><div class="cell">9</div></div></div></div>
+  <div class="despCard" id="desp1">3z = 9 &nbsp;→&nbsp; <span style="color:#ffb04d">z = 3</span></div>
+  <div class="despCard" id="desp2">y − z = −1 &nbsp;→&nbsp; y = −1 + 3 = <span style="color:#b18cff">2</span></div>
+  <div class="resultChips" id="resultChips"><span class="rchip">x = 1</span><span class="rchip">y = 2</span><span class="rchip">z = 3</span></div>
+</section>
+<section class="plane" id="p6">
+  <div class="resumenTitle">PASOS FUNDAMENTALES</div>
+  <div class="grid22"><div class="sumCard"><div class="sumNum" style="color:#38b6ff">1</div><div class="sumTxt">Construir la matriz aumentada</div><div class="miniMat">1  1  1  6<br>2  3  1  11<br>1  2  3  14</div></div><div class="sumCard"><div class="sumNum" style="color:#f2c14e">2</div><div class="sumTxt">Generar ceros con el pivote</div><div class="miniMat">1  1  1  6<br><span style="color:#3ddc97">0</span>  1  −1  −1<br><span style="color:#3ddc97">0</span>  1  2  8</div></div><div class="sumCard"><div class="sumNum" style="color:#ff5da2">3</div><div class="sumTxt">Obtener la forma escalonada</div><div class="miniMat">1  1  1  6<br><span style="color:#3ddc97">0</span>  1  −1  −1<br><span style="color:#3ddc97">0</span>  <span style="color:#3ddc97">0</span> 3  9</div></div><div class="sumCard"><div class="sumNum" style="color:#3ddc97">4</div><div class="sumTxt">Sustituir hacia atrás</div><div class="miniMat" style="color:#f2c14e">x=1 · y=2 · z=3</div></div></div>
+</section>
+  <div id="subs" class="clip" data-start="0" data-duration="76.3" data-track-index="20" data-track-kind="captions"><div class="pill" id="subpill0"><span id="w0">El</span> <span id="w1">pivote</span> <span id="w2">es</span> <span id="w3">el</span> <span id="w4">uno</span> <span id="w5">de</span></div>
+<div class="pill" id="subpill1"><span id="w6">arriba</span> <span id="w7">a</span> <span id="w8">la</span> <span id="w9">izquierda</span> <span id="w10">porque</span> <span id="w11">vale</span></div>
+<div class="pill" id="subpill2"><span id="w12">uno</span> <span id="w13">y</span> <span id="w14">no</span> <span id="w15">hay</span> <span id="w16">que</span> <span id="w17">dividir</span></div>
+<div class="pill" id="subpill3"><span id="w18">nada</span></div>
+<div class="pill" id="subpill4"><span id="w19">El</span> <span id="w20">pivote</span> <span id="w21">es</span> <span id="w22">el</span> <span id="w23">uno</span> <span id="w24">de</span></div>
+<div class="pill" id="subpill5"><span id="w25">la</span> <span id="w26">primera</span> <span id="w27">fila</span> <span id="w28">y</span> <span id="w29">lo</span> <span id="w30">encerramos</span></div>
+<div class="pill" id="subpill6"><span id="w31">en</span> <span id="w32">un</span> <span id="w33">círculo</span> <span id="w34">para</span> <span id="w35">no</span> <span id="w36">perderlo</span></div>
+<div class="pill" id="subpill7"><span id="w37">de</span> <span id="w38">vista</span></div>
+<div class="pill" id="subpill8"><span id="w39">Restamos</span> <span id="w40">dos</span> <span id="w41">veces</span> <span id="w42">la</span> <span id="w43">primera</span> <span id="w44">fila</span></div>
+<div class="pill" id="subpill9"><span id="w45">de</span> <span id="w46">la</span> <span id="w47">segunda</span> <span id="w48">para</span> <span id="w49">que</span> <span id="w50">aparezca</span></div>
+<div class="pill" id="subpill10"><span id="w51">el</span> <span id="w52">cero</span> <span id="w53">debajo</span> <span id="w54">del</span> <span id="w55">pivote</span></div>
+<div class="pill" id="subpill11"><span id="w56">Repetimos</span> <span id="w57">el</span> <span id="w58">mismo</span> <span id="w59">truco</span> <span id="w60">con</span> <span id="w61">la</span></div>
+<div class="pill" id="subpill12"><span id="w62">segunda</span> <span id="w63">fila</span> <span id="w64">para</span> <span id="w65">borrar</span> <span id="w66">el</span> <span id="w67">número</span></div>
+<div class="pill" id="subpill13"><span id="w68">de</span> <span id="w69">abajo</span> <span id="w70">a</span> <span id="w71">la</span> <span id="w72">izquierda</span></div>
+<div class="pill" id="subpill14"><span id="w73">La</span> <span id="w74">última</span> <span id="w75">ecuación</span> <span id="w76">solo</span> <span id="w77">tiene</span> <span id="w78">zeta</span></div>
+<div class="pill" id="subpill15"><span id="w79">así</span> <span id="w80">que</span> <span id="w81">la</span> <span id="w82">despejamos</span> <span id="w83">primero</span> <span id="w84">y</span></div>
+<div class="pill" id="subpill16"><span id="w85">subimos</span> <span id="w86">con</span> <span id="w87">ella</span></div>
+<div class="pill" id="subpill17"><span id="w88">Hoy</span> <span id="w89">resolvemos</span> <span id="w90">un</span> <span id="w91">sistema</span> <span id="w92">de</span> <span id="w93">tres</span></div>
+<div class="pill" id="subpill18"><span id="w94">ecuaciones</span> <span id="w95">con</span> <span id="w96">tres</span> <span id="w97">incógnitas</span> <span id="w98">usando</span> <span id="w99">el</span></div>
+<div class="pill" id="subpill19"><span id="w100">método</span> <span id="w101">de</span> <span id="w102">Gauss</span> <span id="w103">paso</span> <span id="w104">a</span> <span id="w105">paso</span></div>
+<div class="pill" id="subpill20"><span id="w106">Paso</span> <span id="w107">uno</span> <span id="w108">el</span> <span id="w109">planteamiento</span> <span id="w110">del</span> <span id="w111">sistema</span></div>
+<div class="pill" id="subpill21"><span id="w112">Cada</span> <span id="w113">ecuación</span> <span id="w114">aporta</span> <span id="w115">sus</span> <span id="w116">coeficientes</span> <span id="w117">y</span></div>
+<div class="pill" id="subpill22"><span id="w118">su</span> <span id="w119">término</span> <span id="w120">independiente</span> <span id="w121">y</span> <span id="w122">juntos</span> <span id="w123">forman</span></div>
+<div class="pill" id="subpill23"><span id="w124">la</span> <span id="w125">matriz</span> <span id="w126">aumentada</span></div>
+<div class="pill" id="subpill24"><span id="w127">El</span> <span id="w128">pivote</span> <span id="w129">es</span> <span id="w130">el</span> <span id="w131">uno</span> <span id="w132">de</span></div>
+<div class="pill" id="subpill25"><span id="w133">la</span> <span id="w134">primera</span> <span id="w135">fila</span> <span id="w136">y</span> <span id="w137">creamos</span> <span id="w138">ceros</span></div>
+<div class="pill" id="subpill26"><span id="w139">debajo</span> <span id="w140">de</span> <span id="w141">él</span> <span id="w142">restando</span> <span id="w143">múltiplos</span> <span id="w144">de</span></div>
+<div class="pill" id="subpill27"><span id="w145">la</span> <span id="w146">primera</span> <span id="w147">fila</span></div>
+<div class="pill" id="subpill28"><span id="w148">Repetimos</span> <span id="w149">en</span> <span id="w150">la</span> <span id="w151">segunda</span> <span id="w152">columna</span> <span id="w153">restando</span></div>
+<div class="pill" id="subpill29"><span id="w154">la</span> <span id="w155">segunda</span> <span id="w156">fila</span> <span id="w157">y</span> <span id="w158">la</span> <span id="w159">matriz</span></div>
+<div class="pill" id="subpill30"><span id="w160">queda</span> <span id="w161">escalonada</span></div>
+<div class="pill" id="subpill31"><span id="w162">Empezamos</span> <span id="w163">por</span> <span id="w164">la</span> <span id="w165">última</span> <span id="w166">ecuación</span> <span id="w167">con</span></div>
+<div class="pill" id="subpill32"><span id="w168">sustitución</span> <span id="w169">regresiva</span> <span id="w170">despejando</span> <span id="w171">una</span> <span id="w172">incógnita</span> <span id="w173">por</span></div>
+<div class="pill" id="subpill33"><span id="w174">vez</span></div>
+<div class="pill" id="subpill34"><span id="w175">En</span> <span id="w176">resumen</span> <span id="w177">construir</span> <span id="w178">la</span> <span id="w179">matriz</span> <span id="w180">generar</span></div>
+<div class="pill" id="subpill35"><span id="w181">ceros</span> <span id="w182">escalonar</span> <span id="w183">y</span> <span id="w184">sustituir</span> <span id="w185">hacia</span> <span id="w186">atrás</span></div>
+<div class="pill" id="subpill36"><span id="w187">resuelve</span> <span id="w188">el</span> <span id="w189">sistema</span></div></div>
+  <audio id="voice" class="clip" data-start="0" data-duration="76.3" data-track-index="30" src="assets/voz.mp3" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl=gsap.timeline({paused:true});
+tl.set("#p0",{opacity:1},0.000);
+tl.set("#p0",{opacity:0},6.846);
+tl.set("#p1",{opacity:1},6.846);
+tl.set("#p1",{opacity:0},16.258);
+tl.set("#p2",{opacity:1},16.258);
+tl.set("#p2",{opacity:0},23.062);
+tl.set("#p3",{opacity:1},23.062);
+tl.set("#p3",{opacity:0},42.674);
+tl.set("#p4",{opacity:1},42.674);
+tl.set("#p4",{opacity:0},55.105);
+tl.set("#p5",{opacity:1},55.105);
+tl.set("#p5",{opacity:0},67.551);
+tl.set("#p6",{opacity:1},67.551);
+tl.set("#p6",{opacity:0},76.300);
+tl.fromTo("#subpill0",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},10.396);
+tl.to("#subpill0",{opacity:0,duration:0.01},11.603);
+tl.fromTo("#subpill1",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},11.596);
+tl.to("#subpill1",{opacity:0,duration:0.01},13.178);
+tl.fromTo("#subpill2",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},13.221);
+tl.to("#subpill2",{opacity:0,duration:0.01},14.503);
+tl.fromTo("#subpill3",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},14.521);
+tl.to("#subpill3",{opacity:0,duration:0.01},14.928);
+tl.fromTo("#subpill4",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},30.087);
+tl.to("#subpill4",{opacity:0,duration:0.01},31.245);
+tl.fromTo("#subpill5",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},31.238);
+tl.to("#subpill5",{opacity:0,duration:0.01},32.870);
+tl.fromTo("#subpill6",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},32.862);
+tl.to("#subpill6",{opacity:0,duration:0.01},34.483);
+tl.fromTo("#subpill7",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},34.475);
+tl.to("#subpill7",{opacity:0,duration:0.01},35.020);
+tl.fromTo("#subpill8",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},36.450);
+tl.to("#subpill8",{opacity:0,duration:0.01},38.327);
+tl.fromTo("#subpill9",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},38.319);
+tl.to("#subpill9",{opacity:0,duration:0.01},39.842);
+tl.fromTo("#subpill10",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},39.834);
+tl.to("#subpill10",{opacity:0,duration:0.01},41.344);
+tl.fromTo("#subpill11",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},49.099);
+tl.to("#subpill11",{opacity:0,duration:0.01},50.777);
+tl.fromTo("#subpill12",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},50.796);
+tl.to("#subpill12",{opacity:0,duration:0.01},52.550);
+tl.fromTo("#subpill13",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},52.581);
+tl.to("#subpill13",{opacity:0,duration:0.01},53.775);
+tl.fromTo("#subpill14",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},61.668);
+tl.to("#subpill14",{opacity:0,duration:0.01},63.582);
+tl.fromTo("#subpill15",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},63.562);
+tl.to("#subpill15",{opacity:0,duration:0.01},65.274);
+tl.fromTo("#subpill16",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},65.279);
+tl.to("#subpill16",{opacity:0,duration:0.01},66.221);
+tl.fromTo("#subpill17",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},0.101);
+tl.to("#subpill17",{opacity:0,duration:0.01},1.830);
+tl.fromTo("#subpill18",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},1.810);
+tl.to("#subpill18",{opacity:0,duration:0.01},3.935);
+tl.fromTo("#subpill19",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},3.953);
+tl.to("#subpill19",{opacity:0,duration:0.01},5.516);
+tl.fromTo("#subpill20",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},6.946);
+tl.to("#subpill20",{opacity:0,duration:0.01},8.966);
+tl.fromTo("#subpill21",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},16.359);
+tl.to("#subpill21",{opacity:0,duration:0.01},18.387);
+tl.fromTo("#subpill22",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},18.405);
+tl.to("#subpill22",{opacity:0,duration:0.01},20.584);
+tl.fromTo("#subpill23",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},20.602);
+tl.to("#subpill23",{opacity:0,duration:0.01},21.733);
+tl.fromTo("#subpill24",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},23.163);
+tl.to("#subpill24",{opacity:0,duration:0.01},24.308);
+tl.fromTo("#subpill25",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},24.300);
+tl.to("#subpill25",{opacity:0,duration:0.01},25.908);
+tl.fromTo("#subpill26",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},25.900);
+tl.to("#subpill26",{opacity:0,duration:0.01},27.745);
+tl.fromTo("#subpill27",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},27.738);
+tl.to("#subpill27",{opacity:0,duration:0.01},28.658);
+tl.fromTo("#subpill28",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},42.776);
+tl.to("#subpill28",{opacity:0,duration:0.01},45.079);
+tl.fromTo("#subpill29",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},45.097);
+tl.to("#subpill29",{opacity:0,duration:0.01},46.711);
+tl.fromTo("#subpill30",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},46.717);
+tl.to("#subpill30",{opacity:0,duration:0.01},47.668);
+tl.fromTo("#subpill31",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},55.205);
+tl.to("#subpill31",{opacity:0,duration:0.01},57.094);
+tl.fromTo("#subpill32",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},57.099);
+tl.to("#subpill32",{opacity:0,duration:0.01},59.821);
+tl.fromTo("#subpill33",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},59.839);
+tl.to("#subpill33",{opacity:0,duration:0.01},60.238);
+tl.fromTo("#subpill34",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},67.653);
+tl.to("#subpill34",{opacity:0,duration:0.01},70.585);
+tl.fromTo("#subpill35",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},70.578);
+tl.to("#subpill35",{opacity:0,duration:0.01},73.394);
+tl.fromTo("#subpill36",{opacity:0,visibility:"visible"},{opacity:1,duration:0.12,ease:"none"},73.709);
+tl.to("#subpill36",{opacity:0,duration:0.01},74.851);
+tl.to("#w0",{opacity:1,duration:0.01},10.396);
+tl.to("#w1",{opacity:1,duration:0.01},10.621);
+tl.to("#w2",{opacity:1,duration:0.01},11.008);
+tl.to("#w3",{opacity:1,duration:0.01},11.171);
+tl.to("#w4",{opacity:1,duration:0.01},11.284);
+tl.to("#w5",{opacity:1,duration:0.01},11.508);
+tl.to("#w6",{opacity:1,duration:0.01},11.596);
+tl.to("#w7",{opacity:1,duration:0.01},11.921);
+tl.to("#w8",{opacity:1,duration:0.01},11.983);
+tl.to("#w9",{opacity:1,duration:0.01},12.059);
+tl.to("#w10",{opacity:1,duration:0.01},12.633);
+tl.to("#w11",{opacity:1,duration:0.01},12.909);
+tl.to("#w12",{opacity:1,duration:0.01},13.221);
+tl.to("#w13",{opacity:1,duration:0.01},13.596);
+tl.to("#w14",{opacity:1,duration:0.01},13.709);
+tl.to("#w15",{opacity:1,duration:0.01},13.834);
+tl.to("#w16",{opacity:1,duration:0.01},13.983);
+tl.to("#w17",{opacity:1,duration:0.01},14.108);
+tl.to("#w18",{opacity:1,duration:0.01},14.521);
+tl.to("#w19",{opacity:1,duration:0.01},30.087);
+tl.to("#w20",{opacity:1,duration:0.01},30.238);
+tl.to("#w21",{opacity:1,duration:0.01},30.650);
+tl.to("#w22",{opacity:1,duration:0.01},30.825);
+tl.to("#w23",{opacity:1,duration:0.01},30.962);
+tl.to("#w24",{opacity:1,duration:0.01},31.150);
+tl.to("#w25",{opacity:1,duration:0.01},31.238);
+tl.to("#w26",{opacity:1,duration:0.01},31.350);
+tl.to("#w27",{opacity:1,duration:0.01},31.712);
+tl.to("#w28",{opacity:1,duration:0.01},32.125);
+tl.to("#w29",{opacity:1,duration:0.01},32.188);
+tl.to("#w30",{opacity:1,duration:0.01},32.288);
+tl.to("#w31",{opacity:1,duration:0.01},32.862);
+tl.to("#w32",{opacity:1,duration:0.01},32.975);
+tl.to("#w33",{opacity:1,duration:0.01},33.112);
+tl.to("#w34",{opacity:1,duration:0.01},33.562);
+tl.to("#w35",{opacity:1,duration:0.01},33.788);
+tl.to("#w36",{opacity:1,duration:0.01},33.950);
+tl.to("#w37",{opacity:1,duration:0.01},34.475);
+tl.to("#w38",{opacity:1,duration:0.01},34.575);
+tl.to("#w39",{opacity:1,duration:0.01},36.450);
+tl.to("#w40",{opacity:1,duration:0.01},36.943);
+tl.to("#w41",{opacity:1,duration:0.01},37.158);
+tl.to("#w42",{opacity:1,duration:0.01},37.511);
+tl.to("#w43",{opacity:1,duration:0.01},37.637);
+tl.to("#w44",{opacity:1,duration:0.01},38.004);
+tl.to("#w45",{opacity:1,duration:0.01},38.319);
+tl.to("#w46",{opacity:1,duration:0.01},38.420);
+tl.to("#w47",{opacity:1,duration:0.01},38.534);
+tl.to("#w48",{opacity:1,duration:0.01},38.988);
+tl.to("#w49",{opacity:1,duration:0.01},39.190);
+tl.to("#w50",{opacity:1,duration:0.01},39.304);
+tl.to("#w51",{opacity:1,duration:0.01},39.834);
+tl.to("#w52",{opacity:1,duration:0.01},39.948);
+tl.to("#w53",{opacity:1,duration:0.01},40.238);
+tl.to("#w54",{opacity:1,duration:0.01},40.668);
+tl.to("#w55",{opacity:1,duration:0.01},40.832);
+tl.to("#w56",{opacity:1,duration:0.01},49.099);
+tl.to("#w57",{opacity:1,duration:0.01},49.788);
+tl.to("#w58",{opacity:1,duration:0.01},49.903);
+tl.to("#w59",{opacity:1,duration:0.01},50.247);
+tl.to("#w60",{opacity:1,duration:0.01},50.553);
+tl.to("#w61",{opacity:1,duration:0.01},50.655);
+tl.to("#w62",{opacity:1,duration:0.01},50.796);
+tl.to("#w63",{opacity:1,duration:0.01},51.229);
+tl.to("#w64",{opacity:1,duration:0.01},51.599);
+tl.to("#w65",{opacity:1,duration:0.01},51.803);
+tl.to("#w66",{opacity:1,duration:0.01},52.097);
+tl.to("#w67",{opacity:1,duration:0.01},52.199);
+tl.to("#w68",{opacity:1,duration:0.01},52.581);
+tl.to("#w69",{opacity:1,duration:0.01},52.645);
+tl.to("#w70",{opacity:1,duration:0.01},53.041);
+tl.to("#w71",{opacity:1,duration:0.01},53.130);
+tl.to("#w72",{opacity:1,duration:0.01},53.206);
+tl.to("#w73",{opacity:1,duration:0.01},61.668);
+tl.to("#w74",{opacity:1,duration:0.01},61.908);
+tl.to("#w75",{opacity:1,duration:0.01},62.237);
+tl.to("#w76",{opacity:1,duration:0.01},62.729);
+tl.to("#w77",{opacity:1,duration:0.01},63.083);
+tl.to("#w78",{opacity:1,duration:0.01},63.310);
+tl.to("#w79",{opacity:1,duration:0.01},63.562);
+tl.to("#w80",{opacity:1,duration:0.01},63.878);
+tl.to("#w81",{opacity:1,duration:0.01},63.979);
+tl.to("#w82",{opacity:1,duration:0.01},64.118);
+tl.to("#w83",{opacity:1,duration:0.01},64.699);
+tl.to("#w84",{opacity:1,duration:0.01},65.191);
+tl.to("#w85",{opacity:1,duration:0.01},65.279);
+tl.to("#w86",{opacity:1,duration:0.01},65.734);
+tl.to("#w87",{opacity:1,duration:0.01},65.886);
+tl.to("#w88",{opacity:1,duration:0.01},0.101);
+tl.to("#w89",{opacity:1,duration:0.01},0.318);
+tl.to("#w90",{opacity:1,duration:0.01},0.956);
+tl.to("#w91",{opacity:1,duration:0.01},1.045);
+tl.to("#w92",{opacity:1,duration:0.01},1.491);
+tl.to("#w93",{opacity:1,duration:0.01},1.606);
+tl.to("#w94",{opacity:1,duration:0.01},1.810);
+tl.to("#w95",{opacity:1,duration:0.01},2.473);
+tl.to("#w96",{opacity:1,duration:0.01},2.665);
+tl.to("#w97",{opacity:1,duration:0.01},2.882);
+tl.to("#w98",{opacity:1,duration:0.01},3.507);
+tl.to("#w99",{opacity:1,duration:0.01},3.851);
+tl.to("#w100",{opacity:1,duration:0.01},3.953);
+tl.to("#w101",{opacity:1,duration:0.01},4.387);
+tl.to("#w102",{opacity:1,duration:0.01},4.450);
+tl.to("#w103",{opacity:1,duration:0.01},4.782);
+tl.to("#w104",{opacity:1,duration:0.01},5.037);
+tl.to("#w105",{opacity:1,duration:0.01},5.139);
+tl.to("#w106",{opacity:1,duration:0.01},6.946);
+tl.to("#w107",{opacity:1,duration:0.01},7.309);
+tl.to("#w108",{opacity:1,duration:0.01},7.484);
+tl.to("#w109",{opacity:1,duration:0.01},7.621);
+tl.to("#w110",{opacity:1,duration:0.01},8.321);
+tl.to("#w111",{opacity:1,duration:0.01},8.421);
+tl.to("#w112",{opacity:1,duration:0.01},16.359);
+tl.to("#w113",{opacity:1,duration:0.01},16.587);
+tl.to("#w114",{opacity:1,duration:0.01},16.991);
+tl.to("#w115",{opacity:1,duration:0.01},17.407);
+tl.to("#w116",{opacity:1,duration:0.01},17.622);
+tl.to("#w117",{opacity:1,duration:0.01},18.342);
+tl.to("#w118",{opacity:1,duration:0.01},18.405);
+tl.to("#w119",{opacity:1,duration:0.01},18.607);
+tl.to("#w120",{opacity:1,duration:0.01},18.960);
+tl.to("#w121",{opacity:1,duration:0.01},19.718);
+tl.to("#w122",{opacity:1,duration:0.01},19.794);
+tl.to("#w123",{opacity:1,duration:0.01},20.248);
+tl.to("#w124",{opacity:1,duration:0.01},20.602);
+tl.to("#w125",{opacity:1,duration:0.01},20.703);
+tl.to("#w126",{opacity:1,duration:0.01},21.094);
+tl.to("#w127",{opacity:1,duration:0.01},23.163);
+tl.to("#w128",{opacity:1,duration:0.01},23.300);
+tl.to("#w129",{opacity:1,duration:0.01},23.713);
+tl.to("#w130",{opacity:1,duration:0.01},23.888);
+tl.to("#w131",{opacity:1,duration:0.01},24.025);
+tl.to("#w132",{opacity:1,duration:0.01},24.225);
+tl.to("#w133",{opacity:1,duration:0.01},24.300);
+tl.to("#w134",{opacity:1,duration:0.01},24.413);
+tl.to("#w135",{opacity:1,duration:0.01},24.763);
+tl.to("#w136",{opacity:1,duration:0.01},25.138);
+tl.to("#w137",{opacity:1,duration:0.01},25.225);
+tl.to("#w138",{opacity:1,duration:0.01},25.638);
+tl.to("#w139",{opacity:1,duration:0.01},25.900);
+tl.to("#w140",{opacity:1,duration:0.01},26.288);
+tl.to("#w141",{opacity:1,duration:0.01},26.488);
+tl.to("#w142",{opacity:1,duration:0.01},26.613);
+tl.to("#w143",{opacity:1,duration:0.01},27.075);
+tl.to("#w144",{opacity:1,duration:0.01},27.663);
+tl.to("#w145",{opacity:1,duration:0.01},27.738);
+tl.to("#w146",{opacity:1,duration:0.01},27.850);
+tl.to("#w147",{opacity:1,duration:0.01},28.250);
+tl.to("#w148",{opacity:1,duration:0.01},42.776);
+tl.to("#w149",{opacity:1,duration:0.01},43.477);
+tl.to("#w150",{opacity:1,duration:0.01},43.554);
+tl.to("#w151",{opacity:1,duration:0.01},43.681);
+tl.to("#w152",{opacity:1,duration:0.01},44.140);
+tl.to("#w153",{opacity:1,duration:0.01},44.612);
+tl.to("#w154",{opacity:1,duration:0.01},45.097);
+tl.to("#w155",{opacity:1,duration:0.01},45.212);
+tl.to("#w156",{opacity:1,duration:0.01},45.646);
+tl.to("#w157",{opacity:1,duration:0.01},46.079);
+tl.to("#w158",{opacity:1,duration:0.01},46.156);
+tl.to("#w159",{opacity:1,duration:0.01},46.283);
+tl.to("#w160",{opacity:1,duration:0.01},46.717);
+tl.to("#w161",{opacity:1,duration:0.01},46.896);
+tl.to("#w162",{opacity:1,duration:0.01},55.205);
+tl.to("#w163",{opacity:1,duration:0.01},55.874);
+tl.to("#w164",{opacity:1,duration:0.01},55.988);
+tl.to("#w165",{opacity:1,duration:0.01},56.140);
+tl.to("#w166",{opacity:1,duration:0.01},56.430);
+tl.to("#w167",{opacity:1,duration:0.01},56.960);
+tl.to("#w168",{opacity:1,duration:0.01},57.099);
+tl.to("#w169",{opacity:1,duration:0.01},57.756);
+tl.to("#w170",{opacity:1,duration:0.01},58.299);
+tl.to("#w171",{opacity:1,duration:0.01},58.930);
+tl.to("#w172",{opacity:1,duration:0.01},59.056);
+tl.to("#w173",{opacity:1,duration:0.01},59.675);
+tl.to("#w174",{opacity:1,duration:0.01},59.839);
+tl.to("#w175",{opacity:1,duration:0.01},67.653);
+tl.to("#w176",{opacity:1,duration:0.01},67.807);
+tl.to("#w177",{opacity:1,duration:0.01},68.658);
+tl.to("#w178",{opacity:1,duration:0.01},69.212);
+tl.to("#w179",{opacity:1,duration:0.01},69.328);
+tl.to("#w180",{opacity:1,duration:0.01},70.114);
+tl.to("#w181",{opacity:1,duration:0.01},70.578);
+tl.to("#w182",{opacity:1,duration:0.01},71.390);
+tl.to("#w183",{opacity:1,duration:0.01},71.996);
+tl.to("#w184",{opacity:1,duration:0.01},72.047);
+tl.to("#w185",{opacity:1,duration:0.01},72.704);
+tl.to("#w186",{opacity:1,duration:0.01},72.949);
+tl.to("#w187",{opacity:1,duration:0.01},73.709);
+tl.to("#w188",{opacity:1,duration:0.01},74.199);
+tl.to("#w189",{opacity:1,duration:0.01},74.289);
+tl.set("#node0",{background:"#f2c14e",borderColor:"#f2c14e"},0.101);
+tl.fromTo("#node0",{scale:0.55},{scale:1,duration:0.35,ease:"back.out(2)",transformOrigin:"50% 50%"},0.101);
+tl.set("#stepLbl0",{color:"#ffffff",opacity:1},0.101);
+tl.set("#node1",{background:"#f2c14e",borderColor:"#f2c14e"},6.846);
+tl.fromTo("#node1",{scale:0.55},{scale:1,duration:0.35,ease:"back.out(2)",transformOrigin:"50% 50%"},6.846);
+tl.set("#link1",{background:"#f2c14e"},6.846);
+tl.fromTo("#link1",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out",transformOrigin:"0% 50%"},6.846);
+tl.set("#stepLbl1",{color:"#ffffff",opacity:1},6.846);
+tl.set("#node2",{background:"#f2c14e",borderColor:"#f2c14e"},16.258);
+tl.fromTo("#node2",{scale:0.55},{scale:1,duration:0.35,ease:"back.out(2)",transformOrigin:"50% 50%"},16.258);
+tl.set("#link2",{background:"#f2c14e"},16.258);
+tl.fromTo("#link2",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out",transformOrigin:"0% 50%"},16.258);
+tl.set("#stepLbl2",{color:"#ffffff",opacity:1},16.258);
+tl.set("#node3",{background:"#f2c14e",borderColor:"#f2c14e"},23.062);
+tl.fromTo("#node3",{scale:0.55},{scale:1,duration:0.35,ease:"back.out(2)",transformOrigin:"50% 50%"},23.062);
+tl.set("#link3",{background:"#f2c14e"},23.062);
+tl.fromTo("#link3",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out",transformOrigin:"0% 50%"},23.062);
+tl.set("#stepLbl3",{color:"#ffffff",opacity:1},23.062);
+tl.set("#node4",{background:"#f2c14e",borderColor:"#f2c14e"},42.674);
+tl.fromTo("#node4",{scale:0.55},{scale:1,duration:0.35,ease:"back.out(2)",transformOrigin:"50% 50%"},42.674);
+tl.set("#link4",{background:"#f2c14e"},42.674);
+tl.fromTo("#link4",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out",transformOrigin:"0% 50%"},42.674);
+tl.set("#stepLbl4",{color:"#ffffff",opacity:1},42.674);
+tl.set("#node5",{background:"#f2c14e",borderColor:"#f2c14e"},55.105);
+tl.fromTo("#node5",{scale:0.55},{scale:1,duration:0.35,ease:"back.out(2)",transformOrigin:"50% 50%"},55.105);
+tl.set("#link5",{background:"#f2c14e"},55.105);
+tl.fromTo("#link5",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out",transformOrigin:"0% 50%"},55.105);
+tl.set("#stepLbl5",{color:"#ffffff",opacity:1},55.105);
+tl.set("#node6",{background:"#f2c14e",borderColor:"#f2c14e"},67.551);
+tl.fromTo("#node6",{scale:0.55},{scale:1,duration:0.35,ease:"back.out(2)",transformOrigin:"50% 50%"},67.551);
+tl.set("#link6",{background:"#f2c14e"},67.551);
+tl.fromTo("#link6",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out",transformOrigin:"0% 50%"},67.551);
+tl.set("#stepLbl6",{color:"#ffffff",opacity:1},67.551);
+tl.set("#w14",{color:'#ffd23c',textDecoration:"underline",textDecorationColor:'#ffd23c',textUnderlineOffset:"6px",textDecorationThickness:"4px"},4.450);
+tl.set("#w14",{color:"#ffffff",textDecoration:"none"},4.718);
+tl.set("#w21",{color:'#ffd23c',textDecoration:"underline",textDecorationColor:'#ffd23c',textUnderlineOffset:"6px",textDecorationThickness:"4px"},7.621);
+tl.set("#w21",{color:"#ffffff",textDecoration:"none"},8.271);
+tl.set("#w37",{color:'#ffd23c',textDecoration:"underline",textDecorationColor:'#ffd23c',textUnderlineOffset:"6px",textDecorationThickness:"4px"},20.703);
+tl.set("#w37",{color:"#ffffff",textDecoration:"none"},21.094);
+tl.set("#w40",{color:'#ffd23c',textDecoration:"underline",textDecorationColor:'#ffd23c',textUnderlineOffset:"6px",textDecorationThickness:"4px"},23.300);
+tl.set("#w40",{color:"#ffffff",textDecoration:"none"},23.700);
+tl.set("#w73",{color:'#ffd23c',textDecoration:"underline",textDecorationColor:'#ffd23c',textUnderlineOffset:"6px",textDecorationThickness:"4px"},46.896);
+tl.set("#w73",{color:"#ffffff",textDecoration:"none"},47.648);
+tl.set("#w81",{color:'#ffd23c',textDecoration:"underline",textDecorationColor:'#ffd23c',textUnderlineOffset:"6px",textDecorationThickness:"4px"},57.756);
+tl.set("#w81",{color:"#ffffff",textDecoration:"none"},58.261);
+tl.set("#w88",{color:'#ffd23c',textDecoration:"underline",textDecorationColor:'#ffd23c',textUnderlineOffset:"6px",textDecorationThickness:"4px"},67.807);
+tl.set("#w88",{color:"#ffffff",textDecoration:"none"},68.323);
+tl.fromTo("#cube1",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},6.096);
+tl.fromTo("#ec0",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},16.358);
+tl.fromTo("#ec1",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},9.447);
+tl.fromTo("#ec2",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},9.947);
+tl.fromTo("#matriz",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},20.703);
+tl.fromTo("#pivotCircle",{opacity:0,scale:0.85},{opacity:1,scale:1,duration:0.6,ease:"power2.out"},33.112);
+tl.fromTo("#zero1",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},36.650);
+tl.fromTo("#zero2",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},37.150);
+tl.fromTo("#objCard",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},36.650);
+tl.fromTo("#op1",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},37.550);
+tl.fromTo("#op2",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},38.950);
+tl.fromTo("#noteP4",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},49.498);
+tl.fromTo("#desp1",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},63.310);
+tl.fromTo("#desp2",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power2.out"},56.105);
+tl.fromTo("#resultChips",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},64.118);
+window.__cubeState={yaw:-0.38,pitch:0.18,drift:0};
+tl.fromTo(window.__cubeState,{yaw:-0.38},{yaw:0,duration:0.7,ease:"back.out(1.4)",onUpdate:()=>window.__renderCube&&window.__renderCube()},6.096);
+tl.to(window.__cubeState,{drift:0.85,duration:1.801,ease:"none",onUpdate:()=>window.__renderCube&&window.__renderCube()},7.646);
+tl.fromTo("#p2 .mrow:nth-of-type(2) .cell:nth-of-type(1)",{opacity:0,y:10},{opacity:1,y:0,duration:0.3,ease:"power2.out"},20.703);
+tl.fromTo("#p2 .mrow:nth-of-type(2) .cell:nth-of-type(2)",{opacity:0,y:10},{opacity:1,y:0,duration:0.3,ease:"power2.out"},20.763);
+tl.fromTo("#p2 .mrow:nth-of-type(2) .cell:nth-of-type(3)",{opacity:0,y:10},{opacity:1,y:0,duration:0.3,ease:"power2.out"},20.823);
+tl.fromTo("#p2 .mrow:nth-of-type(2) .cell:nth-of-type(4)",{opacity:0,y:10},{opacity:1,y:0,duration:0.3,ease:"power2.out"},20.883);
+tl.fromTo("#p2 .mrow:nth-of-type(3) .cell:nth-of-type(1)",{opacity:0,y:10},{opacity:1,y:0,duration:0.3,ease:"power2.out"},20.943);
+tl.fromTo("#p2 .mrow:nth-of-type(3) .cell:nth-of-type(2)",{opacity:0,y:10},{opacity:1,y:0,duration:0.3,ease:"power2.out"},21.003);
+tl.fromTo("#p2 .mrow:nth-of-type(3) .cell:nth-of-type(3)",{opacity:0,y:10},{opacity:1,y:0,duration:0.3,ease:"power2.out"},21.063);
+tl.fromTo("#p2 .mrow:nth-of-type(3) .cell:nth-of-type(4)",{opacity:0,y:10},{opacity:1,y:0,duration:0.3,ease:"power2.out"},21.123);
+tl.fromTo("#p2 .mrow:nth-of-type(4) .cell:nth-of-type(1)",{opacity:0,y:10},{opacity:1,y:0,duration:0.3,ease:"power2.out"},21.183);
+tl.fromTo("#p2 .mrow:nth-of-type(4) .cell:nth-of-type(2)",{opacity:0,y:10},{opacity:1,y:0,duration:0.3,ease:"power2.out"},21.243);
+tl.fromTo("#p2 .mrow:nth-of-type(4) .cell:nth-of-type(3)",{opacity:0,y:10},{opacity:1,y:0,duration:0.3,ease:"power2.out"},21.303);
+tl.fromTo("#p2 .mrow:nth-of-type(4) .cell:nth-of-type(4)",{opacity:0,y:10},{opacity:1,y:0,duration:0.3,ease:"power2.out"},21.363);
+tl.fromTo("#morphOld10",{opacity:1,y:0,scale:1,filter:"blur(0px)"},{opacity:0,y:-12,scale:0.92,filter:"blur(3px)",duration:0.45,ease:"power2.out"},46.896);
+tl.fromTo("#morphNew10",{opacity:0,y:12,scale:1.08,filter:"blur(3px)"},{opacity:1,y:0,scale:1,filter:"blur(0px)",duration:0.45,ease:"power2.out"},46.896);
+tl.fromTo("#morphOld20",{opacity:1,y:0,scale:1,filter:"blur(0px)"},{opacity:0,y:-12,scale:0.92,filter:"blur(3px)",duration:0.45,ease:"power2.out"},46.996);
+tl.fromTo("#morphNew20",{opacity:0,y:12,scale:1.08,filter:"blur(3px)"},{opacity:1,y:0,scale:1,filter:"blur(0px)",duration:0.45,ease:"power2.out"},46.996);
+tl.fromTo("#morphOld21",{opacity:1,y:0,scale:1,filter:"blur(0px)"},{opacity:0,y:-12,scale:0.92,filter:"blur(3px)",duration:0.45,ease:"power2.out"},47.096);
+tl.fromTo("#morphNew21",{opacity:0,y:12,scale:1.08,filter:"blur(3px)"},{opacity:1,y:0,scale:1,filter:"blur(0px)",duration:0.45,ease:"power2.out"},47.096);
+tl.fromTo("#p5 .mrow.glow .cell",{opacity:0.55},{opacity:1,duration:0.35,ease:"power1.out"},55.105);
+tl.fromTo("#resultChips .rchip:nth-of-type(1)",{opacity:0,scale:0.9,y:8},{opacity:1,scale:1,y:0,duration:0.4,ease:"back.out(1.8)"},64.118);
+tl.fromTo("#resultChips .rchip:nth-of-type(2)",{opacity:0,scale:0.9,y:8},{opacity:1,scale:1,y:0,duration:0.4,ease:"back.out(1.8)"},64.298);
+tl.fromTo("#resultChips .rchip:nth-of-type(3)",{opacity:0,scale:0.9,y:8},{opacity:1,scale:1,y:0,duration:0.4,ease:"back.out(1.8)"},64.478);
+tl.fromTo("#p6 .sumCard:nth-of-type(1)",{opacity:0,y:22},{opacity:1,y:0,duration:0.45,ease:"power3.out"},67.551);
+tl.fromTo("#p6 .sumCard:nth-of-type(2)",{opacity:0,y:22},{opacity:1,y:0,duration:0.45,ease:"power3.out"},67.691);
+tl.fromTo("#p6 .sumCard:nth-of-type(3)",{opacity:0,y:22},{opacity:1,y:0,duration:0.45,ease:"power3.out"},67.831);
+tl.fromTo("#p6 .sumCard:nth-of-type(4)",{opacity:0,y:22},{opacity:1,y:0,duration:0.45,ease:"power3.out"},67.971);
+window.__roughPaths={};
+try{for(const [sel,col] of [["#pivotCircle","#ffb04d"],["#zero1","#ff5da2"],["#zero2","#ff5da2"]]){const el=document.querySelector(sel);const a=RoughNotation.annotate(el,{type:"circle",color:col,animate:false,roughness:0.9,strokeWidth:3,seed:7});a.show();const svg=a._svg;if(svg){const ps=svg.querySelectorAll("path");window.__roughPaths[sel]=[...ps];ps.forEach(pt=>{const L=pt.getTotalLength();pt.style.strokeDasharray=String(L);});}}}catch(e){window.__roughError=String(e)}
+tl.fromTo(window.__roughPaths["#pivotCircle"],{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:0.45,ease:"power2.out"},33.112);
+tl.fromTo(window.__roughPaths["#zero1"],{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:0.45,ease:"power2.out"},36.650);
+tl.fromTo(window.__roughPaths["#zero2"],{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:0.45,ease:"power2.out"},37.150);
+window.__timelines["main"]=tl;
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+const cont = document.getElementById("glCube");
+const CW = cont.clientWidth || 414, CH = cont.clientHeight || 414;
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+renderer.setPixelRatio(1); renderer.setSize(CW, CH);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+cont.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(34, CW/CH, 0.1, 100);
+camera.position.set(0, 0.32, 3.9); camera.lookAt(0, 0, 0);
+scene.add(new THREE.HemisphereLight(0xdfeaff, 0x0a1430, 0.9));
+const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(2.2, 3.2, 2.4); scene.add(key);
+const rim = new THREE.DirectionalLight(0x7fd0ff, 1.4); rim.position.set(-2.4, 0.8, -1.6); scene.add(rim);
+const glowPt = new THREE.PointLight(0x38b6ff, 12, 8); glowPt.position.set(0, 0.4, 1.6); scene.add(glowPt);
+const numCanvas = document.createElement("canvas"); numCanvas.width = numCanvas.height = 512;
+const nctx = numCanvas.getContext("2d"); nctx.clearRect(0,0,512,512);
+nctx.font = "900 340px system-ui, sans-serif"; nctx.textAlign = "center"; nctx.textBaseline = "middle";
+nctx.shadowColor = "rgba(0,0,0,.35)"; nctx.shadowBlur = 0; nctx.shadowOffsetY = 10;
+nctx.fillStyle = "#ffffff"; nctx.fillText("1", 256, 272);
+const numTex = new THREE.CanvasTexture(numCanvas); numTex.colorSpace = THREE.SRGBColorSpace;
+const numMat = new THREE.MeshBasicMaterial({ map:numTex, transparent:true });
+let cubeNode = null;
+const matRuntime = new THREE.MeshPhysicalMaterial({ color:0x1565b8, roughness:0.32, metalness:0.08, clearcoat:0.7, clearcoatRoughness:0.25, emissive:0x06263f, emissiveIntensity:0.55 });
+const matEdge = new THREE.LineBasicMaterial({ color:0xbfe6ff, transparent:true, opacity:0.9 });
+function applyPose(){
+  if(!cubeNode) return;
+  const st = window.__cubeState || {yaw:0, pitch:0.18, drift:0};
+  cubeNode.rotation.set(st.pitch||0.18, st.yaw + (st.drift||0) + 0.30*Math.sin((st.drift||0)*2.2), 0);
+  renderer.render(scene, camera);
+}
+window.__renderCube = applyPose;
+try {
+  const gltf = await new GLTFLoader().loadAsync("assets/cubo.glb");
+  gltf.scene.traverse((o)=>{
+    if(o.isMesh){ o.material = matRuntime; const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry), matEdge); o.add(e); }
+  });
+  cubeNode = gltf.scene; scene.add(cubeNode);
+  const decal = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.82), numMat);
+  decal.position.set(0, 0, 0.578); cubeNode.add(decal);
+  applyPose();
+} catch(err){ console.error("cubo.glb no cargo", err); }
+window.__renderCube && window.__renderCube();
+</script></body></html>

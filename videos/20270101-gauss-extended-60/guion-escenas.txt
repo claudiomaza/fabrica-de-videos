@@ -1,0 +1,12 @@
+1|Hoy resolvemos un sistema de tres ecuaciones con tres incógnitas usando el método de Gauss paso a paso
+2|Paso uno el planteamiento del sistema
+A2|El pivote es el uno de arriba a la izquierda porque vale uno y no hay que dividir nada
+3|Cada ecuación aporta sus coeficientes y su término independiente y juntos forman la matriz aumentada
+4|El pivote es el uno de la primera fila y creamos ceros debajo de él restando múltiplos de la primera fila
+A4a|El pivote es el uno de la primera fila y lo encerramos en un círculo para no perderlo de vista
+A4b|Restamos dos veces la primera fila de la segunda para que aparezca el cero debajo del pivote
+5|Repetimos en la segunda columna restando la segunda fila y la matriz queda escalonada
+A5|Repetimos el mismo truco con la segunda fila para borrar el número de abajo a la izquierda
+6|Empezamos por la última ecuación con sustitución regresiva despejando una incógnita por vez
+A6|La última ecuación solo tiene zeta así que la despejamos primero y subimos con ella
+7|En resumen, construir la matriz, generar ceros, escalonar y sustituir hacia atrás, resuelve el sistema
