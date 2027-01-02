@@ -1,1 +1,0 @@
-Prueba aislada pista imagen (2026-12-31): GLB animado Sculta+BoneDry renderizado seekable en Three.js dentro de HyperFrames. Clip saludo 4 s, sin vos ni subtitulos (aislamiento de tecnica). Proposito: medir si la cadena 3D externa encaja en el pipeline vivo; NO es video completo ni final.

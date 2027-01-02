@@ -1,1 +1,0 @@
-Prueba aislada de la cadena Sculta + BoneDry: un brazo robotico modelado en Sculta y animado con BoneDry gira en camara lenta.

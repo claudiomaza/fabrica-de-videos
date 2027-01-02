@@ -1,1 +1,0 @@
-Explainer dashboard (MateManiaticos) — prueba corta 2026-12-31: paleta por concepto (h celeste, v verde, delta t violeta), grafico h(t) que se dibuja, HUD vivo con pop, mascota-duda, formulas por terminos con flecha-etiqueta. SOLO subtitulo karaoke abajo (una activa).

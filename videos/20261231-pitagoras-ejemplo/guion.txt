@@ -1,1 +1,0 @@
-Dibujo un triángulo con base tres, altura cuatro e hipotenusa cinco, los tres lados se trazan uno por uno al nombrarlos, y el ángulo recto se rellena de amarillo al aparecer

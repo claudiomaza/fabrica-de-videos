@@ -1,1 +1,0 @@
-Prueba 30 s TIPO tutorial captura-modelo (bateria 2026-12-31): mock UI HTML/CSS + subtitulo accesible congelado. Reutiliza voz scrcpy x2 (sin voz nueva de guion, concatenada) para aislar la tecnica.

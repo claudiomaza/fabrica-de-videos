@@ -1,1 +1,0 @@
-{"hipotesis":"Transformacion ecuaciones->matriz: tarjetas que se funden (opacity/scale/y) en sus filas mientras la matriz aparece con settle; funcion de t, sin FLIP de DOM vivo.","criterio":"APTO si snapshot 1/3/3.4/5 muestra tarjetas fundiendose y la matriz completa sin numeros cortados ni solapes bloqueantes. Diff temporal tarjetas->matriz alto en la transicion."}

@@ -1,1 +1,0 @@
-un triángulo rectángulo tiene un ángulo de noventa grados y sus lados se llaman base altura e hipotenusa, la hipotenusa es el lado más largo y siempre está frente al ángulo recto, guardalo para cuando te pregunte tu profe

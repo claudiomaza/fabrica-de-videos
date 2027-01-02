@@ -1,1 +1,0 @@
-Un cohete sube y la altura cambia en cada segundo, si divido el cambio de posición por el tiempo obtengo la velocidad media, pero eso es un promedio de todo el camino, y lo que quiero es la velocidad exacta en un instante solo, entonces achico el intervalo hasta que casi desaparece, y en ese límite la velocidad media se convierte en velocidad instantánea
