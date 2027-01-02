@@ -105,3 +105,6 @@
 - P2 5,6s PASS: reloj 3:53 AM y cuadro bajados, ya no rozan la frase (frase termina ~1/4 de pantalla, reloj empieza debajo).
 - P5 19s PASS: Patrick con rig calmo en reposo (boca en sonrisa neutra entre palabras, MorphSVG "vivo" a 19,05 aún no actuó en este frame).
 - Rig calmo: mirada ±3px sine cada ~2,8s y boca scaleY 0,72→1 sine. El check pasó sin page_error.
+
+## Pronunciaciones — decisión de Claudio (2027-01-02 11:31)
+"La pronunciación dejala con el modelo de ia inicial que usamos en edge": NO se castellaniza (nada de Yein/Iu/Néflix). La voz de voces1..16.mp3 / voz.mp3 (es-MX-JorgeNeural, WordBoundary real, rate -8%) queda intacta y vigente. Lo pendiente de pronunciación queda CERRADO sin tocar audio.
