@@ -25,3 +25,9 @@
 - P5 19s (vidente): PASS rostro/pelo nuevo — pelo rubio con volumen+costura, cejas, ojos con iris, mejillas, cuello visible; torso trapezoidal leve, manos a los lados de la bola.
 - P9 34,5s (llama): PASS placa Joe + rostro triste con pelo/costura/cejas/mejillas + fans bun/long con sorpresa.
 - P16 67s (capítulo más): PASS anteojos del espectador, bun de la amiga, hoodie con bolsillo, 6:00 AM.
+
+## v3 rig verificado (snapshot 53290723625)
+- Gate capa 2: P5 diff 18,3s->19s = 22,1% PASS (umbral 1,5%): el personaje se mueve de verdad.
+- P4 TV10: cara grande con cejas/iris PASS; pelo corregido v3.1 en build local (pendiente re-snapshot junto con render).
+- P5 Patrick: torso redondeado + dedos + cuellos PASS; P9 Joe + fans PASS; P16 rig p16a sin re-leer en esta corrida.
+- Nota: boca por palabra y parpadeo son tweens seekable validados por diff temporal, no por inspección de un frame único.
