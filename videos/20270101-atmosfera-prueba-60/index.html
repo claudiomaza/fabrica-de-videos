@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/style.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
+#root{position:relative;width:720px;height:1280px;margin:0 auto;overflow:hidden;background:linear-gradient(#0a1430,#1b2a6b);color:#fff}
+.dot{position:absolute;border-radius:50%;background:#9fd8ff;pointer-events:none}
+.ghost{position:absolute;font-weight:700;color:#bcd4ff;opacity:.07;pointer-events:none;line-height:1}
+.g1{left:16px;top:150px;font-size:150px} .g2{right:20px;top:330px;font-size:130px}
+.g3{left:24px;top:980px;font-size:120px} .g4{right:28px;top:1060px;font-size:140px}
+.lbl{position:absolute;left:60px;right:60px;top:600px;text-align:center;font-size:34px;font-weight:700;color:#cfe0ff}
+.sub{position:absolute;left:60px;right:60px;top:650px;text-align:center;font-size:24px;color:#8fa8d8}
+#cornerTR{position:absolute;right:24px;top:190px;width:150px;height:150px}
+#cornerBL{position:absolute;left:24px;top:1090px;width:110px;height:110px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="720" data-height="1280" data-fps="30">
+  <div class="ghost g1">π</div><div class="ghost g2">det</div><div class="ghost g3">√</div><div class="ghost g4">∑</div>
+<span class="dot" style="left:341px;top:318px;width:5px;height:5px;opacity:0.38"></span><span class="dot" style="left:84px;top:1107px;width:2px;height:2px;opacity:0.28"></span><span class="dot" style="left:69px;top:1049px;width:3px;height:3px;opacity:0.16"></span><span class="dot" style="left:454px;top:866px;width:2px;height:2px;opacity:0.23"></span><span class="dot" style="left:574px;top:879px;width:2px;height:2px;opacity:0.44"></span><span class="dot" style="left:136px;top:467px;width:2px;height:2px;opacity:0.35"></span><span class="dot" style="left:416px;top:111px;width:3px;height:3px;opacity:0.17"></span><span class="dot" style="left:146px;top:603px;width:5px;height:5px;opacity:0.2"></span><span class="dot" style="left:130px;top:1179px;width:4px;height:4px;opacity:0.35"></span><span class="dot" style="left:195px;top:221px;width:3px;height:3px;opacity:0.28"></span><span class="dot" style="left:570px;top:138px;width:2px;height:2px;opacity:0.37"></span><span class="dot" style="left:518px;top:1098px;width:5px;height:5px;opacity:0.42"></span><span class="dot" style="left:486px;top:1209px;width:5px;height:5px;opacity:0.28"></span><span class="dot" style="left:264px;top:378px;width:3px;height:3px;opacity:0.18"></span><span class="dot" style="left:317px;top:1085px;width:5px;height:5px;opacity:0.46"></span><span class="dot" style="left:469px;top:599px;width:2px;height:2px;opacity:0.19"></span><span class="dot" style="left:438px;top:347px;width:4px;height:4px;opacity:0.2"></span><span class="dot" style="left:510px;top:873px;width:2px;height:2px;opacity:0.49"></span><span class="dot" style="left:89px;top:1152px;width:4px;height:4px;opacity:0.27"></span><span class="dot" style="left:368px;top:1227px;width:5px;height:5px;opacity:0.35"></span><span class="dot" style="left:477px;top:150px;width:2px;height:2px;opacity:0.48"></span><span class="dot" style="left:495px;top:143px;width:2px;height:2px;opacity:0.41"></span><span class="dot" style="left:327px;top:1193px;width:5px;height:5px;opacity:0.25"></span><span class="dot" style="left:405px;top:720px;width:2px;height:2px;opacity:0.48"></span><span class="dot" style="left:373px;top:354px;width:2px;height:2px;opacity:0.32"></span><span class="dot" style="left:233px;top:598px;width:3px;height:3px;opacity:0.41"></span><span class="dot" style="left:417px;top:810px;width:5px;height:5px;opacity:0.18"></span><span class="dot" style="left:469px;top:832px;width:4px;height:4px;opacity:0.46"></span>
+  <canvas id="cornerTR"></canvas><canvas id="cornerBL"></canvas>
+  <div class="lbl">Atmósfera persistente</div>
+  <div class="sub">partículas + fantasmas + cubitos de esquina rotando (prueba aislada)</div>
+  <audio id="voice" class="clip" data-start="0" data-duration="6" data-track-index="30" src="assets/silencio.mp3" data-volume="0"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl=gsap.timeline({paused:true});
+window.__atmState={yaw:0,yaw2:0};
+document.querySelectorAll(".dot").forEach((d,i)=>{
+  const drift=40+((i*37)%70);
+  tl.fromTo(d,{y:0,opacity:parseFloat(d.style.opacity)||.3},{y:-drift,duration:6,ease:"none"},0);
+});
+tl.fromTo(window.__atmState,{yaw:0,yaw2:0},{yaw:2.6,yaw2:-2.0,duration:5.6,ease:"none",onUpdate:()=>window.__atmTick&&window.__atmTick()},0.2);
+window.__timelines["main"]=tl;
+</script>
+<script type="module">
+import { createSpriteStack, createVolume } from "./assets/index.js";
+function cubito(color, numero){
+  let b=createVolume(12,12,12).fillBox(0,0,0,11,11,11,color);
+  if(numero) for(let y=3;y<=8;y++) for(const x of [5,6]) b=b.fillBox(x,y,11,x,y,11,[255,255,255]);
+  return b.bevel(1).build({normals:true});
+}
+let c1=null,c2=null;
+try{
+  c1=createSpriteStack(document.getElementById("cornerTR"),{volume:cubito([21,101,184],true),scale:6,interactive:false,autoSpin:0,reducedMotion:false,paused:true,background:"transparent",outline:"#bfe6ff"});
+  c2=createSpriteStack(document.getElementById("cornerBL"),{volume:cubito([240,176,77],false),scale:4,interactive:false,autoSpin:0,reducedMotion:false,paused:true,background:"transparent",outline:"#ffe2ae"});
+  window.__atmTick=()=>{ const s=window.__atmState; if(c1){c1.setPose({yaw:s.yaw,pitch:0.35});c1.render();} if(c2){c2.setPose({yaw:s.yaw2,pitch:0.3});c2.render();} };
+  window.__atmTick();
+}catch(e){ window.__atmError=String(e); }
+</script>
+</body></html>
