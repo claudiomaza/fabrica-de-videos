@@ -2302,6 +2302,43 @@
    "ventana": "morph en t=20.9 (inicio P4) para repetir la prueba en cualquier snapshot posterior",
    "diagnose_api_v20": "La primera llamada uso new MorphController(el,'2',opts) + setText(): el check de Actions (run 53217187487) fallo con page_error replaceWith/Unexpected identifier 'type'. El constructor real del bundle es MorphController({element, ...opts}) y el metodo updater es update(text). Corregido a esa API; el error fue de uso, no de la libreria.",
    "veredicto": "DESCARTADO para este stack (2027-01-01). Dos corridas de check en Actions (53217187487 y 53217468032) fallaron con page_error replaceWith/'Unexpected identifier type' aun con la API corregida MorphController({element})+update(); el bundle torph no contiene replaceWith -> el choque es del entorno headless/HyperFrames sobre el modulo. Sumado al diagnose previo (setTimeout en play()/closeUp: no seekable por t). La tecnica (morph entre caracteres) se recrea como funcion de t con spans GSAP, familia rough-notation."
+  },
+  "morph_propio_v21": {
+   "tecnica": "Morph de celda como FUNCION DE T con spans GSAP (recreacion propia de la tecnica torph, sin la libreria). En P4, cada celda que cambia de valor lleva dos spans apilados: viejo (valor P3) y nuevo (valor P4). El viejo sale (opacity 1->0, y 0->-12, scale 1->.92, blur 0->3px) y el nuevo entra (opacity 0->1, y 12->0, scale 1.08->1, blur 3->0), dur 0.45 power2.out, en el instante ancla de cada cero (24.846/24.946/25.046, ya declarados). Seekable: snapshot en t del morph muestra el estado intermedio exacto.",
+   "celdas": [
+    {
+     "plano": "P4",
+     "fila": 1,
+     "col": 0,
+     "de": "2",
+     "a": "0",
+     "t_s": 24.846,
+     "sel_old": "#morphOld10",
+     "sel_new": "#morphNew10"
+    },
+    {
+     "plano": "P4",
+     "fila": 2,
+     "col": 0,
+     "de": "1",
+     "a": "0",
+     "t_s": 24.946,
+     "sel_old": "#morphOld20",
+     "sel_new": "#morphNew20"
+    },
+    {
+     "plano": "P4",
+     "fila": 2,
+     "col": 1,
+     "de": "2",
+     "a": "0",
+     "t_s": 25.046,
+     "sel_old": "#morphOld21",
+     "sel_new": "#morphNew21"
+    }
+   ],
+   "invariante": "El morph solo aplica en P4 (donde nacen los ceros nuevos). P2/P3/P5 siguen con celdas estaticas; el pop existente de las celdas nuevas en P4 pasa a ser el propio morph (no se duplica). Si el snapshot en t del morph no muestra el intermedio, no se adopta.",
+   "herencia": "Sustituye a torph (descartado en v20): misma intencion visual (el digito se transforma en su celda), distinto motor (GSAP seekable, familia rough-notation v19)."
   }
  }
 }
