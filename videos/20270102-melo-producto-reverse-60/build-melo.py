@@ -103,8 +103,8 @@ def escena(n):
           + f'<g id="chipKotlin"><rect x="352" y="768" width="130" height="104" rx="18" fill="#0d1620" stroke="#2c4a66" stroke-width="2"/><text x="417" y="826" text-anchor="middle" font-size="34" fill="#c084fc" {F_SANS}>K</text><text x="417" y="858" text-anchor="middle" font-size="21" font-weight="800" fill="#dfe9f5" {F_SANS}>KOTLIN</text></g>'
           + '</g>'
         )
-        tit1 = (titularSeg([("Melo is a", "sans", 0), (" free", "key", 0)], 360, "middle", 40, 206)
-                + titularSeg([("open-source music player", "sans", 0)], 360, "middle", 36, 262)
+        tit1 = (titularSeg([("Melo is a", "sans", 0), (" free", "key", 0), (" open-source music player", "sans", 0)], 360, "middle", 36, 232)
+
                 + '<path id="cajaFree" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>')
         return fondo(1) + f'<g id="tit1">{tit1}</g>' + inner
     if n == 2:
@@ -133,7 +133,7 @@ def escena(n):
           + telefono(608, 618, 46, 170, "telC", "#5b8fd6")
           + '</g>'
         )
-        tit2 = titularSeg([("brings", "sans", 0), (" all three", "key", 0), (" into one", "sans", 0)], 360, "middle", 36, 238) + '<path id="cajaAll" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>'
+        tit2 = titularSeg([("all three", "key", 0), (" into one", "sans", 0)], 360, "middle", 40, 238) + '<path id="cajaAll" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>'
         return fondo(2) + f'<g id="tit2">{tit2}</g>' + inner
     if n == 3:
         inner = (
@@ -281,7 +281,7 @@ _add("#flechaAbajo", "opacity:0,y:-10", "opacity:1,y:0,duration:0.4,ease:power1.
 _add("#tit6", "opacity:0,y:-20", "opacity:1,y:0,duration:0.5,ease:power2.out", "Comment", 6)
 
 # cajas por medicion real del browser (seekable: se setean al cargar el script, antes de cualquier frame)
-js.append('document.querySelectorAll(".titkey").forEach(function(k){var b=k.getBBox();var g=k.closest("g");var p=g?g.querySelector("path[id^=caja]"):null;if(p&&b.width>0){var x=b.x-6,y=b.y-3,w=b.width+12,h=b.height+6;p.setAttribute("d","M"+x+" "+(y+4)+" L"+(x+w-2)+" "+(y+1)+" L"+(x+w+1)+" "+(y+h-3)+" L"+(x+3)+" "+(y+h)+" Z");}});')
+js.append('document.querySelectorAll(".titkey").forEach(function(k){var b=k.getBBox();var g=k.closest("g");var p=g?g.querySelector("path[id^=caja]"):null;if(p&&b.width>0){var x=b.x+2,y=b.y-2,w=b.width-4,h=b.height+4;p.setAttribute("d","M"+x+" "+(y+4)+" L"+(x+w-2)+" "+(y+1)+" L"+(x+w+1)+" "+(y+h-3)+" L"+(x+3)+" "+(y+h)+" Z");}});')
 js.append('window.__timelines["main"]=tl;')
 js = [re.sub(r'ease:((?:power[12]|sine|bounce|back|elastic|circ|expo)\.(?:in|out|inOut)(?:\([^)]*\))?)', r'ease:"\1"', _j) for _j in js]
 js = ['gsap.registerPlugin(DrawSVGPlugin);', 'const tl=gsap.timeline({paused:true});'] + js
