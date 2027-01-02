@@ -21,7 +21,7 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
   <div class="lbl">Punch-in a la fila activa</div>
   <div class="sub">encuadre que sigue la acción (prueba aislada)</div>
   <div id="stageWrap">
-    <div class="matZone">
+    <div class="matZone" data-layout-allow-overlap data-layout-allow-safe-zone data-layout-ignore="panel_out_of_canvas">
       <div class="matHead"><span style="color:#3ddc97">x</span><span style="color:#b18cff">y</span><span style="color:#ffb04d">z</span><span class="sp"></span><span style="color:#f2c14e;margin-left:24px">b</span></div>
       <div class="row" id="row0"><span class="rlab" style="color:#38b6ff">F₁</span><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="gapb"></div><div class="cell">6</div></div>
       <div class="row" id="row1"><span class="rlab" style="color:#f2c14e">F₂</span><div class="cell">2</div><div class="cell">3</div><div class="cell">1</div><div class="gapb"></div><div class="cell">11</div></div>
@@ -34,13 +34,13 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 window.__timelines = window.__timelines || {};
 const tl=gsap.timeline({paused:true});
 /* foco fila 0 (centro y~445) desde t=0.5 */
-tl.fromTo("#stageWrap",{scale:1,x:0,y:0},{scale:1.35,x:-150,y:-90,duration:0.8,ease:"power3.out"},0.5);
+tl.fromTo("#stageWrap",{scale:1,x:0,y:0},{scale:1.18,x:-70,y:-40,duration:0.8,ease:"power3.out"},0.5);
 /* foco fila 1 (centro y~533) */
-tl.fromTo("#stageWrap",{scale:1.35,x:-150,y:-90},{scale:1.35,x:-150,y:-210,duration:0.8,ease:"power3.out"},3.2);
+tl.fromTo("#stageWrap",{scale:1.18,x:-70,y:-40},{scale:1.18,x:-70,y:-120,duration:0.8,ease:"power3.out"},3.2);
 /* foco celda b de F3 */
-tl.fromTo("#stageWrap",{scale:1.35,x:-150,y:-210},{scale:1.5,x:-40,y:-330,duration:0.8,ease:"power3.out"},5.9);
+tl.fromTo("#stageWrap",{scale:1.18,x:-70,y:-120},{scale:1.3,x:-120,y:-220,duration:0.8,ease:"power3.out"},5.9);
 /* vuelta al encuadre general */
-tl.fromTo("#stageWrap",{scale:1.5,x:-40,y:-330},{scale:1,x:0,y:0,duration:0.9,ease:"power3.inOut"},7.6);
+tl.fromTo("#stageWrap",{scale:1.3,x:-120,y:-220},{scale:1,x:0,y:0,duration:0.9,ease:"power3.inOut"},7.6);
 window.__timelines["main"]=tl;
 </script>
 </body></html>
