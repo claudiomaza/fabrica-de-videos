@@ -31,3 +31,16 @@
 - P4 TV10: cara grande con cejas/iris PASS; pelo corregido v3.1 en build local (pendiente re-snapshot junto con render).
 - P5 Patrick: torso redondeado + dedos + cuellos PASS; P9 Joe + fans PASS; P16 rig p16a sin re-leer en esta corrida.
 - Nota: boca por palabra y parpadeo son tweens seekable validados por diff temporal, no por inspección de un frame único.
+
+## Diagnose calidad visual (2027-01-02)
+- Reproducir: 12/16 verbos "aparecer" (no medibles por el gate); 0 gradients/filtros/sombras en el builder; WALL plano en 7 escenas.
+- Causa raíz: (1) diseño sin capa de arte (primitivas planas, sin luz/textura/sombra); (2) proceso: verbos débiles que el gate no puede refutar; (3) stack: solo GSAP core, sin MorphSVG/DrawSVG/MotionPath.
+- Skills verificadas: greensock/gsap-skills (oficial, plugins gratis), iart-ai svg-animation (MIT), BusyBee3333 gsap-explainer (patrones, no runtime), frankxai motion (CC0, QA). Descartada: molauu (React + CC BY-NC).
+- Fix propuesto sin instalar: capa de mundo por escena (gradiente + foco + viñeta + sombras + grano) + re-deklarar verbos medibles; preview de plugins recién si no alcanza. Detalle en storyboard.json > diagnostico_calidad_visual_20270102.
+
+## v4 fix A+B aplicado (pendiente snapshot capa 3)
+- A capa de mundo en las 16 escenas: gradiente vertical por ambiente, foco radial, viñeta y grano feTurbulence (defs bg/fc/vg/gr/bl por escena). Sombras de contacto difuminadas (bl) en P2 (sillón), P4 (TV10) y P16 (sillón). Todo estático = seekable, sin runtime nuevo.
+- B verbos medibles: caer×6, entrar×4, dibujarse×2, crecer, bajar, girar, avanzar. Cero "aparecer". Gate capa 1 reforzado: falla si el verbo no está en el set medible o si aparecer/resaltar > 4 (probado con inyección negativa: exit 1).
+- JS: 13 beats nuevos anclados a wordtimings reales (diez, sueño, persecución, Joe, Netflix, dinero, volvió, hermano, capítulo...), más los v3 (mentalista, vidente, sabe, rechazo). El globo gira 7° y vuelve; billetes caen en P11; sobres RECHAZADA caen en P15.
+- Fix colateral: pyramid() reutilizada en P1/P3 duplicaba ids del rig (p1watch-*): parametrizado con sufijo "-b" para P3. Verificado: 0 ids duplicados en el HTML final.
+- Build idempotente, 231.916 bytes. Pendiente: snapshot QA en beats + lectura de frames (capa 3) antes de renderizar. No se instalaron plugins.

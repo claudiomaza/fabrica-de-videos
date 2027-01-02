@@ -13,9 +13,9 @@
      "#piramide"
     ],
     "accion": {
-     "verbo": "aparecer",
-     "objeto": "#piramide",
-     "magnitud": "piramide de 10 TVs con el #1 dorado en la cima"
+     "verbo": "caer",
+     "objeto": "#piramideP1",
+     "magnitud": "piramide completa entra con diez: TV dorada #1 en la cima"
     }
    },
    {
@@ -29,9 +29,9 @@
      "#sillonNoche"
     ],
     "accion": {
-     "verbo": "aparecer",
-     "objeto": "#sillonNoche",
-     "magnitud": "sillon con reloj 3:53 AM y ventana con luna"
+     "verbo": "entrar",
+     "objeto": "#sillonNocheFig",
+     "magnitud": "sillon con espectador entra desde la izquierda: reloj 3:53 AM y ventana con luna"
     }
    },
    {
@@ -45,9 +45,9 @@
      "#titDiezSeis"
     ],
     "accion": {
-     "verbo": "aparecer",
+     "verbo": "caer",
      "objeto": "#titDiezSeis",
-     "magnitud": "titulo Empezamos del diez al seis sobre la piramide"
+     "magnitud": "titulo Empezamos del diez al seis cae sobre la piramide"
     }
    },
    {
@@ -61,9 +61,9 @@
      "#tv10"
     ],
     "accion": {
-     "verbo": "resaltar",
-     "objeto": "#tv10",
-     "magnitud": "TV #10 se engrandece: EL MENTALISTA"
+     "verbo": "crecer",
+     "objeto": "#tv10Big",
+     "magnitud": "TV #10 crece de 0.82 a 1.08: EL MENTALISTA"
     }
    },
    {
@@ -93,9 +93,9 @@
      "#fotoFamilia"
     ],
     "accion": {
-     "verbo": "aparecer",
+     "verbo": "entrar",
      "objeto": "#fotoFamilia",
-     "magnitud": "foto familiar: perdio a su familia"
+     "magnitud": "foto familiar (marco + familia) entra al subir con 'perdio a su familia'"
     }
    },
    {
@@ -109,9 +109,9 @@
      "#tablero"
     ],
     "accion": {
-     "verbo": "aparecer",
+     "verbo": "caer",
      "objeto": "#tablero",
-     "magnitud": "tablero de fotos ? + sello +5 TEMPORADAS"
+     "magnitud": "tablero de fotos ? + sello +5 TEMPORADAS cae detras de Patrick"
     }
    },
    {
@@ -125,9 +125,9 @@
      "#libreriaFig"
     ],
     "accion": {
-     "verbo": "aparecer",
-     "objeto": "#libreriaFig",
-     "magnitud": "Joe en la libreria con libro rojo abierto"
+     "verbo": "entrar",
+     "objeto": "#joeLibreria",
+     "magnitud": "Joe con libro rojo abierto entra desde la izquierda en la libreria"
     }
    },
    {
@@ -157,9 +157,9 @@
      "#netflixFig"
     ],
     "accion": {
-     "verbo": "aparecer",
-     "objeto": "#netflixFig",
-     "magnitud": "pantalla STREAMING NETFLIX con butacas de fans"
+     "verbo": "caer",
+     "objeto": "#netflixSign",
+     "magnitud": "letrero NETFLIX cae sobre Joe con 'Netflix'"
     }
    },
    {
@@ -173,9 +173,9 @@
      "#enmascarado"
     ],
     "accion": {
-     "verbo": "aparecer",
-     "objeto": "#enmascarado",
-     "magnitud": "enmascarado rojo con billetes y boveda detras"
+     "verbo": "caer",
+     "objeto": "#billetesCaen",
+     "magnitud": "billetes en euros caen sobre la boveda al imprimir el dinero"
     }
    },
    {
@@ -189,9 +189,9 @@
      "#globoFig"
     ],
     "accion": {
-     "verbo": "aparecer",
-     "objeto": "#globoFig",
-     "magnitud": "TV casi cancelada -> globo terraqueo fenomeno mundial"
+     "verbo": "girar",
+     "objeto": "#globoTerraqueo",
+     "magnitud": "globo terraqueo gira 7 grados y vuelve al centro: fenomeno mundial"
     }
    },
    {
@@ -205,9 +205,9 @@
      "#presoFig"
     ],
     "accion": {
-     "verbo": "aparecer",
+     "verbo": "avanzar",
      "objeto": "#presoFig",
-     "magnitud": "preso 94941 contra pared de ladrillos"
+     "magnitud": "preso 94941 avanza desde la izquierda contra la pared de ladrillos"
     }
    },
    {
@@ -237,9 +237,9 @@
      "#sobresRech"
     ],
     "accion": {
-     "verbo": "aparecer",
+     "verbo": "caer",
      "objeto": "#sobresRech",
-     "magnitud": "sobres RECHAZADA cayendo"
+     "magnitud": "sobres RECHAZADA caen con 'rechazo'"
     }
    },
    {
@@ -253,9 +253,9 @@
      "#sillonFinal"
     ],
     "accion": {
-     "verbo": "aparecer",
+     "verbo": "entrar",
      "objeto": "#sillonFinal",
-     "magnitud": "dos amigos en sillon a las 6:00 AM con pochoclos"
+     "magnitud": "dos amigos en sillon entran y se acomodan a las 6:00 AM"
     }
    }
   ],
@@ -266,6 +266,10 @@
    "audio": {
     "dur_s": 70.5
    }
+  },
+  "capa_mundo": {
+   "descripcion": "gradiente vertical de fondo por escena + foco radial + viniata + sombra de contacto difuminada + grano feTurbulence (todo estatico/seekable, defs por escena)",
+   "sombras": "ellipse blur stdDeviation 10 bajo protagonista de cada plano"
   }
  },
  "diagnostico_calidad_v8": {
@@ -398,5 +402,59 @@
    "dedos en las manos",
    "cara grande + cejas en TV mentalista"
   ]
+ },
+ "diagnostico_calidad_visual_20270102": {
+  "fecha": "2027-01-02",
+  "reproducir": "12 de 16 verbos = 'aparecer' (gate no puede medirlos); 0 gradients/filtros/sombras en builder; WALL plano reutilizado en 7 escenas; 16 calls person() sin variante de ambiente",
+  "observar": [
+   "sin profundidad: todo fill plano, sin luz foco ni sombra de contacto",
+   "sin textura: fondos lisos vs pared rayada/texturada del original",
+   "sin vida mas alla del rig: objetos secundarios estaticos (billetes, sobres, libros)",
+   "verbos debiles: aparecer/resaltar no verificables por diff; solo bajar/dibujarse (3/16) son medibles"
+  ],
+  "hipotesis": "Causa raiz en 3 niveles: (1) DISENO: el builder compone con primitivas rect/circle sin capa de arte (sin gradients, filtros, sombras, texturas) -> imagen plana por construccion, no por falta de skill; (2) PROCESO: mapa declara 'aparecer' en vez de la accion visible de cada plano -> el gate capa 2 no puede fallar por falta de movimiento; (3) STACK: falta MorphSVG/DrawSVG/MotionPath/CustomBounce del bundle GSAP completo (solo core via CDN) y falta una capa de 'mundo' por escena (gradiente+viñeta+grano+sombra) como patron reutilizable.",
+  "skills_candidatas": [
+   {
+    "skill": "greensock/gsap-skills (oficial GSAP, MIT en el repo de skills; plugins GSAP gratis incl. comerciales)",
+    "aportaria": "MorphSVG (sonrisa->O, TV que se abre), DrawSVG (planos del torso, rutas del globo), MotionPath (billetes/sobres con trayectoria), CustomBounce/CustomWiggle (peso en caidas y stamps)",
+    "compatibilidad": "alta: mismo GSAP seekable; plugins via npm/gsap publico, sin token",
+    "riesgo": "bajo: vendor/DLL? no, JS inline; probar 1 variable por preview"
+   },
+   {
+    "skill": "iart-ai/web-animation-skills > svg-animation (MIT segun repo)",
+    "aportaria": "draw-on con pathLength=1, morph con igual estructura de comandos (sin plugin), SVGO seguro para animacion, harness ?t=N de QA",
+    "compatibilidad": "alta: tecnicas CSS/SMIL/GSAP congelables como funcion de t",
+    "riesgo": "bajo: SMIL no usar en timeline; usar solo patrones GSAP/CSS"
+   },
+   {
+    "skill": "BusyBee3333/animated-explainer-skills > gsap-explainer",
+    "aportaria": "patrones probados: mascota/host, poblaciones de personajes, viñeta+grano de camara, drop-with-squash, stamp-slam, forced-overlap; scaffold.html ejecutable",
+    "compatibilidad": "media: su harness usa setTimeout/CSS (no seekable fino); copiar PATRONES, no el harness. Muchas tecnicas ya las tenemos (capas, squash propio en ply2d)",
+    "riesgo": "medio: no importar su runtime; extraer 3-4 patrones"
+   },
+   {
+    "skill": "frankxai/awesome-motion-design-agent-skills (5 skills, CC0-1.0 segun README)",
+    "aportaria": "auditoria de motion (easing 150-250ms ease-out, reduced-motion disegnado, QA en device real)",
+    "compatibilidad": "media: util como checklist de QA, no como motor visual",
+    "riesgo": "bajo: solo lectura de criterios; verificar SKILL.md puntuales antes de adoptar"
+   }
+  ],
+  "descartadas": [
+   {
+    "skill": "molauu/svg-character-animator",
+    "motivo": "runtime React/state-machine interactivo, no seekable; arte de ejemplos CC BY-NC 4.0 (verificado antes)"
+   },
+   {
+    "skill": "iart-ai (resto del pack: glassmorphism, ascii, lottie)",
+    "motivo": "fuera del molde flat-cartoon; glassmorphism/ascii rompen la estetica medida"
+   }
+  ],
+  "fix_propuesto": "Sin instalar nada nuevo todavia: (A) capa de mundo por escena en el builder: linearGradient de fondo + spotlight radial + viñeta + sombra de contacto eliptica bajo cada personaje/objeto + grano feTurbulence con opacity baja (todo estatico, seekable); (B) re-declarar verbos medibles por plano (caer/girar/dibujarse/encenderse) en mapa_v4 y hacer que el gate falle si 'aparecer' supera 4; (C) 1 preview aislada MorphSVG/DrawSVG solo si A+B no alcanzan. Orden: A y B en la misma pasada v4, QA con frames + diff, recien ahi decidir plugins."
+ },
+ "fix_calidad_v4": {
+  "fecha": "2027-01-02",
+  "A": "capa de mundo por escena en build-you.py (capa_mundo)",
+  "B": "verbos medibles en los 16 planos; gate capa1 falla si aparecer/resaltar >4 o verbo fuera del set medible",
+  "pendiente": "snapshot QA capa3 antes de renderizar"
  }
 }

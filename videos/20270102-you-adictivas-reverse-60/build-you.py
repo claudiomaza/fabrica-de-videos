@@ -28,10 +28,37 @@ S = {n: esc(n) for n in range(1, N+1)}
 # GATE capa 1
 PLANOS = M.get("planos", [])
 req(len(PLANOS) >= N, "gate: mapa_v4.planos debe tener los 16 planos con accion")
+VERBOS_MEDIBLES = {"caer","bajar","subir","entrar","crecer","girar","avanzar","dibujarse","encenderse","resaltar"}
+_verbos_debiles = 0
 for _pl in PLANOS:
     _ac = _pl.get("accion") or {}
     req(bool(_ac.get("verbo") and _ac.get("objeto") and _ac.get("magnitud")),
         f"gate capa1: {_pl.get('plano')} sin accion declarada")
+    _v = _ac.get("verbo")
+    req(_v in VERBOS_MEDIBLES,
+        f"gate capa1: {_pl.get('plano')} verbo '{_v}' no medible por diff; usar {sorted(VERBOS_MEDIBLES)}")
+    if _v in ("aparecer","resaltar"): _verbos_debiles += 1
+req(_verbos_debiles <= 4,
+    f"gate capa1: {_verbos_debiles} verbos debiles (aparecer/resaltar); maximo 4")
+
+
+# ---------- capa de mundo por escena (fix A) ----------
+def mundo(n, top, bot, foco_cy=640, foco_rx=340, foco_ry=520, vi_op=".34", grain_op=".055"):
+    """Gradiente vertical + foco radial + viniata + grano. Todo estatico (seekable)."""
+    return (f'<defs>'
+      f'<linearGradient id="bg{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bot}"/></linearGradient>'
+      f'<radialGradient id="fc{n}" cx="0.5" cy="{foco_cy/1280:.3f}" r="0.62"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset="0.55" stop-color="#ffffff" stop-opacity=".05"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>'
+      f'<radialGradient id="vg{n}" cx="0.5" cy="0.46" r="0.85"><stop offset="0.62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="{vi_op}"/></radialGradient>'
+      f'<filter id="gr{n}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>'
+      f'<filter id="bl{n}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10"/></filter>'
+      f'</defs>'
+      f'<rect x="0" y="0" width="720" height="1280" fill="url(#bg{n})"/>'
+      f'<ellipse cx="360" cy="{foco_cy}" rx="{foco_rx}" ry="{foco_ry}" fill="url(#fc{n})"/>')
+def sombra(n, cx, cy, rx, ry=22):
+    return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#000" opacity=".42" filter="url(#bl{n})"/>'
+def cierre_mundo(n, grain_op=".055"):
+    return (f'<rect x="0" y="0" width="720" height="1280" fill="url(#vg{n})" pointer-events="none"/>'
+            f'<rect x="0" y="0" width="720" height="1280" filter="url(#gr{n})" opacity="{grain_op}" pointer-events="none"/>')
 
 # ---------- componentes flat medidos del original ----------
 WALL = '<rect x="0" y="0" width="720" height="1280" fill="#2e4a4d"/>' + "".join(
@@ -168,7 +195,7 @@ def sofa(x, y, w=460, h=300):
       f'<rect x="{x+w-50}" y="{y+70}" width="64" height="{h-70}" rx="26" fill="#e0a83c" stroke="#111" stroke-width="6"/>'
       f'<line x1="{x+18}" y1="{y+h-120}" x2="{x+w-18}" y2="{y+h-120}" stroke="#9e6d14" stroke-width="6"/></g>')
 
-def pyramid():
+def pyramid(suf=""):
     parts = [WALL, SHELF]
     parts.append(tv(268, 300, 184, 128, 1, "gold"))
     parts.append(tv(150, 452, 184, 128, 2, "q")); parts.append(tv(386, 452, 184, 128, 3, "q"))
@@ -177,48 +204,49 @@ def pyramid():
     parts.append(tv(366, 756, 160, 128, 8, "robo")); parts.append(tv(540, 756, 160, 128, 7, "preso"))
     # espalda en sillon (abajo)
     parts.append(sofa(130, 1010, 460, 250))
-    parts.append(person(360, 1088, hair="#2b1a10", shirt="#2e8b57", expr="happy", scale=0.9, collar="hoodie", glasses=True, iris="#5b3a2b", rig="p1watch"))
+    parts.append(person(360, 1088, hair="#2b1a10", shirt="#2e8b57", expr="happy", scale=0.9, collar="hoodie", glasses=True, iris="#5b3a2b", rig=("p1watch"+suf if suf else "p1watch")))
     return "".join(parts)
 
 def escena(n):
     if n == 1:
-        return pyramid() + '<g id="piramide"></g>'
+        return mundo(1, "#38565a", "#1c2c2c", foco_cy=620) + '<g id="piramideP1">' + pyramid() + '</g><g id="piramide"></g>' + cierre_mundo(1)
     if n == 2:
-        return (WALL
+        return (mundo(2, "#3a5c60", "#1c2c2c", foco_cy=700) + WALL
           + '<circle cx="168" cy="300" r="78" fill="#e8dcc8" stroke="#111" stroke-width="6"/><line x1="168" y1="300" x2="168" y2="240" stroke="#111" stroke-width="6"/><line x1="168" y1="300" x2="204" y2="270" stroke="#111" stroke-width="6"/><rect x="104" y="392" width="128" height="36" rx="10" fill="#274a7a"/><text x="168" y="418" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">3:53 AM</text>'
           + '<rect x="470" y="206" width="180" height="168" rx="8" fill="#16263f" stroke="#8a6a3a" stroke-width="8"/><path d="M610 250 A34 34 0 1 0 610 318 A26 26 0 1 1 610 250" fill="#f2e8b0"/>'
-          + sofa(130, 880, 460, 300) + person(360, 968, hair="#2b1a10", shirt="#2e8b57", expr="surprise", scale=1.15, collar="hoodie", glasses=True, iris="#5b3a2b", rig="p2watch")
-          + '<g id="sillonNoche"></g>')
+          + '<g id="sillonNocheFig">' + sombra(2, 360, 1188, 250) + sofa(130, 880, 460, 300) + person(360, 968, hair="#2b1a10", shirt="#2e8b57", expr="surprise", scale=1.15, collar="hoodie", glasses=True, iris="#5b3a2b", rig="p2watch")
+          + '</g>' + cierre_mundo(2))
     if n == 3:
-        return pyramid() + '<rect x="86" y="150" width="548" height="64" rx="20" fill="#b83a2a" stroke="#5e1608" stroke-width="5"/><text x="360" y="194" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">EMPEZAMOS DEL DIEZ AL SEIS</text><g id="titDiezSeis"></g>'
+        return mundo(3, "#38565a", "#1c2c2c", foco_cy=620) + pyramid("-b") + '<rect x="86" y="150" width="548" height="64" rx="20" fill="#b83a2a" stroke="#5e1608" stroke-width="5"/><text x="360" y="194" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">EMPEZAMOS DEL DIEZ AL SEIS</text><g id="titDiezSeis"></g>' + cierre_mundo(3)
     if n == 4:
-        s = WALL + '<g id="tv10Big">' + tv(150, 560, 420, 280, 10, "mentalista") + '</g>'
+        s = mundo(4, "#3a5c60", "#1c2c2c", foco_cy=700) + WALL + sombra(4, 360, 870, 230) + '<g id="tv10Big">' + tv(150, 560, 420, 280, 10, "mentalista") + '</g>'
         s += '<rect x="110" y="900" width="500" height="70" rx="22" fill="#b83a2a" stroke="#5e1608" stroke-width="5"/><text x="360" y="946" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">EL MENTALISTA</text>'
+        s += cierre_mundo(4)
         return s
     if n == 5:
-        return ('<rect x="0" y="0" width="720" height="1280" fill="#123528"/>'
+        return (mundo(5, "#1d4d38", "#0b2418", foco_cy=760)
           + '<polygon points="300,0 420,0 560,1280 160,1280" fill="#1d5a40" opacity=".65"/>'
           + '<rect x="36" y="230" width="170" height="52" rx="16" fill="#b83a2a"/><circle cx="62" cy="256" r="8" fill="#fff"/><text x="132" y="265" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">EN VIVO</text>'
           + '<g id="bolaCristal">' + person(360, 758, hair="#e8c33c", shirt="#5b6470", expr="happy", scale=1.5, hair_style="sweep", collar="shirt", rig="p5patrick")
-          + '<circle cx="360" cy="1010" r="92" fill="#7fd4e8" stroke="#274a5e" stroke-width="6"/><text x="360" y="1032" text-anchor="middle" font-size="44" font-weight="900" fill="#dff8ff">?</text></g>')
+          + '<circle cx="360" cy="1010" r="92" fill="#7fd4e8" stroke="#274a5e" stroke-width="6"/><text x="360" y="1032" text-anchor="middle" font-size="44" font-weight="900" fill="#dff8ff">?</text></g>' + cierre_mundo(5))
     if n == 6:
-        return (WALL
+        return (mundo(6, "#3a5c60", "#1c2c2c", foco_cy=600) + WALL
           + '<rect x="90" y="300" width="540" height="470" rx="12" fill="#241a33" stroke="#c9a23c" stroke-width="14"/>'
           + person(300, 558, hair="#5b3a52", shirt="#7a2b4d", expr="happy", scale=1.05, hair_style="long", rig="p6wife")
           + person(470, 578, hair="#e8c33c", shirt="#5b6470", expr="sad", scale=1.3, hair_style="sweep", collar="shirt", rig="p6patrick")
-          + '<rect x="60" y="812" width="600" height="220" fill="#4a3421"/><g id="fotoFamilia"></g>')
+          + '<g id="fotoFamilia"><rect x="60" y="812" width="600" height="220" fill="#4a3421"/></g>' + cierre_mundo(6))
     if n == 7:
-        s = WALL + '<rect x="56" y="250" width="608" height="440" rx="16" fill="#8a6a42" stroke="#4a2b12" stroke-width="8"/>'
+        s = mundo(7, "#3a5c60", "#1c2c2c", foco_cy=560) + WALL + '<g id="tablero"><rect x="56" y="250" width="608" height="440" rx="16" fill="#8a6a42" stroke="#4a2b12" stroke-width="8"/>'
         s += '<rect x="84" y="300" width="110" height="140" rx="6" fill="#f2ead8"/><text x="139" y="390" text-anchor="middle" font-size="64" font-weight="900" fill="#c9a23c">?</text>'
         s += '<rect x="526" y="300" width="110" height="140" rx="6" fill="#f2ead8"/><text x="581" y="390" text-anchor="middle" font-size="64" font-weight="900" fill="#c9a23c">?</text>'
         s += '<rect x="84" y="500" width="110" height="130" rx="6" fill="#f2ead8"/><text x="139" y="584" text-anchor="middle" font-size="56" font-weight="900" fill="#c9a23c">?</text>'
         s += '<rect x="526" y="500" width="110" height="130" rx="6" fill="#f2ead8"/><text x="581" y="584" text-anchor="middle" font-size="56" font-weight="900" fill="#c9a23c">?</text>'
         s += '<rect x="288" y="380" width="144" height="150" rx="10" fill="#f2ead8"/><circle cx="360" cy="450" r="42" fill="none" stroke="#b83a2a" stroke-width="8"/><path d="M332 444 Q360 472 388 444" stroke="#b83a2a" stroke-width="8" fill="none"/>'
         s += '<rect x="200" y="590" width="320" height="58" rx="18" fill="#b83a2a"/><text x="360" y="630" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">+5 TEMPORADAS</text>'
-        s += person(360, 978, hair="#e8c33c", shirt="#5b6470", expr="happy", scale=1.25, hair_style="sweep", collar="vest", rig="p7patrick") + '<g id="tablero"></g>'
+        s += '</g>' + person(360, 978, hair="#e8c33c", shirt="#5b6470", expr="happy", scale=1.25, hair_style="sweep", collar="vest", rig="p7patrick") + cierre_mundo(7)
         return s
     if n == 8:
-        s = '<rect x="0" y="0" width="720" height="1280" fill="#2b1c14"/>'
+        s = mundo(8, "#3d2c1e", "#170f08", foco_cy=640)
         cols = ["#7a3b2e","#2e5a7a","#3f7a3a","#c98a2e","#6d3a7a","#a83a3a","#2a6d6d","#d8b13c"]
         for row, yy in enumerate((180, 430, 680, 930)):
             s += f'<rect x="0" y="{yy+150}" width="720" height="22" fill="#5b3a22"/>'
@@ -228,11 +256,11 @@ def escena(n):
                 w = 34 + (k*7 % 26); h = 132 + (k*11 % 30)
                 s += f'<rect x="{x}" y="{yy+150-h}" width="{w}" height="{h}" rx="4" fill="{cols[k%8]}" stroke="#1c120a" stroke-width="3"/>'
                 x += w + 10; k += 1
-        s += person(360, 958, hair="#2b1a10", shirt="#2e6d6d", expr="happy", scale=1.35, collar="hoodie", rig="p8joe")
+        s += '<g id="joeLibreria">' + person(360, 958, hair="#2b1a10", shirt="#2e6d6d", expr="happy", scale=1.35, collar="hoodie", rig="p8joe") + '</g>'
         s += '<rect x="250" y="1090" width="220" height="120" rx="8" fill="#b83a2a" stroke="#111" stroke-width="5"/><line x1="360" y1="1090" x2="360" y2="1210" stroke="#111" stroke-width="5"/>'
-        return s + '<g id="libreriaFig"></g>'
+        return s + cierre_mundo(8)
     if n == 9:
-        s = ('<rect x="0" y="0" width="720" height="1280" fill="#274a5e"/>'
+        s = (mundo(9, "#35566b", "#152936", foco_cy=640)
           + '<polygon points="300,0 420,0 560,1280 160,1280" fill="#8fb8c9" opacity=".35"/>')
         s += ('<g id="placaJoe"><rect x="66" y="360" width="588" height="170" rx="20" fill="#f2ead8" stroke="#111" stroke-width="6"/>'
           '<text x="360" y="440" text-anchor="middle" font-size="58" font-weight="900" fill="#222">JOE NO ES</text>'
@@ -242,43 +270,41 @@ def escena(n):
             s += f'<path d="M{x} 1080 Q{x-18} 1052 {x} 1036 Q{x+18} 1052 {x} 1080 Z" fill="#b83a2a" stroke="#5e1608" stroke-width="4"/>'
         for i, c in enumerate(["#2e8b57","#7a2b4d","#2e5aa8","#c98a2e","#2e8b57"]):
             s += person(80 + i*140, 1178, hair="#2b1a10", shirt=c, expr="surprise", scale=0.62, hair_style="bun" if i%2==0 else "long")
-        return s
+        return s + cierre_mundo(9)
     if n == 10:
-        s = '<rect x="0" y="0" width="720" height="1280" fill="#3a1c2e"/>' + WALL
-        s = '<rect x="0" y="0" width="720" height="1280" fill="#4a2233"/>'
+        s = mundo(10, "#5a2c40", "#24101a", foco_cy=560)
         s += '<rect x="90" y="300" width="540" height="380" rx="18" fill="#b83a2a" stroke="#5e1608" stroke-width="6"/>'
         s += '<rect x="230" y="252" width="260" height="54" rx="16" fill="#e8a91c"/><text x="360" y="290" text-anchor="middle" font-size="28" font-weight="900" fill="#111">★ STREAMING ★</text>'
         s += person(360, 518, hair="#2b1a10", shirt="#2e6d6d", expr="happy", scale=1.25, collar="hoodie", glasses=True, iris="#5b3a2b", rig="p10watch")
-        s += '<rect x="220" y="640" width="280" height="62" rx="18" fill="#8f1d12"/><text x="360" y="684" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">NETFLIX</text>'
+        s += '<g id="netflixSign"><rect x="220" y="640" width="280" height="62" rx="18" fill="#8f1d12"/><text x="360" y="684" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">NETFLIX</text></g>'
         for r in range(3):
             for c in range(5):
                 s += person(86 + c*137, 828 + r*148, hair="#3a2415", shirt=["#2e8b57","#c96a2e","#2e5aa8","#c98a2e","#7a2b4d"][(r+c) % 5], expr="happy", scale=0.58, hair_style="bun" if (r+c)%3==0 else "short")
-        return s + '<g id="netflixFig"></g>'
+        return s + cierre_mundo(10)
     if n == 11:
-        s = '<rect x="0" y="0" width="720" height="1280" fill="#4d0f14"/>'
+        s = mundo(11, "#661a20", "#26090c", foco_cy=620)
         s += '<circle cx="360" cy="560" r="320" fill="#2b2b33" stroke="#c98a2e" stroke-width="26"/>'
         s += '<circle cx="360" cy="560" r="96" fill="none" stroke="#e8b13c" stroke-width="16"/><path d="M360 464 L360 656 M276 512 L444 608 M444 512 L276 608" stroke="#e8b13c" stroke-width="14"/>'
         bills = "".join(f'<rect x="{60+(i*97)%560}" y="{220+(i*61)%620}" width="92" height="40" rx="4" fill="#5aa85a" stroke="#1d4d1d" stroke-width="3" transform="rotate({(i*37)%70-35} {60+(i*97)%560} {220+(i*61)%620})"/><text x="{96+(i*97)%560}" y="{248+(i*61)%620}" font-size="22" font-weight="900" fill="#dff8df">€</text>' for i in range(14))
-        s += bills
+        s += '<g id="billetesCaen">' + bills + '</g>'
         s += ('<g id="enmascarado"><circle cx="360" cy="800" r="150" fill="#c0392b" stroke="#111" stroke-width="6"/>'
           '<ellipse cx="360" cy="812" rx="96" ry="104" fill="#f2ead8" stroke="#111" stroke-width="5"/>'
           '<circle cx="322" cy="788" r="10" fill="#111"/><circle cx="398" cy="788" r="10" fill="#111"/>'
           '<path d="M322 812 Q360 796 398 812" stroke="#111" stroke-width="7" fill="none"/><path d="M330 872 Q360 884 390 872" stroke="#111" stroke-width="7" fill="none"/>'
-          '<path d="M288 900 L432 900 L452 1150 L268 1150 Z" fill="#c0392b" stroke="#111" stroke-width="6"/></g>')
+          '<path d="M288 900 L432 900 L452 1150 L268 1150 Z" fill="#c0392b" stroke="#111" stroke-width="6"/></g>' + cierre_mundo(11))
         return s
     if n == 12:
-        s = ('<rect x="0" y="0" width="720" height="1280" fill="#16263f"/>'
-          '<circle cx="360" cy="640" r="300" fill="#1d4d6d" stroke="#5fb8d8" stroke-width="6"/>'
+        s = (mundo(12, "#1f3552", "#0a141f", foco_cy=640)
+          +           '<g id="globoTerraqueo"><circle cx="360" cy="640" r="300" fill="#1d4d6d" stroke="#5fb8d8" stroke-width="6"/>'
           '<path d="M150 520 Q220 430 300 520 Q330 640 260 760 Q180 700 150 600 Z" fill="#3f9e5f"/>'
           '<path d="M360 480 Q450 420 520 500 Q550 620 460 720 Q380 640 360 560 Z" fill="#3f9e5f"/>'
           '<path d="M490 700 Q560 680 580 740 Q540 800 480 760 Z" fill="#3f9e5f"/>'
           '<path d="M180 560 L420 520 L500 640" stroke="#f2c14e" stroke-width="5" stroke-dasharray="12 8" fill="none"/>'
           '<circle cx="180" cy="560" r="12" fill="#e33b3b"/><circle cx="420" cy="520" r="12" fill="#e33b3b"/><circle cx="500" cy="640" r="12" fill="#e33b3b"/>'
-          '<rect x="110" y="1020" width="500" height="70" rx="20" fill="#b83a2a"/><text x="360" y="1066" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">FENÓMENO MUNDIAL</text>'
-          '<g id="globoFig"></g>')
+          '</g><rect x="110" y="1020" width="500" height="70" rx="20" fill="#b83a2a"/><text x="360" y="1066" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">FENÓMENO MUNDIAL</text>' + cierre_mundo(12))
         return s
     if n == 13:
-        s = '<rect x="0" y="0" width="720" height="1280" fill="#2b3440"/>'
+        s = mundo(13, "#3a4658", "#141a24", foco_cy=700)
         for r in range(14):
             y = 60 + r*84
             off = 60 if r % 2 else 0
@@ -286,33 +312,35 @@ def escena(n):
                 s += f'<rect x="{off+c*124}" y="{y}" width="112" height="68" rx="10" fill="#3d4a5e" stroke="#1c232e" stroke-width="4"/>'
         s += ('<g id="presoFig">' + person(470, 918, hair="#2b1a10", shirt="#3a6ea8", expr="happy", scale=1.5, collar="hoodie", iris="#3a6ea8", rig="p13preso")
           + '<rect x="500" y="1040" width="90" height="36" rx="6" fill="#e8dcc8"/><text x="545" y="1066" text-anchor="middle" font-size="22" font-weight="900" fill="#222">94941</text></g>')
-        return s
+        return s + cierre_mundo(13)
     if n == 14:
-        s = '<rect x="0" y="0" width="720" height="1280" fill="#14406e"/>'
+        s = mundo(14, "#17507e", "#081e33", foco_cy=700)
         s += "".join(f'<line x1="{x}" y1="0" x2="{x}" y2="1280" stroke="#2a6db0" stroke-width="2"/>' for x in range(0, 720, 60))
         s += "".join(f'<line x1="0" y1="{y}" x2="720" y2="{y}" stroke="#2a6db0" stroke-width="2"/>' for y in range(0, 1280, 60))
         s += '<rect x="70" y="220" width="580" height="300" fill="none" stroke="#7fd4e8" stroke-width="4"/><text x="90" y="258" font-size="22" fill="#7fd4e8">FOX RIVER — SECTOR A</text><text x="470" y="258" font-size="22" fill="#7fd4e8">BLOQUE C-14</text>'
         torso = (person(360, 758, hair="#2b1a10", shirt="#d8b48f", expr="surprise", scale=1.55, collar="plain", iris="#5b3a2b", rig="p14preso")
           + '<g id="planosTorso" fill="none" stroke="#4a2b12" stroke-width="5"><rect x="288" y="868" width="144" height="118"/><line x1="288" y1="927" x2="432" y2="927"/><line x1="360" y1="868" x2="360" y2="986"/><path d="M300 978 L330 940 L360 978 M360 940 L390 978 L420 940"/></g>')
-        return s + torso
+        return s + torso + cierre_mundo(14)
     if n == 15:
-        s = WALL
+        s = mundo(15, "#3a5c60", "#1c2c2c", foco_cy=560) + WALL
+        s += '<g id="sobresRech">'
         for i, (x, y, r) in enumerate([(110, 330, -18), (120, 560, 10), (460, 340, 8), (480, 520, -6), (540, 640, 14)]):
             s += (f'<g transform="translate({x} {y}) rotate({r})"><rect x="0" y="0" width="190" height="120" rx="8" fill="#f2ead8" stroke="#8a7a5e" stroke-width="4"/>'
                   f'<path d="M0 0 L95 62 L190 0" fill="none" stroke="#8a7a5e" stroke-width="4"/>'
                   f'<rect x="28" y="52" width="134" height="38" rx="12" fill="#b83a2a"/><text x="95" y="80" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">RECHAZADA</text></g>')
-        return s + '<g id="sobresRech"></g>'
+        s += '</g>'
+        return s + cierre_mundo(15)
     if n == 16:
-        s = (WALL
+        s = (mundo(16, "#3a5c60", "#1c2c2c", foco_cy=720) + WALL
           + '<circle cx="160" cy="300" r="78" fill="#e8dcc8" stroke="#111" stroke-width="6"/><line x1="160" y1="300" x2="160" y2="234" stroke="#111" stroke-width="6"/><line x1="160" y1="300" x2="206" y2="332" stroke="#e33b3b" stroke-width="6"/>'
           + '<rect x="96" y="392" width="128" height="36" rx="10" fill="#c96a2e"/><text x="160" y="418" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">6:00 AM</text>'
           + '<rect x="470" y="206" width="180" height="168" rx="8" fill="#7a4a2e" stroke="#4a2b12" stroke-width="8"/><circle cx="560" cy="290" r="40" fill="#f2c14e"/>'
-          + sofa(110, 820, 500, 320)
+          + sombra(16, 360, 1160, 270) + '<g id="sillonFinal">' + sofa(110, 820, 500, 320)
           + person(270, 938, hair="#2b1a10", shirt="#2e8b57", expr="surprise", scale=1.15, collar="hoodie", glasses=True, iris="#5b3a2b", rig="p16a")
           + person(470, 938, hair="#5b3a52", shirt="#c0392b", expr="happy", scale=1.15, hair_style="bun", collar="hoodie", rig="p16b")
           + '<rect x="318" y="1060" width="100" height="110" rx="8" fill="#f2ead8" stroke="#b83a2a" stroke-width="6"/><path d="M330 1060 L330 1170 M352 1060 L352 1170 M374 1060 L374 1170 M396 1060 L396 1170" stroke="#b83a2a" stroke-width="7"/>'
           + '<rect x="180" y="640" width="360" height="78" rx="20" fill="#f2ead8" stroke="#111" stroke-width="5"/><text x="360" y="692" text-anchor="middle" font-size="32" font-weight="900" fill="#222">¡Solo un capítulo más!</text>'
-          + '<g id="sillonFinal"></g>')
+          + '</g>' + cierre_mundo(16))
         return s
     return WALL
 
@@ -403,6 +431,28 @@ try:
     t_sob = anchor("rechazo", 15)
     js.append(f'tl.fromTo("#sobresRech",{{y:-160,opacity:0}},{{y:0,opacity:1,duration:1.1,ease:"power2.out"}},{t_sob:.3f});')
 except SystemExit: pass
+# acciones medibles fix B (verbos del mapa declarados en storyboard.json)
+def _add(sel, frm, to, word, scene, fmt="{:.3f}"):
+    try:
+        _t = anchor(word, scene)
+        js.append('tl.fromTo("' + sel + '",{' + frm + '},{' + to + '},' + format(_t, ".3f") + ');')
+    except SystemExit:
+        pass
+_add("#piramideP1", "y:-140,opacity:0", "y:0,opacity:1,duration:0.9,ease:power2.out", "diez", 1)
+_add("#sillonNocheFig", "x:-720", "x:0,duration:0.9,ease:power2.out", "sueno", 2)
+_add("#titDiezSeis", "y:-90,opacity:0", "y:0,opacity:1,duration:0.6,ease:power2.out", "diez", 3)
+_add("#fotoFamilia", "y:120,opacity:0", "y:0,opacity:1,duration:0.7,ease:power2.out", "perdio", 6)
+_add("#tablero", "y:-160", "y:0,duration:0.8,ease:power2.out", "persecucion", 7)
+_add("#joeLibreria", "x:-720", "x:0,duration:0.9,ease:power2.out", "joe", 8)
+_add("#netflixSign", "y:-160,opacity:0", "y:0,opacity:1,duration:0.6,ease:power2.out", "netflix", 10)
+_add("#billetesCaen", "y:-420,opacity:0", "y:0,opacity:1,duration:1.2,ease:power1.out", "dinero", 11)
+_add("#globoTerraqueo", "rotation:0,svgOrigin:\"360 640\"", "rotation:7,svgOrigin:\"360 640\",duration:0.55,ease:sine.inOut", "volvio", 12)
+try:
+    _t = anchor("volvio", 12)
+    js.append(f'tl.to("#globoTerraqueo",{{rotation:0,svgOrigin:"360 640",duration:0.55,ease:"sine.inOut"}},{_t+0.7:.3f});')
+except SystemExit: pass
+_add("#presoFig", "x:-260", "x:0,duration:0.9,ease:power2.out", "hermano", 13)
+_add("#sillonFinal", "x:720", "x:0,duration:0.9,ease:power2.out", "capitulo", 16)
 js.append('window.__timelines["main"]=tl;')
 js = ['const tl=gsap.timeline({paused:true});'] + js
 
