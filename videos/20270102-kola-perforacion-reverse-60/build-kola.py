@@ -80,13 +80,13 @@ def mundo_svg():
     stri="".join(f'<line x1="{x}" y1="1900" x2="{x}" y2="2020" stroke="#3d2c1c" stroke-width="6"/>' for x in range(430,600,26))
     g.append(f'<g id="sensorG"><g transform="rotate(-18 520 1960)"><rect x="420" y="1890" width="200" height="130" rx="20" fill="url(#acero)"/><rect x="420" y="1890" width="200" height="32" rx="16" fill="#8a97a3"/>{stri}<circle cx="520" cy="2086" r="30" fill="#e8641e"/></g></g>')
     # horno-analogia (S5): caja con ventana, serpentina, display
-    coil="M120 3240 q40 -34 80 0 t80 0 t80 0 t80 0 t80 0 t80 0"
-    g.append(f'<g id="hornoG"><rect x="110" y="2960" width="500" height="430" rx="26" fill="#2e2033" stroke="#ffb04d" stroke-width="6"/>'
-             f'<rect x="150" y="3000" width="420" height="240" rx="16" fill="#e8641e"/><rect x="150" y="3000" width="420" height="240" rx="16" fill="#ffb04d" opacity=".35"/>'
-             f'<line x1="170" y1="3050" x2="550" y2="3050" stroke="#7a2d08" stroke-width="7" opacity=".8"/><line x1="170" y1="3100" x2="550" y2="3100" stroke="#7a2d08" stroke-width="7" opacity=".8"/><line x1="170" y1="3150" x2="550" y2="3150" stroke="#7a2d08" stroke-width="7" opacity=".8"/>'
+    coil="M120 4580 q40 -34 80 0 t80 0 t80 0 t80 0 t80 0 t80 0"
+    g.append(f'<g id="hornoG"><rect x="110" y="4300" width="500" height="430" rx="26" fill="#2e2033" stroke="#ffb04d" stroke-width="6"/>'
+             f'<rect x="150" y="4340" width="420" height="240" rx="16" fill="#e8641e"/><rect x="150" y="4340" width="420" height="240" rx="16" fill="#ffb04d" opacity=".35"/>'
+             f'<line x1="170" y1="4390" x2="550" y2="4390" stroke="#7a2d08" stroke-width="7" opacity=".8"/><line x1="170" y1="4440" x2="550" y2="4440" stroke="#7a2d08" stroke-width="7" opacity=".8"/><line x1="170" y1="4490" x2="550" y2="4490" stroke="#7a2d08" stroke-width="7" opacity=".8"/>'
              f'<path id="serpentina" d="{coil}" fill="none" stroke="#fff3d6" stroke-width="9" stroke-linecap="round"/>'
-             f'<circle cx="540" cy="3315" r="10" fill="#ffb04d"/><circle cx="572" cy="3315" r="10" fill="#e8641e"/>'
-             f'<rect x="150" y="3380" width="26" height="40" fill="#120a18"/><rect x="544" y="3380" width="26" height="40" fill="#120a18"/></g>')
+             f'<circle cx="540" cy="4655" r="10" fill="#ffb04d"/><circle cx="572" cy="4655" r="10" fill="#e8641e"/>'
+             f'<rect x="150" y="4720" width="26" height="40" fill="#120a18"/><rect x="544" y="4720" width="26" height="40" fill="#120a18"/></g>')
     # broca final (S6) a gran escala en la zona de llegada
     stri2="".join(f'<line x1="{x}" y1="3520" x2="{x-16}" y2="3620" stroke="#3d2c1c" stroke-width="6" opacity=".55"/>' for x in range(310,420,20))
     g.append(f'<g id="brocaFinal"><path d="M280 3560 Q360 3510 440 3560 L430 3640 Q360 3690 290 3640 Z" fill="#5b4a2a"/><path d="M310 3574 Q360 3548 410 3574 L404 3628 Q360 3660 316 3628 Z" fill="#a8843f"/>{stri2}</g>')
@@ -95,10 +95,10 @@ def mundo_svg():
     lat2="".join(f'<line x1="{x}" y1="470" x2="{168-x}" y2="430" stroke="#c8ccd4" stroke-width="4" opacity=".8"/>' for x in range(24,140,24))
     win="".join(f'<rect x="{x}" y="674" width="26" height="20" fill="#ffd23c"/>' for x in (92,128,164))
     g.append(f'<g id="torreG"><path d="M24 1880 L62 1700 L106 1700 L144 1880 Z" fill="none" stroke="#e8ecf2" stroke-width="7"/>'
-             f'<path d="M46 1880 L72 1740 M122 1880 L96 1740" stroke="#c8ccd4" stroke-width="5"/>{lat2}'
+             f'<path d="M46 1880 L72 1740 M122 1880 L96 1740" stroke="#c8ccd4" stroke-width="5"/>'
              f'<path d="M54 1740 L114 1740 L84 1678 Z" fill="#e8641e"/>'
-             f'<rect x="70" y="1650" width="150" height="88" rx="6" fill="#241a33" stroke="#8fa8d8" stroke-width="3"/>'
-             f'<path d="M84 1650 L128 1662 L84 1674 Z" fill="#f2f2f2"/><path d="M84 1658 L114 1666 L84 1674 Z" fill="#35b6ff"/></g>')
+             f'<rect x="70" y="2600" width="150" height="88" rx="6" fill="#241a33" stroke="#8fa8d8" stroke-width="3"/>'
+             f'<path d="M84 2600 L128 2612 L84 2624 Z" fill="#f2f2f2"/><path d="M84 2608 L114 2616 L84 2624 Z" fill="#35b6ff"/></g>')
     # Everest invertido (S7)
     g.append(f'<g id="everestG" opacity="0"><path d="M470 4020 L600 3760 L700 4020 Z" fill="#cfe8ff"/><path d="M520 3980 L610 3780 L660 3890 L610 3870 L575 3910 Z" fill="#ffffff" opacity=".9"/></g>')
     # geonauta (S8-S9) grande, de pie sobre el manto
@@ -166,7 +166,7 @@ html,body{height:100%;background:#241a33;font-family:system-ui,sans-serif}
 
 js=[]
 # camara: desciende por el mundo segun la escena (y del viewport en coords de mundo)
-CAMY = {1:(400,440), 2:(320,400), 3:(1000,1080), 4:(1020,1080), 5:(2520,2600), 6:(3220,3300), 7:(3300,3380), 8:(3180,3300), 9:(3180,3300)}
+CAMY = {1:(400,440), 2:(320,400), 3:(1000,1080), 4:(1020,1080), 5:(3400,3480), 6:(3220,3300), 7:(3300,3380), 8:(3180,3300), 9:(3180,3300)}
 js.append('const cam={y:0};')
 t0=S[1][0]
 js.append(f'tl.set("#mundoWrap",{{y:{-(CAMY[1][0] if isinstance(CAMY[1],tuple) else CAMY[1])}}},{0:.3f});')
