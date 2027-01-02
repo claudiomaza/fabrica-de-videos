@@ -5,3 +5,12 @@
 - P8 libreria con libros. P9 placa JOE NO ES ROMANTICO (beat con 'romantico').
 - P11 enmascarado rojo + billetes. P12 globo FENOMENO MUNDIAL. P14 planos FOX RIVER en torso.
 - P15 sobres RECHAZADA cayendo. P16 dos amigos 6:00 AM "¡Solo un capitulo mas!".
+
+## v1 verificado en frames (snapshot 53263200624) — defectos cazados por capa 3
+- P1 piramide: PASS (1 dorado, 2-5 ?, 6 luces, 7-10 reveladas, sillón abajo) — muy fiel al original.
+- P4 tv10 mentalista: FAIL menor — rostro diminuto dentro del círculo. Corregido v1.1 (rostro grande con pelo y ojos).
+- P5 vidente: PASS (bola de cristal, EN VIVO). P8 libreria: PASS (estanterías llenas).
+- P9 placa Joe: en el frame de 37s aún no entró (beat con 'romantico' estaba tarde). Corregido: entra con 'Sabe'. Máscara del robo: dos arcos sin ojos -> v1.1 con ojos/boca.
+- P12 globo: PASS (FENÓMENO MUNDIAL). P14 planos: desbordaban el torso -> v1.1 dentro del rect.
+- P16 cierre: PASS (6:00 AM, dos amigos, pochoclos, "¡Solo un capítulo más!").
+- Pendiente de igualdad fina (próximas pasadas): rostros del original tienen pelo con volumen y cejas; nuestras cabezas son más simples. La pirámide y las composiciones ya coinciden.

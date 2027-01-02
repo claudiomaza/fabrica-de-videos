@@ -47,9 +47,13 @@ def tv(x, y, w, h, num, kind="q", label="TV"):
     elif kind == "q":
         scr = f'<rect x="{x+16}" y="{y+14}" width="{w-84}" height="{h-28}" rx="10" fill="#1d2f4d"/><text x="{x+(w-84)//2+16}" y="{y+h//2+26}" text-anchor="middle" font-size="64" font-weight="900" fill="#f2c14e">?</text>'
     elif kind == "mentalista":
+        _cx = x + (w-84)//2 + 16; _cy = y + h//2; _r = min(w, h) * 0.34
         scr = (f'<rect x="{x+16}" y="{y+14}" width="{w-84}" height="{h-28}" rx="10" fill="#123528"/>'
-               f'<circle cx="{x+(w-84)//2+16}" cy="{y+h//2}" r="46" fill="none" stroke="#e33b3b" stroke-width="8"/>'
-               f'<circle cx="{x+(w-84)//2+16}" cy="{y+h//2-6}" r="20" fill="#f7c8a0"/><path d="M{x+(w-84)//2-6} {y+h//2-16} Q{x+(w-84)//2+16} {y+h//2-28} {x+(w-84)//2+38} {y+h//2-16}" stroke="#e8c33c" stroke-width="10" fill="none"/>')
+               f'<circle cx="{_cx}" cy="{_cy}" r="{_r:.0f}" fill="none" stroke="#e33b3b" stroke-width="8"/>'
+               f'<circle cx="{_cx}" cy="{_cy+_r*0.08:.0f}" r="{_r*0.62:.0f}" fill="#f7c8a0" stroke="#111" stroke-width="4"/>'
+               f'<path d="M{_cx-_r*0.55:.0f} {_cy-_r*0.18:.0f} Q{_cx:.0f} {_cy-_r*0.72:.0f} {_cx+_r*0.55:.0f} {_cy-_r*0.18:.0f} Q{_cx+_r*0.3:.0f} {_cy-_r*0.42:.0f} {_cx:.0f} {_cy-_r*0.4:.0f} Q{_cx-_r*0.3:.0f} {_cy-_r*0.42:.0f} {_cx-_r*0.55:.0f} {_cy-_r*0.18:.0f} Z" fill="#e8c33c" stroke="#111" stroke-width="3"/>'
+               f'<circle cx="{_cx-_r*0.22:.0f}" cy="{_cy+_r*0.12:.0f}" r="{_r*0.09:.0f}" fill="#111"/><circle cx="{_cx+_r*0.22:.0f}" cy="{_cy+_r*0.12:.0f}" r="{_r*0.09:.0f}" fill="#111"/>'
+               f'<path d="M{_cx-_r*0.2:.0f} {_cy+_r*0.38:.0f} Q{_cx:.0f} {_cy+_r*0.52:.0f} {_cx+_r*0.2:.0f} {_cy+_r*0.38:.0f}" stroke="#111" stroke-width="4" fill="none"/>')
     elif kind == "libreria":
         books = "".join(f'<rect x="{x+22+i*14}" y="{y+24+(i%3)*8}" width="10" height="{h-52-(i%3)*8}" fill="{c}"/>' for i, c in enumerate(["#c33","#36a","#392","#e63","#63c","#c93"]))
         scr = f'<rect x="{x+16}" y="{y+14}" width="{w-84}" height="{h-28}" rx="10" fill="#3a2b18"/>{books}'
@@ -189,8 +193,9 @@ def escena(n):
         bills = "".join(f'<rect x="{60+(i*97)%560}" y="{220+(i*61)%620}" width="92" height="40" rx="4" fill="#5aa85a" stroke="#1d4d1d" stroke-width="3" transform="rotate({(i*37)%70-35} {60+(i*97)%560} {220+(i*61)%620})"/><text x="{96+(i*97)%560}" y="{248+(i*61)%620}" font-size="22" font-weight="900" fill="#dff8df">€</text>' for i in range(14))
         s += bills
         s += ('<g id="enmascarado"><circle cx="360" cy="800" r="150" fill="#c0392b" stroke="#111" stroke-width="6"/>'
-          '<ellipse cx="360" cy="812" rx="96" ry="104" fill="#f2ead8"/>'
-          '<path d="M318 790 Q360 822 402 790" stroke="#111" stroke-width="7" fill="none"/><path d="M318 856 Q360 888 402 856" stroke="#111" stroke-width="7" fill="none"/>'
+          '<ellipse cx="360" cy="812" rx="96" ry="104" fill="#f2ead8" stroke="#111" stroke-width="5"/>'
+          '<circle cx="322" cy="788" r="10" fill="#111"/><circle cx="398" cy="788" r="10" fill="#111"/>'
+          '<path d="M322 812 Q360 796 398 812" stroke="#111" stroke-width="7" fill="none"/><path d="M330 872 Q360 884 390 872" stroke="#111" stroke-width="7" fill="none"/>'
           '<path d="M288 900 L432 900 L452 1150 L268 1150 Z" fill="#c0392b" stroke="#111" stroke-width="6"/></g>')
         return s
     if n == 12:
@@ -220,7 +225,7 @@ def escena(n):
         s += "".join(f'<line x1="0" y1="{y}" x2="720" y2="{y}" stroke="#2a6db0" stroke-width="2"/>' for y in range(0, 1280, 60))
         s += '<rect x="70" y="220" width="580" height="300" fill="none" stroke="#7fd4e8" stroke-width="4"/><text x="90" y="258" font-size="22" fill="#7fd4e8">FOX RIVER — SECTOR A</text><text x="470" y="258" font-size="22" fill="#7fd4e8">BLOQUE C-14</text>'
         torso = (person(360, 760, hair="#2b1a10", shirt="#d8b48f", expr="surprise", scale=1.55)
-          + '<g id="planosTorso" fill="none" stroke="#4a2b12" stroke-width="5"><rect x="250" y="900" width="220" height="170"/><line x1="250" y1="985" x2="470" y2="985"/><line x1="360" y1="900" x2="360" y2="1070"/><path d="M270 1080 L330 1010 L390 1080 M390 1010 L450 1080"/></g>')
+          + '<g id="planosTorso" fill="none" stroke="#4a2b12" stroke-width="5"><rect x="288" y="868" width="144" height="118"/><line x1="288" y1="927" x2="432" y2="927"/><line x1="360" y1="868" x2="360" y2="986"/><path d="M300 978 L330 940 L360 978 M360 940 L390 978 L420 940"/></g>')
         return s + torso
     if n == 15:
         s = WALL
@@ -286,7 +291,7 @@ try:
     js.append(f'tl.fromTo("#bolaCristal",{{y:-30}},{{y:26,duration:{max(S[5][1]-t_bola,0.1):.3f},ease:"none"}},{t_bola:.3f});')
 except SystemExit: pass
 try:
-    t_joe = anchor("romantico", 9)
+    t_joe = anchor("sabe", 9)
     js.append(f'tl.fromTo("#placaJoe",{{scale:0.6,opacity:0,svgOrigin:"360 445"}},{{scale:1,opacity:1,svgOrigin:"360 445",duration:0.55,ease:"back.out(1.6)"}},{t_joe:.3f});')
     js.append(f'tl.fromTo("#placaJoe",{{strokeDashoffset:0}},{{strokeDashoffset:0,duration:0.01}},{t_joe:.3f});')
 except SystemExit: pass
