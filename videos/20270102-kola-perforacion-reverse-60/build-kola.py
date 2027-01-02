@@ -97,7 +97,7 @@ def mundo_svg():
              f'<rect x="322" y="700" width="76" height="92" rx="8" fill="#e8641e"/><circle cx="360" cy="682" r="26" fill="none" stroke="#e8ecf2" stroke-width="7"/>'
              f'<rect x="90" y="1120" width="170" height="140" rx="6" fill="#241a33" stroke="#8fa8d8" stroke-width="3"/><path d="M80 1120 L255 1120 L172 1060 Z" fill="#3a2438"/>{win}'
              f'<line x1="575" y1="760" x2="575" y2="1320" stroke="#e8ecf2" stroke-width="6"/><path d="M575 780 L655 802 L575 832 Z" fill="#f2f2f2"/><path d="M575 794 L632 810 L575 824 Z" fill="#35b6ff"/></g>')
-    g.append(f'<g id="everestG" opacity="0"><path d="M150 3710 L360 4030 L570 3710 Z" fill="#cfe8ff"/><path d="M300 3780 L360 4010 L420 3780 L382 3814 L360 3774 L334 3804 Z" fill="#ffffff" opacity=".95"/></g>')
+    g.append(f'<g id="everestG" opacity="0"><path d="M150 3800 L360 4120 L570 3800 Z" fill="#cfe8ff"/><path d="M300 3870 L360 4100 L420 3870 L382 3904 L360 3864 L334 3894 Z" fill="#ffffff" opacity=".95"/></g>')
     g.append(f'<g id="corteG" opacity="0"><line x1="30" y1="3978" x2="690" y2="3978" stroke="#f2c14e" stroke-width="5" stroke-dasharray="18 12"/></g>')
     gg = '<g id="geoFig" opacity="0">\n<path d="M180 3978 L540 3978 L500 3852 L220 3852 Z" fill="#6d4450"/>\n<circle cx="360" cy="3560" r="62" fill="#f2f2f2"/>\n<path d="M314 3566 Q360 3528 406 3566 L402 3600 Q360 3622 318 3600 Z" fill="#14507a"/>\n<rect x="304" y="3620" width="112" height="140" rx="30" fill="#f2f2f2"/>\n<rect x="326" y="3640" width="68" height="60" rx="12" fill="#e8641e"/>\n<path d="M306 3642 L258 3720 L286 3744 L318 3690 Z" fill="#f2f2f2"/>\n<path d="M414 3642 L462 3716 L434 3740 L404 3690 Z" fill="#f2f2f2"/>\n<rect x="320" y="3756" width="34" height="96" rx="13" fill="#f2f2f2"/>\n<rect x="366" y="3756" width="34" height="96" rx="13" fill="#f2f2f2"/>\n<path d="M458 3712 L548 3622" stroke="#8a97a3" stroke-width="11" stroke-linecap="round"/>\n<path d="M534 3608 L570 3640 L538 3650 L520 3622 Z" fill="#5b6a7a"/>\n<rect x="412" y="3646" width="28" height="78" rx="10" fill="#8fa8d8"/>\n</g>'
     g.append(gg)
@@ -149,7 +149,7 @@ html,body{height:100%;background:#241a33;font-family:system-ui,sans-serif}
 js=[]
 # camara: desciende por el mundo segun la escena (y del viewport en coords de mundo)
 CAMY = {1:(340,390), 2:(300,340), 3:(1150,1200), 4:(1900,1950), 5:(2600,2650), 6:(3350,3400), 7:(3350,3400), 8:(3130,3180), 9:(3130,3180)}
-BANDAS = {1:("#brocaIni",700,1080),2:("#torreG",656,1320),3:("#sensorG",1500,1880),4:("#grietaG",2260,2590),5:("#hornoG",2960,3420),6:("#brocaFinal",3720,4030),7:("#everestG",3710,4030),8:("#corteG",3940,4020),9:("#geoFig",3498,3978)}
+BANDAS = {1:("#brocaIni",700,1080),2:("#torreG",656,1320),3:("#sensorG",1500,1880),4:("#grietaG",2260,2590),5:("#hornoG",2960,3420),6:("#brocaFinal",3720,4030),7:("#everestG",3800,4120),8:("#corteG",3940,4020),9:("#geoFig",3498,3978)}
 TABLA = {}
 for _n,(_sel,_y0,_y1) in BANDAS.items():
     _c0,_c1 = CAMY[_n]
