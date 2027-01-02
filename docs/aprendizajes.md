@@ -737,3 +737,8 @@ Pedido de Claudio con la leccion de Sculta: no descartar por prejuicio; probar a
 - Cubitos ply2d-fork en esquinas rotando permanente: diff temporal TR 3,5%/2,6%/2,4% y BL 4,9%/5,2%/2,6% por intervalo (mayor que el 0,1% del centro estatico): rotacion seekable confirmada, misma tecnica probada en el slug ply2d.
 - Hallazgo de encuadre: a scale 6/4 los cubitos se leen chicos y el bevel+outline los hace parecer "latas" (mismo limite ya anotado en la prueba ply2d: squash 0.68 + bevel). Para uso en un molde: scale mayor o volumen mas grande, sin bevel, outline fina.
 - Veredicto: la atmosfera entra como capa persistente declarada en el mapa (particulas + fantasmas) en la version extendida; los cubitos requieren ajuste de escala antes de adoptarlos visualmente.
+
+## Prueba aislada punch-in (2027-01-02, snapshot 53226800504) — APTO con limite de composicion
+- Corrida 1 fallo por content_overlap: el titulo dentro del wrapper de camara se desplazaba y pisaba la matriz. Fix de uso: titulo/sub FUERA del wrapper, panel marcado decorativo (allow-overlap/safe-zone: el recorte del punch es intencional).
+- Verificado: snapshot verde, diff temporal en la zona de la matriz 7,9% / 8,1% / 10,9% entre encuadres (la camara sigue la fila activa, F1 -> F2 -> F3b -> vuelta). Seekable confirmado.
+- Limite honesto: con el punch, la matriz invade la banda del titulo fijo (el titulo queda sobre los numeros). Conclusion para un molde: el punch-in se declara DENTRO de la banda del protagonista (sin overlays fijos encima) y con encuadres suaves (scale 1.18-1.3) para no cortar numeros clave; el panel_out_of_canvas es warning esperado, no error, cuando el recorte es intencional y declarado.
