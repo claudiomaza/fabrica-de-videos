@@ -710,3 +710,9 @@ Pedido de Claudio con la leccion de Sculta: no descartar por prejuicio; probar a
 - `libs/` fuente unica de librerias adoptadas: `rough-notation/` (0.5.1 MIT, seekable con annotate animate:false + show() + tweens sobre paths) y `ply2d-fork/` (fork minimo seekable de ply2d 0.1.1: sin loop rAF; pose por setPose+render desde proxy GSAP). Cada video vendoriza en su assets/ la copia que usa y registra la version en su storyboard.
 - `techniques/morph-propio.md`: receta de morph de celda como funcion de t (sustituye a torph descartado).
 - Los moldes existentes no cambian: sus assets vendorizados siguen siendo la copia que el render consume; libs/ es la fuente de verdad para copiar/actualizar.
+
+## Especificación y builders por molde en el repo (2027-01-02)
+- `docs/especificacion-mapa-json.md`: contrato formal del storyboard/mapa (bloques tipografia/paleta/spec/sync_voz/animaciones/mapa_v4, sistemas de diseño y protocolo reverse declarados antes del código, reglas duras, precedencia fuente_de_verdad). Verificado publicado por SHA-256.
+- `docs/moldes-y-builders.md`: registro molde→builder con las bases comunes (referencia medida, mapa fuente de verdad, voz por planos, QA snapshot+temporal, render Actions→Telegram, aprendizajes) y el estado de cada molde.
+- El builder generico del molde pizarra ya vivia en `tools/build-from-mapa.py`; los builders de Nelito/Motivamente quedan por video en `videos/<slug>/` (viajan con su molde, no en tools/).
+- README §2.2 documenta la estructura nueva (skills/libs/techniques/tools/docs/videos).
