@@ -67,3 +67,9 @@
 - MorphSVG (P11): #mascaraBoca morfosea a #mascaraBocaO con "propio" (44,95s) y vuelve con "dinero" (45,35s). Una sola variable: si el check falla por CDN, rollback a v4.4.
 - DrawSVG (P14): pt1..pt4 se dibujan en secuencia desde "planos" (57,82s). Beats a verificar: 45,2 / 45,6 / 58,2 / 58,9.
 - Plugins: gsap 3.15.0 MorphSVGPlugin.min.js + DrawSVGPlugin.min.js vía jsdelivr (oficiales, gratis incl. uso comercial).
+
+## v5 preview plugins VERIFICADA en frames (snapshot 53303255372)
+- MorphSVG P11 PASS: a 45,2s la boca es arco-sonrisa; a 45,6s ya morfoseó a O/frunce (estado intermedio del morph hacia #mascaraBocaO). El plugin corre seekable en el timeline del check.
+- DrawSVG P14 PASS: a 58,2s el rect viene dibujándose (solo 3 bordes); a 58,9s pt1+pt2+pt3 completos y pt4 empezando. Dibujo secuencial legible.
+- Gate capa 2: diff en zona de acción P11/P14 (ver reporte). Sin page_error por CDN ni registerPlugin.
+- Conclusión: los plugins oficiales funcionan en el pipeline HyperFrames seekable. Queda integrar el uso pleno (más escenas) o seguir con la preview tal cual.

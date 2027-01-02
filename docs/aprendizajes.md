@@ -847,3 +847,7 @@ Comparación de los 9 beats nuestros (snapshot mismo HEAD salvo v4.2) contra fra
 ## YOU v4 page_error eases (2027-01-02)
 - Los eases GSAP SIN comillas (ease:power1.out) son ReferenceError en runtime: el check de HyperFrames los marca page_error y aborta. En v3.1 salían CITADOS; mis parches de comillas dentro de strings Python los rompieron y un "revert" ingenuo los des-citó todos (307 tweens).
 - Arreglo durable: normalizar al emitir en el builder (regex ease:power/sine -> ease:"..." antes de armar el HTML). Verificado: 0 pelados, 319 citados, build idempotente. Nunca parchar comillas JS dentro de strings Python a mano: o van escapadas o se normalizan al final.
+
+## Plugins GSAP oficiales en HyperFrames (2027-01-02)
+- MorphSVGPlugin + DrawSVGPlugin de gsap 3.15.0 vía jsdelivr corren seekable en el check/render de Actions (verificado en snapshot YOU v5: boca que morfosea en P11 y planos que se dibujan en P14, sin page_error).
+- Son gratis incl. comercial (post-adquisición Webflow). Cargar con <script> tras gsap.min.js + gsap.registerPlugin(...). Rollback = quitar scripts + bloque JS.
