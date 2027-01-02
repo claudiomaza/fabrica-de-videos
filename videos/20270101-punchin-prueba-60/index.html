@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
+#root{position:relative;width:720px;height:1280px;margin:0 auto;overflow:hidden;background:linear-gradient(#0a1430,#1b2a6b);color:#fff}
+#stageWrap{position:absolute;left:0;top:0;width:720px;height:1280px;will-change:transform}
+.matZone{position:absolute;left:58px;top:328px;width:604px;border:6px solid rgba(210,235,255,.9);border-radius:12px;padding:10px 16px 14px 72px;box-shadow:0 0 24px rgba(56,182,255,.18) inset}
+.matHead{display:flex;gap:0;margin-bottom:12px;font-size:22px;font-weight:800}
+.matHead span{width:118px;text-align:center}
+.matHead .sp{width:32px}
+.row{display:flex;align-items:center;margin-bottom:0}
+.rlab{position:absolute;margin-left:-56px;width:56px;text-align:right;font-size:22px;font-weight:800}
+.cell{width:118px;height:88px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:#eef2ff;font-variant-numeric:tabular-nums;position:relative}
+.cell.new{color:#3ddc97}
+.gapb{width:32px}
+.lbl{position:absolute;left:60px;right:60px;top:200px;text-align:center;font-size:34px;font-weight:700;color:#cfe0ff}
+.sub{position:absolute;left:60px;right:60px;top:250px;text-align:center;font-size:24px;color:#8fa8d8}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="720" data-height="1280" data-fps="30">
+  <div class="lbl">Punch-in a la fila activa</div>
+  <div class="sub">encuadre que sigue la acción (prueba aislada)</div>
+  <div id="stageWrap">
+    <div class="matZone">
+      <div class="matHead"><span style="color:#3ddc97">x</span><span style="color:#b18cff">y</span><span style="color:#ffb04d">z</span><span class="sp"></span><span style="color:#f2c14e;margin-left:24px">b</span></div>
+      <div class="row" id="row0"><span class="rlab" style="color:#38b6ff">F₁</span><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="gapb"></div><div class="cell">6</div></div>
+      <div class="row" id="row1"><span class="rlab" style="color:#f2c14e">F₂</span><div class="cell">2</div><div class="cell">3</div><div class="cell">1</div><div class="gapb"></div><div class="cell">11</div></div>
+      <div class="row" id="row2"><span class="rlab" style="color:#ff5da2">F₃</span><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="gapb"></div><div class="cell new">14</div></div>
+    </div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="9" data-track-index="30" src="assets/silencio.mp3" data-volume="0"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl=gsap.timeline({paused:true});
+/* foco fila 0 (centro y~445) desde t=0.5 */
+tl.fromTo("#stageWrap",{scale:1,x:0,y:0},{scale:1.35,x:-150,y:-90,duration:0.8,ease:"power3.out"},0.5);
+/* foco fila 1 (centro y~533) */
+tl.fromTo("#stageWrap",{scale:1.35,x:-150,y:-90},{scale:1.35,x:-150,y:-210,duration:0.8,ease:"power3.out"},3.2);
+/* foco celda b de F3 */
+tl.fromTo("#stageWrap",{scale:1.35,x:-150,y:-210},{scale:1.5,x:-40,y:-330,duration:0.8,ease:"power3.out"},5.9);
+/* vuelta al encuadre general */
+tl.fromTo("#stageWrap",{scale:1.5,x:-40,y:-330},{scale:1,x:0,y:0,duration:0.9,ease:"power3.inOut"},7.6);
+window.__timelines["main"]=tl;
+</script>
+</body></html>

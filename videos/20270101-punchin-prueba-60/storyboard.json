@@ -1,0 +1,1 @@
+{"hipotesis":"Punch-in por wrapper: scale+translate del #stageWrap (nunca sobre el clip) siguiendo la fila activa; todo seekable como funcion de t.","criterio":"APTO si snapshot 1/4/6.5/8.5 muestra 3 encuadres distintos sin recortar numeros clave ni romper el check. Diff temporal en la zona de la matriz debe ser alto entre encuadres."}
