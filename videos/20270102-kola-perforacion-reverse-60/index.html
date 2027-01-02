@@ -18,7 +18,7 @@ html,body{height:100%;background:#241a33;font-family:system-ui,sans-serif}
 .gotas{fill:#9fe8f5}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="38.1" data-width="720" data-height="1280" data-fps="30">
-<div class="camWrap" id="camWrap"><div id="mundoWrap" style="position:absolute;left:0;top:0;width:720px;height:4200px"><svg class="mundo" viewBox="0 0 720 4200" preserveAspectRatio="none"><defs><filter id="turbRock" x="0" y="0" width="100%" height="100%">
+<div class="camWrap" id="camWrap" data-layout-allow-overflow="true"><div id="mundoWrap" data-layout-allow-overflow="true" style="position:absolute;left:0;top:0;width:720px;height:4200px"><svg class="mundo" viewBox="0 0 720 4200" preserveAspectRatio="none"><defs><filter id="turbRock" x="0" y="0" width="100%" height="100%">
  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="4" seed="7" result="n"/>
  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.28  0 0 0 0 0.15  0 0 0 0.55 0"/>
  <feComposite operator="in" in2="SourceGraphic"/></filter>
@@ -63,11 +63,11 @@ html,body{height:100%;background:#241a33;font-family:system-ui,sans-serif}
 <section class="plane" id="p9"><div class="frase" id="frase9"><span id="f9w0">Geonauta</span> <span id="f9w1">continuará</span></div></section>
 
 
-<div class="datoBig" id="dato200" style="left:0;right:0;top:1010px;text-align:center">200 °C</div>
-<div class="rotuloDato" id="rot12262" style="left:0;right:0;top:1010px;text-align:center">12 262 m</div>
-<div class="rotuloDato" id="rotCorteza" style="left:60px;top:640px">CORTEZA</div>
-<div class="rotuloDato" id="rotManto" style="left:60px;top:960px">MANTO</div>
-<div class="rotuloDato" id="rotEverest" style="left:300px;top:1050px">EVEREST</div>
+<div class="datoBig" id="dato200" style="left:0;right:0;top:1010px;text-align:center;opacity:0">200 °C</div>
+<div class="rotuloDato" id="rot12262" style="left:0;right:0;top:1010px;text-align:center;opacity:0">12 262 m</div>
+<div class="rotuloDato" id="rotCorteza" style="left:60px;top:640px;opacity:0">CORTEZA</div>
+<div class="rotuloDato" id="rotManto" style="left:60px;top:960px;opacity:0">MANTO</div>
+<div class="rotuloDato" id="rotEverest" style="left:300px;top:1050px;opacity:0">EVEREST</div>
 
 <div class="geoMark" id="geoMark">GEONAUTA</div>
 <div class="cierreSub" id="cierreSub">continuará en la próxima entrega</div>
@@ -285,6 +285,8 @@ document.querySelectorAll("#serpentina").forEach(function(p){var L=p.getTotalLen
 tl.fromTo("#serpentina",{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:1.6,ease:"none"},19.800);
 tl.fromTo("#dato200",{opacity:0,scale:0.75},{opacity:1,scale:1,duration:0.5,ease:"back.out(1.8)"},18.450);
 tl.fromTo("#rot12262",{opacity:0,y:16},{opacity:1,y:0,duration:0.5,ease:"power2.out"},24.654);
+tl.set("#dato200",{opacity:0},21.851);
+tl.set("#rot12262",{opacity:0},31.703);
 tl.fromTo("#everestG",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power2.out"},26.562);
 tl.fromTo("#rotEverest",{opacity:0},{opacity:1,duration:0.5,ease:"power2.out"},26.962);
 tl.fromTo("#rotCorteza,#rotManto",{opacity:0},{opacity:1,duration:0.5,ease:"power2.out"},30.059);

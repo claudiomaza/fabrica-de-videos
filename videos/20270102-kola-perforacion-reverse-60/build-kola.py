@@ -136,11 +136,11 @@ for n in range(1,10):
     planos+=f'<section class="plane" id="p{n}"><div class="frase" id="frase{n}">{frase_full(n)}</div></section>\n'
 # rotulos grandes de dato (con beat propio, fuera de la banda de frase)
 rotulos = f'''
-<div class="datoBig" id="dato200" style="left:0;right:0;top:1010px;text-align:center">200 °C</div>
-<div class="rotuloDato" id="rot12262" style="left:0;right:0;top:1010px;text-align:center">12 262 m</div>
-<div class="rotuloDato" id="rotCorteza" style="left:60px;top:640px">CORTEZA</div>
-<div class="rotuloDato" id="rotManto" style="left:60px;top:960px">MANTO</div>
-<div class="rotuloDato" id="rotEverest" style="left:300px;top:1050px">EVEREST</div>
+<div class="datoBig" id="dato200" style="left:0;right:0;top:1010px;text-align:center;opacity:0">200 °C</div>
+<div class="rotuloDato" id="rot12262" style="left:0;right:0;top:1010px;text-align:center;opacity:0">12 262 m</div>
+<div class="rotuloDato" id="rotCorteza" style="left:60px;top:640px;opacity:0">CORTEZA</div>
+<div class="rotuloDato" id="rotManto" style="left:60px;top:960px;opacity:0">MANTO</div>
+<div class="rotuloDato" id="rotEverest" style="left:300px;top:1050px;opacity:0">EVEREST</div>
 '''
 
 mundo = mundo_svg()
@@ -203,6 +203,8 @@ js.append(f'tl.fromTo("#dato200",{{opacity:0,scale:0.75}},{{opacity:1,scale:1,du
 # 12 262 con "metros" (S6); everest con "Everest" (S7)
 t_met=anchor("metros",6); t_ev=anchor("Everest",7)
 js.append(f'tl.fromTo("#rot12262",{{opacity:0,y:16}},{{opacity:1,y:0,duration:0.5,ease:"power2.out"}},{t_met:.3f});')
+js.append(f'tl.set("#dato200",{{opacity:0}},{S[6][0]:.3f});')
+js.append(f'tl.set("#rot12262",{{opacity:0}},{S[8][0]:.3f});')
 js.append(f'tl.fromTo("#everestG",{{opacity:0,y:40}},{{opacity:1,y:0,duration:0.8,ease:"power2.out"}},{t_ev:.3f});')
 js.append(f'tl.fromTo("#rotEverest",{{opacity:0}},{{opacity:1,duration:0.5,ease:"power2.out"}},{t_ev+0.4:.3f});')
 # rotulos corteza/manto en S7 (con "manto" de S7? no esta; usar "camino")
@@ -216,7 +218,7 @@ js.append(f'tl.fromTo("#cierreSub",{{opacity:0}},{{opacity:1,duration:0.5,ease:"
 js.append('window.__timelines["main"]=tl;')
 js = ['const tl=gsap.timeline({paused:true});'] + js
 
-cover = f'''<div id="mundoWrap" style="position:absolute;left:0;top:0;width:720px;height:4200px">{mundo}</div>'''
+cover = f'''<div id="mundoWrap" data-layout-allow-overflow="true" style="position:absolute;left:0;top:0;width:720px;height:4200px">{mundo}</div>'''
 
 html = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
@@ -225,7 +227,7 @@ html = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/>
 {css}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="720" data-height="1280" data-fps="30">
-<div class="camWrap" id="camWrap">{cover}</div>
+<div class="camWrap" id="camWrap" data-layout-allow-overflow="true">{cover}</div>
 {html_planes}
 {rotulos}
 <div class="geoMark" id="geoMark">GEONAUTA</div>
