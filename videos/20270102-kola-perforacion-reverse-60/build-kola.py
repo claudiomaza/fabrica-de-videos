@@ -70,15 +70,15 @@ def mundo_svg():
     # luz calida bajo la zona de broca inicial
     g.append(f'<circle cx="360" cy="760" r="300" fill="url(#glowAmbar)"/>')
     # broca inicial grande (S1): corona dentada + cono, en la zona visible de apertura
-    teeth="".join(f'<path d="M{x} 880 L{x+16} 940 L{x+32} 880 Z" fill="#c9a86a"/>' for x in range(285,440,32))
-    g.append(f'<g id="brocaIni"><path d="M288 800 L432 800 L420 884 L300 884 Z" fill="#a8843f"/>{teeth}<circle cx="360" cy="960" r="180" fill="url(#glowAmbar)"/></g>')
+    teeth="".join(f'<path d="M{x} 1060 L{x+20} 1140 L{x+40} 1060 Z" fill="#e8c87a"/>' for x in range(270,440,40))
+    g.append(f'<g id="brocaIni"><path d="M280 980 L440 980 L428 1064 L292 1064 Z" fill="#c9a86a"/><path d="M296 990 L424 990 L416 1052 L304 1052 Z" fill="#8a6a30"/>{teeth}<circle cx="360" cy="1130" r="190" fill="url(#glowAmbar)"/></g>')
     # grieta luminosa con agua (S4): polilinea + glow + relleno
-    g.append(f'<g id="grietaG" opacity="0"><polyline points="24,1620 150,1560 250,1660 360,1590 470,1670 580,1600 696,505" fill="none" stroke="#0b3b42" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>'
-             f'<polyline id="grietaCyan" points="24,1620 150,1560 250,1660 360,1590 470,1670 580,1600 696,505" fill="none" stroke="#35c8d8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>'
-             f'<path d="M60 1580 L700 1580 L700 1660 L60 1660 Z" fill="url(#glowCian)" opacity=".55"/></g>')
+    g.append(f'<g id="grietaG" opacity="0"><polyline points="24,1660 150,1600 250,1700 360,1630 470,1710 580,1640 696,540" fill="none" stroke="#0b3b42" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>'
+             f'<polyline id="grietaCyan" points="24,1660 150,1600 250,1700 360,1630 470,1710 580,1640 696,540" fill="none" stroke="#35c8d8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
+             f'<path d="M40 1620 L700 1620 L700 1685 L40 1685 Z" fill="url(#glowCian)" opacity=".6"/></g>')
     # sensor inclinado (S4 entra, queda visible en zona de grieta)
-    stri="".join(f'<line x1="{x}" y1="1400" x2="{x}" y2="1500" stroke="#3d2c1c" stroke-width="5"/>' for x in range(286,440,22))
-    g.append(f'<g id="sensorG"><g transform="rotate(-14 360 1450)"><rect x="268" y="1390" width="184" height="120" rx="18" fill="url(#acero)"/><rect x="268" y="1390" width="184" height="30" rx="14" fill="#8a97a3"/>{stri}<circle cx="360" cy="1574" r="26" fill="#e8641e"/></g></g>')
+    stri="".join(f'<line x1="{x}" y1="1380" x2="{x}" y2="1500" stroke="#3d2c1c" stroke-width="6"/>' for x in range(430,600,26))
+    g.append(f'<g id="sensorG"><g transform="rotate(-18 520 1440)"><rect x="420" y="1370" width="200" height="130" rx="20" fill="url(#acero)"/><rect x="420" y="1370" width="200" height="32" rx="16" fill="#8a97a3"/>{stri}<circle cx="520" cy="1566" r="30" fill="#e8641e"/></g></g>')
     # horno-analogia (S5): caja con ventana, serpentina, display
     coil="M120 3240 q40 -34 80 0 t80 0 t80 0 t80 0 t80 0 t80 0"
     g.append(f'<g id="hornoG"><rect x="110" y="2960" width="500" height="430" rx="26" fill="#2e2033" stroke="#ffb04d" stroke-width="6"/>'
@@ -92,13 +92,13 @@ def mundo_svg():
     g.append(f'<g id="brocaFinal"><path d="M300 3540 Q360 3500 420 3540 L412 3610 Q360 3650 308 3610 Z" fill="#c9a86a"/><path d="M322 3552 Q360 3530 398 3552 L394 3600 Q360 3628 326 3600 Z" fill="#a8843f"/>{stri2}<circle cx="360" cy="3680" r="220" fill="url(#glowAmbar)"/></g>')
     # torre en superficie (visible en S2-S3 al inicio del descenso)
     lat="".join(f'<line x1="{x}" y1="430" x2="{720-x}" y2="470" stroke="#c8ccd4" stroke-width="4" opacity=".8"/>' for x in range(260,470,42))
-    lat2="".join(f'<line x1="{x}" y1="470" x2="{720-x}" y2="430" stroke="#c8ccd4" stroke-width="4" opacity=".8"/>' for x in range(260,470,42))
+    lat2="".join(f'<line x1="{x}" y1="470" x2="{168-x}" y2="430" stroke="#c8ccd4" stroke-width="4" opacity=".8"/>' for x in range(24,140,24))
     win="".join(f'<rect x="{x}" y="486" width="26" height="20" fill="#ffd23c"/>' for x in (92,128,164))
-    g.append(f'<g id="torreG"><path d="M300 610 L338 430 L382 430 L420 610 Z" fill="none" stroke="#e8ecf2" stroke-width="7"/>'
-             f'<path d="M322 610 L348 470 M398 610 L372 470" stroke="#c8ccd4" stroke-width="5"/>{lat}{lat2}'
-             f'<path d="M330 470 L390 470 L360 408 Z" fill="#e8641e"/>'
+    g.append(f'<g id="torreG"><path d="M24 610 L62 430 L106 430 L144 610 Z" fill="none" stroke="#e8ecf2" stroke-width="7"/>'
+             f'<path d="M46 610 L72 470 M122 610 L96 470" stroke="#c8ccd4" stroke-width="5"/>{lat2}'
+             f'<path d="M54 470 L114 470 L84 408 Z" fill="#e8641e"/>'
              f'<rect x="70" y="452" width="150" height="88" rx="6" fill="#241a33" stroke="#8fa8d8" stroke-width="3"/>{win}'
-             f'<path d="M360 380 L404 392 L360 404 Z" fill="#f2f2f2"/><path d="M360 388 L390 396 L360 404 Z" fill="#35b6ff"/></g>')
+             f'<path d="M84 380 L128 392 L84 404 Z" fill="#f2f2f2"/><path d="M84 388 L114 396 L84 404 Z" fill="#35b6ff"/></g>')
     # Everest invertido (S7)
     g.append(f'<g id="everestG" opacity="0"><path d="M480 4020 L610 3760 L740 4020 Z" fill="#cfe8ff"/><path d="M520 3980 L610 3780 L660 3890 L610 3870 L575 3910 Z" fill="#ffffff" opacity=".9"/></g>')
     # geonauta (S8-S9) grande, de pie sobre el manto
@@ -117,7 +117,7 @@ def mundo_svg():
     </g>'''
     g.append(gg)
     # gotas de agua (S4): caen como funcion de t dentro de la camara (y absoluta)
-    drops="".join(f'<circle cx="{x}" cy="{y}" r="3.2" fill="#9fe8f5" opacity=".85"/>' for x,y in [(250,1590),(360,1610),(470,1580),(180,1650),(540,1640)])
+    drops="".join(f'<circle cx="{x}" cy="{y}" r="3.2" fill="#9fe8f5" opacity=".85"/>' for x,y in [(250,1640),(360,1660),(470,1620),(180,1690),(540,1680)])
     g.append(f'<g id="gotasG" opacity="0">{drops}</g>')
     return f'<svg class="mundo" viewBox="0 0 720 4200" preserveAspectRatio="none"><defs>{TURB}</defs>{"".join(g)}</svg>'
 
@@ -139,7 +139,7 @@ for n in range(1,10):
     planos+=f'<section class="plane" id="p{n}"><div class="frase" id="frase{n}">{frase_full(n)}</div></section>\n'
 # rotulos grandes de dato (con beat propio, fuera de la banda de frase)
 rotulos = f'''
-<div class="datoBig" id="dato200" style="left:0;right:0;top:1010px;text-align:center;opacity:0">200 °C</div>
+<div class="datoBig" id="dato200" style="left:0;right:0;top:900px;text-align:center;opacity:0">200 °C</div>
 <div class="rotuloDato" id="rot12262" style="left:0;right:0;top:1010px;text-align:center;opacity:0">12 262 m</div>
 <div class="rotuloDato" id="rotCorteza" style="left:60px;top:640px;opacity:0">CORTEZA</div>
 <div class="rotuloDato" id="rotManto" style="left:60px;top:960px;opacity:0">MANTO</div>
@@ -166,7 +166,7 @@ html,body{height:100%;background:#241a33;font-family:system-ui,sans-serif}
 
 js=[]
 # camara: desciende por el mundo segun la escena (y del viewport en coords de mundo)
-CAMY = {1:20, 2:120, 3:780, 4:420, 5:2400, 6:3100, 7:3300, 8:3160, 9:3160}
+CAMY = {1:(300,340), 2:(220,300), 3:(900,980), 4:(700,760), 5:(2580,2660), 6:(3180,3240), 7:(3300,3380), 8:(3180,3300), 9:(3180,3300)}
 js.append('const cam={y:0};')
 t0=S[1][0]
 js.append(f'tl.set("#mundoWrap",{{y:{-CAMY[1]}}},{0:.3f});')
@@ -177,8 +177,9 @@ for n in range(1,10):
     if b<DUR: js.append(f'tl.set("#p{n}",{{opacity:0}},{b:.3f});')
     # descenso continuo dentro de la escena (ease none sobre y)
     d=max(b-a,0.01)
-    nxt = CAMY.get(n+1, CAMY[n])
-    js.append(f'tl.fromTo("#mundoWrap",{{y:{-CAMY[n]}}},{{y:{-nxt},duration:{d:.3f},ease:"none"}},{a:.3f});')
+    cy = CAMY[n]
+    cy0, cy1 = cy if isinstance(cy, tuple) else (cy, cy)
+    js.append(f'tl.fromTo("#mundoWrap",{{y:{-cy0}}},{{y:{-cy1},duration:{d:.3f},ease:"none"}},{a:.3f});')
 # karaoke por palabra (activa dorada + caja rough se maneja con color; la caja la dibuja JS por path)
 for n in range(1,10):
     ws=[w for w in WT if w["scene"]==n]
