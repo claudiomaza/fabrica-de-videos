@@ -94,9 +94,9 @@ def _fix_v8():
         flutes = ""
         for dx in (-hw//3, 0, hw//3):
             flutes += (f'<path d="M{cx+dx} {ytop+18} C{cx+dx-int(dx*0.5)} {ytop+(ybot-ytop)//2} '
-                       f'{cx+int(dx*0.4)} {ybot-80} {cx} {ybot-8}" stroke="#3d2c1c" stroke-width="7" fill="none" opacity=".55"/>')
+                       f'{cx+int(dx*0.4)} {ybot-80} {cx} {ybot-8}" stroke="#3d2c1c" stroke-width="13" fill="none" opacity=".78"/>')
         groove = (f'<path d="M{cx-hw+8} {ytop+95} Q{cx} {ytop+120} {cx+hw-8} {ytop+95}" stroke="#3d2c1c" '
-                  f'stroke-width="8" fill="none" opacity=".55"/>')
+                  f'stroke-width="12" fill="none" opacity=".78"/>')
         return (f'{varillaje(var_top, ytop)}'
                 f'<rect x="{cx-46}" y="{ytop-40}" width="92" height="40" rx="8" fill="#8a97a3"/>'
                 f'<path d="{body}" fill="url(#acero)"/>{flutes}{groove}')
@@ -110,13 +110,13 @@ def _fix_v8():
         return out
     # P1: broca huevo con varillaje DENTRO de la figura (se mueve con ella) + bandas de roca
     inner = ESCENAS[1]["inner"]
-    inner = _re.sub(r'<g id="brocaIniFig">.*?</g>', f'<g id="brocaIniFig">{broca_egg((292,428),740,1060,520)}</g>', inner, flags=_re.S)
-    inner = inner.replace('<g id="brocaIniFig">', bandas(760,1700) + '<g id="brocaIniFig">', 1)
+    inner = _re.sub(r'<g id="brocaIniFig">.*?</g>', f'<g id="brocaIniFig">{broca_egg((292,428),820,1140,670)}</g>', inner, flags=_re.S)
+    inner = inner.replace('<g id="brocaIniFig">', bandas(840,1700) + '<g id="brocaIniFig">', 1)
     ESCENAS[1]["inner"] = inner
     # P6: idem
     inner = ESCENAS[6]["inner"]
-    inner = _re.sub(r'<g id="brocaFinFig">.*?</g>', f'<g id="brocaFinFig">{broca_egg((268,452),3760,4030,3520)}</g>', inner, flags=_re.S)
-    inner = inner.replace('<g id="brocaFinFig">', bandas(3780,4600) + '<g id="brocaFinFig">', 1)
+    inner = _re.sub(r'<g id="brocaFinFig">.*?</g>', f'<g id="brocaFinFig">{broca_egg((268,452),3840,4110,3650)}</g>', inner, flags=_re.S)
+    inner = inner.replace('<g id="brocaFinFig">', bandas(3860,4600) + '<g id="brocaFinFig">', 1)
     ESCENAS[6]["inner"] = inner
     # P4: grieta fina tipo original (canal cian dentro de fisura oscura), sin tubo vertical, gotas legibles
     inner = ESCENAS[4]["inner"]
@@ -229,7 +229,7 @@ def onoff(sel, t_on, n_off):
     # onoff solo gobierna beats INTERNOS (p.ej. sensor entra con "saber"). La salida de escena la marca #pN.
     js.append(f'tl.set("{sel}",{{opacity:1}},{t_on:.3f});')
 onoff("#brocaIni", S[1][0], 2)
-js.append(f'tl.fromTo("#brocaIniFig",{{y:0,x:-6,rotation:-1.2,svgOrigin:"360 {900-Y0[1]}"}},{{y:80,x:6,rotation:1.2,svgOrigin:"360 {900-Y0[1]}",duration:{max(S[1][1]-S[1][0],0.01):.3f},ease:"none"}},{S[1][0]:.3f});')
+js.append(f'tl.fromTo("#brocaIniFig",{{y:0,x:-6,rotation:-1.2,svgOrigin:"360 {980-Y0[1]}"}},{{y:80,x:6,rotation:1.2,svgOrigin:"360 {980-Y0[1]}",duration:{max(S[1][1]-S[1][0],0.01):.3f},ease:"none"}},{S[1][0]:.3f});')
 onoff("#torreG", S[2][0], 3)
 onoff("#sensorG", anchor("saber",3), 4)
 onoff("#grietaG", t_agua, 5)
@@ -242,7 +242,7 @@ js.append('document.querySelectorAll("#serpentina").forEach(function(p){var L=p.
 js.append(f'tl.fromTo("#serpentina",{{strokeDashoffset:(i,el)=>el.getTotalLength()}},{{strokeDashoffset:0,duration:1.6,ease:"none"}},{t_horno:.3f});')
 js.append(f'tl.fromTo("#dato200svg",{{opacity:0}},{{opacity:1,duration:0.5,ease:"power2.out"}},{t_200:.3f});')
 onoff("#brocaFinal", S[6][0], 7)
-js.append(f'tl.fromTo("#brocaFinFig",{{y:0,x:-6,rotation:-1.2,svgOrigin:"360 {3880-Y0[6]}"}},{{y:80,x:6,rotation:1.2,svgOrigin:"360 {3880-Y0[6]}",duration:{max(S[6][1]-S[6][0],0.01):.3f},ease:"none"}},{S[6][0]:.3f});')
+js.append(f'tl.fromTo("#brocaFinFig",{{y:0,x:-6,rotation:-1.2,svgOrigin:"360 {3975-Y0[6]}"}},{{y:80,x:6,rotation:1.2,svgOrigin:"360 {3975-Y0[6]}",duration:{max(S[6][1]-S[6][0],0.01):.3f},ease:"none"}},{S[6][0]:.3f});')
 t_met=anchor("metros",6); t_ev=anchor("Everest",7)
 js.append(f'tl.fromTo("#rot12262",{{opacity:0,y:16}},{{opacity:1,y:0,duration:0.5,ease:"power2.out"}},{t_met:.3f});')
 js.append(f'tl.set("#rot12262",{{opacity:0}},{S[7][0]:.3f});')
