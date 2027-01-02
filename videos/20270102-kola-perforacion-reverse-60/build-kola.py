@@ -169,7 +169,7 @@ js=[]
 CAMY = {1:(300,340), 2:(220,300), 3:(900,980), 4:(700,760), 5:(2580,2660), 6:(3180,3240), 7:(3300,3380), 8:(3180,3300), 9:(3180,3300)}
 js.append('const cam={y:0};')
 t0=S[1][0]
-js.append(f'tl.set("#mundoWrap",{{y:{-CAMY[1]}}},{0:.3f});')
+js.append(f'tl.set("#mundoWrap",{{y:{-(CAMY[1][0] if isinstance(CAMY[1],tuple) else CAMY[1])}}},{0:.3f});')
 # entradas de plano + camara: cada escena lleva su plano y la camara viaja a su profundidad
 for n in range(1,10):
     a=S[n][0]; b=(S[n+1][0] if n<9 else DUR)
