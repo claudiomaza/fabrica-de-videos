@@ -94,13 +94,13 @@ def mundo_svg():
     lat="".join(f'<line x1="{x}" y1="430" x2="{720-x}" y2="470" stroke="#c8ccd4" stroke-width="4" opacity=".8"/>' for x in range(260,470,42))
     lat2="".join(f'<line x1="{x}" y1="470" x2="{168-x}" y2="430" stroke="#c8ccd4" stroke-width="4" opacity=".8"/>' for x in range(24,140,24))
     win="".join(f'<rect x="{x}" y="674" width="26" height="20" fill="#ffd23c"/>' for x in (92,128,164))
-    g.append(f'<g id="torreG"><path d="M24 610 L62 430 L106 430 L144 610 Z" fill="none" stroke="#e8ecf2" stroke-width="7"/>'
-             f'<path d="M46 610 L72 470 M122 610 L96 470" stroke="#c8ccd4" stroke-width="5"/>{lat2}'
-             f'<path d="M54 470 L114 470 L84 408 Z" fill="#e8641e"/>'
-             f'<rect x="70" y="380" width="150" height="88" rx="6" fill="#241a33" stroke="#8fa8d8" stroke-width="3"/>{win}'
-             f'<path d="M84 380 L128 392 L84 404 Z" fill="#f2f2f2"/><path d="M84 388 L114 396 L84 404 Z" fill="#35b6ff"/></g>')
+    g.append(f'<g id="torreG"><path d="M24 1110 L62 930 L106 930 L144 1110 Z" fill="none" stroke="#e8ecf2" stroke-width="7"/>'
+             f'<path d="M46 1110 L72 970 M122 1110 L96 970" stroke="#c8ccd4" stroke-width="5"/>{lat2}'
+             f'<path d="M54 970 L114 970 L84 908 Z" fill="#e8641e"/>'
+             f'<rect x="70" y="880" width="150" height="88" rx="6" fill="#241a33" stroke="#8fa8d8" stroke-width="3"/>{win}'
+             f'<path d="M84 880 L128 892 L84 904 Z" fill="#f2f2f2"/><path d="M84 888 L114 896 L84 904 Z" fill="#35b6ff"/></g>')
     # Everest invertido (S7)
-    g.append(f'<g id="everestG" opacity="0"><path d="M480 4020 L610 3760 L740 4020 Z" fill="#cfe8ff"/><path d="M520 3980 L610 3780 L660 3890 L610 3870 L575 3910 Z" fill="#ffffff" opacity=".9"/></g>')
+    g.append(f'<g id="everestG" opacity="0"><path d="M470 4020 L600 3760 L700 4020 Z" fill="#cfe8ff"/><path d="M520 3980 L610 3780 L660 3890 L610 3870 L575 3910 Z" fill="#ffffff" opacity=".9"/></g>')
     # geonauta (S8-S9) grande, de pie sobre el manto
     gg='''<g id="geoFig" opacity="0">
       <circle cx="360" cy="3560" r="62" fill="#f2f2f2"/>
@@ -139,11 +139,11 @@ for n in range(1,10):
     planos+=f'<section class="plane" id="p{n}"><div class="frase" id="frase{n}">{frase_full(n)}</div></section>\n'
 # rotulos grandes de dato (con beat propio, fuera de la banda de frase)
 rotulos = f'''
-<div class="datoBig" id="dato200" style="left:0;right:0;top:1000px;text-align:center;opacity:0">200 °C</div>
+<div class="datoBig" id="dato200" style="left:0;right:0;top:1150px;text-align:center;opacity:0">200 °C</div>
 <div class="rotuloDato" id="rot12262" style="left:0;right:0;top:1010px;text-align:center;opacity:0">12 262 m</div>
 <div class="rotuloDato" id="rotCorteza" style="left:60px;top:640px;opacity:0">CORTEZA</div>
 <div class="rotuloDato" id="rotManto" style="left:60px;top:960px;opacity:0">MANTO</div>
-<div class="rotuloDato" id="rotEverest" style="left:300px;top:1050px;opacity:0">EVEREST</div>
+<div class="rotuloDato" id="rotEverest" style="left:360px;top:1150px;text-align:center;opacity:0">EVEREST</div>
 '''
 
 mundo = mundo_svg()
