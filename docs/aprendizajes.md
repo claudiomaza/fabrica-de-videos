@@ -731,3 +731,9 @@ Pedido de Claudio con la leccion de Sculta: no descartar por prejuicio; probar a
   3. RECURSOS VISUALES a probar (aislados, snapshot + diff temporal): atmosfera del original (particulas, simbolos fantasma, cubitos persistentes rotando), punch-in de camara a la celda/fila activa, transformacion ecuaciones->matriz (las tarjetas se funden en filas), glow de fila viajando en la operacion, corchetes luminosos ya presentes.
   4. ANIMACIONES (limites conocidos): todo seekable como funcion de t (GSAP/Three.js/setPose ply2d/SVG stroke). Lo de tiempo real (scroll, mouse, rAF, WAAPI+setTimeout) queda fuera por contrato, no por gusto.
 - Estado: v23 = prototipo aprobado en lo estetico. La version extendida (ritmo + aclaraciones) es el paso siguiente, con el mismo molde y builder.
+
+## Prueba aislada atmosfera (2027-01-02, snapshot 53226099917) — APTO con ajuste de posicion
+- Particulas (28, deriva lineal 6 s por tween GSAP) y fantasmas π/det/√/∑ a op.07 en bordes: check SIN errores (sin text_occluded: son decorativos de fondo, no compiten con texto). Visualmente calcan la atmosfera medida del original (v14).
+- Cubitos ply2d-fork en esquinas rotando permanente: diff temporal TR 3,5%/2,6%/2,4% y BL 4,9%/5,2%/2,6% por intervalo (mayor que el 0,1% del centro estatico): rotacion seekable confirmada, misma tecnica probada en el slug ply2d.
+- Hallazgo de encuadre: a scale 6/4 los cubitos se leen chicos y el bevel+outline los hace parecer "latas" (mismo limite ya anotado en la prueba ply2d: squash 0.68 + bevel). Para uso en un molde: scale mayor o volumen mas grande, sin bevel, outline fina.
+- Veredicto: la atmosfera entra como capa persistente declarada en el mapa (particulas + fantasmas) en la version extendida; los cubitos requieren ajuste de escala antes de adoptarlos visualmente.
