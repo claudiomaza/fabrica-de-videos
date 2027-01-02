@@ -56,3 +56,15 @@ Componentes SVG parametrizados (contorno negro 6px, flat, lienzo 720×1280) rele
 ### Nota de voces (pedido de Claudio, 2027-01-02)
 
 **Las voces del inicio eran mejores que las recientes.** Las primeras generaciones (Edge TTS por escena, sin rate forzado, con pausas naturales de la puntuación) sonaban más expresivas que las últimas (rate -8% + realineación por WordBoundary). Antes de generar voces nuevas: test A/B de UNA escena (voz inicial vs reciente) y decidir por escucha, no por LUFS. Asentado en `libs/moldes/moldes.json > nota_voces` y `docs/aprendizajes.md`.
+
+## Molde "presentación de producto" (reel DhsirQlBfpB, 2027-01-02) — FACTIBLE
+
+Reel de 13,4 s (360×640@30 en la descarga): fondo negro con resplandores azules (glow ambiental), titular cinético arriba palabra por palabra con la palabra clave en caja (estilo rough-notation serif), logo MELO que entra, chips de features que aparecen en secuencia (YT Music/Spotify/Local Files, Android/Kotlin), tarjeta "liquid glass" con mockups de teléfono, tarjeta de lyrics sincronizadas con barra de progreso, tarjeta roja "0 ADS / ZERO ADS FOREVER", dos teléfonos NFC con ondas, y cierre con caja COMMENT.
+
+Mapa a nuestro stack (sin nada nuevo):
+- Fondo: gradientes radiales + blur (ya en capa de mundo YOU v4).
+- Titular cinético con caja en la palabra clave: patrón vigente (frase central + rough-notation).
+- Tarjetas/mockups: rects redondeados con glow (box-shadow SVG/filtros), trazos que se dibujan (DrawSVG), acentos por feature (MorphSVG no hace falta).
+- Barras de progreso y ondas NFC: animación de escala/opacity seekable; barra = rect con scaleX por tiempo.
+- Voz: una sola por video (Edge inicial, decisión 2027-01-02) o texto sin voz para clips cortos.
+- Este es un molde NUEVO (presentación de producto/app), distinto de historia-2D y pizarra: un plano por feature, 1–2 s por feature, titular arriba, tarjeta centro. Duración típica 12–20 s.
