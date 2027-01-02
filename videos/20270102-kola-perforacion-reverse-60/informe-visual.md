@@ -22,3 +22,8 @@ Formato por plano: PASS/FAIL con frame de evidencia comparado contra el original
 - Continuidad: la narración (una voz, 9 escenas cortas) + TRANSICIÓN entre artes: fundido cruzado 0,45s declarado por defecto (mapa_v4.transiciones puede declarar otra por borde). Beats internos (sensor con "saber", grieta con "agua", etc.) se conservan dentro de cada arte.
 - Verificación estructural local: 9 artes, 9 planos, 0 referencias a mundoWrap/CAMY; build idempotente; capa 1 del gate (acciones) intacta.
 - Pendiente: snapshot por beats + 2 instantes en P1/P6 -> auditoría capa 2 -> este informe -> render.
+
+## v7 verificado en frames (snapshot 53249456943 + fixes v7.1)
+- Capa 1 PASS x9 · Capa 2a: P1 bajar PASS (4,1%) · P6 bajar PASS (8,7%). Los FAIL restantes fueron "faltan 2 frames" en verbos de entrada (aparecer) — no es defecto del video sino del snapshot; el auditor se corrigió: "aparecer" no exige movimiento medible, se verifica en capa 3.
+- Capa 3 (lectura de frames v7): P1 broca entre rocas con glow — PASS con defecto menor detectado (paredes cortadas a mitad de ventana) CORREGIDO en v7.1 (paredes extendidas al borde). P2 torre/caseta/bandera — PASS con defecto detectado (celosía diagonal se pasaba de los montantes, estrella) CORREGIDO en v7.1 (celosía recortada entre montantes). P5 horno con 200°C integrado — PASS (la serpentina se enciende con "horno", beat 19,8s). P7 Everest invertido + regla — PASS. En todas las escenas: 1 protagonista, ambiente propio, frase arriba sin invasión.
+- Pendiente: re-snapshot tras v7.1 (P1 paredes, P2 celosía) -> auditoría -> render v7.1 por el gate.

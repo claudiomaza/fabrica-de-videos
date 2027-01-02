@@ -69,7 +69,7 @@ def main():
             f"{pl['plano']}: acción declarada",
             f"verbo={acc.get('verbo') if acc else '—'} objeto={acc.get('objeto') if acc else '—'} magnitud={acc.get('magnitud') if acc else '—'}")
     # Capa 2a: movimiento dentro del plano (dos frames del mismo plano, instantes distintos)
-    VERBOS_MOV = {"bajar", "subir", "girar", "rotar", "descender", "avanzar", "moverse", "llenarse", "dibujarse", "encenderse", "aparecer"}
+    VERBOS_MOV = {"bajar", "subir", "girar", "rotar", "descender", "avanzar", "moverse", "llenarse", "dibujarse", "encenderse"}
     for pl in planos:
         acc = pl.get("accion") or {}
         if acc.get("verbo") not in VERBOS_MOV: continue

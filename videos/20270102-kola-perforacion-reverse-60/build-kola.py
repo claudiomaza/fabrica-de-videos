@@ -50,6 +50,33 @@ ESCENAS = {
  9: {"y0": 3130, "inner": '<g id="geoFig">\n<rect x="0" y="3400" width="720" height="680" fill="#8a5a3c"/>\n<rect x="0" y="4080" width="720" height="440" fill="#6d4450"/>\n<rect x="300" y="3400" width="120" height="680" fill="#8a5a3c"/>\n<path d="M180 3978 L700 3978 L640 3852 L240 3852 Z" fill="#6d4450"/>\n<circle cx="480" cy="3578" r="80" fill="#f2f2f2"/>\n<path d="M408 3588 Q480 3536 552 3588 L546 3640 Q480 3668 414 3640 Z" fill="#14507a"/>\n<rect x="410" y="3648" width="140" height="128" rx="34" fill="#f2f2f2"/>\n<rect x="438" y="3672" width="84" height="72" rx="14" fill="#e8641e"/>\n<path d="M426 3670 L378 3760 L406 3790 L438 3722 Z" fill="#f2f2f2"/>\n<path d="M534 3670 L582 3760 L554 3790 L522 3722 Z" fill="#f2f2f2"/>\n<rect x="440" y="3768" width="34" height="84" rx="13" fill="#f2f2f2"/>\n<rect x="486" y="3768" width="34" height="84" rx="13" fill="#f2f2f2"/>\n<path d="M548 3678 L636 3786" stroke="#8a97a3" stroke-width="13" stroke-linecap="round"/>\n<path d="M622 3768 L664 3804 L628 3818 L606 3786 Z" fill="#5b6a7a"/>\n<rect x="546" y="3666" width="34" height="92" rx="12" fill="#8fa8d8"/>\n</g>'},
 }
 
+
+# --- fix-ups v7.1 (defectos expuestos al aislar escenas) ---
+def _fix_escenas():
+    # P1/P6: las paredes de roca terminaban a mitad de ventana; se extienden hasta el borde inferior del viewBox
+    ESCENAS[1]["inner"] = (ESCENAS[1]["inner"]
+        .replace("L256 1120 L0 1120 Z", "L256 1730 L0 1730 Z")
+        .replace("L464 1120 L720 1120 Z", "L464 1730 L720 1730 Z"))
+    ESCENAS[6]["inner"] = (ESCENAS[6]["inner"]
+        .replace("L240 4030 L0 4030 Z", "L240 4740 L0 4740 Z")
+        .replace("L480 4030 L720 4030 Z", "L480 4740 L720 4740 Z"))
+    # P2: celosia recortada entre montantes (antes las diagonales se pasaban y hacian una estrella)
+    import re as _re
+    def legL(y): return 292 + (344-292)*(1400-y)/640
+    def legR(y): return 428 + (376-428)*(1400-y)/640
+    braces = []
+    for i in range(10):
+        y1 = 1400 - i*64; y2 = y1 - 64
+        braces.append(f'<line x1="{legL(y1)+2:.0f}" y1="{y1}" x2="{legR(y2)-2:.0f}" y2="{y2}" stroke="#c8ccd4" stroke-width="6"/>')
+        braces.append(f'<line x1="{legR(y1)-2:.0f}" y1="{y1}" x2="{legL(y2)+2:.0f}" y2="{y2}" stroke="#c8ccd4" stroke-width="6"/>')
+        braces.append(f'<line x1="{legL(y1)+2:.0f}" y1="{y1}" x2="{legR(y1)-2:.0f}" y2="{y1}" stroke="#c8ccd4" stroke-width="5"/>')
+    inner = ESCENAS[2]["inner"]
+    inner = _re.sub(r'<line x1="\d+" y1="\d+" x2="\d+" y2="\d+" stroke="#c8ccd4" stroke-width="[56]"/>', "", inner)
+    anchor = '<path d="M292 1400 L344 760 M428 1400 L376 760" stroke="#e8ecf2" stroke-width="14" fill="none"/>'
+    assert anchor in inner, "P2 anchor no encontrado"
+    ESCENAS[2]["inner"] = inner.replace(anchor, anchor + "".join(braces), 1)
+_fix_escenas()
+
 def svg_escena(n):
     e = ESCENAS[n]
     return (f'<svg class="arteSvg" viewBox="0 {e["y0"]} 720 1280" '
