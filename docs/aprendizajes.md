@@ -767,3 +767,10 @@ Pedido de Claudio con la leccion de Sculta: no descartar por prejuicio; probar a
 ## Sandbox: trabajar en VM1, no descargar en el staging (2027-01-02)
 - Dictamen de Claudio: el sandbox se llenó (400 MB) porque se descargaron referencias, audios WAV y paquetes (faster-whisper/onnxruntime) en el sandbox, cuando el trabajo persistente va en VM1 y el render en GitHub Actions. Regla reforzada: en el sandbox SOLO staging liviano (storyboard/guion/scripts chicos); originales, WAVs, artefactos y pruebas pesadas van directo a VM1 (o no se bajan); nunca instalar paquetes pesados en el sandbox.
 - Limpieza ejecutada en el sandbox: solo quedan las versiones finales vigentes en `videos/` (Gauss extendida, Gauss v23 prototipo, Kola reverse en preparación, Motivamente 2D+3D v4, Nelito cama abatible); las versiones de proceso (android v2-v9, batería×4, derivada×3, repro×4, pruebas aisladas, etc.) se borraron SOLO del sandbox — siguen en GitHub/VM1 hasta que Claudio pida borrarlas del repo. Workspace: 250 MB -> 160 MB.
+
+## Kola clonación v1 (2027-01-02) — molde historia-2D con builder propio
+- Reverse del reel FB 2590671458109769 (pozo de Kola): guion propio en 8 escenas con la secuencia del original (pregunta -> muestras -> agua en grietas -> 200 °C -> 12 262 m -> manto -> Geonauta), voz por planos (161 palabras, gaps 1,3 s), frase central karaoke sin píldora.
+- Builder propio `build-kola.py` (mismo contrato: lee mapa + wordtimings, deriva anclas por palabra, falla si la palabra no está). Las frases LARGAS (20-24 palabras en 6 líneas) obligan a que el dibujo arranque debajo de la banda de frase (P1: columnas desde y430, broca desde y410) — un dibujo que invade la frase pasa el check si no se solapa el texto, pero se lee mal.
+- Diagnose del check: letterSpacing animado = error de lint (no animar propiedades de layout); un rótulo sobre la frase = content_overlap. Ambos corregidos en código.
+- El cierre (P8) no lleva frase: marca GEONAUTA + geonauta entrando + rótulos CORTEZA/MANTO + "continuará". Una sola capa de lectura por plano, siempre.
+- Snapshot v1.3: diff temporal entre beats 3-71% (todo se mueve); render run 53233540938 success -> Telegram.
