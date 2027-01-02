@@ -100,3 +100,8 @@
 - DhsfMI1BlbQ (98s): data-viz — banderas, barras, globos, edificios, "137". Molde data: objeto-firma + número grande + barra.
 - DhnmE5fBzOp (55s): anatomía kawaii — garganta/paleta/virus con cara, abuela con anteojos. Moldes: objeto-personificado (órgano/virus/paleta con ojos-boca), interior corporal en capas.
 - Conclusión: sí, con el stack actual se pueden prediseñar librerías de moldes de cuerpo (host, stickman, abuela, niño) y de objetos (sillón, globo, paleta, casa, supermercado) como componentes SVG parametrizados en libs/moldes/, reutilizables por builder con mapa JSON.
+
+## v7 verificado en frames (snapshot 53307329805)
+- P2 5,6s PASS: reloj 3:53 AM y cuadro bajados, ya no rozan la frase (frase termina ~1/4 de pantalla, reloj empieza debajo).
+- P5 19s PASS: Patrick con rig calmo en reposo (boca en sonrisa neutra entre palabras, MorphSVG "vivo" a 19,05 aún no actuó en este frame).
+- Rig calmo: mirada ±3px sine cada ~2,8s y boca scaleY 0,72→1 sine. El check pasó sin page_error.
