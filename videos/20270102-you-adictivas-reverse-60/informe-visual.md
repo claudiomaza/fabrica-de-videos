@@ -73,3 +73,8 @@
 - DrawSVG P14 PASS: a 58,2s el rect viene dibujándose (solo 3 bordes); a 58,9s pt1+pt2+pt3 completos y pt4 empezando. Dibujo secuencial legible.
 - Gate capa 2: diff en zona de acción P11/P14 (ver reporte). Sin page_error por CDN ni registerPlugin.
 - Conclusión: los plugins oficiales funcionan en el pipeline HyperFrames seekable. Queda integrar el uso pleno (más escenas) o seguir con la preview tal cual.
+
+## v6 plugins pleno (pendiente snapshot capa 3)
+- MorphSVG en 6 bocas de rig (destinos O en absolutas del lienzo, anclas: amanecer, vivo, romántico, Netflix, tatuó, capítulo) + máscara P11.
+- DrawSVG en rutaGlobo, selloSonrisa y marcoFox + pt1-pt4.
+- Beats a verificar: 8,2 / 19,4 / 36,6 / 40,4 / 49,7 / 57,9 / 66,6.

@@ -463,5 +463,12 @@
   "prueba_1_variable": "P11 mascara: boca pasa de arco a O con MorphSVG en 'propio' (44.953) y vuelve con 'dinero'; P14 torso: 4 trazos se dibujan con DrawSVG desde 'planos' (57.820)",
   "gate": "snapshot QA capa3 en beats 45.2/45.6/58.2/58.9 antes de integrar o renderizar; si el check marca page_error por CDN/registerPlugin, rollback a v4.4 (3d161d689)",
   "rollback": "quitar los 2 <script> de plugins, el registerPlugin y el bloque JS preview; HEAD v4.4 = 3d161d689"
+ },
+ "plugins_pleno_v6": {
+  "fecha": "2027-01-02",
+  "decision": "integracion plena aprobada por Claudio tras preview verificada (snapshot 53303255372)",
+  "morphsvg": "bocas rig con destino O en coords absolutas del lienzo: p2watch(amanecer 7.9), p5patrick(vivo 19.05), p9joe(romantico 36.29), p10watch(netflix 40.04), p14preso(tatuo 57.25), p16a(capitulo 66.19); mas mascara P11 de la preview",
+  "drawsvg": "rutaGlobo (volvio 49.28), selloSonrisa (temporadas 27.48), marcoFox (tatuo-0.9) + pt1-pt4 de la preview",
+  "gate": "snapshot capa3 beats 8.2/19.4/36.6/40.4/49.7/57.9/66.6 antes de renderizar; rollback v4.4=3d161d689, preview=HEAD b9d7865d1"
  }
 }

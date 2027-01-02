@@ -241,7 +241,7 @@ def escena(n):
         s += '<rect x="526" y="300" width="110" height="140" rx="6" fill="#f2ead8"/><text x="581" y="390" text-anchor="middle" font-size="64" font-weight="900" fill="#c9a23c">?</text>'
         s += '<rect x="84" y="500" width="110" height="130" rx="6" fill="#f2ead8"/><text x="139" y="584" text-anchor="middle" font-size="56" font-weight="900" fill="#c9a23c">?</text>'
         s += '<rect x="526" y="500" width="110" height="130" rx="6" fill="#f2ead8"/><text x="581" y="584" text-anchor="middle" font-size="56" font-weight="900" fill="#c9a23c">?</text>'
-        s += '<rect x="288" y="380" width="144" height="150" rx="10" fill="#f2ead8"/><circle cx="360" cy="450" r="42" fill="none" stroke="#b83a2a" stroke-width="8"/><path d="M332 444 Q360 472 388 444" stroke="#b83a2a" stroke-width="8" fill="none"/>'
+        s += '<rect x="288" y="380" width="144" height="150" rx="10" fill="#f2ead8"/><circle cx="360" cy="450" r="42" fill="none" stroke="#b83a2a" stroke-width="8"/><path id="selloSonrisa" d="M332 444 Q360 472 388 444" stroke="#b83a2a" stroke-width="8" fill="none"/>'
         s += '<rect x="200" y="590" width="320" height="58" rx="18" fill="#b83a2a"/><text x="360" y="630" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">+5 TEMPORADAS</text>'
         s += '</g>' + person(360, 978, hair="#e8c33c", shirt="#5b6470", expr="happy", scale=1.25, hair_style="sweep", collar="vest", rig="p7patrick") + cierre_mundo(7)
         return s
@@ -299,7 +299,7 @@ def escena(n):
           '<path d="M150 520 Q220 430 300 520 Q330 640 260 760 Q180 700 150 600 Z" fill="#3f9e5f"/>'
           '<path d="M360 480 Q450 420 520 500 Q550 620 460 720 Q380 640 360 560 Z" fill="#3f9e5f"/>'
           '<path d="M490 700 Q560 680 580 740 Q540 800 480 760 Z" fill="#3f9e5f"/>'
-          '<path d="M180 560 L420 520 L500 640" stroke="#f2c14e" stroke-width="5" stroke-dasharray="12 8" fill="none"/>'
+          '<path id="rutaGlobo" d="M180 560 L420 520 L500 640" stroke="#f2c14e" stroke-width="5" fill="none"/>'
           '<circle cx="180" cy="560" r="12" fill="#e33b3b"/><circle cx="420" cy="520" r="12" fill="#e33b3b"/><circle cx="500" cy="640" r="12" fill="#e33b3b"/>'
           '</g><rect x="110" y="1020" width="500" height="70" rx="20" fill="#b83a2a"/><text x="360" y="1066" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">FENÓMENO MUNDIAL</text>' + cierre_mundo(12))
         return s
@@ -317,7 +317,7 @@ def escena(n):
         s = mundo(14, "#17507e", "#081e33", foco_cy=700)
         s += "".join(f'<line x1="{x}" y1="0" x2="{x}" y2="1280" stroke="#2a6db0" stroke-width="2"/>' for x in range(0, 720, 60))
         s += "".join(f'<line x1="0" y1="{y}" x2="720" y2="{y}" stroke="#2a6db0" stroke-width="2"/>' for y in range(0, 1280, 60))
-        s += '<rect x="70" y="220" width="580" height="300" fill="none" stroke="#7fd4e8" stroke-width="4"/><text x="90" y="258" font-size="22" fill="#7fd4e8">FOX RIVER — SECTOR A</text><text x="470" y="258" font-size="22" fill="#7fd4e8">BLOQUE C-14</text>'
+        s += '<rect id="marcoFox" x="70" y="220" width="580" height="300" fill="none" stroke="#7fd4e8" stroke-width="4"/><text x="90" y="258" font-size="22" fill="#7fd4e8">FOX RIVER — SECTOR A</text><text x="470" y="258" font-size="22" fill="#7fd4e8">BLOQUE C-14</text>'
         torso = (person(360, 758, hair="#2b1a10", shirt="#d8b48f", expr="surprise", scale=1.55, collar="plain", iris="#5b3a2b", rig="p14preso")
           + '<g id="planosTorso" fill="none" stroke="#4a2b12" stroke-width="5"><rect id="pt1" x="288" y="868" width="144" height="118"/><line id="pt2" x1="288" y1="927" x2="432" y2="927"/><line id="pt3" x1="360" y1="868" x2="360" y2="986"/><path id="pt4" d="M300 978 L330 940 L360 978 M360 940 L390 978 L420 940"/></g>')
         return s + torso + cierre_mundo(14)
@@ -467,6 +467,33 @@ try:
     for _sel, _off, _d in _strokes:
         js.append(f'tl.fromTo("{_sel}",{{drawSVG:"0% 0%"}},{{drawSVG:"0% 100%",duration:{_d:.2f},ease:"power1.inOut"}},{_td0+_off:.3f});')
 except SystemExit: pass
+# --- plugins GSAP pleno (v6): MorphSVG bocas por expresion + DrawSVG ruta/sello/marco
+MORPH_BOCAS = [
+    # (selector boca, path destino O en coords absolutas del lienzo, palabra ancla, escena)
+    ("#p2watch-mouthPath", "M342 992 Q360 1006 378 992", "amanecer", 2),
+    ("#p5patrick-mouthPath", "M342 786 Q351 802 360 790 Q369 802 378 786", "vivo", 5),
+    ("#p9joe-mouthPath", "M344 806 Q360 792 376 806", "romantico", 9),
+    ("#p10watch-mouthPath", "M346 540 Q360 556 374 540", "netflix", 10),
+    ("#p14preso-mouthPath", "M344 786 Q360 772 376 786", "tatuo", 14),
+    ("#p16a-mouthPath", "M252 962 Q270 978 288 962", "capitulo", 16),
+]
+for _sel, _dst, _pal, _esc in MORPH_BOCAS:
+    try:
+        _tm = anchor(_pal, _esc)
+        js.append('tl.to("' + _sel + '",{morphSVG:"' + _dst + '",duration:0.4,ease:"power2.inOut"},' + format(_tm, ".3f") + ');')
+    except SystemExit:
+        pass
+DRAW_EXTRA = [
+    ("#rutaGlobo", "volvio", 12, 0.0, 0.6),
+    ("#selloSonrisa", "temporadas", 7, 0.0, 0.45),
+    ("#marcoFox", "tatuo", 14, -0.9, 0.9),
+]
+for _sel, _pal, _esc, _off, _d in DRAW_EXTRA:
+    try:
+        _td = anchor(_pal, _esc) + _off
+        js.append('tl.fromTo("' + _sel + '",{drawSVG:"0% 0%"},{drawSVG:"0% 100%",duration:' + format(_d, ".2f") + ',ease:"power1.inOut"},' + format(_td, ".3f") + ');')
+    except SystemExit:
+        pass
 js.append('window.__timelines["main"]=tl;')
 # normalizar eases: GSAP exige string ("power1.out"); pelado => ReferenceError en runtime
 js = [re.sub(r'ease:((?:power[12]|sine|bounce|back|elastic|circ|expo)\.(?:in|out|inOut))(?=[,}])', r'ease:"\1"', _j) for _j in js]
