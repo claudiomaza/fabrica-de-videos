@@ -27,3 +27,9 @@ Formato por plano: PASS/FAIL con frame de evidencia comparado contra el original
 - Capa 1 PASS x9 · Capa 2a: P1 bajar PASS (4,1%) · P6 bajar PASS (8,7%). Los FAIL restantes fueron "faltan 2 frames" en verbos de entrada (aparecer) — no es defecto del video sino del snapshot; el auditor se corrigió: "aparecer" no exige movimiento medible, se verifica en capa 3.
 - Capa 3 (lectura de frames v7): P1 broca entre rocas con glow — PASS con defecto menor detectado (paredes cortadas a mitad de ventana) CORREGIDO en v7.1 (paredes extendidas al borde). P2 torre/caseta/bandera — PASS con defecto detectado (celosía diagonal se pasaba de los montantes, estrella) CORREGIDO en v7.1 (celosía recortada entre montantes). P5 horno con 200°C integrado — PASS (la serpentina se enciende con "horno", beat 19,8s). P7 Everest invertido + regla — PASS. En todas las escenas: 1 protagonista, ambiente propio, frase arriba sin invasión.
 - Pendiente: re-snapshot tras v7.1 (P1 paredes, P2 celosía) -> auditoría -> render v7.1 por el gate.
+
+## v7.1 verificado (snapshot 53249736879)
+- P1: paredes de roca ahora llegan hasta el borde inferior de la ventana — PASS (ya no se cortan a mitad).
+- P2: celosía limpia entre montantes, sin estrella — PASS.
+- Gate completo para render v7.1: capa 1 PASS x9 · capa 2a P1/P6 PASS (4,1% / 8,7%) · capa 3 PASS en P1/P2/P5/P7 (frames v7 + v7.1).
+- PENDIENTE MENOR (no bloquea): en P1 la broca arranca alta y baja 80px en su escena; su estría superior izquierda sobresale apenas del cono al girar el vaivén. Se puede pulir después.
