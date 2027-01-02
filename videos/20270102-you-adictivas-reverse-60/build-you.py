@@ -50,13 +50,16 @@ def tv(x, y, w, h, num, kind="q", label="TV"):
     elif kind == "q":
         scr = f'<rect x="{x+16}" y="{y+14}" width="{w-84}" height="{h-28}" rx="10" fill="#1d2f4d"/><text x="{x+(w-84)//2+16}" y="{y+h//2+26}" text-anchor="middle" font-size="64" font-weight="900" fill="#f2c14e">?</text>'
     elif kind == "mentalista":
-        _cx = x + (w-84)//2 + 16; _cy = y + h//2; _r = min(w, h) * 0.34
+        _cx = x + (w-84)//2 + 16; _cy = y + h//2; _r = min(w-84, h-28) * 0.44
         scr = (f'<rect x="{x+16}" y="{y+14}" width="{w-84}" height="{h-28}" rx="10" fill="#123528"/>'
                f'<circle cx="{_cx}" cy="{_cy}" r="{_r:.0f}" fill="none" stroke="#e33b3b" stroke-width="8"/>'
-               f'<circle cx="{_cx}" cy="{_cy+_r*0.08:.0f}" r="{_r*0.62:.0f}" fill="#f7c8a0" stroke="#111" stroke-width="4"/>'
-               f'<path d="M{_cx-_r*0.55:.0f} {_cy-_r*0.18:.0f} Q{_cx:.0f} {_cy-_r*0.72:.0f} {_cx+_r*0.55:.0f} {_cy-_r*0.18:.0f} Q{_cx+_r*0.3:.0f} {_cy-_r*0.42:.0f} {_cx:.0f} {_cy-_r*0.4:.0f} Q{_cx-_r*0.3:.0f} {_cy-_r*0.42:.0f} {_cx-_r*0.55:.0f} {_cy-_r*0.18:.0f} Z" fill="#e8c33c" stroke="#111" stroke-width="3"/>'
-               f'<circle cx="{_cx-_r*0.22:.0f}" cy="{_cy+_r*0.12:.0f}" r="{_r*0.09:.0f}" fill="#111"/><circle cx="{_cx+_r*0.22:.0f}" cy="{_cy+_r*0.12:.0f}" r="{_r*0.09:.0f}" fill="#111"/>'
-               f'<path d="M{_cx-_r*0.2:.0f} {_cy+_r*0.38:.0f} Q{_cx:.0f} {_cy+_r*0.52:.0f} {_cx+_r*0.2:.0f} {_cy+_r*0.38:.0f}" stroke="#111" stroke-width="4" fill="none"/>')
+               f'<circle cx="{_cx}" cy="{_cy+_r*0.1:.0f}" r="{_r*0.66:.0f}" fill="#f7c8a0" stroke="#111" stroke-width="4"/>'
+               f'<path d="M{_cx-_r*0.6:.0f} {_cy-_r*0.22:.0f} Q{_cx:.0f} {_cy-_r*0.78:.0f} {_cx+_r*0.6:.0f} {_cy-_r*0.22:.0f} Q{_cx+_r*0.32:.0f} {_cy-_r*0.48:.0f} {_cx:.0f} {_cy-_r*0.44:.0f} Q{_cx-_r*0.32:.0f} {_cy-_r*0.48:.0f} {_cx-_r*0.6:.0f} {_cy-_r*0.22:.0f} Z" fill="#e8c33c" stroke="#111" stroke-width="3"/>'
+               f'<path d="M{_cx-_r*0.42:.0f} {_cy-_r*0.08:.0f} Q{_cx-_r*0.26:.0f} {_cy-_r*0.18:.0f} {_cx-_r*0.1:.0f} {_cy-_r*0.1:.0f}" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M{_cx+_r*0.1:.0f} {_cy-_r*0.1:.0f} Q{_cx+_r*0.26:.0f} {_cy-_r*0.18:.0f} {_cx+_r*0.42:.0f} {_cy-_r*0.08:.0f}" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>'
+               f'<ellipse cx="{_cx-_r*0.26:.0f}" cy="{_cy+_r*0.12:.0f}" rx="{_r*0.13:.0f}" ry="{_r*0.16:.0f}" fill="#fff" stroke="#111" stroke-width="3"/><ellipse cx="{_cx+_r*0.26:.0f}" cy="{_cy+_r*0.12:.0f}" rx="{_r*0.13:.0f}" ry="{_r*0.16:.0f}" fill="#fff" stroke="#111" stroke-width="3"/>'
+               f'<circle cx="{_cx-_r*0.26:.0f}" cy="{_cy+_r*0.13:.0f}" r="{_r*0.07:.0f}" fill="#3a6ea8"/><circle cx="{_cx+_r*0.26:.0f}" cy="{_cy+_r*0.13:.0f}" r="{_r*0.07:.0f}" fill="#3a6ea8"/>'
+               f'<circle cx="{_cx-_r*0.26:.0f}" cy="{_cy+_r*0.13:.0f}" r="{_r*0.035:.0f}" fill="#111"/><circle cx="{_cx+_r*0.26:.0f}" cy="{_cy+_r*0.13:.0f}" r="{_r*0.035:.0f}" fill="#111"/>'
+               f'<path d="M{_cx-_r*0.2:.0f} {_cy+_r*0.4:.0f} Q{_cx:.0f} {_cy+_r*0.54:.0f} {_cx+_r*0.2:.0f} {_cy+_r*0.4:.0f}" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>')
     elif kind == "libreria":
         books = "".join(f'<rect x="{x+22+i*14}" y="{y+24+(i%3)*8}" width="10" height="{h-52-(i%3)*8}" fill="{c}"/>' for i, c in enumerate(["#c33","#36a","#392","#e63","#63c","#c93"]))
         scr = f'<rect x="{x+16}" y="{y+14}" width="{w-84}" height="{h-28}" rx="10" fill="#3a2b18"/>{books}'
@@ -76,7 +79,7 @@ def tv(x, y, w, h, num, kind="q", label="TV"):
     tag = f'<rect x="{x+w-58}" y="{y+h-34}" width="42" height="26" rx="4" fill="#e8dcc8"/><text x="{x+w-37}" y="{y+h-14}" text-anchor="middle" font-size="19" font-weight="900" fill="#222">{num}</text>'
     return f'<g>{ant}{body}{scr}{knobs}{tag}</g>'
 
-def person(cx, cy, hair="#3a2415", shirt="#2e8b57", skin="#f7c8a0", scale=1.0, expr="happy", hair_style="short", glasses=False, collar="plain", iris="#3a6ea8"):
+def person(cx, cy, hair="#3a2415", shirt="#2e8b57", skin="#f7c8a0", scale=1.0, expr="happy", hair_style="short", glasses=False, collar="plain", iris="#3a6ea8", rig=None):
     """Rostro estilo original: cabeza alta, pelo con volumen+costura, cejas, ojos con iris, nariz, mejillas, cuello y brazos con manos."""
     S = scale
     def X(v): return f"{cx+v*S:.0f}"
@@ -86,7 +89,9 @@ def person(cx, cy, hair="#3a2415", shirt="#2e8b57", skin="#f7c8a0", scale=1.0, e
     arms = (f'<path d="M{X(-52)} {Y(72)} Q{X(-86)} {Y(118)} {X(-78)} {Y(164)}" stroke="{shirt}" stroke-width="{26*S:.0f}" fill="none" stroke-linecap="round"/>'
             f'<path d="M{X(52)} {Y(72)} Q{X(86)} {Y(118)} {X(78)} {Y(164)}" stroke="{shirt}" stroke-width="{26*S:.0f}" fill="none" stroke-linecap="round"/>'
             f'<circle cx="{X(-78)}" cy="{Y(170)}" r="{13*S:.0f}" fill="{skin}" stroke="#111" stroke-width="{sw}"/>'
-            f'<circle cx="{X(78)}" cy="{Y(170)}" r="{13*S:.0f}" fill="{skin}" stroke="#111" stroke-width="{sw}"/>')
+            f'<circle cx="{X(78)}" cy="{Y(170)}" r="{13*S:.0f}" fill="{skin}" stroke="#111" stroke-width="{sw}"/>'
+            f'<path d="M{X(-84)} {Y(163)} L{X(-84)} {Y(177)} M{X(-72)} {Y(161)} L{X(-72)} {Y(177)}" stroke="#111" stroke-width="{2.5*S:.0f}" stroke-linecap="round"/>'
+            f'<path d="M{X(72)} {Y(161)} L{X(72)} {Y(177)} M{X(84)} {Y(163)} L{X(84)} {Y(177)}" stroke="#111" stroke-width="{2.5*S:.0f}" stroke-linecap="round"/>')
     # pelo segun estilo
     if hair_style == "long":
         hair_svg = (f'<path d="M{X(-58)} {Y(38)} Q{X(-64)} {Y(-58)} {X(0)} {Y(-64)} Q{X(64)} {Y(-58)} {X(58)} {Y(38)} L{X(46)} {Y(6)} Q{X(30)} {Y(26)} {X(12)} {Y(18)} Q{X(0)} {Y(10)} {X(-12)} {Y(18)} Q{X(-30)} {Y(26)} {X(-46)} {Y(6)} Z" fill="{hair}" stroke="#111" stroke-width="{sw}"/>')
@@ -99,31 +104,33 @@ def person(cx, cy, hair="#3a2415", shirt="#2e8b57", skin="#f7c8a0", scale=1.0, e
     else:  # short cap con volumen
         hair_svg = (f'<path d="M{X(-55)} {Y(-4)} Q{X(-56)} {Y(-58)} {X(0)} {Y(-64)} Q{X(56)} {Y(-58)} {X(55)} {Y(-4)} Q{X(38)} {Y(-22)} {X(14)} {Y(-16)} Q{X(0)} {Y(-24)} {X(-14)} {Y(-16)} Q{X(-38)} {Y(-22)} {X(-55)} {Y(-4)} Z" fill="{hair}" stroke="#111" stroke-width="{sw}"/>'
           f'<path d="M{X(-30)} {Y(-46)} Q{X(0)} {Y(-56)} {X(30)} {Y(-46)}" stroke="#fff" stroke-width="{3*S:.0f}" fill="none" stroke-dasharray="6 5" opacity=".65"/>')
-    # cejas + ojos + nariz + boca segun expresion
+    # cejas + ojos + nariz + boca segun expresion (rig: blancos / mirada / boca en grupos propios)
     bw = f"{5*S:.0f}"
+    def _eyes(rx, ry, ir, pr, hi=True):
+        whites = (f'<ellipse cx="{X(-24)}" cy="{Y(-8)}" rx="{rx*S:.0f}" ry="{ry*S:.0f}" fill="#fff" stroke="#111" stroke-width="{3*S:.0f}"/>'
+                  f'<ellipse cx="{X(24)}" cy="{Y(-8)}" rx="{rx*S:.0f}" ry="{ry*S:.0f}" fill="#fff" stroke="#111" stroke-width="{3*S:.0f}"/>')
+        gaze = (f'<circle cx="{X(-24)}" cy="{Y(-7)}" r="{ir*S:.0f}" fill="{iris}"/><circle cx="{X(24)}" cy="{Y(-7)}" r="{ir*S:.0f}" fill="{iris}"/>'
+                f'<circle cx="{X(-24)}" cy="{Y(-7)}" r="{pr*S:.0f}" fill="#111"/><circle cx="{X(24)}" cy="{Y(-7)}" r="{pr*S:.0f}" fill="#111"/>')
+        if hi:
+            gaze += f'<circle cx="{X(-26)}" cy="{Y(-10)}" r="{2*S:.0f}" fill="#fff"/><circle cx="{X(22)}" cy="{Y(-10)}" r="{2*S:.0f}" fill="#fff"/>'
+        return whites, (f'<g id="{rig}-gaze">{gaze}</g>' if rig else gaze)
     if expr == "happy":
         brows = f'<path d="M{X(-36)} {Y(-24)} Q{X(-24)} {Y(-32)} {X(-10)} {Y(-26)}" stroke="#111" stroke-width="{bw}" fill="none" stroke-linecap="round"/><path d="M{X(10)} {Y(-26)} Q{X(24)} {Y(-32)} {X(36)} {Y(-24)}" stroke="#111" stroke-width="{bw}" fill="none" stroke-linecap="round"/>'
-        eyes = (f'<ellipse cx="{X(-24)}" cy="{Y(-8)}" rx="{11*S:.0f}" ry="{13*S:.0f}" fill="#fff" stroke="#111" stroke-width="{3*S:.0f}"/>'
-                f'<ellipse cx="{X(24)}" cy="{Y(-8)}" rx="{11*S:.0f}" ry="{13*S:.0f}" fill="#fff" stroke="#111" stroke-width="{3*S:.0f}"/>'
-                f'<circle cx="{X(-24)}" cy="{Y(-7)}" r="{6*S:.0f}" fill="{iris}"/><circle cx="{X(24)}" cy="{Y(-7)}" r="{6*S:.0f}" fill="{iris}"/>'
-                f'<circle cx="{X(-24)}" cy="{Y(-7)}" r="{3*S:.0f}" fill="#111"/><circle cx="{X(24)}" cy="{Y(-7)}" r="{3*S:.0f}" fill="#111"/>'
-                f'<circle cx="{X(-26)}" cy="{Y(-10)}" r="{2*S:.0f}" fill="#fff"/><circle cx="{X(22)}" cy="{Y(-10)}" r="{2*S:.0f}" fill="#fff"/>')
+        _w, _g = _eyes(11, 13, 6, 3); eyes = _w + _g
         mouth = f'<path d="M{X(-18)} {Y(22)} Q{X(0)} {Y(34)} {X(18)} {Y(22)}" stroke="#111" stroke-width="{bw}" fill="none" stroke-linecap="round"/>'
     elif expr == "sad":
         brows = f'<path d="M{X(-36)} {Y(-20)} Q{X(-24)} {Y(-30)} {X(-10)} {Y(-24)}" stroke="#111" stroke-width="{bw}" fill="none" stroke-linecap="round"/><path d="M{X(10)} {Y(-24)} Q{X(24)} {Y(-30)} {X(36)} {Y(-20)}" stroke="#111" stroke-width="{bw}" fill="none" stroke-linecap="round"/>'
-        eyes = (f'<ellipse cx="{X(-24)}" cy="{Y(-8)}" rx="{11*S:.0f}" ry="{13*S:.0f}" fill="#fff" stroke="#111" stroke-width="{3*S:.0f}"/>'
-                f'<ellipse cx="{X(24)}" cy="{Y(-8)}" rx="{11*S:.0f}" ry="{13*S:.0f}" fill="#fff" stroke="#111" stroke-width="{3*S:.0f}"/>'
-                f'<circle cx="{X(-24)}" cy="{Y(-7)}" r="{6*S:.0f}" fill="{iris}"/><circle cx="{X(24)}" cy="{Y(-7)}" r="{6*S:.0f}" fill="{iris}"/>'
-                f'<circle cx="{X(-24)}" cy="{Y(-7)}" r="{3*S:.0f}" fill="#111"/><circle cx="{X(24)}" cy="{Y(-7)}" r="{3*S:.0f}" fill="#111"/>')
+        _w, _g = _eyes(11, 13, 6, 3, hi=False); eyes = _w + _g
         mouth = f'<path d="M{X(-16)} {Y(32)} Q{X(0)} {Y(20)} {X(16)} {Y(32)}" stroke="#111" stroke-width="{bw}" fill="none" stroke-linecap="round"/>'
     elif expr == "surprise":
         brows = f'<path d="M{X(-36)} {Y(-28)} Q{X(-24)} {Y(-36)} {X(-10)} {Y(-30)}" stroke="#111" stroke-width="{bw}" fill="none" stroke-linecap="round"/><path d="M{X(10)} {Y(-30)} Q{X(24)} {Y(-36)} {X(36)} {Y(-28)}" stroke="#111" stroke-width="{bw}" fill="none" stroke-linecap="round"/>'
-        eyes = (f'<ellipse cx="{X(-24)}" cy="{Y(-8)}" rx="{13*S:.0f}" ry="{15*S:.0f}" fill="#fff" stroke="#111" stroke-width="{3*S:.0f}"/>'
-                f'<ellipse cx="{X(24)}" cy="{Y(-8)}" rx="{13*S:.0f}" ry="{15*S:.0f}" fill="#fff" stroke="#111" stroke-width="{3*S:.0f}"/>'
-                f'<circle cx="{X(-24)}" cy="{Y(-7)}" r="{4*S:.0f}" fill="#111"/><circle cx="{X(24)}" cy="{Y(-7)}" r="{4*S:.0f}" fill="#111"/>')
+        _w, _g = _eyes(13, 15, 4, 4, hi=False); eyes = _w + _g
         mouth = f'<ellipse cx="{X(0)}" cy="{Y(26)}" rx="{10*S:.0f}" ry="{13*S:.0f}" fill="#7a2b2b" stroke="#111" stroke-width="{3*S:.0f}"/><ellipse cx="{X(0)}" cy="{Y(31)}" rx="{6*S:.0f}" ry="{5*S:.0f}" fill="#e87a8a"/>'
     else:
         brows = eyes = mouth = ""
+    if rig:
+        eyes = f'<g id="{rig}-eyes">{eyes}</g>'
+        if mouth: mouth = f'<g id="{rig}-mouth">{mouth}</g>'
     face = (brows + eyes
       + f'<path d="M{X(2)} {Y(2)} Q{X(8)} {Y(12)} {X(1)} {Y(16)}" stroke="#111" stroke-width="{3*S:.0f}" fill="none" stroke-linecap="round"/>'
       + mouth
@@ -148,7 +155,9 @@ def person(cx, cy, hair="#3a2415", shirt="#2e8b57", skin="#f7c8a0", scale=1.0, e
       f'<path d="M{X(-20)} {Y(44)} L{X(20)} {Y(44)} L{X(22)} {Y(66)} L{X(-22)} {Y(66)} Z" fill="{skin}" stroke="#111" stroke-width="{sw}"/>'
       f'<ellipse cx="{X(0)}" cy="{Y(0)}" rx="{54*S:.0f}" ry="{60*S:.0f}" fill="{skin}" stroke="#111" stroke-width="{5*S:.0f}"/>'
       f'{hair_svg}{face}')
-    torso = (f'<path d="M{X(-58)} {Y(58)} Q{X(0)} {Y(88)} {X(58)} {Y(58)} L{X(66)} {Y(172)} L{X(-66)} {Y(172)} Z" fill="{shirt}" stroke="#111" stroke-width="{5*S:.0f}"/>{collar_svg}')
+    torso = (f'<path d="M{X(-56)} {Y(60)} Q{X(-66)} {Y(84)} {X(-64)} {Y(116)} Q{X(-62)} {Y(150)} {X(-52)} {Y(172)} L{X(52)} {Y(172)} Q{X(62)} {Y(150)} {X(64)} {Y(116)} Q{X(66)} {Y(84)} {X(56)} {Y(60)} Q{X(0)} {Y(90)} {X(-56)} {Y(60)} Z" fill="{shirt}" stroke="#111" stroke-width="{5*S:.0f}"/>{collar_svg}')
+    if rig:
+        return f'<g><g id="{rig}-body">{arms}{torso}</g><g id="{rig}-head">{head}</g></g>'
     return f'<g>{arms}{torso}{head}</g>'
 
 def sofa(x, y, w=460, h=300):
@@ -167,7 +176,7 @@ def pyramid():
     parts.append(tv(366, 756, 160, 128, 8, "robo")); parts.append(tv(540, 756, 160, 128, 7, "preso"))
     # espalda en sillon (abajo)
     parts.append(sofa(130, 1010, 460, 250))
-    parts.append(person(360, 1088, hair="#2b1a10", shirt="#2e8b57", expr="happy", scale=0.9, collar="hoodie", glasses=True, iris="#5b3a2b"))
+    parts.append(person(360, 1088, hair="#2b1a10", shirt="#2e8b57", expr="happy", scale=0.9, collar="hoodie", glasses=True, iris="#5b3a2b", rig="p1watch"))
     return "".join(parts)
 
 def escena(n):
@@ -177,7 +186,7 @@ def escena(n):
         return (WALL
           + '<circle cx="168" cy="300" r="78" fill="#e8dcc8" stroke="#111" stroke-width="6"/><line x1="168" y1="300" x2="168" y2="240" stroke="#111" stroke-width="6"/><line x1="168" y1="300" x2="204" y2="270" stroke="#111" stroke-width="6"/><rect x="104" y="392" width="128" height="36" rx="10" fill="#274a7a"/><text x="168" y="418" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">3:53 AM</text>'
           + '<rect x="470" y="206" width="180" height="168" rx="8" fill="#16263f" stroke="#8a6a3a" stroke-width="8"/><path d="M610 250 A34 34 0 1 0 610 318 A26 26 0 1 1 610 250" fill="#f2e8b0"/>'
-          + sofa(130, 880, 460, 300) + person(360, 968, hair="#2b1a10", shirt="#2e8b57", expr="surprise", scale=1.15, collar="hoodie", glasses=True, iris="#5b3a2b")
+          + sofa(130, 880, 460, 300) + person(360, 968, hair="#2b1a10", shirt="#2e8b57", expr="surprise", scale=1.15, collar="hoodie", glasses=True, iris="#5b3a2b", rig="p2watch")
           + '<g id="sillonNoche"></g>')
     if n == 3:
         return pyramid() + '<rect x="86" y="150" width="548" height="64" rx="20" fill="#b83a2a" stroke="#5e1608" stroke-width="5"/><text x="360" y="194" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">EMPEZAMOS DEL DIEZ AL SEIS</text><g id="titDiezSeis"></g>'
@@ -189,13 +198,13 @@ def escena(n):
         return ('<rect x="0" y="0" width="720" height="1280" fill="#123528"/>'
           + '<polygon points="300,0 420,0 560,1280 160,1280" fill="#1d5a40" opacity=".65"/>'
           + '<rect x="36" y="230" width="170" height="52" rx="16" fill="#b83a2a"/><circle cx="62" cy="256" r="8" fill="#fff"/><text x="132" y="265" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">EN VIVO</text>'
-          + '<g id="bolaCristal">' + person(360, 758, hair="#e8c33c", shirt="#5b6470", expr="happy", scale=1.5, hair_style="sweep", collar="shirt")
+          + '<g id="bolaCristal">' + person(360, 758, hair="#e8c33c", shirt="#5b6470", expr="happy", scale=1.5, hair_style="sweep", collar="shirt", rig="p5patrick")
           + '<circle cx="360" cy="1010" r="92" fill="#7fd4e8" stroke="#274a5e" stroke-width="6"/><text x="360" y="1032" text-anchor="middle" font-size="44" font-weight="900" fill="#dff8ff">?</text></g>')
     if n == 6:
         return (WALL
           + '<rect x="90" y="300" width="540" height="470" rx="12" fill="#241a33" stroke="#c9a23c" stroke-width="14"/>'
-          + person(300, 558, hair="#5b3a52", shirt="#7a2b4d", expr="happy", scale=1.05, hair_style="long")
-          + person(470, 578, hair="#e8c33c", shirt="#5b6470", expr="sad", scale=1.3, hair_style="sweep", collar="shirt")
+          + person(300, 558, hair="#5b3a52", shirt="#7a2b4d", expr="happy", scale=1.05, hair_style="long", rig="p6wife")
+          + person(470, 578, hair="#e8c33c", shirt="#5b6470", expr="sad", scale=1.3, hair_style="sweep", collar="shirt", rig="p6patrick")
           + '<rect x="60" y="812" width="600" height="220" fill="#4a3421"/><g id="fotoFamilia"></g>')
     if n == 7:
         s = WALL + '<rect x="56" y="250" width="608" height="440" rx="16" fill="#8a6a42" stroke="#4a2b12" stroke-width="8"/>'
@@ -205,7 +214,7 @@ def escena(n):
         s += '<rect x="526" y="500" width="110" height="130" rx="6" fill="#f2ead8"/><text x="581" y="584" text-anchor="middle" font-size="56" font-weight="900" fill="#c9a23c">?</text>'
         s += '<rect x="288" y="380" width="144" height="150" rx="10" fill="#f2ead8"/><circle cx="360" cy="450" r="42" fill="none" stroke="#b83a2a" stroke-width="8"/><path d="M332 444 Q360 472 388 444" stroke="#b83a2a" stroke-width="8" fill="none"/>'
         s += '<rect x="200" y="590" width="320" height="58" rx="18" fill="#b83a2a"/><text x="360" y="630" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">+5 TEMPORADAS</text>'
-        s += person(360, 978, hair="#e8c33c", shirt="#5b6470", expr="happy", scale=1.25, hair_style="sweep", collar="vest") + '<g id="tablero"></g>'
+        s += person(360, 978, hair="#e8c33c", shirt="#5b6470", expr="happy", scale=1.25, hair_style="sweep", collar="vest", rig="p7patrick") + '<g id="tablero"></g>'
         return s
     if n == 8:
         s = '<rect x="0" y="0" width="720" height="1280" fill="#2b1c14"/>'
@@ -218,7 +227,7 @@ def escena(n):
                 w = 34 + (k*7 % 26); h = 132 + (k*11 % 30)
                 s += f'<rect x="{x}" y="{yy+150-h}" width="{w}" height="{h}" rx="4" fill="{cols[k%8]}" stroke="#1c120a" stroke-width="3"/>'
                 x += w + 10; k += 1
-        s += person(360, 958, hair="#2b1a10", shirt="#2e6d6d", expr="happy", scale=1.35, collar="hoodie")
+        s += person(360, 958, hair="#2b1a10", shirt="#2e6d6d", expr="happy", scale=1.35, collar="hoodie", rig="p8joe")
         s += '<rect x="250" y="1090" width="220" height="120" rx="8" fill="#b83a2a" stroke="#111" stroke-width="5"/><line x1="360" y1="1090" x2="360" y2="1210" stroke="#111" stroke-width="5"/>'
         return s + '<g id="libreriaFig"></g>'
     if n == 9:
@@ -227,7 +236,7 @@ def escena(n):
         s += ('<g id="placaJoe"><rect x="66" y="360" width="588" height="170" rx="20" fill="#f2ead8" stroke="#111" stroke-width="6"/>'
           '<text x="360" y="440" text-anchor="middle" font-size="58" font-weight="900" fill="#222">JOE NO ES</text>'
           '<text x="360" y="506" text-anchor="middle" font-size="58" font-weight="900" fill="#b83a2a">ROMÁNTICO</text></g>')
-        s += person(360, 778, hair="#2b1a10", shirt="#c96a2e", expr="sad", scale=1.45, collar="hoodie")
+        s += person(360, 778, hair="#2b1a10", shirt="#c96a2e", expr="sad", scale=1.45, collar="hoodie", rig="p9joe")
         for x in (120, 250, 380, 510, 620):
             s += f'<path d="M{x} 1080 Q{x-18} 1052 {x} 1036 Q{x+18} 1052 {x} 1080 Z" fill="#b83a2a" stroke="#5e1608" stroke-width="4"/>'
         for i, c in enumerate(["#2e8b57","#7a2b4d","#2e5aa8","#c98a2e","#2e8b57"]):
@@ -238,7 +247,7 @@ def escena(n):
         s = '<rect x="0" y="0" width="720" height="1280" fill="#4a2233"/>'
         s += '<rect x="90" y="300" width="540" height="380" rx="18" fill="#b83a2a" stroke="#5e1608" stroke-width="6"/>'
         s += '<rect x="230" y="252" width="260" height="54" rx="16" fill="#e8a91c"/><text x="360" y="290" text-anchor="middle" font-size="28" font-weight="900" fill="#111">★ STREAMING ★</text>'
-        s += person(360, 518, hair="#2b1a10", shirt="#2e6d6d", expr="happy", scale=1.25, collar="hoodie", glasses=True, iris="#5b3a2b")
+        s += person(360, 518, hair="#2b1a10", shirt="#2e6d6d", expr="happy", scale=1.25, collar="hoodie", glasses=True, iris="#5b3a2b", rig="p10watch")
         s += '<rect x="220" y="640" width="280" height="62" rx="18" fill="#8f1d12"/><text x="360" y="684" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">NETFLIX</text>'
         for r in range(3):
             for c in range(5):
@@ -274,7 +283,7 @@ def escena(n):
             off = 60 if r % 2 else 0
             for c in range(6):
                 s += f'<rect x="{off+c*124}" y="{y}" width="112" height="68" rx="10" fill="#3d4a5e" stroke="#1c232e" stroke-width="4"/>'
-        s += ('<g id="presoFig">' + person(470, 918, hair="#2b1a10", shirt="#3a6ea8", expr="happy", scale=1.5, collar="hoodie", iris="#3a6ea8")
+        s += ('<g id="presoFig">' + person(470, 918, hair="#2b1a10", shirt="#3a6ea8", expr="happy", scale=1.5, collar="hoodie", iris="#3a6ea8", rig="p13preso")
           + '<rect x="500" y="1040" width="90" height="36" rx="6" fill="#e8dcc8"/><text x="545" y="1066" text-anchor="middle" font-size="22" font-weight="900" fill="#222">94941</text></g>')
         return s
     if n == 14:
@@ -282,7 +291,7 @@ def escena(n):
         s += "".join(f'<line x1="{x}" y1="0" x2="{x}" y2="1280" stroke="#2a6db0" stroke-width="2"/>' for x in range(0, 720, 60))
         s += "".join(f'<line x1="0" y1="{y}" x2="720" y2="{y}" stroke="#2a6db0" stroke-width="2"/>' for y in range(0, 1280, 60))
         s += '<rect x="70" y="220" width="580" height="300" fill="none" stroke="#7fd4e8" stroke-width="4"/><text x="90" y="258" font-size="22" fill="#7fd4e8">FOX RIVER — SECTOR A</text><text x="470" y="258" font-size="22" fill="#7fd4e8">BLOQUE C-14</text>'
-        torso = (person(360, 758, hair="#2b1a10", shirt="#d8b48f", expr="surprise", scale=1.55, collar="plain", iris="#5b3a2b")
+        torso = (person(360, 758, hair="#2b1a10", shirt="#d8b48f", expr="surprise", scale=1.55, collar="plain", iris="#5b3a2b", rig="p14preso")
           + '<g id="planosTorso" fill="none" stroke="#4a2b12" stroke-width="5"><rect x="288" y="868" width="144" height="118"/><line x1="288" y1="927" x2="432" y2="927"/><line x1="360" y1="868" x2="360" y2="986"/><path d="M300 978 L330 940 L360 978 M360 940 L390 978 L420 940"/></g>')
         return s + torso
     if n == 15:
@@ -298,8 +307,8 @@ def escena(n):
           + '<rect x="96" y="392" width="128" height="36" rx="10" fill="#c96a2e"/><text x="160" y="418" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">6:00 AM</text>'
           + '<rect x="470" y="206" width="180" height="168" rx="8" fill="#7a4a2e" stroke="#4a2b12" stroke-width="8"/><circle cx="560" cy="290" r="40" fill="#f2c14e"/>'
           + sofa(110, 820, 500, 320)
-          + person(270, 938, hair="#2b1a10", shirt="#2e8b57", expr="surprise", scale=1.15, collar="hoodie", glasses=True, iris="#5b3a2b")
-          + person(470, 938, hair="#5b3a52", shirt="#c0392b", expr="happy", scale=1.15, hair_style="bun", collar="hoodie")
+          + person(270, 938, hair="#2b1a10", shirt="#2e8b57", expr="surprise", scale=1.15, collar="hoodie", glasses=True, iris="#5b3a2b", rig="p16a")
+          + person(470, 938, hair="#5b3a52", shirt="#c0392b", expr="happy", scale=1.15, hair_style="bun", collar="hoodie", rig="p16b")
           + '<rect x="318" y="1060" width="100" height="110" rx="8" fill="#f2ead8" stroke="#b83a2a" stroke-width="6"/><path d="M330 1060 L330 1170 M352 1060 L352 1170 M374 1060 L374 1170 M396 1060 L396 1170" stroke="#b83a2a" stroke-width="7"/>'
           + '<rect x="180" y="640" width="360" height="78" rx="20" fill="#f2ead8" stroke="#111" stroke-width="5"/><text x="360" y="692" text-anchor="middle" font-size="32" font-weight="900" fill="#222">¡Solo un capítulo más!</text>'
           + '<g id="sillonFinal"></g>')
@@ -349,6 +358,32 @@ for n in range(1, N+1):
     for i, w in enumerate(ws):
         js.append(f'tl.set("#f{n}w{i}",{{color:"#ffffff",fontWeight:900,backgroundColor:"#b83a2a"}},{w["start"]:.3f});')
         if i > 0: js.append(f'tl.set("#f{n}w{i-1}",{{color:"#cfe0e8",fontWeight:800,backgroundColor:"transparent"}},{w["start"]:.3f});')
+# rig de personajes (OpenMontage, seekable): parpadeo, mirada, respiracion, boca por palabra
+RIGS = {"1":"p1watch","2":"p2watch","5":"p5patrick","6":"p6patrick","7":"p7patrick","8":"p8joe","9":"p9joe","10":"p10watch","13":"p13preso","14":"p14preso","16":"p16a"}
+RIG_CENTRO = {"p1watch":(360,1088),"p2watch":(360,968),"p5patrick":(360,758),"p6patrick":(470,578),"p7patrick":(360,978),"p8joe":(360,958),"p9joe":(360,778),"p10watch":(360,518),"p13preso":(470,918),"p14preso":(360,758),"p16a":(270,938)}
+for _esc, _rig in RIGS.items():
+    _n = int(_esc); _cx, _cy = RIG_CENTRO[_rig]
+    _ws = [w for w in WT if w["scene"] == _n]
+    if not _ws: continue
+    _t0 = _ws[0]["start"]; _t1 = _ws[-1]["start"] + _ws[-1]["dur"]
+    # respiracion: vaiven suave del cuerpo (funcion de t, seekable)
+    js.append(f'tl.fromTo("#{ _rig}-body",{{y:0}},{{y:-4,duration:1.1,ease:"sine.inOut",yoyo:true,repeat:{max(0,int((_t1-_t0)/2.2))}}},{_t0:.3f});')
+    # mirada: drift con saltos entre palabras
+    _mi = 0
+    for _w in _ws[::2]:
+        _dx = 5 if (_mi % 2 == 0) else -5; _mi += 1
+        js.append(f'tl.to("#{ _rig}-gaze",{{x:{_dx},duration:0.18,ease:"power1.out"}},{_w["start"]:.3f});')
+    # parpadeo: cada ~3s, escalaY de ojos con origen en el ojo
+    _bt = _t0 + 1.4
+    while _bt < _t1 - 0.3:
+        js.append(f'tl.fromTo("#{ _rig}-eyes",{{scaleY:1,svgOrigin:"{_cx} {_cy-8}"}},{{scaleY:0.12,svgOrigin:"{_cx} {_cy-8}",duration:0.07,ease:"power1.in"}},{_bt:.3f});')
+        js.append(f'tl.to("#{ _rig}-eyes",{{scaleY:1,svgOrigin:"{_cx} {_cy-8}",duration:0.09,ease:"power1.out"}},{_bt+0.09:.3f});')
+        _bt += 3.1
+    # boca por palabra: se abre/cierra con cada palabra de la voz
+    for _w in _ws:
+        _d = max(_w["dur"], 0.12)
+        js.append(f'tl.fromTo("#{ _rig}-mouth",{{scaleY:0.45,svgOrigin:"{_cx} {_cy+26}"}},{{scaleY:1,svgOrigin:"{_cx} {_cy+26}",duration:{_d*0.45:.3f},ease:"power1.out"}},{_w["start"]:.3f});')
+        js.append(f'tl.to("#{ _rig}-mouth",{{scaleY:0.45,svgOrigin:"{_cx} {_cy+26}",duration:{_d*0.55:.3f},ease:"power1.in"}},{_w["start"]+_d*0.45:.3f});')
 # acciones especiales por plano (gate capa 2: movimiento medible)
 try:
     t_men = anchor("mentalista", 4)

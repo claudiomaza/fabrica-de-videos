@@ -343,5 +343,60 @@
     68.871
    ]
   }
+ },
+ "rig_characters_v3": {
+  "tecnica": "rig SVG estilo OpenMontage: piezas con id (body/head/eyes/gaze/mouth), pivotes svgOrigin, timeline pausada seekable",
+  "rigs": {
+   "p1watch": {
+    "escena": null
+   },
+   "p2watch": {
+    "escena": null
+   },
+   "p5patrick": {
+    "escena": null
+   },
+   "p6wife": {
+    "escena": null
+   },
+   "p6patrick": {
+    "escena": null
+   },
+   "p7patrick": {
+    "escena": null
+   },
+   "p8joe": {
+    "escena": null
+   },
+   "p9joe": {
+    "escena": null
+   },
+   "p10watch": {
+    "escena": 10
+   },
+   "p13preso": {
+    "escena": 13
+   },
+   "p14preso": {
+    "escena": 14
+   },
+   "p16a": {
+    "escena": 16
+   },
+   "p16b": {
+    "escena": 16
+   }
+  },
+  "movimientos": {
+   "parpadeo": "scaleY 0.12 en #rig-eyes cada 2.8-3.6s",
+   "mirada": "x +-5px cada ~1.6s",
+   "respiracion": "y +-4px 2.2s sinusoidal",
+   "boca": "scaleY 0.45 por palabra durante la voz"
+  },
+  "mejoras": [
+   "torso redondeado con hombros curvados",
+   "dedos en las manos",
+   "cara grande + cejas en TV mentalista"
+  ]
  }
 }
