@@ -202,7 +202,7 @@ _add("#tit1", "opacity:0,y:-20", "opacity:1,y:0,duration:0.5,ease:power2.out", "
 _add("#chipYT", "opacity:0,y:16", "opacity:1,y:0,duration:0.35,ease:power1.out", "YouTube", 2)
 _add("#chipSP", "opacity:0,y:16", "opacity:1,y:0,duration:0.35,ease:power1.out", "Spotify", 2)
 _add("#chipLF", "opacity:0,y:16", "opacity:1,y:0,duration:0.35,ease:power1.out", "local", 2)
-_add("#tarjetaClara", "scale:0.9,opacity:0,svgOrigin:\"360 600\"", "scale:1,opacity:1,svgOrigin:\"360 600\",duration:0.55,ease:back.out(1.4)", "one", 2)
+_add("#tarjetaClara", "scale:0.9,opacity:0,svgOrigin:\"360 600\"", "scale:1,opacity:1,svgOrigin:\"360 600\",duration:0.55,ease:back.out(1.4)", "Spotify", 2)
 _add("#tit2", "opacity:0,y:-20", "opacity:1,y:0,duration:0.5,ease:power2.out", "brings", 2)
 # P3: tarjeta lyrics con liquid; lineas se encienden; barra avanza; borde/punto dinamicos con dynamic
 _add("#tarjetaLyrics", "opacity:0,y:36", "opacity:1,y:0,duration:0.55,ease:power2.out", "liquid", 3)
@@ -220,13 +220,13 @@ except SystemExit: pass
 # P4: tarjeta ads crece con Zero; chip con forever
 _add("#tarjetaAds", "scale:0.7,opacity:0,svgOrigin:\"360 636\"", "scale:1,opacity:1,svgOrigin:\"360 636\",duration:0.5,ease:back.out(1.5)", "Zero", 4)
 _add("#chipZero", "opacity:0,y:14", "opacity:1,y:0,duration:0.35,ease:power1.out", "forever", 4)
-_add("#tit4", "opacity:0,y:-20", "opacity:1,y:0,duration:0.5,ease:power2.out", "Zero", 4)
+_add("#tit4", "opacity:0.35,y:-20", "opacity:1,y:0,duration:0.5,ease:power2.out", "Zero", 4)
 # P5: telefonos con NFC; ondas con listening; chip con rooms
 _add("#fonoYou", "x:-120,opacity:0", "x:0,opacity:1,duration:0.5,ease:power2.out", "NFC", 5)
 _add("#fonoFriend", "x:120,opacity:0", "x:0,opacity:1,duration:0.5,ease:power2.out", "NFC", 5)
 _add("#ondasNFC", "opacity:0", "opacity:1,duration:0.4,ease:power1.out", "listening", 5)
 _add("#chipNFC", "opacity:0,y:14", "opacity:1,y:0,duration:0.35,ease:power1.out", "rooms", 5)
-_add("#tit5", "opacity:0,y:-20", "opacity:1,y:0,duration:0.5,ease:power2.out", "NFC", 5)
+_add("#tit5", "opacity:0.35,y:-20", "opacity:1,y:0,duration:0.5,ease:power2.out", "NFC", 5)
 # P6: marco se dibuja con Comment; MELO se tipea con MELO; flecha al final
 try:
     _tcom = anchor("Comment", 6)
