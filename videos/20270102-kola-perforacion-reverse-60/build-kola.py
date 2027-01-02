@@ -25,11 +25,11 @@ def grain(seed, x0,x1,y0,y1, n, colors, smin=3, smax=7):
 
 def broca_svg():
     # varillaje + broca centrada cx360, cuelga desde arriba
-    rings="".join(f'<rect x="338" y="{y}" width="44" height="10" rx="4" fill="#5b6a7a"/>' for y in range(330,760,36))
+    rings="".join(f'<rect x="338" y="{y}" width="44" height="10" rx="4" fill="#5b6a7a"/>' for y in range(440,760,36))
     stri="".join(f'<line x1="{x}" y1="768" x2="{x-14}" y2="856" stroke="#3d2c1c" stroke-width="5" opacity=".55"/>' for x in range(318,410,18))
     return f'''<svg class="art" viewBox="0 0 720 1280" preserveAspectRatio="none">
-    <rect x="330" y="300" width="60" height="480" fill="#d8d2c4"/>
-    <rect x="330" y="300" width="18" height="480" fill="#8a97a3"/>
+    <rect x="330" y="410" width="60" height="380" fill="#d8d2c4"/>
+    <rect x="330" y="410" width="18" height="380" fill="#8a97a3"/>
     {rings}
     <path d="M318 780 Q360 748 402 780 L396 838 Q360 872 324 838 Z" fill="#c9a86a"/>
     <path d="M330 790 Q360 770 390 790 L386 832 Q360 856 334 832 Z" fill="#a8843f"/>
@@ -39,15 +39,15 @@ def broca_svg():
   </svg>'''
 
 def columnas_svg():
-    left = grain(11, 0,240, 340,1280, 260, ["#b97f4f","#8a5a3c","#6d4450","#c98a5a"])
-    right= grain(23, 480,720, 340,1280, 260, ["#b97f4f","#8a5a3c","#6d4450","#c98a5a"])
+    left = grain(11, 0,240, 430,1280, 260, ["#b97f4f","#8a5a3c","#6d4450","#c98a5a"])
+    right= grain(23, 480,720, 430,1280, 260, ["#b97f4f","#8a5a3c","#6d4450","#c98a5a"])
     return f'''<svg class="art" viewBox="0 0 720 1280" preserveAspectRatio="none">
-    <path d="M0 340 L238 340 L262 700 L238 1280 L0 1280 Z" fill="#7a4a3a"/>
-    <path d="M720 340 L482 340 L458 700 L482 1280 L720 1280 Z" fill="#7a4a3a"/>
+    <path d="M0 430 L238 430 L262 700 L238 1280 L0 1280 Z" fill="#7a4a3a"/>
+    <path d="M720 430 L482 430 L458 700 L482 1280 L720 1280 Z" fill="#7a4a3a"/>
     <rect x="0" y="300" width="720" height="980" fill="none"/>
     {left}{right}
-    <path d="M238 340 L262 700 L238 1280" fill="none" stroke="#d9a05f" stroke-width="5" stroke-linejoin="round" opacity=".5"/>
-    <path d="M482 340 L458 700 L482 1280" fill="none" stroke="#d9a05f" stroke-width="5" stroke-linejoin="round" opacity=".5"/>
+    <path d="M238 430 L262 700 L238 1280" fill="none" stroke="#d9a05f" stroke-width="5" stroke-linejoin="round" opacity=".5"/>
+    <path d="M482 430 L458 700 L482 1280" fill="none" stroke="#d9a05f" stroke-width="5" stroke-linejoin="round" opacity=".5"/>
   </svg>'''
 
 def torre_svg():
@@ -96,7 +96,12 @@ def horno_svg():
     <rect x="110" y="560" width="500" height="430" rx="26" fill="#2e2033" stroke="#ffb04d" stroke-width="6"/>
     <rect x="150" y="600" width="420" height="240" rx="16" fill="#e8641e"/>
     <rect x="150" y="600" width="420" height="240" rx="16" fill="#ffb04d" opacity=".35"/>
+    <line x1="170" y1="650" x2="550" y2="650" stroke="#7a2d08" stroke-width="7" opacity=".8"/>
+    <line x1="170" y1="700" x2="550" y2="700" stroke="#7a2d08" stroke-width="7" opacity=".8"/>
+    <line x1="170" y1="750" x2="550" y2="750" stroke="#7a2d08" stroke-width="7" opacity=".8"/>
     <path id="serpentina" d="{coil}" fill="none" stroke="#fff3d6" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="540" cy="915" r="10" fill="#ffb04d"/><circle cx="572" cy="915" r="10" fill="#e8641e"/>
+    <rect x="150" y="990" width="26" height="40" fill="#120a18"/><rect x="544" y="990" width="26" height="40" fill="#120a18"/>
     <rect x="230" y="880" width="260" height="70" rx="12" fill="#120a18"/>
     <path d="M230 880 L490 880 L490 950 L230 950 Z" fill="none" stroke="#ffb04d" stroke-width="3"/>
     <ellipse cx="360" cy="1040" rx="230" ry="30" fill="#ff9a3c" opacity=".16"/>
@@ -145,6 +150,7 @@ planes.append(f'''<section class="plane" id="p1">
 planes.append(f'''<section class="plane" id="p2">
   <div class="camWrap" id="cam2">{torre_svg()}</div>
   <div class="frase" id="frase2"></div>
+  <div class="frase" id="frase3" style="opacity:0"></div>
 </section>''')
 planes.append(f'''<section class="plane" id="p3">
   <div class="camWrap" id="cam3">{sensor_svg()}</div>
@@ -163,6 +169,8 @@ planes.append(f'''<section class="plane" id="p5">
 planes.append(f'''<section class="plane" id="p6">
   <div class="camWrap" id="cam6">{corte_svg()}
     <div class="rotulo" id="rotEverest" style="left:610px;top:1150px">EVEREST</div>
+    <div class="rotulo" id="rotCorteza" style="left:120px;top:500px">CORTEZA</div>
+    <div class="rotulo" id="rotManto" style="left:120px;top:1080px">MANTO</div>
   </div>
   <div class="frase" id="frase6"></div>
 </section>''')
@@ -181,11 +189,13 @@ planes.append(f'''<section class="plane" id="p7">
   <div class="frase" id="frase7"></div>
 </section>''')
 planes.append(f'''<section class="plane" id="p8">
-  <div class="camWrap" id="cam8"><div class="cierreBg"></div>
-    <div class="geoMark" id="geoMark">GEONAUTA</div>
-    <div class="cierreSub">el explorador que viajará donde la máquina no puede llegar</div>
+  <div class="camWrap" id="cam8">{corte_svg()}
+    {geonauta_svg()}
+    <div class="rotulo" id="rotCorteza8" style="left:120px;top:500px;opacity:0">CORTEZA</div>
+    <div class="rotulo" id="rotManto8" style="left:140px;top:1080px;opacity:0">MANTO</div>
   </div>
-  <div class="frase" id="frase8"></div>
+  <div class="geoMark" id="geoMark">GEONAUTA</div>
+  <div class="cierreSub" id="cierreSub">continuará en la próxima entrega</div>
 </section>''')
 
 # frase central por escena (texto propio ATADO a la voz; activa = palabra hablada actual)
@@ -210,18 +220,22 @@ for n,spans,ws in frase_defs:
 js=[]
 # ventanas de plano: desde inicio de su primera escena hasta inicio de la siguiente
 win = {1:(0.0,S[2][0]), 2:(S[2][0],S[4][0]), 3:(S[4][0],S[5][0]), 4:(S[5][0],S[6][0]),
-       5:(S[6][0],S[7][0]), 6:(S[7][0],S[8][0]), 7:(S[8][0],S[8][0]+0.01), 8:(S[8][0],DUR)}
+       5:(S[6][0],S[7][0]), 6:(S[7][0],S[8][0]), 8:(S[8][0],DUR)}
 # P2 cubre escenas 2+3 (torre sigue visible); P7 es puente corto antes del cierre P8
-win[2]=(S[2][0],S[4][0]); win[7]=(S[8][0],S[8][0]+0.01)
+win[2]=(S[2][0],S[4][0])
 for pid,(a,b) in win.items():
     js.append(f'tl.set("#p{pid}",{{opacity:1}},{a:.3f});')
     if b < DUR: js.append(f'tl.set("#p{pid}",{{opacity:0}},{b:.3f});')
 # camaras: descenso continuo dentro del plano (y: 0 -> -90 en la ventana, ease none)
 for cid,(a,b) in [("cam1",win[1]),("cam2",win[2]),("cam3",win[3]),("cam5",win[5])]:
     d=max(b-a,0.01)
-    js.append(f'tl.fromTo("#{cid}",{{y:60}},{{y:-60,duration:{d:.3f},ease:"none"}},{a:.3f});')
+    js.append(f'tl.fromTo("#{cid}",{{y:30}},{{y:-30,duration:{d:.3f},ease:"none"}},{a:.3f});')
 # duraciones de frase por escena (karaoke por palabra)
+js.append(f'tl.set("#frase2",{{opacity:1}},{S[3][0]:.3f});')
+js.append(f'tl.set("#frase2",{{opacity:0}},{S[3][0]:.3f});')
+js.append(f'tl.set("#frase3",{{opacity:1}},{S[3][0]:.3f});')
 for n,spans,ws in frase_defs:
+    if n == 8: continue
     for i,w in enumerate(ws):
         js.append(f'tl.set("#f{n}w{i}",{{color:"#ffffff",opacity:1,fontWeight:800}},{w["start"]:.3f});')
         if i>0: js.append(f'tl.set("#f{n}w{i-1}",{{color:"#aab4c8",opacity:0.82,fontWeight:600}},{w["start"]:.3f});')
@@ -247,7 +261,9 @@ t_geo = anchor("Geonauta",8)
 js.append(f'tl.fromTo("#geoMark",{{opacity:0,scale:0.8}},{{opacity:1,scale:1,duration:0.7,ease:"power3.out"}},{t_geo:.3f});')
 # cam7 en P8: dibuja el geonauta entrando con "explorador" (S8)
 t_expl = anchor("explorador",8)
-js.append(f'tl.fromTo("#geoFig",{{opacity:0,y:50,scale:0.92,transformOrigin:"50% 100%"}},{{opacity:1,y:0,scale:1,duration:0.8,ease:"back.out(1.5)"}},{t_expl:.3f});')
+js.append(f'tl.fromTo("#geoFig",{{opacity:0,y:50}},{{opacity:1,y:0,duration:0.8,ease:"back.out(1.5)"}},{t_expl:.3f});')
+js.append(f'tl.fromTo("#cierreSub",{{opacity:0}},{{opacity:1,duration:0.6,ease:"power2.out"}},{anchor("próxima",8):.3f});')
+js.append(f'tl.fromTo("#rotCorteza8,#rotManto8",{{opacity:0}},{{opacity:1,duration:0.5,ease:"power2.out"}},{t_geo:.3f});')
 js.append('window.__timelines["main"]=tl;')
 js = ['const tl=gsap.timeline({paused:true});'] + js
 
