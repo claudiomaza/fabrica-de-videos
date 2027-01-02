@@ -1,0 +1,219 @@
+{
+ "version": 1,
+ "lienzo": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30
+ },
+ "paleta": {
+  "ink": "#111111",
+  "skin": "#f7c8a0",
+  "skin2": "#e8a878",
+  "hair": "#2b1a10",
+  "red": "#c0392b",
+  "navy": "#1d3557",
+  "teal": "#2e4a4d",
+  "gold": "#e8a91c",
+  "mustard": "#e0a83c",
+  "green": "#2e8b57",
+  "blue": "#2a6fb5",
+  "white": "#ffffff",
+  "gray": "#8d99a8",
+  "wood": "#7a4a26"
+ },
+ "trazo": 6,
+ "componentes": [
+  {
+   "id": "host-corona",
+   "tipo": "persona",
+   "funcion": "person",
+   "params": {
+    "crown": true,
+    "expr": "sonrisa"
+   },
+   "rig": [
+    "host-body",
+    "host-head",
+    "host-gaze",
+    "host-mouth",
+    "host-mouthPath"
+   ],
+   "origen": "DhVsNFtB2AX",
+   "descripcion": "Host persistente con corona (mismo personaje todo el video).",
+   "meta": {
+    "mouth": "M334 300 Q360 326 386 300",
+    "cx": 360,
+    "hy": 271.6,
+    "r": 59.800000000000004
+   }
+  },
+  {
+   "id": "joe-glasses",
+   "tipo": "persona",
+   "funcion": "person",
+   "params": {
+    "glasses": true,
+    "hoodie": true
+   },
+   "rig": [
+    "joe-body",
+    "joe-head",
+    "joe-gaze",
+    "joe-mouth",
+    "joe-mouthPath"
+   ],
+   "origen": "YOU harness",
+   "descripcion": "Espectador/joe con anteojos y hoodie, rig por piezas.",
+   "meta": {
+    "mouth": "M338 310 Q360 317 382 310",
+    "cx": 360,
+    "hy": 278.4,
+    "r": 55.199999999999996
+   }
+  },
+  {
+   "id": "stickman",
+   "tipo": "persona",
+   "funcion": "stickman",
+   "params": {},
+   "rig": [
+    "stick"
+   ],
+   "origen": "DhseZp-Byvm",
+   "descripcion": "Figura hueso-simple para ambientes completos (living/super/casa)."
+  },
+  {
+   "id": "abuela",
+   "tipo": "persona",
+   "funcion": "abuela",
+   "params": {},
+   "rig": [
+    "abuela"
+   ],
+   "origen": "DhnmE5fBzOp",
+   "descripcion": "Abuela con vestido, pelo recogido y anteojos grandes."
+  },
+  {
+   "id": "paleta-kawaii",
+   "tipo": "objeto-personificado",
+   "funcion": "obj_personificado",
+   "params": {
+    "shape": "paleta",
+    "body": "#ffd23f"
+   },
+   "rig_name": "obj-paleta",
+   "rig": [
+    "obj-paleta"
+   ],
+   "origen": "DhnmE5fBzOp",
+   "descripcion": "Objeto con cara kawaii (helado)."
+  },
+  {
+   "id": "virus-kawaii",
+   "tipo": "objeto-personificado",
+   "funcion": "obj_personificado",
+   "params": {
+    "shape": "virus",
+    "body": "#e8641e"
+   },
+   "rig_name": "obj-virus",
+   "rig": [
+    "obj-virus"
+   ],
+   "origen": "DhnmE5fBzOp",
+   "descripcion": "Virus con pinchos y cara; misma familia que organo."
+  },
+  {
+   "id": "organo-kawaii",
+   "tipo": "objeto-personificado",
+   "funcion": "obj_personificado",
+   "params": {
+    "shape": "organo",
+    "body": "#e88aa8"
+   },
+   "rig_name": "obj-organo",
+   "rig": [
+    "obj-organo"
+   ],
+   "origen": "DhVsNFtB2AX/DhnmE5fBzOp",
+   "descripcion": "Gota/organo con cara, para interior corporal."
+  },
+  {
+   "id": "sillon",
+   "tipo": "objeto",
+   "funcion": "sillon",
+   "params": {
+    "color": "#e0a83c"
+   },
+   "rig": [
+    "sillon"
+   ],
+   "origen": "DhseZp-Byvm/YOU",
+   "descripcion": "Sillon mostaza clasico del living."
+  },
+  {
+   "id": "casa",
+   "tipo": "objeto",
+   "funcion": "casa",
+   "params": {},
+   "rig": [
+    "casa"
+   ],
+   "origen": "DhseZp-Byvm",
+   "descripcion": "Casa con techo rojo, puerta y ventanas."
+  },
+  {
+   "id": "supermercado",
+   "tipo": "objeto",
+   "funcion": "supermercado",
+   "params": {},
+   "rig": [
+    "super"
+   ],
+   "origen": "DhseZp-Byvm",
+   "descripcion": "Gondolas con productos de colores y rotulo."
+  },
+  {
+   "id": "globo-terraqueo",
+   "tipo": "objeto",
+   "funcion": "globo",
+   "params": {},
+   "rig": [
+    "globo"
+   ],
+   "origen": "DhsfMI1BlbQ",
+   "descripcion": "Globo terraqueo plano con continentes."
+  },
+  {
+   "id": "chat-bubble",
+   "tipo": "objeto",
+   "funcion": "chat_bubble",
+   "params": {},
+   "rig": [
+    "chat"
+   ],
+   "origen": "DhVsNFtB2AX",
+   "descripcion": "Burbuja de chat con texto corto."
+  },
+  {
+   "id": "sol-pantalla",
+   "tipo": "objeto",
+   "funcion": "sol_pantalla",
+   "params": {},
+   "rig": [
+    "sol"
+   ],
+   "origen": "DhVsNFtB2AX",
+   "descripcion": "Sol amarillo con rayas (pantalla/host grafico)."
+  }
+ ],
+ "estilo": {
+  "vertical": "720x1280@30, contorno negro grueso (6px en 720), flat con sombra de contacto",
+  "host": "un personaje persistente abre/cierra y habla a camara (corona o anteojos)",
+  "ambientes": "un ambiente completo por plano (living, super, casa, libreria), nunca mundo continuo",
+  "data": "objeto-firma + numero grande + barra (molde DhsfMI1BlbQ)",
+  "texto": "frase central unica por plano, 2 lineas, activa en blanco/dorado",
+  "voz": "UNA voz por video, guion con acentos y puntuacion reales (ver nota de voces)"
+ },
+ "nota_voces": "Las voces del inicio eran mejores que las recientes (pedido de Claudio 2027-01-02). Revisar: las primeras generaciones (Edge TTS por escena sin rate, con pausas naturales) sonaban mas expresivas que las ultimas con rate -8% y realineacion. Antes de nuevas voces: test A/B de UNA escena (inicio vs reciente) y elegir por escucha, no por LUFS."
+}
