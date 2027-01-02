@@ -54,3 +54,11 @@
 - P15 61,3s FAIL: escena vacía de 60,95 a 61,69 porque los sobres recién entran con "rechazó". Fix v4.4: sobres visibles desde el inicio, con "rechazó" solo un brinco.
 - P16 67,2s PASS: dos amigos en sillón con sombra, reloj 6:00 AM, pochoclos.
 - P2/P13 mismo defecto latente que P8 (entrada tardía): corregidos igual en v4.4 (entran con la primera palabra).
+
+## v4.4 verificado en frames (snapshot 53301863857)
+- P8 30,3s PASS: Joe ya está centrado con el libro rojo a los 0,6s de entrar (antes cortado a la izquierda).
+- P11 46s PASS: billetes visibles cayendo dentro de la bóveda, sin tapar la frase (quedan 2 en los bordes superiores, fuera de la banda de lectura).
+- P15 61,2s PASS: sobres RECHAZADA visibles desde el inicio de la escena; con "rechazó" (61,69) solo brincan.
+- P16 66,6s PASS: sillón con los dos amigos ya acomodado a los 0,6s; boca del espectador abierta en "capítulo" (rig por palabra legible en frame).
+- Gate capa 2 (diff mismo-plano): ver números en el reporte de la pasada; umbral 1,5%.
+- Pendiente declarado: la capa de mundo es sutil a propósito; el salto grande de calidad vendría con texturas/sombras por plano más ricas (preview de plugins GSAP si Claudio lo pide).
