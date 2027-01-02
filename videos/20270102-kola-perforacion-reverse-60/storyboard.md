@@ -49,3 +49,18 @@ Nota de entorno: se intentó instalar faster-whisper para transcribir; el
 sandbox llegó al límite de 400 MB (quedó en 283 MB tras limpiar cachés y
 paquetes pesados). Los textos se leyeron desde frames quemados (evidencia en
 `referencia/textos-leidos.json`); la voz de la clonación será propia.
+
+## Construcción v1 (2027-01-02, pedido de Claudio)
+- Guion propio en 8 escenas (voz por planos: Elena/Catalina/Dalia/Camila, gaps 1,3 s,
+  161 palabras; silencios solo entre escenas). Secuencia del original: pregunta ->
+  muestras -> agua en grietas -> 200 °C -> 12 262 m -> manto -> Geonauta.
+- Builder propio del molde historia-2D (`videos/<slug>/build-kola.py` en VM1; copia en
+  scratch del sandbox solo como staging): lee el mapa + `wordtimings.json`, deriva
+  ventanas y anclas por palabra, falla si la palabra no está en la voz.
+- Planos: P1 broca entre columnas (descenso de cámara) · P2 torre+caseta+bandera con
+  varillaje que baja · P3 sensor inclinado + grieta cian que se dibuja · P4 horno con
+  serpentina y display 200 °C · P5 broca con rótulo 12 262 m · P6 corte de capas +
+  Everest invertido · P8 cierre GEONAUTA (el P7 original quedó absorbido por el cierre).
+- Lectura: frase central por escena con karaoke por palabra (activa blanca, resto gris);
+  sin píldora abajo.
+- Estado: snapshot QA en beats -> render a Telegram (gate: frames mirados).

@@ -140,8 +140,8 @@
    {
     "plano": "P1",
     "ventana_s": [
-     0,
-     10.4
+     0.101,
+     9.559
     ],
     "titulo": "La broca en la roca (apertura)",
     "guion_instruccion": "plano continuo: broca centrada entre columnas de roca; la camara deriva hacia abajo todo el plano; lectura arriba en 2 lineas, palabra activa en blanco",
@@ -155,8 +155,8 @@
    {
     "plano": "P2",
     "ventana_s": [
-     10.4,
-     26.1
+     9.559,
+     26.124
     ],
     "titulo": "Torre en superficie + descenso",
     "guion_instruccion": "torre con celosia, caseta y bandera sobre el horizonte; el varillaje baja atravesando las capas; a mitad de plano el sensor con arcos de onda",
@@ -171,8 +171,8 @@
    {
     "plano": "P3",
     "ventana_s": [
-     26.1,
-     34.0
+     26.124,
+     34.425
     ],
     "titulo": "El sensor y la grieta luminosa",
     "guion_instruccion": "sensor cilindrico inclinado junto al varillaje; la grieta negra se vuelve cyan luminosa de izquierda a derecha",
@@ -185,8 +185,8 @@
    {
     "plano": "P4",
     "ventana_s": [
-     34.0,
-     37.07
+     34.425,
+     42.15
     ],
     "titulo": "El horno de los 200 grados",
     "guion_instruccion": "analogia del horno: caja con ventana naranja, serpentina animada, display 200 C; lectura arriba en 2 lineas",
@@ -200,8 +200,8 @@
    {
     "plano": "P5",
     "ventana_s": [
-     37.07,
-     42.97
+     42.15,
+     51.057
     ],
     "titulo": "La broca llega a los 12 262 m",
     "guion_instruccion": "vuelve el plano de la broca entre rocas; la camara sigue bajando; al final el varillaje se lee como regla vertical",
@@ -213,8 +213,8 @@
    {
     "plano": "P6",
     "ventana_s": [
-     42.97,
-     52.5
+     51.057,
+     65.0
     ],
     "titulo": "La comparacion con el Everest",
     "guion_instruccion": "corte de capas con regla 12 262 m a la izquierda; el Everest aparece INVERTIDO a la derecha; etiqueta EVEREST",
@@ -228,7 +228,7 @@
    {
     "plano": "P7",
     "ventana_s": [
-     52.5,
+     56.678,
      65.0
     ],
     "titulo": "Corteza, manto y el Geonauta (cierre)",
@@ -242,6 +242,61 @@
    }
   ],
   "fuente_de_verdad": "mapa_v4 > resto del storyboard.json",
-  "regla_builder": "lo que no esta en el mapa no se dibuja; si falta una medida se mide en el original y se declara aqui primero"
+  "regla_builder": "lo que no esta en el mapa no se dibuja; si falta una medida se mide en el original y se declara aqui primero",
+  "epilogo_tiempos": {
+   "nota": "cortes de plano = inicios de escena de sync_voz; el builder deriva ventanas y anclas de wordtimings, sin instantes hardcodeados"
+  },
+  "guion_propio_v1": {
+   "escenas": {
+    "1": "La broca detuvo el pozo de Kola en el año mil novecientos setenta, a doce kilómetros bajo la corteza, y todavía perforaba bien hondo",
+    "2": "Todo empezó en mil novecientos setenta en Rusia, cuando los científicos se hicieron una pregunta vertiginosa, qué hay ahí abajo",
+    "3": "Podían estudiar la roca con las muestras que sacaban a la luz, pero verla con sus propios ojos era otra cosa muy distinta",
+    "4": "A doce kilómetros todo se volvió inesperado, porque entre las grietas de la roca apareció agua donde nadie esperaba encontrarla",
+    "5": "Más abajo la temperatura rondaba los doscientos grados, como dentro de un horno encendido que nunca se apaga",
+    "6": "La broca llegó hasta los doce mil doscientos sesenta y dos metros, de cabeza, y apenas recorrió un tercio del camino hacia el manto",
+    "7": "Entonces, cómo sabremos qué hay en el manto si ni la broca puede bajar hasta ahí",
+    "8": "Geonauta, el explorador que viajará donde la máquina no puede llegar, continuará en la próxima entrega"
+   },
+   "voces": "Elena (S1,S2,S6,S8) / Catalina (S3) / Dalia (S4,S5) / Camila (S7) — prosodia por plano",
+   "nota": "guion propio sobre el tema Kola, con la secuencia del original (pregunta -> hallazgo de agua -> 200C -> 12262m -> manto -> Geonauta); no copia la voz ni los textos quemados del original"
+  }
+ },
+ "sync_voz": {
+  "fuente": "assets/wordtimings.json (Edge TTS por planos, 161 palabras, gaps 1.3s)",
+  "escenas_s": {
+   "1": [
+    0.101,
+    8.009
+   ],
+   "2": [
+    9.559,
+    16.559
+   ],
+   "3": [
+    18.11,
+    24.574
+   ],
+   "4": [
+    26.124,
+    32.874
+   ],
+   "5": [
+    34.425,
+    40.599
+   ],
+   "6": [
+    42.15,
+    49.511
+   ],
+   "7": [
+    51.057,
+    55.127
+   ],
+   "8": [
+    56.678,
+    62.852
+   ]
+  },
+  "regla": "cada animacion declara su ancla; el builder FALLA si la palabra no esta en la voz"
  }
 }
