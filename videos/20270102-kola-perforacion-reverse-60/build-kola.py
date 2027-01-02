@@ -77,8 +77,8 @@ def mundo_svg():
              f'<polyline id="grietaCyan" points="24,1660 150,1600 250,1700 360,1630 470,1710 580,1640 696,540" fill="none" stroke="#35c8d8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
              f'<path d="M40 1620 L700 1620 L700 1685 L40 1685 Z" fill="url(#glowCian)" opacity=".6"/></g>')
     # sensor inclinado (S4 entra, queda visible en zona de grieta)
-    stri="".join(f'<line x1="{x}" y1="1380" x2="{x}" y2="1500" stroke="#3d2c1c" stroke-width="6"/>' for x in range(430,600,26))
-    g.append(f'<g id="sensorG"><g transform="rotate(-18 520 1440)"><rect x="420" y="1370" width="200" height="130" rx="20" fill="url(#acero)"/><rect x="420" y="1370" width="200" height="32" rx="16" fill="#8a97a3"/>{stri}<circle cx="520" cy="1566" r="30" fill="#e8641e"/></g></g>')
+    stri="".join(f'<line x1="{x}" y1="1900" x2="{x}" y2="2020" stroke="#3d2c1c" stroke-width="6"/>' for x in range(430,600,26))
+    g.append(f'<g id="sensorG"><g transform="rotate(-18 520 1960)"><rect x="420" y="1890" width="200" height="130" rx="20" fill="url(#acero)"/><rect x="420" y="1890" width="200" height="32" rx="16" fill="#8a97a3"/>{stri}<circle cx="520" cy="2086" r="30" fill="#e8641e"/></g></g>')
     # horno-analogia (S5): caja con ventana, serpentina, display
     coil="M120 3240 q40 -34 80 0 t80 0 t80 0 t80 0 t80 0 t80 0"
     g.append(f'<g id="hornoG"><rect x="110" y="2960" width="500" height="430" rx="26" fill="#2e2033" stroke="#ffb04d" stroke-width="6"/>'
@@ -89,7 +89,7 @@ def mundo_svg():
              f'<rect x="150" y="3380" width="26" height="40" fill="#120a18"/><rect x="544" y="3380" width="26" height="40" fill="#120a18"/></g>')
     # broca final (S6) a gran escala en la zona de llegada
     stri2="".join(f'<line x1="{x}" y1="3520" x2="{x-16}" y2="3620" stroke="#3d2c1c" stroke-width="6" opacity=".55"/>' for x in range(310,420,20))
-    g.append(f'<g id="brocaFinal"><path d="M280 3560 Q360 3510 440 3560 L430 3640 Q360 3690 290 3640 Z" fill="#c9a86a"/><path d="M310 3574 Q360 3548 410 3574 L404 3628 Q360 3660 316 3628 Z" fill="#a8843f"/>{stri2}<circle cx="360" cy="3680" r="220" fill="url(#glowAmbar)"/></g>')
+    g.append(f'<g id="brocaFinal"><path d="M280 3560 Q360 3510 440 3560 L430 3640 Q360 3690 290 3640 Z" fill="#5b4a2a"/><path d="M310 3574 Q360 3548 410 3574 L404 3628 Q360 3660 316 3628 Z" fill="#a8843f"/>{stri2}</g>')
     # torre en superficie (visible en S2-S3 al inicio del descenso)
     lat="".join(f'<line x1="{x}" y1="430" x2="{720-x}" y2="470" stroke="#c8ccd4" stroke-width="4" opacity=".8"/>' for x in range(260,470,42))
     lat2="".join(f'<line x1="{x}" y1="470" x2="{168-x}" y2="430" stroke="#c8ccd4" stroke-width="4" opacity=".8"/>' for x in range(24,140,24))
@@ -97,7 +97,7 @@ def mundo_svg():
     g.append(f'<g id="torreG"><path d="M24 1880 L62 1700 L106 1700 L144 1880 Z" fill="none" stroke="#e8ecf2" stroke-width="7"/>'
              f'<path d="M46 1880 L72 1740 M122 1880 L96 1740" stroke="#c8ccd4" stroke-width="5"/>{lat2}'
              f'<path d="M54 1740 L114 1740 L84 1678 Z" fill="#e8641e"/>'
-             f'<rect x="70" y="1650" width="150" height="88" rx="6" fill="#241a33" stroke="#8fa8d8" stroke-width="3"/>{win}'
+             f'<rect x="70" y="1650" width="150" height="88" rx="6" fill="#241a33" stroke="#8fa8d8" stroke-width="3"/>'
              f'<path d="M84 1650 L128 1662 L84 1674 Z" fill="#f2f2f2"/><path d="M84 1658 L114 1666 L84 1674 Z" fill="#35b6ff"/></g>')
     # Everest invertido (S7)
     g.append(f'<g id="everestG" opacity="0"><path d="M470 4020 L600 3760 L700 4020 Z" fill="#cfe8ff"/><path d="M520 3980 L610 3780 L660 3890 L610 3870 L575 3910 Z" fill="#ffffff" opacity=".9"/></g>')
@@ -141,8 +141,8 @@ for n in range(1,10):
 rotulos = f'''
 <div class="datoBig" id="dato200" style="left:0;right:0;top:1150px;text-align:center;opacity:0">200 °C</div>
 <div class="rotuloDato" id="rot12262" style="left:0;right:0;top:1010px;text-align:center;opacity:0">12 262 m</div>
-<div class="rotuloDato" id="rotCorteza" style="left:60px;top:640px;opacity:0">CORTEZA</div>
-<div class="rotuloDato" id="rotManto" style="left:60px;top:960px;opacity:0">MANTO</div>
+<div class="rotuloDato" id="rotCorteza" style="left:60px;top:800px;opacity:0">CORTEZA</div>
+<div class="rotuloDato" id="rotManto" style="left:60px;top:1150px;opacity:0">MANTO</div>
 <div class="rotuloDato" id="rotEverest" style="left:360px;top:1150px;text-align:center;opacity:0">EVEREST</div>
 '''
 
