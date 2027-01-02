@@ -384,5 +384,50 @@
  "gate_autonomo": {
   "capas": "1 accion declarada (build falla sin ella) | 2 auditoria-visual.py (movimiento medible + congruencia) | 3 informe-visual.md por plano antes de renderizar",
   "herramienta": "tools/auditoria-visual.py"
+ },
+ "diagnostico_calidad_v8": {
+  "nota": "2027-01-02 pedido de Claudio: mejorar imagenes (claridad conceptual 2D + sinergia narracion->imagen) para parecerse a las originales. Medido contra frames del original 720x1280.",
+  "defectos": [
+   {
+    "plano": "P1",
+    "defecto": "broca sin varillaje visible (falta la tuberia vertical que la cuelga); paredes lisas sin facetado de capas como el original",
+    "mejora": "agregar varillaje vertical con acoples; paredes con bandas facetadas moteadas calidas (borde irregular)"
+   },
+   {
+    "plano": "P2",
+    "defecto": "torre angosta y baja; caseta diminuta; sin superficie con suelo; el varillaje no baja bajo tierra",
+    "mejora": "torre alta y ancha dominante; caseta a la izquierda con ventanas; suelo con linea de superficie y tierra por capas con el tubo descendiendo"
+   },
+   {
+    "plano": "P3",
+    "defecto": "sensor horizontal sin contexto de profundidad; arcos tenues",
+    "mejora": "sensor grande diagonal con arcos cian fuertes a la derecha; varillaje arriba; fondo roca moteada oscura (como t32) "
+   },
+   {
+    "plano": "P4",
+    "defecto": "grieta tenue y recta; gotas casi invisibles",
+    "mejora": "grieta-canal cian grueso con brillo (doble trazo), gotas cayendo legibles con beat en 'agua'"
+   },
+   {
+    "plano": "P5",
+    "defecto": "horno-analogia: se entiende como electrodomestico, no como roca caliente",
+    "mejora": "roca profunda con resplandor y 200 °C junto al elemento narrado; mantener serpentina por 'horno'"
+   },
+   {
+    "plano": "P6",
+    "defecto": "broca sin varillaje; regla 12 262m separada del pozo",
+    "mejora": "varillaje + regla junto al pozo con etiqueta 12 262 m alineada a la punta"
+   },
+   {
+    "plano": "P7",
+    "defecto": "Everest a la derecha sin relacion de escala legible; regla y rotulo sueltos",
+    "mejora": "Everest invertido grande a la derecha, pozo+regla a la izquierda con 12 262 m - misma composicion que t52"
+   },
+   {
+    "plano": "P8/P9",
+    "defecto": "corte/Geonauta: astronauta chico y lateral; corteza/manto sin textura de capas",
+    "mejora": "Geonauta grande centrado-derecha sobre cornisa (como t60), capas CORTEZA/MANTO etiquetadas sobre bandas reales, regla con 12 262 m persistente a la izquierda"
+   }
+  ]
  }
 }

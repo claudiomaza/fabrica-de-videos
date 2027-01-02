@@ -77,6 +77,24 @@ def _fix_escenas():
     ESCENAS[2]["inner"] = inner.replace(anchor, anchor + "".join(braces), 1)
 _fix_escenas()
 
+
+# --- fix-ups v8.1: claridad conceptual + sinergia (medido vs original) ---
+def _fix_v8():
+    import re as _re
+    # P1/P6: agregar varillaje vertical con acoples sobre la broca (antes flotaba)
+    for esc, ytop, ybroca in ((1, 0, 700), (6, 3290, 3720)):
+        inner = ESCENAS[esc]["inner"]
+        var = (f'<g id="varillaje{esc}"><rect x="334" y="{ytop}" width="52" height="{ybroca-ytop}" fill="url(#acero)"/>'
+               + "".join(f'<rect x="324" y="{y}" width="72" height="18" rx="5" fill="#5b6a7a"/>' for y in range(ytop+80, ybroca-40, 170))
+               + '</g>')
+        ESCENAS[esc]["inner"] = var + inner
+    # P4: grieta mas gruesa y brillante (concepto: canal de agua luminoso)
+    inner = ESCENAS[4]["inner"]
+    inner = inner.replace('stroke="#35c8d8" stroke-width="11"', 'stroke="#35c8d8" stroke-width="16"')
+    inner = inner.replace('stroke="#9fe8f5" opacity=".9"', 'stroke="#9fe8f5" stroke-width="0" fill="#9fe8f5" opacity="1"')
+    ESCENAS[4]["inner"] = inner
+_fix_v8()
+
 def svg_escena(n):
     e = ESCENAS[n]
     return (f'<svg class="arteSvg" viewBox="0 {e["y0"]} 720 1280" '
