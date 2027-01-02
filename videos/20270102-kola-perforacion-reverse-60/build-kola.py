@@ -221,7 +221,7 @@ html,body{height:100%;background:#241a33;font-family:system-ui,sans-serif}
 .frase span{color:#8b96ad}
 .datoBig{position:absolute;text-align:center;font-size:92px;font-weight:900;color:#f2c14e;text-shadow:0 0 30px rgba(242,193,78,.5);z-index:6}
 .rotuloDato{position:absolute;font-size:34px;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.75);letter-spacing:.05em;z-index:6}
-.regla{position:absolute;left:300px;top:390px;width:6px;height:520px;background:repeating-linear-gradient(180deg,#f2c14e 0 3px,transparent 3px 30px);opacity:0;z-index:5}
+.regla{position:absolute;left:258px;top:390px;width:6px;height:520px;background:repeating-linear-gradient(180deg,#f2c14e 0 3px,transparent 3px 30px);opacity:0;z-index:5}
 .geoMark{position:absolute;left:40px;right:40px;top:300px;text-align:center;font-size:84px;font-weight:900;color:#fff;letter-spacing:.10em;text-shadow:0 0 38px rgba(242,193,78,.4);z-index:7}
 .cierreSub{position:absolute;left:90px;right:90px;top:430px;text-align:center;font-size:32px;color:#cfe0ff;z-index:7}
 #grietaCyan{stroke-dasharray:900;stroke-dashoffset:900}
