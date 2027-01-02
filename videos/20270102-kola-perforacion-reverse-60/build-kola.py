@@ -39,14 +39,15 @@ def broca_svg():
   </svg>'''
 
 def columnas_svg():
-    left = grain(11, 0,240, 300,1280, 260, ["#b97f4f","#8a5a3c","#6d4450","#c98a5a"])
-    right= grain(23, 480,720, 300,1280, 260, ["#b97f4f","#8a5a3c","#6d4450","#c98a5a"])
+    left = grain(11, 0,240, 340,1280, 260, ["#b97f4f","#8a5a3c","#6d4450","#c98a5a"])
+    right= grain(23, 480,720, 340,1280, 260, ["#b97f4f","#8a5a3c","#6d4450","#c98a5a"])
     return f'''<svg class="art" viewBox="0 0 720 1280" preserveAspectRatio="none">
-    <path d="M0 300 L240 300 L268 620 L238 900 L262 1280 L0 1280 Z" fill="#7a4a3a"/>
-    <path d="M720 300 L480 300 L452 620 L482 900 L458 1280 L720 1280 Z" fill="#7a4a3a"/>
+    <path d="M0 340 L238 340 L262 700 L238 1280 L0 1280 Z" fill="#7a4a3a"/>
+    <path d="M720 340 L482 340 L458 700 L482 1280 L720 1280 Z" fill="#7a4a3a"/>
+    <rect x="0" y="300" width="720" height="980" fill="none"/>
     {left}{right}
-    <path d="M0 300 L268 620 L238 900 L262 1280" fill="none" stroke="#d9a05f" stroke-width="5" opacity=".5"/>
-    <path d="M720 300 L452 620 L482 900 L458 1280" fill="none" stroke="#d9a05f" stroke-width="5" opacity=".5"/>
+    <path d="M238 340 L262 700 L238 1280" fill="none" stroke="#d9a05f" stroke-width="5" stroke-linejoin="round" opacity=".5"/>
+    <path d="M482 340 L458 700 L482 1280" fill="none" stroke="#d9a05f" stroke-width="5" stroke-linejoin="round" opacity=".5"/>
   </svg>'''
 
 def torre_svg():
@@ -76,7 +77,8 @@ def sensor_svg():
     stri="".join(f'<line x1="{x}" y1="520" x2="{x}" y2="620" stroke="#3d2c1c" stroke-width="5"/>' for x in range(286,440,22))
     cracks = grain(31, 0,720, 800,1280, 140, ["#6d4450","#8a5a3c"])
     return f'''<svg class="art" viewBox="0 0 720 1280" preserveAspectRatio="none">
-    <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="#5b3a52"/>
+    <path d="M0 800 L720 760 L720 1280 L0 1280 Z" fill="#5b3a52"/>
+    <path d="M0 430 L720 430 L720 760 L0 800 Z" fill="#6d4450" opacity=".55"/>
     {cracks}
     <polyline id="grieta" points="0,980 110,940 210,1010 330,960 450,1020 560,970 720,1010" fill="none" stroke="#35c8d8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
     <g transform="rotate(-14 360 570)">
@@ -256,7 +258,7 @@ html,body{height:100%;background:#241a33;font-family:system-ui,sans-serif}
 .camWrap{position:absolute;inset:0}
 .art{position:absolute;left:0;top:0;width:720px;height:1280px}
 .frase{position:absolute;left:60px;right:60px;top:64px;text-align:left;font-size:46px;line-height:1.22;font-weight:800;color:#aab4c8;text-shadow:0 2px 10px rgba(0,0,0,.55)}
-.frase span{opacity:.82}
+.frase span{opacity:1}
 .rotulo{position:absolute;transform:translateX(-50%);font-size:26px;font-weight:800;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7);letter-spacing:.06em}
 .datoBig{position:absolute;text-align:center;font-size:44px;font-weight:900;color:#f2c14e;text-shadow:0 0 18px rgba(242,193,78,.45)}
 .cierreBg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#4a2b3d,#241a33 75%)}
