@@ -161,7 +161,7 @@ rotulos = f'''
 <div class="rotuloDato" id="rotEverest" style="left:36px;top:760px;opacity:0">EVEREST</div>
 <div class="rotuloDato" id="rotCorteza" style="left:60px;top:340px;opacity:0">CORTEZA</div>
 <div class="rotuloDato" id="rotManto" style="left:60px;top:940px;opacity:0">MANTO</div>
-<div class="regla" id="regla67"></div><div class="rotuloDato" id="rot12262b" style="left:150px;top:760px;opacity:0">12 262 m</div><div class="rotuloDato" id="rot12262c" style="left:60px;top:760px;opacity:0">12 262 m</div>
+<div class="regla" id="regla67"></div><div class="rotuloDato" id="rot12262b" style="left:36px;top:1010px;opacity:0">12 262 m</div><div class="rotuloDato" id="rot12262c" style="left:60px;top:760px;opacity:0">12 262 m</div>
 '''
 
 mundo = ""  # v7: artes por escena
@@ -262,7 +262,8 @@ js.append(f'tl.fromTo("#rotCorteza",{{opacity:0}},{{opacity:1,duration:0.5,ease:
 js.append(f'tl.fromTo("#rotManto",{{opacity:0}},{{opacity:1,duration:0.5,ease:"power2.out"}},{t_man:.3f});')
 js.append(f'tl.set("#rotCorteza,#rotManto",{{opacity:0}},{S[9][0]:.3f});')
 t_geo=anchor("Geonauta",9)
-js.append(f'tl.fromTo("#geoFig",{{opacity:0,y:40,scale:1.45,svgOrigin:"480 {3730-Y0[9]}"}},{{opacity:1,y:0,scale:1.45,svgOrigin:"480 {3730-Y0[9]}",duration:0.7,ease:"back.out(1.4)"}},{t_geo:.3f});')
+# v9.1: sin scale GSAP (desbordaba el svg y el check lo marca); la figura ya es grande en el arte y centrado-derecha.
+js.append(f'tl.fromTo("#geoFig",{{opacity:0,y:40}},{{opacity:1,y:0,duration:0.7,ease:"back.out(1.4)"}},{t_geo:.3f});')
 js.append(f'tl.fromTo("#regla67",{{opacity:0}},{{opacity:1,duration:0.5,ease:"power2.out"}},{t_geo:.3f});')
 js.append(f'tl.fromTo("#rot12262c",{{opacity:0}},{{opacity:1,duration:0.5,ease:"power2.out"}},{t_geo:.3f});')
 js.append('window.__timelines["main"]=tl;')
