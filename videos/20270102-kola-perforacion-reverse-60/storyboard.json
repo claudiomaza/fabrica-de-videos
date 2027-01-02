@@ -152,7 +152,7 @@
     "protagonista": "#torreG",
     "guion": "Todo empezó en Rusia en mil novecientos setenta",
     "accion": {
-     "verbo": "aparecer",
+     "verbo": "descender",
      "objeto": "#torreG",
      "magnitud": "entrada en S2, visible >2s"
     }
@@ -162,7 +162,7 @@
     "protagonista": "#sensorG",
     "guion": "Los científicos querían saber qué hay ahí abajo",
     "accion": {
-     "verbo": "aparecer",
+     "verbo": "entrar",
      "objeto": "#sensorG",
      "magnitud": "entrada con 'saber'"
     }
@@ -202,7 +202,7 @@
     "protagonista": "#everestG",
     "guion": "El Everest cabría de cabeza en ese pozo y apenas es un tercio del camino",
     "accion": {
-     "verbo": "aparecer",
+     "verbo": "entrar",
      "objeto": "#everestG",
      "magnitud": "entrada con 'Everest' + regla"
     }
@@ -222,7 +222,7 @@
     "protagonista": "#geoFig",
     "guion": "Geonauta continuará",
     "accion": {
-     "verbo": "aparecer",
+     "verbo": "crecer",
      "objeto": "#geoFig",
      "magnitud": "entrada con 'Geonauta'"
     }
@@ -429,5 +429,12 @@
     "mejora": "Geonauta grande centrado-derecha sobre cornisa (como t60), capas CORTEZA/MANTO etiquetadas sobre bandas reales, regla con 12 262 m persistente a la izquierda"
    }
   ]
+ },
+ "segunda_tanda_v9": {
+  "P2": "torre dominante (ancha/alta) + suelo en capas + tubo descendiendo bajo tierra",
+  "P3": "sensor grande diagonal rot -16 + arcos cian fuertes a la derecha",
+  "P5": "roca profunda caliente con resplandor glow .85 + 200C junto al elemento; serpentina conservada",
+  "P7": "pozo+regla izquierda / Everest invertido enorme derecha (composicion t52) + rot12262b",
+  "P9": "Geonauta escala 1.45 centrado-derecha + regla persistente rot12262c + capas etiquetadas"
  }
 }

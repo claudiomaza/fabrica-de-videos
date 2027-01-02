@@ -46,3 +46,11 @@ Diagnóstico medido contra frames del original (t16 torre, t32 grieta, t40 broca
 - P4: grieta fina estilo original (fisura oscura + canal cian), sin tubo vertical ajeno. PASS.
 - Limitación honesta: los canales de la broca se leen como 3 líneas rectas (el original los curva en espiral); la silueta es más ancha y suave que la del original. Mejora de pasada siguiente.
 - Pendiente declarado (diagnostico_calidad_v8): P2 torre dominante con capas de suelo y tubo descendiendo; P3 sensor grande con arcos fuertes; P5 roca caliente; P7 composición pozo+regla/Everest como t52; P9 Geonauta grande centrado.
+
+## Segunda tanda v9 (2027-01-02) — capa 3 local sobre artes aislados
+- P2 PASS: torre ancha y alta dominante, caseta con ventanas a la izquierda, suelo con superficie + 2 estratos, varillaje/tubo descendiendo BAJO tierra con punta.
+- P3 PASS: sensor grande diagonal (rot -16) con rejilla, punto naranja, varillaje arriba y arcos cian fuertes a la derecha.
+- P5 PASS con nota: roca incandescente con resplandor ámbar (.85) y fisuras/llamas; serpentina conservada para "horno"; 200 °C junto al elemento (beat doscientos). El contorno ámbar fino le da un aire tabular menor.
+- P7 PASS: pozo+varillaje a la izquierda, Everest invertido enorme a la derecha con nieve en la cima invertida; regla P7 con rot12262b.
+- P9 PASS: Geonauta grande centrado-derecha (escala 1.45, origen 480,3730) sobre cornisa, capas CORTEZA/MANTO etiquetadas, regla persistente con rot12262c.
+- Gate capa 1: verbos medibles reales (descender/entrar/entrar/crecer), cero "aparecer" en las acciones de esta tanda. Pendiente: snapshot en Actions (capa 3 en beats reales) + diff capa 2 antes de renderizar.
