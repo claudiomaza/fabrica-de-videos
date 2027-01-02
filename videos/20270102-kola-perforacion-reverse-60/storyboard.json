@@ -139,106 +139,48 @@
   "planos": [
    {
     "plano": "P1",
-    "ventana_s": [
-     0.101,
-     9.559
-    ],
-    "titulo": "La broca en la roca (apertura)",
-    "guion_instruccion": "plano continuo: broca centrada entre columnas de roca; la camara deriva hacia abajo todo el plano; lectura arriba en 2 lineas, palabra activa en blanco",
-    "elementos_reales": [
-     "broca+varillaje cx360",
-     "columnas de roca L/R con grano",
-     "resplandor calido bajo la broca",
-     "lectura 2 lineas (arriba-izq)"
-    ]
+    "protagonista": "#brocaIni",
+    "guion": "La broca detuvo el pozo de Kola a doce kilómetros bajo la corteza"
    },
    {
     "plano": "P2",
-    "ventana_s": [
-     9.559,
-     26.124
-    ],
-    "titulo": "Torre en superficie + descenso",
-    "guion_instruccion": "torre con celosia, caseta y bandera sobre el horizonte; el varillaje baja atravesando las capas; a mitad de plano el sensor con arcos de onda",
-    "elementos_reales": [
-     "torre cx360 con cabina naranja",
-     "caseta izq con ventanas",
-     "bandera derecha",
-     "varillaje vertical continuo",
-     "capas calidas con moteado"
-    ]
+    "protagonista": "#torreG",
+    "guion": "Todo empezó en Rusia en mil novecientos setenta"
    },
    {
     "plano": "P3",
-    "ventana_s": [
-     26.124,
-     34.425
-    ],
-    "titulo": "El sensor y la grieta luminosa",
-    "guion_instruccion": "sensor cilindrico inclinado junto al varillaje; la grieta negra se vuelve cyan luminosa de izquierda a derecha",
-    "elementos_reales": [
-     "sensor estriado inclinado",
-     "grieta polilinea",
-     "glow cyan sobre la grieta"
-    ]
+    "protagonista": "#sensorG",
+    "guion": "Los científicos querían saber qué hay ahí abajo"
    },
    {
     "plano": "P4",
-    "ventana_s": [
-     34.425,
-     42.15
-    ],
-    "titulo": "El horno de los 200 grados",
-    "guion_instruccion": "analogia del horno: caja con ventana naranja, serpentina animada, display 200 C; lectura arriba en 2 lineas",
-    "elementos_reales": [
-     "caja horno centrada",
-     "display dorado",
-     "serpentina ondulante",
-     "lectura 2 lineas"
-    ]
+    "protagonista": "#grietaG",
+    "guion": "A doce kilómetros apareció agua entre las grietas de la roca"
    },
    {
     "plano": "P5",
-    "ventana_s": [
-     42.15,
-     51.057
-    ],
-    "titulo": "La broca llega a los 12 262 m",
-    "guion_instruccion": "vuelve el plano de la broca entre rocas; la camara sigue bajando; al final el varillaje se lee como regla vertical",
-    "elementos_reales": [
-     "broca entre columnas",
-     "deriva de camara continua"
-    ]
+    "protagonista": "#hornoG",
+    "guion": "Más abajo rondaba los doscientos grados como un horno encendido"
    },
    {
     "plano": "P6",
-    "ventana_s": [
-     51.057,
-     65.0
-    ],
-    "titulo": "La comparacion con el Everest",
-    "guion_instruccion": "corte de capas con regla 12 262 m a la izquierda; el Everest aparece INVERTIDO a la derecha; etiqueta EVEREST",
-    "elementos_reales": [
-     "capas horizontales",
-     "regla de profundidad",
-     "everest invertido",
-     "rotulo EVEREST"
-    ]
+    "protagonista": "#brocaFinal",
+    "guion": "La broca llegó a los doce mil doscientos sesenta y dos metros"
    },
    {
     "plano": "P7",
-    "ventana_s": [
-     56.678,
-     65.0
-    ],
-    "titulo": "Corteza, manto y el Geonauta (cierre)",
-    "guion_instruccion": "rotulos CORTEZA y MANTO; el Geonauta entra y queda de pie sobre el manto con su pico; la palabra clave de cierre se subraya con caja (rough-notation); la sonda queda como agujero arriba",
-    "elementos_reales": [
-     "rotulos CORTEZA/MANTO",
-     "geonauta personaje",
-     "pico",
-     "caja sobre palabra clave (rough)"
-    ]
+    "protagonista": "#everestG",
+    "guion": "El Everest cabría de cabeza en ese pozo y apenas es un tercio del camino"
+   },
+   {
+    "plano": "P8",
+    "protagonista": "#corteG",
+    "guion": "Entonces cómo sabremos qué hay en el manto"
+   },
+   {
+    "plano": "P9",
+    "protagonista": "#geoFig",
+    "guion": "Geonauta continuará"
    }
   ],
   "fuente_de_verdad": "mapa_v4 > resto del storyboard.json",
@@ -301,5 +243,161 @@
     36.489
    ]
   }
+ },
+ "guion_propio_v2": {
+  "escenas": {
+   "1": "La broca detuvo el pozo de Kola a doce kilómetros bajo la corteza",
+   "2": "Todo empezó en Rusia en mil novecientos setenta",
+   "3": "Los científicos querían saber qué hay ahí abajo",
+   "4": "A doce kilómetros apareció agua entre las grietas de la roca",
+   "5": "Más abajo rondaba los doscientos grados como un horno encendido",
+   "6": "La broca llegó a los doce mil doscientos sesenta y dos metros",
+   "7": "El Everest cabría de cabeza en ese pozo y apenas es un tercio del camino",
+   "8": "Entonces cómo sabremos qué hay en el manto",
+   "9": "Geonauta continuará"
+  },
+  "voces": "JorgeNeural unica (es-MX), una llamada por escena, silencios solo entre escenas",
+  "nota": "v2 vigente; guion_propio_v1 queda como historial y NO se usa"
+ },
+ "tabla_escena_objeto_v4": {
+  "fuente": "build-kola.py BANDAS+CAMY verificados en build (pantalla peor-caso dentro de 300..1120)",
+  "filas": {
+   "1": {
+    "protagonista": "#brocaIni",
+    "mundo_y": [
+     740,
+     1060
+    ],
+    "cam": [
+     380,
+     430
+    ],
+    "pantalla_peor_caso": [
+     310,
+     680
+    ]
+   },
+   "2": {
+    "protagonista": "#torreG",
+    "mundo_y": [
+     656,
+     1320
+    ],
+    "cam": [
+     300,
+     340
+    ],
+    "pantalla_peor_caso": [
+     316,
+     1020
+    ]
+   },
+   "3": {
+    "protagonista": "#sensorG",
+    "mundo_y": [
+     1500,
+     1880
+    ],
+    "cam": [
+     1150,
+     1200
+    ],
+    "pantalla_peor_caso": [
+     300,
+     730
+    ]
+   },
+   "4": {
+    "protagonista": "#grietaG",
+    "mundo_y": [
+     2260,
+     2590
+    ],
+    "cam": [
+     1900,
+     1950
+    ],
+    "pantalla_peor_caso": [
+     310,
+     690
+    ]
+   },
+   "5": {
+    "protagonista": "#hornoG",
+    "mundo_y": [
+     2960,
+     3420
+    ],
+    "cam": [
+     2600,
+     2650
+    ],
+    "pantalla_peor_caso": [
+     310,
+     820
+    ]
+   },
+   "6": {
+    "protagonista": "#brocaFinal",
+    "mundo_y": [
+     3720,
+     4030
+    ],
+    "cam": [
+     3350,
+     3400
+    ],
+    "pantalla_peor_caso": [
+     320,
+     680
+    ]
+   },
+   "7": {
+    "protagonista": "#everestG",
+    "mundo_y": [
+     3710,
+     4030
+    ],
+    "cam": [
+     3350,
+     3400
+    ],
+    "pantalla_peor_caso": [
+     310,
+     680
+    ]
+   },
+   "8": {
+    "protagonista": "#corteG",
+    "mundo_y": [
+     3940,
+     4020
+    ],
+    "cam": [
+     3130,
+     3180
+    ],
+    "pantalla_peor_caso": [
+     760,
+     890
+    ]
+   },
+   "9": {
+    "protagonista": "#geoFig",
+    "mundo_y": [
+     3498,
+     3978
+    ],
+    "cam": [
+     3130,
+     3180
+    ],
+    "pantalla_peor_caso": [
+     318,
+     848
+    ]
+   }
+  },
+  "regla": "un protagonista por escena; todo grupo arranca opacity=0 y el JS lo enciende/apaga en sus beats; fondo continuo = capas+varillaje"
  }
 }

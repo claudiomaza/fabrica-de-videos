@@ -6,3 +6,13 @@
 6|La broca llegó hasta los doce mil doscientos sesenta y dos metros, de cabeza, y apenas recorrió un tercio del camino hacia el manto
 7|Entonces, cómo sabremos qué hay en el manto si ni la broca puede bajar hasta ahí
 8|Geonauta, el explorador que viajará donde la máquina no puede llegar, continuará en la próxima entrega
+# guion v2 vigente (JorgeNeural, escenas cortas) — el texto de arriba es v1 historial
+1|La broca detuvo el pozo de Kola a doce kilómetros bajo la corteza
+2|Todo empezó en Rusia en mil novecientos setenta
+3|Los científicos querían saber qué hay ahí abajo
+4|A doce kilómetros apareció agua entre las grietas de la roca
+5|Más abajo rondaba los doscientos grados como un horno encendido
+6|La broca llegó a los doce mil doscientos sesenta y dos metros
+7|El Everest cabría de cabeza en ese pozo y apenas es un tercio del camino
+8|Entonces cómo sabremos qué hay en el manto
+9|Geonauta continuará
