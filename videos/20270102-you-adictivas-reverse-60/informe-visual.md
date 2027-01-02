@@ -19,3 +19,9 @@
 - Rostro/pelo v2: cabeza alta, pelo con volumen y costura punteada (short/sweep/long/bun), cejas, ojos con iris y brillo, nariz, mejillas ruborizadas, cuello, brazos con manos, variedad de cuellos (hoodie/shirt/vest) y anteojos en el espectador. Referencia medida: frames originales 3s/20s/45s.
 - Puntuación v2: guion con acentos y signos de puntuación reales; voz JorgeNeural rate -8% con WordBoundary real del TTS (sin reparto proporcional); puntuación atenuada en pantalla (.fp).
 - Beats verificados: mentalista 14,45s, vidente 18,12s, Sabe 33,81s, Netflix 40,04s/60,95s. DUR 70,5s.
+
+## v2 verificado (snapshot 53267232461)
+- P4 15s: acentos correctos en frase ("Número diez El mentalista") — PASS puntuación. TV10 sigue con rostro mini de v1.1 (no tocado en v2).
+- P5 19s (vidente): PASS rostro/pelo nuevo — pelo rubio con volumen+costura, cejas, ojos con iris, mejillas, cuello visible; torso trapezoidal leve, manos a los lados de la bola.
+- P9 34,5s (llama): PASS placa Joe + rostro triste con pelo/costura/cejas/mejillas + fans bun/long con sorpresa.
+- P16 67s (capítulo más): PASS anteojos del espectador, bun de la amiga, hoodie con bolsillo, 6:00 AM.
