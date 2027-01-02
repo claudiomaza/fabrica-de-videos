@@ -136,11 +136,11 @@ for n in range(1,10):
     planos+=f'<section class="plane" id="p{n}"><div class="frase" id="frase{n}">{frase_full(n)}</div></section>\n'
 # rotulos grandes de dato (con beat propio, fuera de la banda de frase)
 rotulos = f'''
-<div class="datoBig" id="dato200" style="left:0;right:0;top:1010px">200 °C</div>
-<div class="rotuloDato" id="rot12262" style="left:0;right:0;top:1010px">12 262 m</div>
+<div class="datoBig" id="dato200" style="left:0;right:0;top:1010px;text-align:center">200 °C</div>
+<div class="rotuloDato" id="rot12262" style="left:0;right:0;top:1010px;text-align:center">12 262 m</div>
 <div class="rotuloDato" id="rotCorteza" style="left:60px;top:640px">CORTEZA</div>
 <div class="rotuloDato" id="rotManto" style="left:60px;top:960px">MANTO</div>
-<div class="rotuloDato" id="rotEverest" style="left:610px;top:1050px">EVEREST · 8 849 m</div>
+<div class="rotuloDato" id="rotEverest" style="left:300px;top:1050px">EVEREST</div>
 '''
 
 mundo = mundo_svg()
