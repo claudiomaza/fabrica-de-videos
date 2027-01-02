@@ -54,3 +54,12 @@ Diagnóstico medido contra frames del original (t16 torre, t32 grieta, t40 broca
 - P7 PASS: pozo+varillaje a la izquierda, Everest invertido enorme a la derecha con nieve en la cima invertida; regla P7 con rot12262b.
 - P9 PASS: Geonauta grande centrado-derecha (escala 1.45, origen 480,3730) sobre cornisa, capas CORTEZA/MANTO etiquetadas, regla persistente con rot12262c.
 - Gate capa 1: verbos medibles reales (descender/entrar/entrar/crecer), cero "aparecer" en las acciones de esta tanda. Pendiente: snapshot en Actions (capa 3 en beats reales) + diff capa 2 antes de renderizar.
+
+## v9.1 verificado en frames (snapshot 53309727227)
+- v9 (run 53309400288) FAIL en Check: content_overlap #rotEverest/#rot12262b (1 error) + warning geoFig scale. v9.1: rot12262b a (36,1010) y geoFig sin scale. Snapshot v9.1 success.
+- P2 6,2s PASS: torre dominante, caseta, suelo en capas, tubo bajando bajo tierra. Frase libre.
+- P3 10,1s PASS: sensor grande diagonal con "saber" en negrita, arcos cian a la derecha.
+- P5 19s PASS: roca caliente con resplandor, 200 °C visible junto al elemento, serpentina encendiéndose.
+- P7 27,5s PASS: pozo+regla izquierda, Everest invertido enorme derecha, rótulos EVEREST y 12 262 m sin solapar.
+- P9 35,6s PASS: Geonauta grande centrado-derecha sobre cornisa, regla 12 262 m persistente a la izquierda.
+- Incidente v9 asentado: el check de layout es una capa de QA real — detectó un overlap que el builder no veía. Nunca se saltea: se corrige el solape, no se apaga el check.
