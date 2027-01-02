@@ -62,3 +62,8 @@
 - P16 66,6s PASS: sillón con los dos amigos ya acomodado a los 0,6s; boca del espectador abierta en "capítulo" (rig por palabra legible en frame).
 - Gate capa 2 (diff mismo-plano): ver números en el reporte de la pasada; umbral 1,5%.
 - Pendiente declarado: la capa de mundo es sutil a propósito; el salto grande de calidad vendría con texturas/sombras por plano más ricas (preview de plugins GSAP si Claudio lo pide).
+
+## v5 preview plugins (pendiente snapshot capa 3)
+- MorphSVG (P11): #mascaraBoca morfosea a #mascaraBocaO con "propio" (44,95s) y vuelve con "dinero" (45,35s). Una sola variable: si el check falla por CDN, rollback a v4.4.
+- DrawSVG (P14): pt1..pt4 se dibujan en secuencia desde "planos" (57,82s). Beats a verificar: 45,2 / 45,6 / 58,2 / 58,9.
+- Plugins: gsap 3.15.0 MorphSVGPlugin.min.js + DrawSVGPlugin.min.js vía jsdelivr (oficiales, gratis incl. uso comercial).

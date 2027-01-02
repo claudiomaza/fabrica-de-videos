@@ -286,12 +286,12 @@ def escena(n):
         s += '<circle cx="360" cy="560" r="320" fill="#2b2b33" stroke="#c98a2e" stroke-width="26"/>'
         s += '<circle cx="360" cy="560" r="96" fill="none" stroke="#e8b13c" stroke-width="16"/><path d="M360 464 L360 656 M276 512 L444 608 M444 512 L276 608" stroke="#e8b13c" stroke-width="14"/>'
         bills = "".join(f'<rect x="{60+(i*97)%560}" y="{220+(i*61)%620}" width="92" height="40" rx="4" fill="#5aa85a" stroke="#1d4d1d" stroke-width="3" transform="rotate({(i*37)%70-35} {60+(i*97)%560} {220+(i*61)%620})"/><text x="{96+(i*97)%560}" y="{248+(i*61)%620}" font-size="22" font-weight="900" fill="#dff8df">€</text>' for i in range(14))
-        s += '<g id="billetesCaen">' + bills + '</g>'
         s += ('<g id="enmascarado"><circle cx="360" cy="800" r="150" fill="#c0392b" stroke="#111" stroke-width="6"/>'
           '<ellipse cx="360" cy="812" rx="96" ry="104" fill="#f2ead8" stroke="#111" stroke-width="5"/>'
           '<circle cx="322" cy="788" r="10" fill="#111"/><circle cx="398" cy="788" r="10" fill="#111"/>'
-          '<path d="M322 812 Q360 796 398 812" stroke="#111" stroke-width="7" fill="none"/><path d="M330 872 Q360 884 390 872" stroke="#111" stroke-width="7" fill="none"/>'
-          '<path d="M288 900 L432 900 L452 1150 L268 1150 Z" fill="#c0392b" stroke="#111" stroke-width="6"/></g>' + cierre_mundo(11))
+          '<path id="mascaraBoca" d="M322 812 Q360 796 398 812" stroke="#111" stroke-width="7" fill="none"/><path id="mascaraBocaO" d="M330 872 Q360 904 390 872" stroke="#111" stroke-width="7" fill="none"/>'
+          '<path d="M288 900 L432 900 L452 1150 L268 1150 Z" fill="#c0392b" stroke="#111" stroke-width="6"/></g>')
+        s += '<g id="billetesCaen">' + bills + '</g>' + cierre_mundo(11)
         return s
     if n == 12:
         s = (mundo(12, "#1f3552", "#0a141f", foco_cy=640)
@@ -319,7 +319,7 @@ def escena(n):
         s += "".join(f'<line x1="0" y1="{y}" x2="720" y2="{y}" stroke="#2a6db0" stroke-width="2"/>' for y in range(0, 1280, 60))
         s += '<rect x="70" y="220" width="580" height="300" fill="none" stroke="#7fd4e8" stroke-width="4"/><text x="90" y="258" font-size="22" fill="#7fd4e8">FOX RIVER — SECTOR A</text><text x="470" y="258" font-size="22" fill="#7fd4e8">BLOQUE C-14</text>'
         torso = (person(360, 758, hair="#2b1a10", shirt="#d8b48f", expr="surprise", scale=1.55, collar="plain", iris="#5b3a2b", rig="p14preso")
-          + '<g id="planosTorso" fill="none" stroke="#4a2b12" stroke-width="5"><rect x="288" y="868" width="144" height="118"/><line x1="288" y1="927" x2="432" y2="927"/><line x1="360" y1="868" x2="360" y2="986"/><path d="M300 978 L330 940 L360 978 M360 940 L390 978 L420 940"/></g>')
+          + '<g id="planosTorso" fill="none" stroke="#4a2b12" stroke-width="5"><rect id="pt1" x="288" y="868" width="144" height="118"/><line id="pt2" x1="288" y1="927" x2="432" y2="927"/><line id="pt3" x1="360" y1="868" x2="360" y2="986"/><path id="pt4" d="M300 978 L330 940 L360 978 M360 940 L390 978 L420 940"/></g>')
         return s + torso + cierre_mundo(14)
     if n == 15:
         s = mundo(15, "#3a5c60", "#1c2c2c", foco_cy=560) + WALL
@@ -454,13 +454,28 @@ try:
 except SystemExit: pass
 _add("#presoFig", "x:-180", "x:0,duration:0.55,ease:power2.out", "numero", 13)
 _add("#sillonFinal", "x:300", "x:0,duration:0.55,ease:power2.out", "un", 16)
+# --- preview plugins GSAP (v5 morph/draw): MorphSVG mascara + DrawSVG planos del torso
+try:
+    _t_morph = anchor("propio", 11)
+    js.append(f'tl.to("#mascaraBoca",{{morphSVG:"#mascaraBocaO",duration:0.45,ease:"power2.inOut"}},{_t_morph:.3f});')
+    _t_morph2 = anchor("dinero", 11)
+    js.append(f'tl.to("#mascaraBoca",{{morphSVG:"M322 812 Q360 796 398 812",duration:0.4,ease:"power2.inOut"}},{_t_morph2:.3f});')
+except SystemExit: pass
+try:
+    _td0 = anchor("planos", 14)
+    _strokes = [("#pt1", 0.0, 0.55), ("#pt2", 0.45, 0.3), ("#pt3", 0.75, 0.3), ("#pt4", 1.05, 0.5)]
+    for _sel, _off, _d in _strokes:
+        js.append(f'tl.fromTo("{_sel}",{{drawSVG:"0% 0%"}},{{drawSVG:"0% 100%",duration:{_d:.2f},ease:"power1.inOut"}},{_td0+_off:.3f});')
+except SystemExit: pass
 js.append('window.__timelines["main"]=tl;')
 # normalizar eases: GSAP exige string ("power1.out"); pelado => ReferenceError en runtime
 js = [re.sub(r'ease:((?:power[12]|sine|bounce|back|elastic|circ|expo)\.(?:in|out|inOut))(?=[,}])', r'ease:"\1"', _j) for _j in js]
-js = ['const tl=gsap.timeline({paused:true});'] + js
+js = ['gsap.registerPlugin(MorphSVGPlugin, DrawSVGPlugin);', 'const tl=gsap.timeline({paused:true});'] + js
 
 html = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/MorphSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/DrawSVGPlugin.min.js"></script>
 <script src="assets/rough-notation.min.js"></script>
 <style>
 {css}

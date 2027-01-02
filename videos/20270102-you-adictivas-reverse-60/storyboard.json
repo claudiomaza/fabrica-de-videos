@@ -456,5 +456,12 @@
   "A": "capa de mundo por escena en build-you.py (capa_mundo)",
   "B": "verbos medibles en los 16 planos; gate capa1 falla si aparecer/resaltar >4 o verbo fuera del set medible",
   "pendiente": "snapshot QA capa3 antes de renderizar"
+ },
+ "plugins_preview_v5": {
+  "fecha": "2027-01-02",
+  "decision": "preview aislada aprobada por Claudio: MorphSVGPlugin + DrawSVGPlugin oficiales gsap 3.15.0 (CDN jsdelivr, gratis incl. comercial)",
+  "prueba_1_variable": "P11 mascara: boca pasa de arco a O con MorphSVG en 'propio' (44.953) y vuelve con 'dinero'; P14 torso: 4 trazos se dibujan con DrawSVG desde 'planos' (57.820)",
+  "gate": "snapshot QA capa3 en beats 45.2/45.6/58.2/58.9 antes de integrar o renderizar; si el check marca page_error por CDN/registerPlugin, rollback a v4.4 (3d161d689)",
+  "rollback": "quitar los 2 <script> de plugins, el registerPlugin y el bloque JS preview; HEAD v4.4 = 3d161d689"
  }
 }
