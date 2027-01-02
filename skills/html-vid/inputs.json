@@ -1,0 +1,10 @@
+{
+  "telegram_recipient_name": "Claudio Maza",
+  "telegram_recipient_handle": "@claudiomaza",
+  "telegram_recipient_id": 963787724,
+  "telegram_bot": "@vm1_oracle_bot",
+  "vm1_inbox_path": "/home/ubuntu/inbox/telegram/files/",
+  "vm1_project_base": "/home/ubuntu/projects/html-vid/runs/",
+  "telegram_repo_path": "/home/ubuntu/telegram-inbox-go-repo",
+  "telegram_max_outbound_bytes": 52428800
+}

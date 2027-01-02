@@ -704,3 +704,9 @@ Pedido de Claudio con la leccion de Sculta: no descartar por prejuicio; probar a
 - Snapshot `53221777060` (HEAD `533794c91`) SUCCESS: frames 0.5/1.5/2.5 s muestran el cubo voxel rotando con el "1" deformandose con la cara (no sticker): SEEKABLE confirmado.
 - Limites honestos de la prueba: (a) squash vertical 0.68 por defecto estira el cubo (se lee alto, no cuboide cuadrado) — habria que corregirlo por molde; (b) bevel+outline celeste le dan look de lata/caja, no de cubo Solido tipo Gauss v16; (c) el volumen procedural de 12^3 es grueso (pixeles grandes): para un molde real haria falta importar .glb/.vox o voxelizar con mas resolucion.
 - Veredicto: ply2d-fork queda como TECNICA disponible para un futuro molde sprite-stacking/HD-2D (builder propio, no el generico de pizarra). NO reemplaza a Three.js en el molde 3D (Nelito) ni al cubo GLB de Gauss. Reabrir solo con un molde que pida sprite-stacking.
+
+## Estructura nueva del repo fabrica-de-videos (2027-01-02)
+- `skills/` pasa a ser parte del repo fabrica-de-videos y su fuente canonica: `html-vid/` (con el bundle oficial de HyperFrames en references/), `motion-video-forense/`, `diseno-video-experto/` (SKILL.md + references/fuentes.md). Sync con VM1 (/skills/skills-zapia/) y zapia-skills por SHA-256.
+- `libs/` fuente unica de librerias adoptadas: `rough-notation/` (0.5.1 MIT, seekable con annotate animate:false + show() + tweens sobre paths) y `ply2d-fork/` (fork minimo seekable de ply2d 0.1.1: sin loop rAF; pose por setPose+render desde proxy GSAP). Cada video vendoriza en su assets/ la copia que usa y registra la version en su storyboard.
+- `techniques/morph-propio.md`: receta de morph de celda como funcion de t (sustituye a torph descartado).
+- Los moldes existentes no cambian: sus assets vendorizados siguen siendo la copia que el render consume; libs/ es la fuente de verdad para copiar/actualizar.
