@@ -89,15 +89,15 @@ def mundo_svg():
              f'<rect x="150" y="3380" width="26" height="40" fill="#120a18"/><rect x="544" y="3380" width="26" height="40" fill="#120a18"/></g>')
     # broca final (S6) a gran escala en la zona de llegada
     stri2="".join(f'<line x1="{x}" y1="3520" x2="{x-16}" y2="3620" stroke="#3d2c1c" stroke-width="6" opacity=".55"/>' for x in range(310,420,20))
-    g.append(f'<g id="brocaFinal"><path d="M300 3540 Q360 3500 420 3540 L412 3610 Q360 3650 308 3610 Z" fill="#c9a86a"/><path d="M322 3552 Q360 3530 398 3552 L394 3600 Q360 3628 326 3600 Z" fill="#a8843f"/>{stri2}<circle cx="360" cy="3680" r="220" fill="url(#glowAmbar)"/></g>')
+    g.append(f'<g id="brocaFinal"><path d="M280 3560 Q360 3510 440 3560 L430 3640 Q360 3690 290 3640 Z" fill="#c9a86a"/><path d="M310 3574 Q360 3548 410 3574 L404 3628 Q360 3660 316 3628 Z" fill="#a8843f"/>{stri2}<circle cx="360" cy="3680" r="220" fill="url(#glowAmbar)"/></g>')
     # torre en superficie (visible en S2-S3 al inicio del descenso)
     lat="".join(f'<line x1="{x}" y1="430" x2="{720-x}" y2="470" stroke="#c8ccd4" stroke-width="4" opacity=".8"/>' for x in range(260,470,42))
     lat2="".join(f'<line x1="{x}" y1="470" x2="{168-x}" y2="430" stroke="#c8ccd4" stroke-width="4" opacity=".8"/>' for x in range(24,140,24))
-    win="".join(f'<rect x="{x}" y="486" width="26" height="20" fill="#ffd23c"/>' for x in (92,128,164))
+    win="".join(f'<rect x="{x}" y="674" width="26" height="20" fill="#ffd23c"/>' for x in (92,128,164))
     g.append(f'<g id="torreG"><path d="M24 610 L62 430 L106 430 L144 610 Z" fill="none" stroke="#e8ecf2" stroke-width="7"/>'
              f'<path d="M46 610 L72 470 M122 610 L96 470" stroke="#c8ccd4" stroke-width="5"/>{lat2}'
              f'<path d="M54 470 L114 470 L84 408 Z" fill="#e8641e"/>'
-             f'<rect x="70" y="452" width="150" height="88" rx="6" fill="#241a33" stroke="#8fa8d8" stroke-width="3"/>{win}'
+             f'<rect x="70" y="640" width="150" height="88" rx="6" fill="#241a33" stroke="#8fa8d8" stroke-width="3"/>{win}'
              f'<path d="M84 380 L128 392 L84 404 Z" fill="#f2f2f2"/><path d="M84 388 L114 396 L84 404 Z" fill="#35b6ff"/></g>')
     # Everest invertido (S7)
     g.append(f'<g id="everestG" opacity="0"><path d="M480 4020 L610 3760 L740 4020 Z" fill="#cfe8ff"/><path d="M520 3980 L610 3780 L660 3890 L610 3870 L575 3910 Z" fill="#ffffff" opacity=".9"/></g>')
@@ -139,7 +139,7 @@ for n in range(1,10):
     planos+=f'<section class="plane" id="p{n}"><div class="frase" id="frase{n}">{frase_full(n)}</div></section>\n'
 # rotulos grandes de dato (con beat propio, fuera de la banda de frase)
 rotulos = f'''
-<div class="datoBig" id="dato200" style="left:0;right:0;top:900px;text-align:center;opacity:0">200 °C</div>
+<div class="datoBig" id="dato200" style="left:0;right:0;top:1000px;text-align:center;opacity:0">200 °C</div>
 <div class="rotuloDato" id="rot12262" style="left:0;right:0;top:1010px;text-align:center;opacity:0">12 262 m</div>
 <div class="rotuloDato" id="rotCorteza" style="left:60px;top:640px;opacity:0">CORTEZA</div>
 <div class="rotuloDato" id="rotManto" style="left:60px;top:960px;opacity:0">MANTO</div>
@@ -166,7 +166,7 @@ html,body{height:100%;background:#241a33;font-family:system-ui,sans-serif}
 
 js=[]
 # camara: desciende por el mundo segun la escena (y del viewport en coords de mundo)
-CAMY = {1:(300,340), 2:(220,300), 3:(900,980), 4:(700,760), 5:(2580,2660), 6:(3180,3240), 7:(3300,3380), 8:(3180,3300), 9:(3180,3300)}
+CAMY = {1:(400,440), 2:(320,400), 3:(1000,1080), 4:(1020,1080), 5:(2520,2600), 6:(3220,3300), 7:(3300,3380), 8:(3180,3300), 9:(3180,3300)}
 js.append('const cam={y:0};')
 t0=S[1][0]
 js.append(f'tl.set("#mundoWrap",{{y:{-(CAMY[1][0] if isinstance(CAMY[1],tuple) else CAMY[1])}}},{0:.3f});')
