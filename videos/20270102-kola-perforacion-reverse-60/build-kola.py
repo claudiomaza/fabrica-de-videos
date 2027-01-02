@@ -277,7 +277,7 @@ def onoff(sel, t_on, n_off):
     js.append(f'tl.set("{sel}",{{opacity:1}},{t_on:.3f});')
     if n_off<=9: js.append(f'tl.set("{sel}",{{opacity:0}},{S[n_off][0]:.3f});')
 onoff("#brocaIni", S[1][0], 2)
-js.append(f'tl.fromTo("#brocaIniFig",{{y:0,rotation:0,svgOrigin:"360 900"}},{{y:80,rotation:180,svgOrigin:"360 900",duration:{max(S[1][1]-S[1][0],0.01):.3f},ease:"none"}},{S[1][0]:.3f});')
+js.append(f'tl.fromTo("#brocaIniFig",{{y:0,x:-6,rotation:-1.2,svgOrigin:"360 900"}},{{y:80,x:6,rotation:1.2,svgOrigin:"360 900",duration:{max(S[1][1]-S[1][0],0.01):.3f},ease:"none"}},{S[1][0]:.3f});')
 onoff("#torreG", S[2][0], 3)
 onoff("#sensorG", anchor("saber",3), 4)
 onoff("#grietaG", t_agua, 5)
@@ -290,7 +290,7 @@ js.append('document.querySelectorAll("#serpentina").forEach(function(p){var L=p.
 js.append(f'tl.fromTo("#serpentina",{{strokeDashoffset:(i,el)=>el.getTotalLength()}},{{strokeDashoffset:0,duration:1.6,ease:"none"}},{t_horno:.3f});')
 js.append(f'tl.fromTo("#dato200svg",{{opacity:0}},{{opacity:1,duration:0.5,ease:"power2.out"}},{t_200:.3f});')
 onoff("#brocaFinal", S[6][0], 7)
-js.append(f'tl.fromTo("#brocaFinFig",{{y:0,rotation:0,svgOrigin:"360 3880"}},{{y:80,rotation:180,svgOrigin:"360 3880",duration:{max(S[6][1]-S[6][0],0.01):.3f},ease:"none"}},{S[6][0]:.3f});')
+js.append(f'tl.fromTo("#brocaFinFig",{{y:0,x:-6,rotation:-1.2,svgOrigin:"360 3880"}},{{y:80,x:6,rotation:1.2,svgOrigin:"360 3880",duration:{max(S[6][1]-S[6][0],0.01):.3f},ease:"none"}},{S[6][0]:.3f});')
 t_met=anchor("metros",6); t_ev=anchor("Everest",7)
 js.append(f'tl.fromTo("#rot12262",{{opacity:0,y:16}},{{opacity:1,y:0,duration:0.5,ease:"power2.out"}},{t_met:.3f});')
 js.append(f'tl.set("#rot12262",{{opacity:0}},{S[7][0]:.3f});')
@@ -344,12 +344,12 @@ req(not pp.errs and not pp.stack, f"HTML desbalanceado {pp.errs[:3]} pila={pp.st
 (V/"index.html").write_text(html)
 # actualizar mapa con la nueva voz
 SB["guion_propio_v2"]={"escenas":{str(n):" ".join(w["text"] for w in WT if w["scene"]==n) for n in range(1,10)},"voces":"JorgeNeural unica (es-MX), una llamada por escena, silencios solo entre escenas","nota":"v2 vigente; guion_propio_v1 queda como historial y NO se usa"}
-ACCIONES = {"P1":{"verbo":"bajar","objeto":"#brocaIniFig","magnitud":"80px + giro 180deg en su escena"},
+ACCIONES = {"P1":{"verbo":"bajar","objeto":"#brocaIniFig","magnitud":"baja 80px con vaiven de taladro +-6px/1.2deg en su escena"},
  "P2":{"verbo":"aparecer","objeto":"#torreG","magnitud":"entrada en S2, visible >2s"},
  "P3":{"verbo":"aparecer","objeto":"#sensorG","magnitud":"entrada con 'saber'"},
  "P4":{"verbo":"dibujarse","objeto":"#grietaCyan","magnitud":"strokeDashoffset 900->0 en 1.4s con 'agua'"},
  "P5":{"verbo":"encenderse","objeto":"#serpentina","magnitud":"stroke en 'horno'; 200C en 'doscientos'"},
- "P6":{"verbo":"bajar","objeto":"#brocaFinFig","magnitud":"80px + giro 180deg en su escena; regla 12262 con 'metros'"},
+ "P6":{"verbo":"bajar","objeto":"#brocaFinFig","magnitud":"baja 80px con vaiven de taladro +-6px/1.2deg en su escena; regla 12262 con 'metros'"},
  "P7":{"verbo":"aparecer","objeto":"#everestG","magnitud":"entrada con 'Everest' + regla"},
  "P8":{"verbo":"aparecer","objeto":"#corteG","magnitud":"CORTEZA en S8[0], MANTO con 'manto'"},
  "P9":{"verbo":"aparecer","objeto":"#geoFig","magnitud":"entrada con 'Geonauta'"}}

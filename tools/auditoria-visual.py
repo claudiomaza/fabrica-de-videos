@@ -30,6 +30,7 @@ def load_frames(fdir):
 
 def plano_de(t, planos):
     for pl in planos:
+        if "ventana_s" not in pl: continue
         a, b = pl["ventana_s"]
         if a - 0.26 <= t < b: return pl
     return None

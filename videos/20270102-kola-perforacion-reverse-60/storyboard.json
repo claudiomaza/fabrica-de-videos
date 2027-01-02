@@ -144,7 +144,7 @@
     "accion": {
      "verbo": "bajar",
      "objeto": "#brocaIniFig",
-     "magnitud": "80px + giro 180deg en su escena"
+     "magnitud": "baja 80px con vaiven de taladro +-6px/1.2deg en su escena"
     }
    },
    {
@@ -194,7 +194,7 @@
     "accion": {
      "verbo": "bajar",
      "objeto": "#brocaFinFig",
-     "magnitud": "80px + giro 180deg en su escena; regla 12262 con 'metros'"
+     "magnitud": "baja 80px con vaiven de taladro +-6px/1.2deg en su escena; regla 12262 con 'metros'"
     }
    },
    {
