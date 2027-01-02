@@ -2405,7 +2405,8 @@
    "recursos_de_las_pruebas": {
     "glow_fila": "banda viajera opcional declarada (ver builder epilogo_generico) — en esta version NO se activa por defecto: se declara lista para activarse con un flag en el mapa"
    },
-   "ritmo": "ventana de cada plano extendida hasta el fin de su aclaracion (+1.2s de aire); DUR 40.1 -> 76.3"
+   "ritmo": "ventana de cada plano extendida hasta el fin de su aclaracion (+1.2s de aire); DUR 40.1 -> 76.3",
+   "nota_circulos_objetivo": "Los circulos rosa de P3 marcan la celda DESTINO del cero (2 y 1 de la col 0) y disparan con la aclaracion de la resta (A4b), antes de que la matriz cambie en P4: misma convencion que la v23 (cajas objetivo). Defecto menor detectado en QA: el circulo de (1,0) roza por abajo el de (2,0) en el frame 38s (rozamiento leve, sin fusion). Mejora futura si se pide: caja de marca 118x68."
   },
   "epilogo_tiempos": {
    "cubo_drift_desde": 7.646,

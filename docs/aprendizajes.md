@@ -758,3 +758,8 @@ Pedido de Claudio con la leccion de Sculta: no descartar por prejuicio; probar a
 - Builder v24: el epilogo dejo de hardcodear instantes (cubo 6.096/6.896, celdas 10.697, morph 24.846+, rough 14.788/17.125/17.200, glow 26.199, chips 28.750, sumCards 31.814). Ahora lee `mapa_v4.epilogo_tiempos`, `mapa_v4.morph_v21_celdas` y `animaciones[]` (helper `_tan` que FALLA si falta el dato). La v23 recibio los mismos tiempos declarados sin cambiar ninguno: reconstruida identica (188 divs, 48 celdas, dur 40.1).
 - El diagnose del primer intento: el helper se llamo `_t` y colisiono con la variable `_t` del loop de morph (TypeError float not callable) — renombrado a `_tan`. Leccion: nombres de helpers del builder no deben pisar variables de loop del epilogo.
 - Diagnose del concat de 23 inputs: pthread_create failed en el sandbox; resuelto con concat demuxer (un solo input + lista). Las aclaraciones se re-generaron 2 veces para recuperar offsets WordBoundary (el primer script murio despues de generar el audio pero antes de guardar el plan).
+
+## QA extendida v24 (snapshot 53228493537) — hallazgos
+- Ritmo: holds reales con la aclaracion de voz SOBRE el plano (33s: "en un circulo para no perderlo" con la matriz entera visible y vacio abajo respirando). El morph en 47s se ve a mitad de camino (2 difuminandose, 1 verde entrando): seekable confirmado en la version larga.
+- Circles: a 38s (aclaracion A4b) los tres circulos estan dibujados uniformes; los rosas marcan las celdas DESTINO del cero antes del cambio de matriz (misma convencion v23). Rozamiento leve entre el circulo de (1,0) y el de (2,0) por abajo: sin fusion (el fix v23 sigue vigente); si molesta, caja 118x68.
+- Sin solapes bloqueantes ni errores de check en 10 instantes (2..76.05s).
