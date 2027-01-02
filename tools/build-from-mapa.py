@@ -33,7 +33,8 @@ COLS = GEO["encabezado"]["columnas"]; CC = {c["x"]: c["color"] for c in COLS}
 CEROS_NUEVOS = {(1,0),(2,0),(2,1)}  # declarado: celdas que nacen en el paso escalonado
 
 FILAS = GEO.get("etiquetas_fila", {"w_px": 56, "colores": ["#38b6ff","#f2c14e","#ff5da2"], "texto": ["F₁","F₂","F₃"]})
-def mat_html(pid, hlrow=None):
+MORPH_V21 = {(1,0): ("2","0",24.846,"#morphOld10","#morphNew10"), (2,0): ("1","0",24.946,"#morphOld20","#morphNew20"), (2,1): ("2","0",25.046,"#morphOld21","#morphNew21")}
+def mat_html(pid, morph=False, hlrow=None):
     m = MPP[pid]
     head = f'<div class="matHead" style="margin-left:{FILAS["w_px"]}px">' + "".join(
         f'<span style="color:{c["color"]}">{c["x"]}</span>' for c in COLS) + "</div>"
@@ -42,7 +43,11 @@ def mat_html(pid, hlrow=None):
         cells = ""
         for ci, v in enumerate(row):
             cls = "cell new" if (ri,ci) in CEROS_NUEVOS and v == 0 and pid in ("P4","P5") else "cell"
-            cells += f'<div class="{cls}">{v}</div>'
+            if morph and (ri,ci) in MORPH_V21:
+                _o,_n,_t,_so,_sn = MORPH_V21[(ri,ci)]
+                cells += f'<div class="{cls} morphCell"><span class="morphOld" id="{_so[1:]}">{_o}</span><span class="morphNew" id="{_sn[1:]}">{_n}</span></div>'
+            else:
+                cells += f'<div class="{cls}">{v}</div>'
         lab = f'<div class="rowLab" style="width:{FILAS["w_px"]}px;color:{FILAS["colores"][ri]}">{FILAS["texto"][ri]}</div>'
         rows += f'<div class="mrow{" glow" if ri == hlrow else ""}">{lab}{cells}</div>'
     return f'<div class="matriz">{rows}</div>'
@@ -96,13 +101,13 @@ def opz(idx):
 planes.append(f'''<section class="plane" id="p3">
   {badge_html("P3")}
   <div class="matrixZone">{mat_html("P3")}</div>
-  <div class="pivotMark" id="pivotCircle"></div><div class="zeroMark" id="zero1"></div><div class="zeroMark" id="zero2"></div>
+  <div class="roughMark" id="pivotCircle"></div><div class="roughMark" id="zero1"></div><div class="roughMark" id="zero2"></div>
   <div class="objCard" id="objCard"><div class="objTitle">OBJETIVO</div><div class="objCol"><span>1</span><span>0</span><span>0</span></div><div class="objTxt">ceros debajo del pivote</div></div>
   {opz(1)}{opz(2)}
 </section>''')
 planes.append(f'''<section class="plane" id="p4">
   {badge_html("P4")}
-  <div class="matrixZone">{mat_html("P4")}</div>
+  <div class="matrixZone">{mat_html("P4", morph=True)}</div>
   <div class="noteCard" id="noteP4">F₃ ← F₃ − F₂ &nbsp;·&nbsp; <span>0</span> &nbsp;2−1=1 &nbsp;·&nbsp; 8−(−1)=9</div>
 </section>''')
 planes.append(f'''<section class="plane" id="p5">
@@ -193,15 +198,22 @@ for r in range(3):
     for c in range(4):
         t = 10.697 + (r*4+c)*0.06
         js.append(f'tl.fromTo("#p2 .mrow:nth-of-type({r+2}) .cell:nth-of-type({c+1})",{{opacity:0,y:10}},{{opacity:1,y:0,duration:0.3,ease:"power2.out"}},{t:.3f});')
-for sel3, t in [("#p4 .mrow:nth-of-type(2) .cell:nth-of-type(1)", 24.846),
-                ("#p4 .mrow:nth-of-type(3) .cell:nth-of-type(1)", 24.946),
-                ("#p4 .mrow:nth-of-type(3) .cell:nth-of-type(2)", 25.046)]:
-    js.append(f'tl.fromTo("{sel3}",{{opacity:0.25,scale:1.18}},{{opacity:1,scale:1,duration:0.45,ease:"back.out(2)"}},{t:.3f});')
+# MORPH v21 (declarado en mapa_v4.morph_propio_v21): viejo sale / nuevo entra como funcion de t, seekable.
+for _rc, _t in [((1,0),24.846),((2,0),24.946),((2,1),25.046)]:
+    _o,_n,_tt,_so,_sn = MORPH_V21[_rc]
+    js.append(f'tl.fromTo("{_so}",{{opacity:1,y:0,scale:1,filter:"blur(0px)"}},{{opacity:0,y:-12,scale:0.92,filter:"blur(3px)",duration:0.45,ease:"power2.out"}},{_t:.3f});')
+    js.append(f'tl.fromTo("{_sn}",{{opacity:0,y:12,scale:1.08,filter:"blur(3px)"}},{{opacity:1,y:0,scale:1,filter:"blur(0px)",duration:0.45,ease:"power2.out"}},{_t:.3f});')
 js.append('tl.fromTo("#p5 .mrow.glow .cell",{opacity:0.55},{opacity:1,duration:0.35,ease:"power1.out"},26.199);')
 for ci in range(3):
     js.append(f'tl.fromTo("#resultChips .rchip:nth-of-type({ci+1})",{{opacity:0,scale:0.9,y:8}},{{opacity:1,scale:1,y:0,duration:0.4,ease:"back.out(1.8)"}},{28.750+ci*0.18:.3f});')
 for ci in range(4):
     js.append(f'tl.fromTo("#p6 .sumCard:nth-of-type({ci+1})",{{opacity:0,y:22}},{{opacity:1,y:0,duration:0.45,ease:"power3.out"}},{31.814+ci*0.14:.3f});')
+# ROUGH-NOTATION v19 (declarado en mapa_v4.rough_notation_v19_prueba): anotacion estatica annotate(animate:false),
+# SIN show(): el SVG queda dibujado y GSAP anima strokeDashoffset (seekable). Nunca show() con animate:true (setTimeout).
+js.append('window.__roughPaths={};')
+js.append('''try{for(const [sel,col] of [["#pivotCircle","#ffb04d"],["#zero1","#ff5da2"],["#zero2","#ff5da2"]]){const el=document.querySelector(sel);const a=RoughNotation.annotate(el,{type:"circle",color:col,animate:false,roughness:0.9,strokeWidth:3,seed:7,padding:10});a.show();const svg=a._svg;if(svg){const ps=svg.querySelectorAll("path");window.__roughPaths[sel]=[...ps];ps.forEach(pt=>{const L=pt.getTotalLength();pt.style.strokeDasharray=String(L);});}}}catch(e){window.__roughError=String(e)}''')
+for _sel,_t0 in [("#pivotCircle",14.788),("#zero1",17.125),("#zero2",17.200)]:
+    js.append(f'tl.fromTo(window.__roughPaths["{_sel}"],{{strokeDashoffset:(i,el)=>el.getTotalLength()}},{{strokeDashoffset:0,duration:0.45,ease:"power2.out"}},{_t0:.3f});')
 js.append('window.__timelines["main"]=tl;')
 js = ['const tl=gsap.timeline({paused:true});'] + js
 
@@ -244,9 +256,13 @@ html,body{height:100%;background:@G0@;font-family:system-ui,sans-serif}
 .mrow .cell:nth-child(4){margin-left:@GAPB@}
 .cell{width:@CELLW@;height:@CELLH@;display:flex;align-items:center;justify-content:center;font-size:@NUMFS@;font-variant-numeric:tabular-nums;font-weight:700;color:@NUMC@}
 .cell.new{color:@NEWZERO@}
+.morphCell{position:relative}
+.morphCell .morphOld,.morphCell .morphNew{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.morphCell .morphNew{opacity:0}
 .mrow.glow .cell{background:@GLOWBG@;border-radius:10px}
-.pivotMark{position:absolute;left:@PIVX@;top:@PIVY@;width:@MARKW@;height:@MARKH@;border:@MARKB@ solid #ffb04d;border-radius:@MARKR@;background:rgba(255,176,77,.12)}
-.zeroMark{position:absolute;width:@MARKW@;height:@MARKH@;border:@MARKB@ solid #ff5da2;border-radius:@MARKR@;background:rgba(255,93,162,.14)}
+.roughMark{position:absolute;width:@MARKW@;height:@MARKH@;pointer-events:none}
+.roughMark svg{width:100%;height:100%;display:block;overflow:visible}
+#pivotCircle{left:@PIVX@;top:@PIVY@}
 #zero1{left:@Z1X@;top:@Z1Y@}
 #zero2{left:@Z2X@;top:@Z2Y@}
 .objCard{position:absolute;left:40px;top:680px;width:640px;height:92px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:24px}
@@ -301,6 +317,7 @@ for _k,_v in css_vals.items(): css = css.replace(_k,_v)
 aud = LZ["audio"]
 html = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/rough-notation.min.js"></script>
 <script type="importmap">{{"imports":{{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}}}</script>
 <style>
 {css}
@@ -365,9 +382,10 @@ try {
 } catch(err){ console.error("cubo.glb no cargo", err); }
 window.__renderCube && window.__renderCube();
 </script>
-</body></html>
 '''
 html = html.replace("</body></html>", THREE_MODULE)
+html = html.rstrip() + "</body></html>"
+
 # validacion estructural ANTES de escribir: tags balanceados + sin tokens residuales
 from html.parser import HTMLParser
 class P(HTMLParser):

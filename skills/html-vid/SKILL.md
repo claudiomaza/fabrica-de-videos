@@ -44,6 +44,7 @@ El builder consume el JSON: posición/tamaño/timing salen del archivo, no de la
 ### 1 — Guion
 - Carpeta `videos/<AAAAAAAAMDD>-<slug>/` con `guion.txt` y `molde.txt` (un video = un molde).
 - Una sola oración encadenada con comas, **sin `.`/`!`/`?` intermedios** (Edge TTS pausa ~1 s tras ellos; ni `?` inicial ni `:`). Estructura: hook con resultado/pregunta → tensión → reveal → 3-5 pasos → número que prueba → cierre con acción. Una idea por plano (~19 palabras habladas por escena).
+- **Comas en enumeraciones (TTS)**: una enumeración larga sin comas la lea el TTS de corrido, sin respirar (dictamen de Claudio en Gauss v22: 'construir la matriz generar ceros escalonar…' sonaba pegado). Las enumeraciones de 3+ ítems llevan coma entre ítems (y antes de 'resuelve…' la coma de cierre) para que la voz haga las pausas naturales. Verificar siempre con el audio: si se escucha encadenado, faltan comas.
 - El guion manda sobre el storyboard: cada frase es una unidad de subtítulo y cada palabra clave ancla un elemento visual.
 
 ### 2 — Voz (módulo congelado, no se toca salvo que rompa un gate)

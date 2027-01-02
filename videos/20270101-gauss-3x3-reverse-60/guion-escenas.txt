@@ -4,4 +4,4 @@
 4|El pivote es el uno de la primera fila y creamos ceros debajo de él restando múltiplos de la primera fila
 5|Repetimos en la segunda columna restando la segunda fila y la matriz queda escalonada
 6|Empezamos por la última ecuación con sustitución regresiva despejando una incógnita por vez
-7|En resumen construir la matriz generar ceros escalonar y sustituir hacia atrás resuelve el sistema
+7|En resumen, construir la matriz, generar ceros, escalonar y sustituir hacia atrás, resuelve el sistema

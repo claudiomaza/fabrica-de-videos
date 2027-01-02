@@ -763,7 +763,7 @@
    ],
    "titulo": "Cierre resumen",
    "guion_instruccion": "Resumen en 4 tarjetas de los pasos fundamentales y cierre.",
-   "voz_esperada": "En resumen construir la matriz generar ceros obtener la escalonada y sustituir hacia atras",
+   "voz_esperada": "En resumen, construir la matriz, generar ceros, escalonar y sustituir hacia atrás, resuelve el sistema",
    "elementos": [
     {
      "id": "titulo",
@@ -826,7 +826,7 @@
    ],
    "7": [
     31.712,
-    37.415
+    39.141
    ]
   },
   "anclas": {
@@ -857,6 +857,10 @@
    "resumen": [
     31.942,
     32.629
+   ],
+   "7": [
+    31.968,
+    32.484
    ]
   },
   "regla": "toda animacion declara dispara_con_palabra + t_s medido; si la palabra no esta en la voz, se reescribe el guion (no se inventa el instante)"
@@ -867,13 +871,13 @@
    "w": 720,
    "h": 1280,
    "fps": 30,
-   "dur_s": 38.3,
+   "dur_s": 40.1,
    "composicion_id": "main",
    "audio": {
     "selector": "#voice",
     "src": "assets/voz.mp3",
     "track": 30,
-    "dur_s": 38.3,
+    "dur_s": 40.1,
     "volumen": 1
    }
   },
@@ -1866,6 +1870,10 @@
     "t": [
      31.942,
      32.629
+    ],
+    "ventana_s": [
+     31.968,
+     32.484
     ]
    }
   ],
@@ -2339,6 +2347,12 @@
    ],
    "invariante": "El morph solo aplica en P4 (donde nacen los ceros nuevos). P2/P3/P5 siguen con celdas estaticas; el pop existente de las celdas nuevas en P4 pasa a ser el propio morph (no se duplica). Si el snapshot en t del morph no muestra el intermedio, no se adopta.",
    "herencia": "Sustituye a torph (descartado en v20): misma intencion visual (el digito se transforma en su celda), distinto motor (GSAP seekable, familia rough-notation v19)."
-  }
+  },
+  "circulos_rough_v22_fix": {
+   "diagnose_20270101_21_38": "Frame 15s: circulo del pivote centrado en la celda (0,0) pero el trazo rough se abre a la izquierda y roza la etiqueta F1; a 19s el circulo de (1,0) desborda hacia abajo de la celda y casi toca el de (2,0): los tres comparten @MARKW@/@MARKH@ del mapa pero el default de rough-notation dibuja la elipse inscrita con strokeWidth 3.2 y roughness 1.1 sin margen, variable por semilla (sin semilla fija activa, el trazo varia por carga).",
+   "fix": "Mismo tamano declarado para los tres: caja 118x88 (= celda), centrada en el centro de la celda, con padding de seguridad 10px (caja del div 138x108, svg inset 10px) para que el trazo nunca salga de la celda ni se solape con el vecino. roughness 0.9 y strokeWidth 3 (mas parejo). SEMILLA FIJA obligatoria en annotate({seed}) para que el trazo sea identico en cada corrida (rough-notation acepta seed).",
+   "invariante": "Los tres circulos comparten EXACTAMENTE la misma caja y los mismos parametros; solo cambia el centro (celda) y el color (pivote ambar, ceros objetivo rosa)."
+  },
+  "guion_resumen_v22": "Escena 7 corregida por dictamen de Claudio: 'En resumen, construir la matriz, generar ceros, escalonar y sustituir hacia atrás, resuelve el sistema' (comas de enumeracion = pausas del TTS). Regla generalizada de la fabrica: en guiones, las enumeraciones largas llevan coma entre items para que la voz respire; sin coma el TTS encadena todo de corrido."
  }
 }
