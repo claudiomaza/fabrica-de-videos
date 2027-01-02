@@ -94,11 +94,11 @@ def mundo_svg():
     lat="".join(f'<line x1="{x}" y1="430" x2="{720-x}" y2="470" stroke="#c8ccd4" stroke-width="4" opacity=".8"/>' for x in range(260,470,42))
     lat2="".join(f'<line x1="{x}" y1="470" x2="{168-x}" y2="430" stroke="#c8ccd4" stroke-width="4" opacity=".8"/>' for x in range(24,140,24))
     win="".join(f'<rect x="{x}" y="674" width="26" height="20" fill="#ffd23c"/>' for x in (92,128,164))
-    g.append(f'<g id="torreG"><path d="M24 1110 L62 930 L106 930 L144 1110 Z" fill="none" stroke="#e8ecf2" stroke-width="7"/>'
-             f'<path d="M46 1110 L72 970 M122 1110 L96 970" stroke="#c8ccd4" stroke-width="5"/>{lat2}'
-             f'<path d="M54 970 L114 970 L84 908 Z" fill="#e8641e"/>'
-             f'<rect x="70" y="880" width="150" height="88" rx="6" fill="#241a33" stroke="#8fa8d8" stroke-width="3"/>{win}'
-             f'<path d="M84 880 L128 892 L84 904 Z" fill="#f2f2f2"/><path d="M84 888 L114 896 L84 904 Z" fill="#35b6ff"/></g>')
+    g.append(f'<g id="torreG"><path d="M24 1880 L62 1700 L106 1700 L144 1880 Z" fill="none" stroke="#e8ecf2" stroke-width="7"/>'
+             f'<path d="M46 1880 L72 1740 M122 1880 L96 1740" stroke="#c8ccd4" stroke-width="5"/>{lat2}'
+             f'<path d="M54 1740 L114 1740 L84 1678 Z" fill="#e8641e"/>'
+             f'<rect x="70" y="1650" width="150" height="88" rx="6" fill="#241a33" stroke="#8fa8d8" stroke-width="3"/>{win}'
+             f'<path d="M84 1650 L128 1662 L84 1674 Z" fill="#f2f2f2"/><path d="M84 1658 L114 1666 L84 1674 Z" fill="#35b6ff"/></g>')
     # Everest invertido (S7)
     g.append(f'<g id="everestG" opacity="0"><path d="M470 4020 L600 3760 L700 4020 Z" fill="#cfe8ff"/><path d="M520 3980 L610 3780 L660 3890 L610 3870 L575 3910 Z" fill="#ffffff" opacity=".9"/></g>')
     # geonauta (S8-S9) grande, de pie sobre el manto
@@ -166,7 +166,7 @@ html,body{height:100%;background:#241a33;font-family:system-ui,sans-serif}
 
 js=[]
 # camara: desciende por el mundo segun la escena (y del viewport en coords de mundo)
-CAMY = {1:(140,180), 2:(60,140), 3:(1000,1080), 4:(1020,1080), 5:(2520,2600), 6:(3220,3300), 7:(3300,3380), 8:(3180,3300), 9:(3180,3300)}
+CAMY = {1:(400,440), 2:(320,400), 3:(1000,1080), 4:(1020,1080), 5:(2520,2600), 6:(3220,3300), 7:(3300,3380), 8:(3180,3300), 9:(3180,3300)}
 js.append('const cam={y:0};')
 t0=S[1][0]
 js.append(f'tl.set("#mundoWrap",{{y:{-(CAMY[1][0] if isinstance(CAMY[1],tuple) else CAMY[1])}}},{0:.3f});')
