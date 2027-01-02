@@ -78,3 +78,13 @@
 - MorphSVG en 6 bocas de rig (destinos O en absolutas del lienzo, anclas: amanecer, vivo, romántico, Netflix, tatuó, capítulo) + máscara P11.
 - DrawSVG en rutaGlobo, selloSonrisa y marcoFox + pt1-pt4.
 - Beats a verificar: 8,2 / 19,4 / 36,6 / 40,4 / 49,7 / 57,9 / 66,6.
+
+## v6 plugins pleno VERIFICADA en frames (snapshot 53303744356)
+- P2 8,2s: boca O con lengua (expresión surprise del rig, no el morphPath: el morph a "amanecer" corre a 7,9-8,3 y el frame cae en la zona de transición) — PASS rig.
+- P5 19,4s: sonrisa ancha horizontal tras "vivo" (19,05) — PASS.
+- P9 36,6s: boca triste invertida (destino morph de Joe ya aplicado sobre la base sad) — PASS.
+- P10 40,4s: sonrisa tras "Netflix" — PASS.
+- P12 49,7s: rutaGlobo dibujándose (primer tramo completo, segundo a mitad) — PASS DrawSVG.
+- P14 57,9s: marcoFox dibujándose + boca O del preso (morph con "tatuó" 57,25) — PASS.
+- P16 66,6s: boca O del espectador con "capítulo" — PASS.
+- Sin page_error por plugins en todo el check. MorphSVG/DrawSVG quedan integrados como técnica permanente del molde.
