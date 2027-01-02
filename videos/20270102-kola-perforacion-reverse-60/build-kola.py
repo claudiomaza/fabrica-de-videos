@@ -201,7 +201,7 @@ for n in range(1,10):
 # rotulos grandes de dato (con beat propio, fuera de la banda de frase)
 rotulos = f'''
 <div class="rotuloDato" id="rot12262" style="left:36px;top:340px;opacity:0">12 262 m</div>
-<div class="rotuloDato" id="rotEverest" style="left:36px;top:340px;opacity:0">EVEREST</div>
+<div class="rotuloDato" id="rotEverest" style="left:36px;top:760px;opacity:0">EVEREST</div>
 <div class="rotuloDato" id="rotCorteza" style="left:60px;top:340px;opacity:0">CORTEZA</div>
 <div class="rotuloDato" id="rotManto" style="left:60px;top:940px;opacity:0">MANTO</div>
 <div class="regla" id="regla67"></div>
