@@ -18,3 +18,7 @@ Original medido: 13,4 s, fondo negro con resplandores azules, titular cinetico c
 - P5 PASS con nota (20s): telefonos You/Friend; ondas aun no (entran con "listening" 20,56) — igual que el original a ese beat.
 - P6 PASS (24s): tarjeta COMMENT dibujandose, MELO tipeado con cursor, boton azul.
 - Pendiente v1.1: adelantar tarjeta P2 a "Spotify"; revisar fill de lin1; entradas de titular desde 0.35 (P4/P5).
+
+## v2 geometria medida contra el original (2027-01-02)
+Original medido por bandas/bbox (escala x2 a 720): titular y186-254 (1 linea salvo P1), caja P2 x240-438; tarjeta clara x82-636 y~462-922 (tiles de fuente arriba), logo y608-664, chips y718-834; lyricsCard x120-600 y582-808; adsCard x216-502 y556-814 chip y830; NFC phones x244-478 y624-828 chip y~816; comment x76-642 y596-830.
+Correcciones v2: tiles con icono+label (no chips de una linea), titular 1 linea con clave serif y caja medida en runtime (getBBox del tspan -> path, seekable), tarjetas/monitores en esas coords, titulares P3 secuenciales por beat (liquid glass / word-synced / dynamic album colors). Pendiente: snapshot Actions con cajas reales.

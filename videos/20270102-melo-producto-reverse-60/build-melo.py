@@ -31,7 +31,7 @@ for _pl in PLANOS:
 # ---------- utilidades de caja (palabra clave con recuadro tipo rough) ----------
 def cuadro(x, y, w, h, rid, col="#5b8fd6"):
     """Recuadro estilo sketch: doble trazo levemente irregular (visible siempre; la caja no se anima)."""
-    j1 = f"M{x} {y+6} L{x+w-3} {y+2} L{x+w} {y+h-4} L{x+3} {y+h} Z"
+    j1 = f"M{x} {y+4} L{x+w-2} {y+1} L{x+w+1} {y+h-3} L{x+3} {y+h} Z"
     j2 = f"M{x+5} {y+h-3} L{x+w+2} {y+h+2} L{x+w-4} {y+4} L{x+2} {y-2} Z"
     return (f'<path id="{rid}a" d="{j1}" fill="none" stroke="{col}" stroke-width="3" opacity=".9"/>'
             f'<path id="{rid}b" d="{j2}" fill="none" stroke="{col}" stroke-width="2" opacity=".55"/>')
@@ -56,110 +56,144 @@ def fondo(n):
             f'<ellipse cx="360" cy="490" rx="340" ry="270" fill="url(#gl{n}a)"/>'
             f'<ellipse cx="360" cy="990" rx="320" ry="250" fill="url(#gl{n}b)"/>')
 
-def titular(n, lineas, clave):
-    """Titular 2 lineas arriba; la palabra clave lleva su caja (clave = (escena_linea, texto))."""
-    out = []
-    y = 168
-    for li, ln in enumerate(lineas):
-        out.append(f'<text x="360" y="{y}" text-anchor="middle" font-size="44" font-weight="800" fill="#f2f6fb" {F_SANS}>{ln}</text>')
-        y += 60
-    return "".join(out)
+def titularSeg(parts, x, anchor="start", fs=40, baseline=238):
+    """Titular de UNA linea: segmentos en flujo tspan (sin x absoluto por segmento).
+    La caja de la clave se dibuja en runtime midiendo el tspan real (getBBox -> path)."""
+    spans = []
+    for txt, kind, wpx in parts:
+        if kind == "key":
+            spans.append(f'<tspan class="titkey" font-family="Georgia,\'Times New Roman\',serif" font-style="italic" font-size="{fs+4}" fill="#ffffff">{txt}</tspan>')
+        elif kind == "gray":
+            spans.append(f'<tspan fill="#9fb0c0">{txt}</tspan>')
+        else:
+            spans.append(f'<tspan fill="#e8eef4">{txt}</tspan>')
+    return (f'<text x="{x}" y="{baseline}" text-anchor="{anchor}" font-size="{fs}" font-weight="700" '
+            f'font-family="Inter,system-ui,sans-serif">{"".join(spans)}</text>')
+
+def tileFuente(x, y, w, h, tid, label, icon):
+    """Tile de fuente (YT Music/Spotify/Local Files): icono arriba, label abajo, como el original."""
+    cx = x + w/2
+    if icon == "yt":
+        ic = (f'<circle cx="{cx:.0f}" cy="{y+38}" r="21" fill="#e8483f"/>'
+              f'<path d="M{cx-7:.0f} {y+29} L{cx+10:.0f} {y+38} L{cx-7:.0f} {y+47} Z" fill="#fff"/>')
+    elif icon == "sp":
+        ic = (f'<circle cx="{cx:.0f}" cy="{y+38}" r="21" fill="#1db954"/>'
+              f'<path d="M{cx-11:.0f} {y+30} Q{cx:.0f} {y+25} {cx+11:.0f} {y+30}" stroke="#0b2e18" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+              f'<path d="M{cx-9:.0f} {y+39} Q{cx:.0f} {y+34} {cx+9:.0f} {y+39}" stroke="#0b2e18" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+              f'<path d="M{cx-7:.0f} {y+48} Q{cx:.0f} {y+44} {cx+7:.0f} {y+48}" stroke="#0b2e18" stroke-width="3.5" fill="none" stroke-linecap="round"/>')
+    else:
+        ic = (f'<path d="M{cx-20:.0f} {y+24} L{cx-6:.0f} {y+24} L{cx:.0f} {y+30} L{cx+20:.0f} {y+30} L{cx+20:.0f} {y+52} L{cx-20:.0f} {y+52} Z" fill="none" stroke="#5b8fd6" stroke-width="4"/>')
+    return (f'<g id="{tid}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="#0b1219" stroke="#22364a" stroke-width="2"/>'
+            f'{ic}<text x="{cx:.0f}" y="{y+h-16}" text-anchor="middle" font-size="25" font-weight="700" fill="#dfe9f5" {F_SANS}>{label}</text></g>')
 
 def escena(n):
     if n == 1:
         inner = (
           '<g id="logoMELO">'
-          f'{chip(238, 520, 244, "aarush-io / melo", "chipRepo", col="#dfe9f5", dot="#ffffff", fs=24)}'
-          # logo MELO: marca menta + texto punteado (simulado con puntos)
-          '<path d="M108 640 Q150 560 196 640 Q228 690 262 640 Q296 596 330 640 L330 676 Q300 660 268 676 Q232 694 196 676 Q160 660 126 676 Z" fill="#7fe8c8"/>'
-          '<text x="352" y="672" font-size="64" font-weight="900" letter-spacing="6" fill="#eaf6f0" stroke="#eaf6f0" stroke-width="0.6" stroke-dasharray="0.1 7" stroke-linecap="round" font-family="monospace">MELO</text>'
+          f'{chip(238, 528, 244, "aarush-io / melo", "chipRepo", col="#dfe9f5", dot="#ffffff", fs=24)}'
+          '<path d="M108 612 Q150 532 196 612 Q228 662 262 612 Q296 568 330 612 L330 648 Q300 632 268 648 Q232 666 196 648 Q160 632 126 648 Z" fill="#7fe8c8"/>'
+          '<text x="352" y="644" font-size="62" font-weight="900" letter-spacing="6" fill="#eaf6f0" stroke="#eaf6f0" stroke-width="0.6" stroke-dasharray="0.1 7" stroke-linecap="round" font-family="monospace">MELO</text>'
           '</g>'
           '<g id="chipsLibre">'
-          + chip(96, 716, 150, "FREE", "chipFree", col="#9fe8c8", dot="#2fae72", bg="#0a2016", stroke="#1e5c3e")
-          + chip(262, 716, 362, "OPEN SOURCE • GPL-3.0", "chipGPL", col="#cfe4ff", dot="#5b8fd6", fs=24)
+          + chip(88, 706, 118, "FREE", "chipFree", col="#9fe8c8", dot="#2fae72", bg="#0a2016", stroke="#1e5c3e", fs=22)
+          + chip(218, 706, 360, "OPEN SOURCE • GPL-3.0", "chipGPL", col="#cfe4ff", dot="#5b8fd6", fs=24)
           + '</g>'
           '<g id="chipsPlat">'
-          + f'<g id="chipAndroid"><rect x="212" y="800" width="132" height="104" rx="18" fill="#0d1620" stroke="#2c4a66" stroke-width="2"/><text x="278" y="856" text-anchor="middle" font-size="34" fill="#3ddc84" {F_SANS}>▽</text><text x="278" y="890" text-anchor="middle" font-size="21" font-weight="800" fill="#dfe9f5" {F_SANS}>ANDROID</text></g>'
-          + f'<g id="chipKotlin"><rect x="360" y="800" width="132" height="104" rx="18" fill="#0d1620" stroke="#2c4a66" stroke-width="2"/><text x="426" y="856" text-anchor="middle" font-size="34" fill="#c084fc" {F_SANS}>K</text><text x="426" y="890" text-anchor="middle" font-size="21" font-weight="800" fill="#dfe9f5" {F_SANS}>KOTLIN</text></g>'
+          + f'<g id="chipAndroid"><rect x="206" y="768" width="130" height="104" rx="18" fill="#0d1620" stroke="#2c4a66" stroke-width="2"/><text x="271" y="826" text-anchor="middle" font-size="34" fill="#3ddc84" {F_SANS}>▽</text><text x="271" y="858" text-anchor="middle" font-size="21" font-weight="800" fill="#dfe9f5" {F_SANS}>ANDROID</text></g>'
+          + f'<g id="chipKotlin"><rect x="352" y="768" width="130" height="104" rx="18" fill="#0d1620" stroke="#2c4a66" stroke-width="2"/><text x="417" y="826" text-anchor="middle" font-size="34" fill="#c084fc" {F_SANS}>K</text><text x="417" y="858" text-anchor="middle" font-size="21" font-weight="800" fill="#dfe9f5" {F_SANS}>KOTLIN</text></g>'
           + '</g>'
         )
-        return fondo(1) + f'<g id="tit1">{titular(1, ["Melo is a free", "open-source music player"], "free")}{cuadro(392, 118, 112, 62, "cajaFree")}</g>' + inner
+        tit1 = (titularSeg([("Melo is a ", "sans", 0), ("free", "key", 0)], 360, "middle", 40, 206)
+                + titularSeg([("open-source music player", "sans", 0)], 360, "middle", 36, 262)
+                + '<path id="cajaFree" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>')
+        return fondo(1) + f'<g id="tit1">{tit1}</g>' + inner
     if n == 2:
         def telefono(x, y, w, h, tid, accent):
-            return (f'<g id="{tid}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="#101820" stroke="#33465c" stroke-width="3"/>'
-                    f'<rect x="{x+10}" y="{y+16}" width="{w-20}" height="70" rx="10" fill="{accent}" opacity=".85"/>'
-                    f'<rect x="{x+10}" y="{y+100}" width="{w-20}" height="12" rx="6" fill="#2c3f52"/><rect x="{x+10}" y="{y+122}" width="{w-44}" height="12" rx="6" fill="#223244"/>'
-                    f'<circle cx="{x+w/2:.0f}" cy="{y+h-34}" r="17" fill="#eaf6f0"/></g>')
+            return (f'<g id="{tid}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="#101820" stroke="#33465c" stroke-width="3"/>'
+                    f'<rect x="{x+8}" y="{y+12}" width="{w-16}" height="{h*0.34:.0f}" rx="8" fill="{accent}" opacity=".85"/>'
+                    f'<rect x="{x+8}" y="{y+h*0.42:.0f}" width="{w-16}" height="10" rx="5" fill="#2c3f52"/>'
+                    f'<rect x="{x+8}" y="{y+h*0.42+22:.0f}" width="{w-36}" height="10" rx="5" fill="#223244"/>'
+                    f'<circle cx="{x+w/2:.0f}" cy="{y+h-26}" r="14" fill="#eaf6f0"/></g>')
         inner = (
           '<g id="chipsFuentes">'
-          + chip(66, 360, 176, "YT Music", "chipYT", dot="#e8483f")
-          + chip(254, 360, 168, "Spotify", "chipSP", dot="#1db954")
-          + chip(434, 360, 196, "Local Files", "chipLF", dot="#5b8fd6")
+          + tileFuente(66, 462, 196, 100, "chipYT", "YT Music", "yt")
+          + tileFuente(270, 462, 180, 100, "chipSP", "Spotify", "sp")
+          + tileFuente(458, 462, 196, 100, "chipLF", "Local Files", "lf")
           + '</g>'
-          '<g id="tarjetaClara"><rect x="48" y="440" width="624" height="322" rx="26" fill="#eaf6f0"/>'
-          '<path d="M84 508 Q104 474 126 508 Q142 532 162 508 Q182 482 202 508 L202 524 Q184 514 164 524 Q142 536 120 524 Q102 514 84 524 Z" fill="#1e7a5c"/>'
-          '<text x="214" y="522" font-size="30" font-weight="900" fill="#123528" letter-spacing="3" font-family="monospace">MELO</text>'
-          f'<text x="84" y="592" font-size="44" font-weight="900" fill="#0b1e16" {F_SANS}>Your music.</text>'
-          f'<text x="84" y="644" font-size="44" font-weight="900" fill="#0b1e16" {F_SANS}>Your space.</text>'
-          f'<text x="84" y="692" font-size="21" fill="#33503f" {F_SANS}>YouTube Music, your Spotify library</text>'
-          f'<text x="84" y="720" font-size="21" fill="#33503f" {F_SANS}>and the songs on your phone, in one</text>'
-          f'<text x="84" y="748" font-size="21" fill="#33503f" {F_SANS}>free Android player.</text>'
-          + telefono(486, 478, 92, 264, "telA", "#e8483f")
-          + telefono(560, 462, 104, 296, "telB", "#f2c14e")
-          + telefono(594, 482, 78, 240, "telC", "#5b8fd6")
+          '<g id="tarjetaClara"><rect x="82" y="574" width="554" height="294" rx="20" fill="#eaf6f0"/>'
+          '<path d="M110 626 Q128 598 146 626 Q158 644 176 626 Q194 606 212 626 L212 640 Q194 632 176 640 Q158 650 140 640 Q122 632 110 640 Z" fill="#1e7a5c"/>'
+          '<text x="222" y="640" font-size="27" font-weight="900" fill="#123528" letter-spacing="3" font-family="monospace">MELO</text>'
+          f'<text x="110" y="696" font-size="36" font-weight="900" fill="#0b1e16" {F_SANS}>Your music.</text>'
+          f'<text x="110" y="746" font-size="36" font-weight="900" fill="#0b1e16" {F_SANS}>Your space.</text>'
+          f'<text x="110" y="790" font-size="19" fill="#33503f" {F_SANS}>YouTube Music, your Spotify</text>'
+          f'<text x="110" y="816" font-size="19" fill="#33503f" {F_SANS}>library and the songs on your</text>'
+          f'<text x="110" y="842" font-size="19" fill="#33503f" {F_SANS}>phone, in one free Android player.</text>'
+          + telefono(470, 618, 64, 170, "telA", "#e8483f")
+          + telefono(536, 590, 74, 230, "telB", "#f2c14e")
+          + telefono(608, 618, 46, 170, "telC", "#5b8fd6")
           + '</g>'
         )
-        # (los tres telefonos quedan dentro de la tarjeta)
-        return fondo(2) + f'<g id="tit2">{titular(2, ["brings all three", "into one"], "all three")}{cuadro(348, 118, 196, 62, "cajaAll")}</g>' + inner
+        tit2 = titularSeg([("brings ", "sans", 0), ("all three", "key", 0), (" into one", "sans", 0)], 360, "middle", 36, 238) + '<path id="cajaAll" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>'
+        return fondo(2) + f'<g id="tit2">{tit2}</g>' + inner
     if n == 3:
         inner = (
-          '<g id="tarjetaLyrics"><rect x="60" y="470" width="600" height="316" rx="28" fill="#0a1210" stroke="#2fae72" stroke-width="3"/>'
-          f'<g id="chipLyrics">{chip(92, 498, 216, "SYNCED LYRICS", "chipSL", col="#9fe8c8", dot="#2fae72", bg="#0a2016", stroke="#1e5c3e", fs=20)}</g>'
-          '<circle id="puntoDinamico" cx="604" cy="524" r="11" fill="#2fae72"/>'
-          '<text id="lin1" x="96" y="592" font-size="38" font-weight="800" fill="#5b6a7a" font-family="system-ui,sans-serif">Feel the sound tonight</text>'
-          '<text id="lin2" x="96" y="648" font-size="38" font-weight="800" fill="#5b6a7a" font-family="system-ui,sans-serif">Colors move in time</text>'
-          '<text id="lin3" x="96" y="704" font-size="38" font-weight="800" fill="#5b6a7a" font-family="system-ui,sans-serif">Every word alive</text>'
-          '<rect x="96" y="732" width="528" height="10" rx="5" fill="#24313c"/>'
-          '<rect id="barraProgreso" x="96" y="732" width="528" height="10" rx="5" fill="#35c8d8"/>'
+          '<g id="tarjetaLyrics"><rect id="lyricsCardRect" x="120" y="582" width="480" height="226" rx="24" fill="#0a1210" stroke="#2fae72" stroke-width="3"/>'
+          f'{chip(146, 606, 172, "SYNCED LYRICS", "chipSL", col="#9fe8c8", dot="#2fae72", bg="#0a2016", stroke="#1e5c3e", fs=16)}'
+          '<circle id="puntoDinamico" cx="572" cy="630" r="10" fill="#2fae72"/>'
+          '<text id="lin1" x="146" y="692" font-size="34" font-weight="800" fill="#ffffff" font-family="system-ui,sans-serif">Feel the sound tonight</text>'
+          '<text id="lin2" x="146" y="738" font-size="34" font-weight="800" fill="#5b6a7a" font-family="system-ui,sans-serif">Colors move in time</text>'
+          '<text id="lin3" x="146" y="784" font-size="34" font-weight="800" fill="#5b6a7a" font-family="system-ui,sans-serif">Every word alive</text>'
+          '<rect x="146" y="806" width="428" height="8" rx="4" fill="#24313c"/>'
+          '<rect id="barraProgreso" x="146" y="806" width="428" height="8" rx="4" fill="#35c8d8"/>'
+          # barra dentro de la tarjeta (y 806 < 808 borde inf: ajustar tarjeta a 830 abajo via rect altura)
           '</g>'
-          '<g id="chipGlass"><rect x="250" y="822" width="220" height="46" rx="23" fill="#0d1620" stroke="#2c4a66" stroke-width="2"/>'
-          f'<text x="360" y="853" text-anchor="middle" font-size="22" font-weight="700" fill="#cfe4ff" {F_SANS}>LIQUID GLASS UI</text></g>'
         )
-        return fondo(3) + f'<g id="tit3">{titular(3, ["liquid glass", "word-synced lyrics"], "liquid glass")}{cuadro(196, 118, 252, 62, "cajaGlass")}</g>' + inner
+        inner = inner.replace('height="226"', 'height="252"')
+        tit3a = titularSeg([("liquid glass", "key", 0), (" app", "sans", 0)], 360, "middle", 40, 238) + '<path id="cajaGlass" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>'
+        tit3b = titularSeg([("word-synced", "key", 0), (" lyrics", "sans", 0)], 360, "middle", 36, 238) + '<path id="cajaWs" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>'
+        tit3c = titularSeg([("dynamic ", "gray", 0), ("album colors", "key", 0)], 360, "middle", 36, 238) + '<path id="cajaDyn" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>'
+        return (fondo(3)
+                + f'<g id="tit3a">{tit3a}</g><g id="tit3b" opacity="0">{tit3b}</g><g id="tit3c" opacity="0">{tit3c}</g>'
+                + inner)
     if n == 4:
         inner = (
-          '<g id="tarjetaAds"><rect x="150" y="510" width="420" height="252" rx="30" fill="#2a0f0d" stroke="#e8483f" stroke-width="4"/>'
-          '<text x="360" y="662" text-anchor="middle" font-size="72" font-weight="900" fill="#4a2a26" font-family="system-ui,sans-serif">ADS</text>'
-          '<path d="M330 606 L390 666 M390 606 L330 666" stroke="#e8483f" stroke-width="16" stroke-linecap="round"/>'
+          '<g id="tarjetaAds"><rect x="216" y="556" width="286" height="258" rx="24" fill="#2a0f0d" stroke="#e8483f" stroke-width="3"/>'
+          '<text x="359" y="712" text-anchor="middle" font-size="76" font-weight="900" fill="#4a2a26" font-family="system-ui,sans-serif">ADS</text>'
+          '<path d="M322 640 L396 714 M396 640 L322 714" stroke="#e8483f" stroke-width="15" stroke-linecap="round"/>'
           '</g>'
-          + chip(232, 800, 256, "ZERO ADS FOREVER", "chipZero", col="#ffb3ab", dot="#e8483f", bg="#2a0f0d", stroke="#7a2d08", fs=21)
+          + chip(239, 830, 240, "ZERO ADS FOREVER", "chipZero", col="#ffb3ab", dot="#e8483f", bg="#2a0f0d", stroke="#7a2d08", fs=19)
         )
-        return fondo(4) + f'<g id="tit4">{titular(4, ["zero ads"], "zero")}{cuadro(232, 122, 116, 64, "cajaZero")}</g>' + inner
+        tit4 = titularSeg([("zero", "key", 0), (" ads", "sans", 0)], 360, "middle", 40, 238) + '<path id="cajaZero" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>'
+        return fondo(4) + f'<g id="tit4">{tit4}</g>' + inner
     if n == 5:
         def fono(x, tid, label):
-            return (f'<g id="{tid}"><rect x="{x}" y="560" width="168" height="236" rx="26" fill="#0a141e" stroke="#2fa8d8" stroke-width="3"/>'
-                    f'<rect x="{x+66}" y="636" width="36" height="58" rx="8" fill="none" stroke="#2fa8d8" stroke-width="4"/>'
-                    f'<circle cx="{x+84}" cy="686" r="4" fill="#2fa8d8"/>'
-                    f'<text x="{x+84}" y="742" text-anchor="middle" font-size="20" fill="#cfe4ff" {F_SANS}>{label}</text></g>')
-        inner = ('<g id="telefonosNFC">' + fono(140, "fonoYou", "You") + fono(412, "fonoFriend", "Friend") + '</g>'
+            return (f'<g id="{tid}"><rect x="{x}" y="524" width="140" height="246" rx="22" fill="#0a141e" stroke="#2fa8d8" stroke-width="3"/>'
+                    f'<rect x="{x+52}" y="608" width="36" height="58" rx="8" fill="none" stroke="#2fa8d8" stroke-width="4"/>'
+                    f'<circle cx="{x+70}" cy="658" r="4" fill="#2fa8d8"/>'
+                    f'<text x="{x+70}" y="712" text-anchor="middle" font-size="19" fill="#cfe4ff" {F_SANS}>{label}</text></g>')
+        inner = ('<g id="telefonosNFC">' + fono(190, "fonoYou", "You") + fono(390, "fonoFriend", "Friend") + '</g>'
           + '<g id="ondasNFC" fill="none" stroke="#2fa8d8" stroke-linecap="round">'
-            '<path d="M332 640 A40 40 0 0 1 332 720" stroke-width="5" opacity=".9"/>'
-            '<path d="M356 624 A62 62 0 0 1 356 736" stroke-width="5" opacity=".6"/>'
-            '<path d="M380 608 A84 84 0 0 1 380 752" stroke-width="5" opacity=".35"/></g>'
-          + chip(212, 836, 296, "NFC LISTENING ROOM", "chipNFC", col="#9fe8c8", dot="#2fae72", bg="#0a2016", stroke="#1e5c3e", fs=20))
-        return fondo(5) + f'<g id="tit5">{titular(5, ["NFC listening rooms"], "NFC")}{cuadro(120, 122, 118, 64, "cajaNFC")}</g>' + inner
+            '<path d="M342 620 A36 36 0 0 1 342 674" stroke-width="4" opacity=".9"/>'
+            '<path d="M362 608 A54 54 0 0 1 362 686" stroke-width="4" opacity=".6"/>'
+            '<path d="M382 596 A72 72 0 0 1 382 698" stroke-width="4" opacity=".35"/></g>'
+          + chip(212, 796, 296, "NFC LISTENING ROOM", "chipNFC", col="#9fe8c8", dot="#2fae72", bg="#0a2016", stroke="#1e5c3e", fs=19))
+        tit5 = (titularSeg([("NFC", "key", 84), (" listening rooms", "sans", 0)], 70, "start", 36, 238)
+                + '<path id="cajaNFC" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>'
+                + f'<text id="tit5b" x="452" y="238" font-size="28" fill="#9fb0c0" {F_SANS}> with friends</text>')
+        return fondo(5) + f'<g id="tit5">{tit5}</g>' + inner
     # n == 6
     inner = (
-      '<g id="tarjetaComment"><rect id="marcoComment" x="60" y="500" width="600" height="220" rx="28" fill="#0a121e" stroke="#2c4a66" stroke-width="3"/>'
-      f'<text x="96" y="556" font-size="24" font-weight="800" fill="#cfe4ff" letter-spacing="2" {F_SANS}>COMMENT</text>'
-      '<rect x="96" y="588" width="490" height="64" rx="16" fill="#0d1a28" stroke="#24313c" stroke-width="2"/>'
-      '<text id="textoMELO" x="124" y="632" font-size="36" font-weight="900" fill="#f2f6fb" letter-spacing="3" font-family="monospace">MELO</text>'
-      '<rect id="cursorMELO" x="252" y="600" width="4" height="40" fill="#5b8fd6"/>'
-      '<circle cx="622" cy="620" r="26" fill="#2a8fe8"/><path d="M612 620 L632 620 M624 610 L634 620 L624 630" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      '<g id="tarjetaComment"><rect id="marcoComment" x="76" y="570" width="566" height="190" rx="24" fill="#0a121e" stroke="#2c4a66" stroke-width="3"/>'
+      f'<text x="110" y="628" font-size="23" font-weight="800" fill="#cfe4ff" letter-spacing="2" {F_SANS}>COMMENT</text>'
+      '<rect x="108" y="648" width="496" height="64" rx="16" fill="#0d1a28" stroke="#24313c" stroke-width="2"/>'
+      '<text id="textoMELO" x="132" y="692" font-size="34" font-weight="900" fill="#f2f6fb" letter-spacing="3" font-family="monospace">MELO</text>'
+      '<rect id="cursorMELO" x="250" y="662" width="4" height="38" fill="#5b8fd6"/>'
+      '<circle cx="574" cy="680" r="25" fill="#2a8fe8"/><path d="M564 680 L584 680 M576 670 L586 680 L576 690" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>'
       '</g>'
-      '<path id="flechaAbajo" d="M360 770 L360 806 M344 792 L360 808 L376 792" stroke="#2a8fe8" stroke-width="6" fill="none" stroke-linecap="round"/>'
+      '<path id="flechaAbajo" d="M360 800 L360 836 M344 822 L360 838 L376 822" stroke="#2a8fe8" stroke-width="6" fill="none" stroke-linecap="round"/>'
     )
-    return fondo(6) + f'<g id="tit6">{titular(6, ["Comment “MELO”"], "MELO")}{cuadro(356, 122, 180, 64, "cajaMELO")}</g>' + inner
+    tit6 = titularSeg([("Comment ", "sans", 0), ("“MELO”", "key", 0)], 360, "middle", 36, 238) + '<path id="cajaMELO" d="" fill="none" stroke="#5b8fd6" stroke-width="3"/>'
+    return fondo(6) + f'<g id="tit6">{tit6}</g>' + inner
 
 planos = ""
 for n in range(1, N+1):
@@ -206,16 +240,22 @@ _add("#tarjetaClara", "scale:0.9,opacity:0,svgOrigin:\"360 600\"", "scale:1,opac
 _add("#tit2", "opacity:0,y:-20", "opacity:1,y:0,duration:0.5,ease:power2.out", "brings", 2)
 # P3: tarjeta lyrics con liquid; lineas se encienden; barra avanza; borde/punto dinamicos con dynamic
 _add("#tarjetaLyrics", "opacity:0,y:36", "opacity:1,y:0,duration:0.55,ease:power2.out", "liquid", 3)
-_add("#tit3", "opacity:0,y:-20", "opacity:1,y:0,duration:0.5,ease:power2.out", "liquid", 3)
-_add("#chipGlass", "opacity:0,y:14", "opacity:1,y:0,duration:0.4,ease:power1.out", "app", 3)
+_add("#tit3a", "opacity:0.35,y:-16", "opacity:1,y:0,duration:0.5,ease:power2.out", "liquid", 3)
 try:
-    js.append('tl.set("#lin1",{fill:"#5b6a7a"},0);')
-    js.append(f'tl.to("#lin1",{{fill:"#ffffff",duration:0.3,ease:"none"}},{anchor("word-synced",3):.3f});')
-    js.append(f'tl.to("#lin2",{{fill:"#ffffff",duration:0.3,ease:"none"}},{anchor("lyrics",3):.3f});')
-    js.append(f'tl.to("#lin1,#lin2",{{fill:"#5b6a7a",duration:0.3,ease:"none"}},{anchor("dynamic",3):.3f});')
-    js.append(f'tl.to("#lin3",{{fill:"#ffffff",duration:0.3,ease:"none"}},{anchor("colors",3):.3f});')
-    js.append(f'tl.fromTo("#barraProgreso",{{scaleX:0.25,svgOrigin:"96 737"}},{{scaleX:0.85,svgOrigin:"96 737",duration:{max(S[3][1]-anchor("word-synced",3),0.2):.3f},ease:"none"}},{anchor("word-synced",3):.3f});')
-    js.append(f'tl.to("#puntoDinamico",{{fill:"#b388ff",duration:0.4,ease:"none"}},{anchor("dynamic",3):.3f});')
+    js.append(f'tl.to("#tit3a",{{opacity:0,duration:0.25,ease:"none"}},{anchor("word-synced",3):.3f});')
+    js.append(f'tl.to("#tit3b",{{opacity:1,duration:0.3,ease:"none"}},{anchor("word-synced",3):.3f});')
+    js.append(f'tl.to("#tit3b",{{opacity:0,duration:0.25,ease:"none"}},{anchor("dynamic",3):.3f});')
+    js.append(f'tl.to("#tit3c",{{opacity:1,duration:0.3,ease:"none"}},{anchor("dynamic",3):.3f});')
+except SystemExit: pass
+try:
+    js.append(f'tl.to("#lin1",{{fill:"#ffffff", attr:{{fill:"#ffffff"}},duration:0.3,ease:"none"}},{anchor("liquid",3):.3f});')
+    js.append(f'tl.to("#lin2",{{attr:{{fill:"#ffffff"}},duration:0.3,ease:"none"}},{anchor("lyrics",3):.3f});')
+    js.append(f'tl.to("#lin1,#lin2",{{attr:{{fill:"#5b6a7a"}},duration:0.3,ease:"none"}},{anchor("dynamic",3):.3f});')
+    js.append(f'tl.to("#lin3",{{attr:{{fill:"#ffffff"}},duration:0.3,ease:"none"}},{anchor("colors",3):.3f});')
+    js.append(f'tl.to("#lyricsCardRect",{{attr:{{stroke:"#3fa9f5"}},duration:0.4,ease:"none"}},{anchor("dynamic",3):.3f});')
+    js.append(f'tl.to("#lyricsCardRect",{{attr:{{stroke:"#b388ff"}},duration:0.4,ease:"none"}},{anchor("colors",3):.3f});')
+    js.append(f'tl.to("#puntoDinamico",{{attr:{{fill:"#3fa9f5"}},duration:0.4,ease:"none"}},{anchor("dynamic",3):.3f});')
+    js.append(f'tl.fromTo("#barraProgreso",{{scaleX:0.25,svgOrigin:"146 810"}},{{scaleX:0.85,svgOrigin:"146 810",duration:{max(S[3][1]-anchor("word-synced",3),0.2):.3f},ease:"none"}},{anchor("word-synced",3):.3f});')
 except SystemExit: pass
 # P4: tarjeta ads crece con Zero; chip con forever
 _add("#tarjetaAds", "scale:0.7,opacity:0,svgOrigin:\"360 636\"", "scale:1,opacity:1,svgOrigin:\"360 636\",duration:0.5,ease:back.out(1.5)", "Zero", 4)
@@ -240,6 +280,8 @@ except SystemExit: pass
 _add("#flechaAbajo", "opacity:0,y:-10", "opacity:1,y:0,duration:0.4,ease:power1.out", "link", 6)
 _add("#tit6", "opacity:0,y:-20", "opacity:1,y:0,duration:0.5,ease:power2.out", "Comment", 6)
 
+# cajas por medicion real del browser (seekable: se setean al cargar el script, antes de cualquier frame)
+js.append('document.querySelectorAll(".titkey").forEach(function(k){var b=k.getBBox();var g=k.closest("g");var p=g?g.querySelector("path[id^=caja]"):null;if(p&&b.width>0){var x=b.x-8,y=b.y-6,w=b.width+16,h=b.height+12;p.setAttribute("d","M"+x+" "+(y+4)+" L"+(x+w-2)+" "+(y+1)+" L"+(x+w+1)+" "+(y+h-3)+" L"+(x+3)+" "+(y+h)+" Z");}});')
 js.append('window.__timelines["main"]=tl;')
 js = [re.sub(r'ease:((?:power[12]|sine|bounce|back|elastic|circ|expo)\.(?:in|out|inOut)(?:\([^)]*\))?)', r'ease:"\1"', _j) for _j in js]
 js = ['gsap.registerPlugin(DrawSVGPlugin);', 'const tl=gsap.timeline({paused:true});'] + js
