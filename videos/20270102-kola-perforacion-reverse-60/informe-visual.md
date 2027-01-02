@@ -33,3 +33,9 @@ Formato por plano: PASS/FAIL con frame de evidencia comparado contra el original
 - P2: celosía limpia entre montantes, sin estrella — PASS.
 - Gate completo para render v7.1: capa 1 PASS x9 · capa 2a P1/P6 PASS (4,1% / 8,7%) · capa 3 PASS en P1/P2/P5/P7 (frames v7 + v7.1).
 - PENDIENTE MENOR (no bloquea): en P1 la broca arranca alta y baja 80px en su escena; su estría superior izquierda sobresale apenas del cono al girar el vaivén. Se puede pulir después.
+
+## v8 claridad conceptual (2027-01-02, pedido de Claudio)
+Diagnóstico medido contra frames del original (t16 torre, t32 grieta, t40 broca, t52 Everest+regla, t60 Geonauta/capas):
+- P1/P6: la broca flotaba sin varillaje y tenía forma de cono de papel. v8.2: silueta tipo huevo del original (ancha arriba, punta abajo, canales curvos) + varillaje con acoples DENTRO de la figura animada + bandas facetadas de roca. v8.3: el varillaje ya no invade la frase (tope en pantalla 180px).
+- P4: la grieta era una línea negra gruesa tipo ECG. v8.2: fina como el original (fisura oscura con canal cian dentro), sin tubo vertical ajeno a la escena, gotas más grandes.
+- Pendiente para la próxima pasada (declarado en storyboard diagnostico_calidad_v8): P2 torre dominante con suelo en capas y tubo descendiendo; P3 sensor grande con arcos fuertes; P5 roca caliente en vez de electrodoméstico; P7 composición pozo+regla/Everest como t52; P9 Geonauta grande. Esta pasada cierra P1/P4/P6.

@@ -110,13 +110,13 @@ def _fix_v8():
         return out
     # P1: broca huevo con varillaje DENTRO de la figura (se mueve con ella) + bandas de roca
     inner = ESCENAS[1]["inner"]
-    inner = _re.sub(r'<g id="brocaIniFig">.*?</g>', f'<g id="brocaIniFig">{broca_egg((292,428),740,1060,340)}</g>', inner, flags=_re.S)
-    inner = inner.replace('<g id="brocaIniFig">', bandas(700,1700) + '<g id="brocaIniFig">', 1)
+    inner = _re.sub(r'<g id="brocaIniFig">.*?</g>', f'<g id="brocaIniFig">{broca_egg((292,428),740,1060,520)}</g>', inner, flags=_re.S)
+    inner = inner.replace('<g id="brocaIniFig">', bandas(760,1700) + '<g id="brocaIniFig">', 1)
     ESCENAS[1]["inner"] = inner
     # P6: idem
     inner = ESCENAS[6]["inner"]
-    inner = _re.sub(r'<g id="brocaFinFig">.*?</g>', f'<g id="brocaFinFig">{broca_egg((268,452),3760,4030,3320)}</g>', inner, flags=_re.S)
-    inner = inner.replace('<g id="brocaFinFig">', bandas(3720,4600) + '<g id="brocaFinFig">', 1)
+    inner = _re.sub(r'<g id="brocaFinFig">.*?</g>', f'<g id="brocaFinFig">{broca_egg((268,452),3760,4030,3520)}</g>', inner, flags=_re.S)
+    inner = inner.replace('<g id="brocaFinFig">', bandas(3780,4600) + '<g id="brocaFinFig">', 1)
     ESCENAS[6]["inner"] = inner
     # P4: grieta fina tipo original (canal cian dentro de fisura oscura), sin tubo vertical, gotas legibles
     inner = ESCENAS[4]["inner"]
