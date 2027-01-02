@@ -14,3 +14,8 @@
 - P12 globo: PASS (FENÓMENO MUNDIAL). P14 planos: desbordaban el torso -> v1.1 dentro del rect.
 - P16 cierre: PASS (6:00 AM, dos amigos, pochoclos, "¡Solo un capítulo más!").
 - Pendiente de igualdad fina (próximas pasadas): rostros del original tienen pelo con volumen y cejas; nuestras cabezas son más simples. La pirámide y las composiciones ya coinciden.
+
+## v2 (pendiente snapshot) — pedido Claudio 04:35: rostro/pelo + puntuación
+- Rostro/pelo v2: cabeza alta, pelo con volumen y costura punteada (short/sweep/long/bun), cejas, ojos con iris y brillo, nariz, mejillas ruborizadas, cuello, brazos con manos, variedad de cuellos (hoodie/shirt/vest) y anteojos en el espectador. Referencia medida: frames originales 3s/20s/45s.
+- Puntuación v2: guion con acentos y signos de puntuación reales; voz JorgeNeural rate -8% con WordBoundary real del TTS (sin reparto proporcional); puntuación atenuada en pantalla (.fp).
+- Beats verificados: mentalista 14,45s, vidente 18,12s, Sabe 33,81s, Netflix 40,04s/60,95s. DUR 70,5s.

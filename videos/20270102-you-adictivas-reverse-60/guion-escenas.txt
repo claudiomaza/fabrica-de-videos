@@ -1,16 +1,16 @@
-1|Estas son las diez series mas adictivas de la historia
-2|Al menos una te quita el sueno, y terminas viendo el amanecer
-3|Empezamos del diez al seis
-4|Numero diez, el mentalista
-5|Patrick Jane fingia ser vidente en vivo
-6|Hasta que se burlo en vivo y perdio a su familia
-7|Su persecucion duro mas de cinco temporadas
-8|Numero nueve, Joe trabaja en una libreria
-9|Sabe lo que llama amor, pero Joe no es romantico
-10|Explotó en streaming en Netflix
-11|Numero ocho, un grupo entra a imprimir su propio dinero
-12|Estuvo casi cancelada, pero volvio como fenomeno mundial
-13|Numero siete, para sacar a su hermano
-14|Tatuo los planos de la prision en su cuerpo
-15|Netflix lo rechazo, pero los fans lo volvieron a subir
-16|Un capitulo mas, y amanece en el sillon
+1|Estas son las diez series más adictivas de la historia.
+2|Al menos una te quita el sueño, y terminas viendo el amanecer.
+3|Empezamos del diez al seis.
+4|Número diez: El mentalista.
+5|Patrick Jane fingía ser vidente, en vivo.
+6|Hasta que se burló en vivo, y perdió a su familia.
+7|Su persecución duró más de cinco temporadas.
+8|Número nueve: Joe trabaja en una librería.
+9|Sabe lo que llama amor, pero Joe no es romántico.
+10|Explotó en streaming, en Netflix.
+11|Número ocho: un grupo entra a imprimir su propio dinero.
+12|Estuvo casi cancelada, pero volvió como fenómeno mundial.
+13|Número siete: planea sacar a su hermano de la prisión.
+14|Tatuó los planos de la prisión en su cuerpo.
+15|Netflix lo rechazó, pero los fans lo volvieron a subir.
+16|Un capítulo más, y amanece en el sillón.
