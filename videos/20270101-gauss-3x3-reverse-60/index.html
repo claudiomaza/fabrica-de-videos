@@ -44,11 +44,11 @@ html,body{height:100%;background:#0a1430;font-family:system-ui,sans-serif}
 .morphCell .morphOld,.morphCell .morphNew{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .morphCell .morphNew{opacity:0}
 .mrow.glow .cell{background:rgba(56,182,255,.10);border-radius:10px}
-.roughMark{position:absolute;width:130px;height:76px;pointer-events:none}
+.roughMark{position:absolute;width:118px;height:72px;pointer-events:none}
 .roughMark svg{width:100%;height:100%;display:block;overflow:visible}
-#pivotCircle{left:130px;top:391px}
-#zero1{left:130px;top:479px}
-#zero2{left:130px;top:567px}
+#pivotCircle{left:136px;top:393px}
+#zero1{left:136px;top:481px}
+#zero2{left:136px;top:569px}
 .objCard{position:absolute;left:40px;top:680px;width:640px;height:92px;background:rgba(10,18,48,.8);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:24px}
 .objTitle{font-size:20px;font-weight:800;color:#ffb04d}
 .objCol{display:flex;flex-direction:column;font-size:24px;font-weight:700;color:#3ddc97}
@@ -390,7 +390,7 @@ tl.fromTo("#p6 .sumCard:nth-of-type(2)",{opacity:0,y:22},{opacity:1,y:0,duration
 tl.fromTo("#p6 .sumCard:nth-of-type(3)",{opacity:0,y:22},{opacity:1,y:0,duration:0.45,ease:"power3.out"},32.094);
 tl.fromTo("#p6 .sumCard:nth-of-type(4)",{opacity:0,y:22},{opacity:1,y:0,duration:0.45,ease:"power3.out"},32.234);
 window.__roughPaths={};
-try{for(const [sel,col] of [["#pivotCircle","#ffb04d"],["#zero1","#ff5da2"],["#zero2","#ff5da2"]]){const el=document.querySelector(sel);const a=RoughNotation.annotate(el,{type:"circle",color:col,animate:false,roughness:0.9,strokeWidth:3,seed:7,padding:10});a.show();const svg=a._svg;if(svg){const ps=svg.querySelectorAll("path");window.__roughPaths[sel]=[...ps];ps.forEach(pt=>{const L=pt.getTotalLength();pt.style.strokeDasharray=String(L);});}}}catch(e){window.__roughError=String(e)}
+try{for(const [sel,col] of [["#pivotCircle","#ffb04d"],["#zero1","#ff5da2"],["#zero2","#ff5da2"]]){const el=document.querySelector(sel);const a=RoughNotation.annotate(el,{type:"circle",color:col,animate:false,roughness:0.9,strokeWidth:3,seed:7});a.show();const svg=a._svg;if(svg){const ps=svg.querySelectorAll("path");window.__roughPaths[sel]=[...ps];ps.forEach(pt=>{const L=pt.getTotalLength();pt.style.strokeDasharray=String(L);});}}}catch(e){window.__roughError=String(e)}
 tl.fromTo(window.__roughPaths["#pivotCircle"],{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:0.45,ease:"power2.out"},14.788);
 tl.fromTo(window.__roughPaths["#zero1"],{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:0.45,ease:"power2.out"},17.125);
 tl.fromTo(window.__roughPaths["#zero2"],{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:0.45,ease:"power2.out"},17.200);

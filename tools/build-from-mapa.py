@@ -211,7 +211,7 @@ for ci in range(4):
 # ROUGH-NOTATION v19 (declarado en mapa_v4.rough_notation_v19_prueba): anotacion estatica annotate(animate:false),
 # SIN show(): el SVG queda dibujado y GSAP anima strokeDashoffset (seekable). Nunca show() con animate:true (setTimeout).
 js.append('window.__roughPaths={};')
-js.append('''try{for(const [sel,col] of [["#pivotCircle","#ffb04d"],["#zero1","#ff5da2"],["#zero2","#ff5da2"]]){const el=document.querySelector(sel);const a=RoughNotation.annotate(el,{type:"circle",color:col,animate:false,roughness:0.9,strokeWidth:3,seed:7,padding:10});a.show();const svg=a._svg;if(svg){const ps=svg.querySelectorAll("path");window.__roughPaths[sel]=[...ps];ps.forEach(pt=>{const L=pt.getTotalLength();pt.style.strokeDasharray=String(L);});}}}catch(e){window.__roughError=String(e)}''')
+js.append('''try{for(const [sel,col] of [["#pivotCircle","#ffb04d"],["#zero1","#ff5da2"],["#zero2","#ff5da2"]]){const el=document.querySelector(sel);const a=RoughNotation.annotate(el,{type:"circle",color:col,animate:false,roughness:0.9,strokeWidth:3,seed:7});a.show();const svg=a._svg;if(svg){const ps=svg.querySelectorAll("path");window.__roughPaths[sel]=[...ps];ps.forEach(pt=>{const L=pt.getTotalLength();pt.style.strokeDasharray=String(L);});}}}catch(e){window.__roughError=String(e)}''')
 for _sel,_t0 in [("#pivotCircle",14.788),("#zero1",17.125),("#zero2",17.200)]:
     js.append(f'tl.fromTo(window.__roughPaths["{_sel}"],{{strokeDashoffset:(i,el)=>el.getTotalLength()}},{{strokeDashoffset:0,duration:0.45,ease:"power2.out"}},{_t0:.3f});')
 js.append('window.__timelines["main"]=tl;')

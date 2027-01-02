@@ -1040,24 +1040,26 @@
     ]
    },
    "marca_celda_px": {
-    "w": 130,
-    "h": 76,
+    "w": 118,
+    "h": 72,
     "radio_px": 16,
-    "borde_px": 3
+    "borde_px": 3,
+    "nota_v23": "circulo rough inscrito en 118x72 centrado en la celda (centros (195,429/517/605)): ya no desborda ni toca al vecino (gap vertical entre cajas 36px); seed 7 fija para trazo identico por corrida"
    },
    "pivote_px": {
-    "x": 130,
-    "y": 391,
-    "sobre": "celda (0,0)"
+    "x": 136,
+    "y": 393,
+    "sobre": "celda (0,0)",
+    "nota_v23": "centrado: 429-36=393"
    },
    "cajas_objetivo_px": {
     "(1,0)": {
-     "x": 130,
-     "y": 479
+     "x": 136,
+     "y": 481
     },
     "(2,0)": {
-     "x": 130,
-     "y": 567
+     "x": 136,
+     "y": 569
     }
    },
    "alto_total_px": 334,
@@ -2351,7 +2353,8 @@
   "circulos_rough_v22_fix": {
    "diagnose_20270101_21_38": "Frame 15s: circulo del pivote centrado en la celda (0,0) pero el trazo rough se abre a la izquierda y roza la etiqueta F1; a 19s el circulo de (1,0) desborda hacia abajo de la celda y casi toca el de (2,0): los tres comparten @MARKW@/@MARKH@ del mapa pero el default de rough-notation dibuja la elipse inscrita con strokeWidth 3.2 y roughness 1.1 sin margen, variable por semilla (sin semilla fija activa, el trazo varia por carga).",
    "fix": "Mismo tamano declarado para los tres: caja 118x88 (= celda), centrada en el centro de la celda, con padding de seguridad 10px (caja del div 138x108, svg inset 10px) para que el trazo nunca salga de la celda ni se solape con el vecino. roughness 0.9 y strokeWidth 3 (mas parejo). SEMILLA FIJA obligatoria en annotate({seed}) para que el trazo sea identico en cada corrida (rough-notation acepta seed).",
-   "invariante": "Los tres circulos comparten EXACTAMENTE la misma caja y los mismos parametros; solo cambia el centro (celda) y el color (pivote ambar, ceros objetivo rosa)."
+   "invariante": "Los tres circulos comparten EXACTAMENTE la misma caja y los mismos parametros; solo cambia el centro (celda) y el color (pivote ambar, ceros objetivo rosa).",
+   "fix_v23": "Diagnose v22 (snapshot 53224456457): el padding:10 del annotate AGRANDA la elipse inscrita; los dos circulos rosa se fusionaron en un solo cluster (111,468)-(271,652): solape real. Fix: sin padding en el annotate y caja de marca achicada a 118x72 centrada en la celda (@MARKW@/@MARKH@ del mapa): la elipse queda dentro de la celda con 36px de aire entre vecinos."
   },
   "guion_resumen_v22": "Escena 7 corregida por dictamen de Claudio: 'En resumen, construir la matriz, generar ceros, escalonar y sustituir hacia atrás, resuelve el sistema' (comas de enumeracion = pausas del TTS). Regla generalizada de la fabrica: en guiones, las enumeraciones largas llevan coma entre items para que la voz respire; sin coma el TTS encadena todo de corrido."
  }
