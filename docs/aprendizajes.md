@@ -680,3 +680,9 @@ Pedido de Claudio con la leccion de Sculta: no descartar por prejuicio; probar a
 - Prueba en Actions: dos corridas de check (53217187487, 53217468032) fallaron con `page_error: Failed to execute 'replaceWith' on 'Element': Unexpected identifier 'type'`, tanto con el uso inicial incorrecto como con la API real `MorphController({element})` + `update(text)`. El bundle de torph no contiene replaceWith: el choque es del entorno headless/HyperFrames sobre el modulo.
 - Veredicto: NO adoptar torph. La tecnica (morph entre caracteres de una celda) se recrea como funcion de t con spans GSAP (misma familia que rough-notation, que SI pasa): el builder genero el morph de la celda F2-col0 como proxy seekable y luego se retiro el modulo; el HTML quedo limpio (sin torph), verificado por conteo y balance.
 - Criterio durable: un componente "de web viva" (scroll/mouse/tiempo real) no entra al stack seekable aunque la tecnica sea buena; se extrae la tecnica y se reimplementa como funcion de t.
+
+## Morph propio v21 (Gauss, 2027-01-01) — ADOPTADO
+- Recreacion de la tecnica torph sin la libreria: spans viejo/nuevo dentro de la celda; viejo sale (opacity/y/scale/blur) y nuevo entra, dur 0.45 power2.out en los instantes ancla ya declarados (24.846/24.946/25.046). Declarado en `mapa_v4.morph_propio_v21` antes del codigo.
+- Snapshot `53220424906` success: frames 24.95 s (2->0 difuminandose, 1 aun nitido), 25.05 s (0 fijado en verde, 1->0 en curso), 25.4 s (tres ceros verdes cerrados). El intermedio existe y es fijable por t: SEEKABLE confirmado.
+- Mejora vs el pop anterior (scale back.out): el digito se TRANSFORMA en su celda en vez de aparecer; el ojo sigue el valor viejo hasta el nuevo sin perder la fila. Sin libreria externa, sin setTimeout.
+- Molde pizarra: rough-notation (v19b) + morph propio (v21) quedan como recetas del builder generico.
