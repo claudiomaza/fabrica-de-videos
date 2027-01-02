@@ -70,7 +70,7 @@ def mundo_svg():
     g.append(rings)
     # ===== v5 por capas: ambiente propio por escena dentro del grupo protagonista (la tabla v4 sigue) =====
     # S1: pozo oscuro + paredes facetadas + broca conica estriada vertical
-    stri1="".join(f'<path d="M{x} 760 L{x-42} 940" stroke="#3d2c1c" stroke-width="7" opacity=".55"/>' for x in range(310,421,22))
+    stri1="".join(f'<path d="M{x} 770 L{x-30} 920" stroke="#3d2c1c" stroke-width="7" opacity=".55"/>' for x in range(322,411,18))
     wallL1=f'<path d="M0 700 L252 700 L206 900 L256 1120 L0 1120 Z" fill="url(#rocaL)"/><path d="M0 700 L150 700 L120 880 L0 880 Z" fill="#4a2b3d" opacity=".7"/><path d="M120 880 L252 700 L206 900 Z" fill="#c98a5a" opacity=".5"/>'
     wallR1=f'<path d="M720 700 L468 700 L514 900 L464 1120 L720 1120 Z" fill="url(#rocaR)"/><path d="M720 700 L570 700 L600 880 L720 880 Z" fill="#4a2b3d" opacity=".7"/><path d="M600 880 L468 700 L514 900 Z" fill="#c98a5a" opacity=".5"/>'
     g.append(f'<g id="brocaIni" opacity="0"><rect x="0" y="280" width="720" height="1450" fill="url(#shaftG)"/>'
@@ -95,17 +95,17 @@ def mundo_svg():
              f'<rect x="88" y="1240" width="176" height="160" rx="6" fill="#241a33" stroke="#8fa8d8" stroke-width="3"/><path d="M76 1240 L276 1240 L176 1178 Z" fill="#3a2438"/>{win}'
              f'<line x1="575" y1="760" x2="575" y2="1400" stroke="#e8ecf2" stroke-width="6"/><path d="M575 780 L658 804 L575 834 Z" fill="#f2f2f2"/><path d="M575 794 L634 812 L575 826 Z" fill="#35b6ff"/><path d="M575 812 L634 818 L575 830 Z" fill="#e8641e"/></g>')
     # S3: roca moteada oscura + varillaje + sensor cilindrico con anillos y arcos
-    stri3="".join(f'<line x1="{x}" y1="1632" x2="{x}" y2="1742" stroke="#3d2c1c" stroke-width="7"/>' for x in range(230,560,38))
+    stri3="".join(f'<line x1="{x}" y1="1632" x2="{x}" y2="1742" stroke="#3d2c1c" stroke-width="7"/>' for x in range(320,660,38))
     rings3="".join(f'<rect x="322" y="{y}" width="76" height="14" rx="5" fill="#5b6a7a"/>' for y in range(1150,2470,150))
-    arcs="".join(f'<circle cx="200" cy="1710" r="{r}" fill="none" stroke="#35c8d8" stroke-width="5" opacity=".35"/>' for r in (100,145,190))
+    arcs="".join(f'<circle cx="492" cy="1710" r="{r}" fill="none" stroke="#35c8d8" stroke-width="5" opacity=".3"/>' for r in (100,145,190))
     g.append(f'<g id="sensorG" opacity="0"><rect x="0" y="1090" width="720" height="1450" fill="#241827"/>'
              f'{grain(83,0,720,1090,2540,220,["#5b3a52","#6d4450","#4a2b3d","#8a5a3c"])}'
              f'<rect x="334" y="1090" width="52" height="1450" fill="url(#acero)"/>{rings3}'
              f'{arcs}'
-             f'<g transform="rotate(-14 380 1685)"><rect x="170" y="1630" width="440" height="110" rx="55" fill="url(#acero)"/>{stri3}'
-             f'<ellipse cx="180" cy="1685" rx="26" ry="48" fill="#8a97a3"/><rect x="560" y="1650" width="50" height="70" rx="12" fill="#8a97a3"/>'
-             f'<path d="M610 1660 Q690 1600 680 1500" stroke="#3d2c1c" stroke-width="8" fill="none"/>'
-             f'<circle cx="392" cy="1685" r="24" fill="#e8641e"/></g></g>')
+             f'<g transform="rotate(-14 480 1685)"><rect x="260" y="1630" width="440" height="110" rx="55" fill="url(#acero)"/>{stri3}'
+             f'<ellipse cx="270" cy="1685" rx="26" ry="48" fill="#8a97a3"/><rect x="650" y="1650" width="50" height="70" rx="12" fill="#8a97a3"/>'
+             f'<path d="M700 1660 Q730 1600 715 1520" stroke="#3d2c1c" stroke-width="8" fill="none"/>'
+             f'<circle cx="492" cy="1685" r="24" fill="#e8641e"/></g></g>')
     # S4: roca oscura moteada + grieta gruesa que se vuelve cian (glow por trazo, no rectangulo)
     pts="30,2480 170,2340 270,2500 390,2380 500,2540 610,2420 690,2560"
     g.append(f'<g id="grietaG" opacity="0"><rect x="0" y="1840" width="720" height="1450" fill="#201426"/>'
@@ -134,7 +134,7 @@ def mundo_svg():
              f'<text id="dato200svg" x="445" y="3348" text-anchor="middle" font-size="54" font-weight="900" fill="#f2c14e" opacity="0">200 °C</text>'
              f'<rect x="170" y="3370" width="34" height="50" fill="#120a18"/><rect x="516" y="3370" width="34" height="50" fill="#120a18"/></g>')
     # S6: llegada profunda: paredes facetadas + conica grande con punta (la regla 12 262 m va como overlay HTML)
-    stri6="".join(f'<path d="M{x} 3790 L{x-30} 3960" stroke="#3d2c1c" stroke-width="7" opacity=".5"/>' for x in range(305,421,22))
+    stri6="".join(f'<path d="M{x} 3790 L{x-24} 3940" stroke="#3d2c1c" stroke-width="7" opacity=".5"/>' for x in range(318,411,18))
     wallL6=f'<path d="M0 3720 L232 3720 L196 3880 L240 4030 L0 4030 Z" fill="url(#rocaL)"/><path d="M0 3720 L140 3720 L114 3880 L0 3880 Z" fill="#4a2b3d" opacity=".7"/>'
     wallR6=f'<path d="M720 3720 L488 3720 L524 3880 L480 4030 L720 4030 Z" fill="url(#rocaR)"/><path d="M720 3720 L580 3720 L606 3880 L720 3880 Z" fill="#4a2b3d" opacity=".7"/>'
     g.append(f'<g id="brocaFinal" opacity="0"><rect x="0" y="3290" width="720" height="1450" fill="url(#shaftG)"/>'
@@ -159,12 +159,13 @@ def mundo_svg():
              f'<rect x="0" y="4080" width="720" height="440" fill="#6d4450"/>'
              f'{grain(87,0,720,3070,4080,260,["#b97f4f","#c98a5a","#7a4a3a"])}'
              f'{grain(88,0,720,4080,4520,200,["#5b3a52","#8a5a3c","#4a2b3d"])}'
-             f'<line x1="30" y1="4080" x2="690" y2="4080" stroke="#f2c14e" stroke-width="5" stroke-dasharray="18 12"/></g>')
+             f'<rect x="300" y="3070" width="120" height="880" fill="#6d4450" opacity=".85"/><line x1="30" y1="4080" x2="690" y2="4080" stroke="#f2c14e" stroke-width="5" stroke-dasharray="18 12"/></g>')
     # S9: Geonauta grande a la derecha sobre su cornisa, con los estratos de fondo
     gg_lines = [
  '<g id="geoFig" opacity="0">',
  '<rect x="0" y="3400" width="720" height="680" fill="#8a5a3c"/>',
  '<rect x="0" y="4080" width="720" height="440" fill="#6d4450"/>',
+ '<rect x="300" y="3400" width="120" height="680" fill="#8a5a3c"/>',
  '<path d="M180 3978 L700 3978 L640 3852 L240 3852 Z" fill="#6d4450"/>',
  '<circle cx="480" cy="3578" r="80" fill="#f2f2f2"/>',
  '<path d="M408 3588 Q480 3536 552 3588 L546 3640 Q480 3668 414 3640 Z" fill="#14507a"/>',
@@ -200,7 +201,7 @@ for n in range(1,10):
     planos+=f'<section class="plane" id="p{n}"><div class="frase" id="frase{n}">{frase_full(n)}</div></section>\n'
 # rotulos grandes de dato (con beat propio, fuera de la banda de frase)
 rotulos = f'''
-<div class="rotuloDato" id="rot12262" style="left:36px;top:340px;opacity:0">12 262 m</div>
+<div class="rotuloDato" id="rot12262" style="left:120px;top:1010px;opacity:0">12 262 m</div>
 <div class="rotuloDato" id="rotEverest" style="left:36px;top:760px;opacity:0">EVEREST</div>
 <div class="rotuloDato" id="rotCorteza" style="left:60px;top:340px;opacity:0">CORTEZA</div>
 <div class="rotuloDato" id="rotManto" style="left:60px;top:940px;opacity:0">MANTO</div>
@@ -220,7 +221,7 @@ html,body{height:100%;background:#241a33;font-family:system-ui,sans-serif}
 .frase span{color:#8b96ad}
 .datoBig{position:absolute;text-align:center;font-size:92px;font-weight:900;color:#f2c14e;text-shadow:0 0 30px rgba(242,193,78,.5);z-index:6}
 .rotuloDato{position:absolute;font-size:34px;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.75);letter-spacing:.05em;z-index:6}
-.regla{position:absolute;left:44px;top:390px;width:6px;height:520px;background:repeating-linear-gradient(180deg,#f2c14e 0 3px,transparent 3px 30px);opacity:0;z-index:5}
+.regla{position:absolute;left:300px;top:390px;width:6px;height:520px;background:repeating-linear-gradient(180deg,#f2c14e 0 3px,transparent 3px 30px);opacity:0;z-index:5}
 .geoMark{position:absolute;left:40px;right:40px;top:300px;text-align:center;font-size:84px;font-weight:900;color:#fff;letter-spacing:.10em;text-shadow:0 0 38px rgba(242,193,78,.4);z-index:7}
 .cierreSub{position:absolute;left:90px;right:90px;top:430px;text-align:center;font-size:32px;color:#cfe0ff;z-index:7}
 #grietaCyan{stroke-dasharray:900;stroke-dashoffset:900}
