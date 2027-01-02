@@ -28,10 +28,9 @@ def load_frames(fdir):
         if m: out.append((float(m.group(1)), p))
     return sorted(out)
 
-def plano_de(t, planos):
+def plano_de(t, planos, escenas=None):
     for pl in planos:
-        if "ventana_s" not in pl: continue
-        a, b = pl["ventana_s"]
+        a, b = pl.get("ventana_s") or (escenas.get(str(pl["plano"][1:])) if escenas else None) or (0, 0)
         if a - 0.26 <= t < b: return pl
     return None
 
@@ -74,7 +73,7 @@ def main():
     for pl in planos:
         acc = pl.get("accion") or {}
         if acc.get("verbo") not in VERBOS_MOV: continue
-        en_plano = [(t, p) for t, p in frames if plano_de(t, planos) is pl]
+        en_plano = [(t, p) for t, p in frames if plano_de(t, planos, sb.get('sync_voz',{}).get('escenas_s')) is pl]
         if len(en_plano) < 2:
             reg(False, f"{pl['plano']}: movimiento medible",
                 "faltan 2 frames en el plano para medir (pedir snapshot con 2 instantes por plano)")
