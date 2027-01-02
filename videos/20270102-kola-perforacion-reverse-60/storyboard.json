@@ -33,13 +33,13 @@
    "w": 720,
    "h": 1280,
    "fps": 30,
-   "dur_s": 65.0,
+   "dur_s": 38.1,
    "composicion_id": "main",
    "audio": {
     "selector": "#voice",
     "src": "assets/voz.mp3",
     "track": 30,
-    "dur_s": 65.0,
+    "dur_s": 38.1,
     "volumen": 1
    }
   },
@@ -262,41 +262,44 @@
   }
  },
  "sync_voz": {
-  "fuente": "assets/wordtimings.json (Edge TTS por planos, 161 palabras, gaps 1.3s)",
+  "fuente": "assets/wordtimings.json (v2: JorgeNeural una sola voz, escenas cortas 8-15 palabras)",
   "escenas_s": {
    "1": [
     0.101,
-    8.009
+    3.902
    ],
    "2": [
-    9.559,
-    16.559
+    5.053,
+    7.628
    ],
    "3": [
-    18.11,
-    24.574
+    8.779,
+    11.43
    ],
    "4": [
-    26.124,
-    32.874
+    12.581,
+    16.025
    ],
    "5": [
-    34.425,
-    40.599
+    17.175,
+    20.7
    ],
    "6": [
-    42.15,
-    49.511
+    21.851,
+    25.209
    ],
    "7": [
-    51.057,
-    55.127
+    26.36,
+    30.552
    ],
    "8": [
-    56.678,
-    62.852
+    31.703,
+    34.088
+   ],
+   "9": [
+    35.239,
+    36.489
    ]
-  },
-  "regla": "cada animacion declara su ancla; el builder FALLA si la palabra no esta en la voz"
+  }
  }
 }
