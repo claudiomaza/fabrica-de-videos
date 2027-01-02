@@ -429,7 +429,8 @@ try:
 except SystemExit: pass
 try:
     t_sob = anchor("rechazo", 15)
-    js.append(f'tl.fromTo("#sobresRech",{{y:-160,opacity:0}},{{y:0,opacity:1,duration:1.1,ease:power2.out}},{t_sob:.3f});')
+    js.append(f'tl.fromTo("#sobresRech",{{y:0,opacity:1}},{{y:-14,opacity:1,duration:0.28,ease:power1.out}},{t_sob:.3f});')
+    js.append(f'tl.to("#sobresRech",{{y:0,duration:0.38,ease:bounce.out}},{t_sob+0.28:.3f});')
 except SystemExit: pass
 # acciones medibles fix B (verbos del mapa declarados en storyboard.json)
 def _add(sel, frm, to, word, scene, fmt="{:.3f}"):
@@ -439,23 +440,23 @@ def _add(sel, frm, to, word, scene, fmt="{:.3f}"):
     except SystemExit:
         pass
 _add("#piramideP1", "y:-140,opacity:0", "y:0,opacity:1,duration:0.9,ease:power2.out", "diez", 1)
-_add("#sillonNocheFig", "x:-720", "x:0,duration:0.9,ease:power2.out", "sueno", 2)
+_add("#sillonNocheFig", "x:-260", "x:0,duration:0.55,ease:power2.out", "al", 2)
 _add("#titDiezSeis", "y:-90,opacity:0", "y:0,opacity:1,duration:0.6,ease:power2.out", "diez", 3)
 _add("#fotoFamilia", "y:120,opacity:0", "y:0,opacity:1,duration:0.7,ease:power2.out", "perdio", 6)
 _add("#tablero", "y:-160", "y:0,duration:0.8,ease:power2.out", "persecucion", 7)
-_add("#joeLibreria", "x:-720", "x:0,duration:0.9,ease:power2.out", "joe", 8)
+_add("#joeLibreria", "x:-260", "x:0,duration:0.55,ease:power2.out", "numero", 8)
 _add("#netflixSign", "y:-160,opacity:0", "y:0,opacity:1,duration:0.6,ease:power2.out", "netflix", 10)
-_add("#billetesCaen", "y:-420,opacity:0", "y:0,opacity:1,duration:1.2,ease:power1.out", "dinero", 11)
+_add("#billetesCaen", "y:-180,opacity:0", "y:0,opacity:1,duration:0.55,ease:power1.out", "dinero", 11)
 _add("#globoTerraqueo", "rotation:0,svgOrigin:\"360 640\"", "rotation:7,svgOrigin:\"360 640\",duration:0.55,ease:sine.inOut", "volvio", 12)
 try:
     _t = anchor("volvio", 12)
     js.append(f'tl.to("#globoTerraqueo",{{rotation:0,svgOrigin:"360 640",duration:0.55,ease:"sine.inOut"}},{_t+0.7:.3f});')
 except SystemExit: pass
-_add("#presoFig", "x:-260", "x:0,duration:0.9,ease:power2.out", "hermano", 13)
-_add("#sillonFinal", "x:720", "x:0,duration:0.9,ease:power2.out", "capitulo", 16)
+_add("#presoFig", "x:-180", "x:0,duration:0.55,ease:power2.out", "numero", 13)
+_add("#sillonFinal", "x:300", "x:0,duration:0.55,ease:power2.out", "un", 16)
 js.append('window.__timelines["main"]=tl;')
 # normalizar eases: GSAP exige string ("power1.out"); pelado => ReferenceError en runtime
-js = [re.sub(r'ease:(power[12]\.(?:in|out|inOut)|sine\.(?:in|out|inOut))(?=[,}])', r'ease:"\1"', _j) for _j in js]
+js = [re.sub(r'ease:((?:power[12]|sine|bounce|back|elastic|circ|expo)\.(?:in|out|inOut))(?=[,}])', r'ease:"\1"', _j) for _j in js]
 js = ['const tl=gsap.timeline({paused:true});'] + js
 
 html = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/>

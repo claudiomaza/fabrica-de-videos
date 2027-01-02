@@ -44,3 +44,13 @@
 - JS: 13 beats nuevos anclados a wordtimings reales (diez, sueño, persecución, Joe, Netflix, dinero, volvió, hermano, capítulo...), más los v3 (mentalista, vidente, sabe, rechazo). El globo gira 7° y vuelve; billetes caen en P11; sobres RECHAZADA caen en P15.
 - Fix colateral: pyramid() reutilizada en P1/P3 duplicaba ids del rig (p1watch-*): parametrizado con sufijo "-b" para P3. Verificado: 0 ids duplicados en el HTML final.
 - Build idempotente, 231.916 bytes. Pendiente: snapshot QA en beats + lectura de frames (capa 3) antes de renderizar. No se instalaron plugins.
+
+## v4.3 verificado en frames (snapshot 53301481750) — defectos capa 3
+- P1 1,6s PASS: pirámide completa con profundidad (gradiente+foco+viñeta+grano visibles), TV10 mini con cara.
+- P4 14,7s PASS: TV10 grande con rostro, sombra de contacto bajo la TV visible. Mundo OK.
+- P8 31s FAIL menor: Joe entra con "Joe" (30,8s) y a 31s todavía está a mitad de camino (x:-720 en 0,9s): queda cortado a la izquierda. Fix v4.4: entra con "Número" desde x:-260 en 0,55s.
+- P11 45,8s FAIL menor: billetes caen 420px en 1,2s y a mitad invaden la banda de frase (tapan "grupo"). Fix v4.4: recorrido 180px en 0,55s.
+- P12 49,6s PASS: globo centrado con foco+viñeta, sello FENÓMENO MUNDIAL.
+- P15 61,3s FAIL: escena vacía de 60,95 a 61,69 porque los sobres recién entran con "rechazó". Fix v4.4: sobres visibles desde el inicio, con "rechazó" solo un brinco.
+- P16 67,2s PASS: dos amigos en sillón con sombra, reloj 6:00 AM, pochoclos.
+- P2/P13 mismo defecto latente que P8 (entrada tardía): corregidos igual en v4.4 (entran con la primera palabra).
