@@ -69,6 +69,9 @@ def mundo_svg():
     g.append(rings)
     # luz calida bajo la zona de broca inicial
     g.append(f'<circle cx="360" cy="760" r="300" fill="url(#glowAmbar)"/>')
+    # broca inicial grande (S1): corona dentada + cono, en la zona visible de apertura
+    teeth="".join(f'<path d="M{x} 880 L{x+16} 940 L{x+32} 880 Z" fill="#c9a86a"/>' for x in range(285,440,32))
+    g.append(f'<g id="brocaIni"><path d="M288 800 L432 800 L420 884 L300 884 Z" fill="#a8843f"/>{teeth}<circle cx="360" cy="960" r="180" fill="url(#glowAmbar)"/></g>')
     # grieta luminosa con agua (S4): polilinea + glow + relleno
     g.append(f'<g id="grietaG" opacity="0"><polyline points="24,1620 150,1560 250,1660 360,1590 470,1670 580,1600 696,505" fill="none" stroke="#0b3b42" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>'
              f'<polyline id="grietaCyan" points="24,1620 150,1560 250,1660 360,1590 470,1670 580,1600 696,505" fill="none" stroke="#35c8d8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>'
@@ -77,13 +80,13 @@ def mundo_svg():
     stri="".join(f'<line x1="{x}" y1="1400" x2="{x}" y2="1500" stroke="#3d2c1c" stroke-width="5"/>' for x in range(286,440,22))
     g.append(f'<g id="sensorG"><g transform="rotate(-14 360 1450)"><rect x="268" y="1390" width="184" height="120" rx="18" fill="url(#acero)"/><rect x="268" y="1390" width="184" height="30" rx="14" fill="#8a97a3"/>{stri}<circle cx="360" cy="1574" r="26" fill="#e8641e"/></g></g>')
     # horno-analogia (S5): caja con ventana, serpentina, display
-    coil="M120 3060 q40 -34 80 0 t80 0 t80 0 t80 0 t80 0 t80 0"
-    g.append(f'<g id="hornoG"><rect x="110" y="2780" width="500" height="430" rx="26" fill="#2e2033" stroke="#ffb04d" stroke-width="6"/>'
-             f'<rect x="150" y="2820" width="420" height="240" rx="16" fill="#e8641e"/><rect x="150" y="2820" width="420" height="240" rx="16" fill="#ffb04d" opacity=".35"/>'
-             f'<line x1="170" y1="2870" x2="550" y2="2870" stroke="#7a2d08" stroke-width="7" opacity=".8"/><line x1="170" y1="2920" x2="550" y2="2920" stroke="#7a2d08" stroke-width="7" opacity=".8"/><line x1="170" y1="2970" x2="550" y2="2970" stroke="#7a2d08" stroke-width="7" opacity=".8"/>'
+    coil="M120 3240 q40 -34 80 0 t80 0 t80 0 t80 0 t80 0 t80 0"
+    g.append(f'<g id="hornoG"><rect x="110" y="2960" width="500" height="430" rx="26" fill="#2e2033" stroke="#ffb04d" stroke-width="6"/>'
+             f'<rect x="150" y="3000" width="420" height="240" rx="16" fill="#e8641e"/><rect x="150" y="3000" width="420" height="240" rx="16" fill="#ffb04d" opacity=".35"/>'
+             f'<line x1="170" y1="3050" x2="550" y2="2870" stroke="#7a2d08" stroke-width="7" opacity=".8"/><line x1="170" y1="3100" x2="550" y2="2920" stroke="#7a2d08" stroke-width="7" opacity=".8"/><line x1="170" y1="3150" x2="550" y2="2970" stroke="#7a2d08" stroke-width="7" opacity=".8"/>'
              f'<path id="serpentina" d="{coil}" fill="none" stroke="#fff3d6" stroke-width="9" stroke-linecap="round"/>'
-             f'<circle cx="540" cy="3135" r="10" fill="#ffb04d"/><circle cx="572" cy="3135" r="10" fill="#e8641e"/>'
-             f'<rect x="150" y="3200" width="26" height="40" fill="#120a18"/><rect x="544" y="3200" width="26" height="40" fill="#120a18"/></g>')
+             f'<circle cx="540" cy="3315" r="10" fill="#ffb04d"/><circle cx="572" cy="3315" r="10" fill="#e8641e"/>'
+             f'<rect x="150" y="3380" width="26" height="40" fill="#120a18"/><rect x="544" y="3380" width="26" height="40" fill="#120a18"/></g>')
     # broca final (S6) a gran escala en la zona de llegada
     stri2="".join(f'<line x1="{x}" y1="3520" x2="{x-16}" y2="3620" stroke="#3d2c1c" stroke-width="6" opacity=".55"/>' for x in range(310,420,20))
     g.append(f'<g id="brocaFinal"><path d="M300 3540 Q360 3500 420 3540 L412 3610 Q360 3650 308 3610 Z" fill="#c9a86a"/><path d="M322 3552 Q360 3530 398 3552 L394 3600 Q360 3628 326 3600 Z" fill="#a8843f"/>{stri2}<circle cx="360" cy="3680" r="220" fill="url(#glowAmbar)"/></g>')
@@ -97,7 +100,7 @@ def mundo_svg():
              f'<rect x="70" y="272" width="150" height="88" rx="6" fill="#241a33" stroke="#8fa8d8" stroke-width="3"/>{win}'
              f'<path d="M360 200 L404 212 L360 224 Z" fill="#f2f2f2"/><path d="M360 208 L390 216 L360 224 Z" fill="#35b6ff"/></g>')
     # Everest invertido (S7)
-    g.append(f'<g id="everestG" opacity="0"><path d="M520 3980 L610 3780 L700 3980 Z" fill="#cfe8ff"/><path d="M520 3980 L610 3780 L660 3890 L610 3870 L575 3910 Z" fill="#ffffff" opacity=".9"/></g>')
+    g.append(f'<g id="everestG" opacity="0"><path d="M480 4020 L610 3760 L740 4020 Z" fill="#cfe8ff"/><path d="M520 3980 L610 3780 L660 3890 L610 3870 L575 3910 Z" fill="#ffffff" opacity=".9"/></g>')
     # geonauta (S8-S9) grande, de pie sobre el manto
     gg='''<g id="geoFig" opacity="0">
       <circle cx="360" cy="3560" r="62" fill="#f2f2f2"/>
@@ -152,7 +155,7 @@ html,body{height:100%;background:#241a33;font-family:system-ui,sans-serif}
 .plane{position:absolute;inset:0;opacity:0;pointer-events:none}
 .camWrap{position:absolute;left:0;top:0;width:720px;height:1280px;overflow:hidden}
 .mundo{position:absolute;left:0;top:0;width:720px;height:4200px}
-.frase{position:absolute;left:56px;right:56px;top:96px;text-align:left;font-size:54px;line-height:1.28;font-weight:800;color:#8b96ad;text-shadow:0 3px 14px rgba(0,0,0,.65);z-index:5}
+.frase{position:absolute;left:56px;right:56px;top:150px;text-align:left;font-size:46px;line-height:1.22;font-weight:800;color:#8b96ad;text-shadow:0 3px 14px rgba(0,0,0,.65);z-index:5}
 .frase span{color:#8b96ad}
 .datoBig{position:absolute;text-align:center;font-size:92px;font-weight:900;color:#f2c14e;text-shadow:0 0 30px rgba(242,193,78,.5);z-index:6}
 .rotuloDato{position:absolute;font-size:34px;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.75);letter-spacing:.05em;z-index:6}
@@ -163,7 +166,7 @@ html,body{height:100%;background:#241a33;font-family:system-ui,sans-serif}
 
 js=[]
 # camara: desciende por el mundo segun la escena (y del viewport en coords de mundo)
-CAMY = {1:0, 2:180, 3:520, 4:1180, 5:1960, 6:2620, 7:3180, 8:3300, 9:3300}
+CAMY = {1:180, 2:80, 3:420, 4:1080, 5:2260, 6:3220, 7:3180, 8:3180, 9:3180}
 js.append('const cam={y:0};')
 t0=S[1][0]
 js.append(f'tl.set("#mundoWrap",{{y:{-CAMY[1]}}},{0:.3f});')
@@ -213,8 +216,7 @@ js.append(f'tl.fromTo("#rotCorteza,#rotManto",{{opacity:0}},{{opacity:1,duration
 # cierre S9: marca + geonauta
 t_geo=anchor("Geonauta",9)
 js.append(f'tl.fromTo("#geoFig",{{opacity:0,y:40}},{{opacity:1,y:0,duration:0.7,ease:"back.out(1.4)"}},{t_geo:.3f});')
-js.append(f'tl.fromTo("#geoMark",{{opacity:0,scale:0.85}},{{opacity:1,scale:1,duration:0.6,ease:"power3.out"}},{t_geo:.3f});')
-js.append(f'tl.fromTo("#cierreSub",{{opacity:0}},{{opacity:1,duration:0.5,ease:"power2.out"}},{t_geo+0.4:.3f});')
+js.append(f'tl.set("#rotEverest",{{opacity:0}},{S[8][0]:.3f});')
 js.append('window.__timelines["main"]=tl;')
 js = ['const tl=gsap.timeline({paused:true});'] + js
 
@@ -230,8 +232,6 @@ html = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/>
 <div class="camWrap" id="camWrap" data-layout-allow-overflow="true">{cover}</div>
 {html_planes}
 {rotulos}
-<div class="geoMark" id="geoMark">GEONAUTA</div>
-<div class="cierreSub" id="cierreSub">continuará en la próxima entrega</div>
 <audio id="voice" class="clip" data-start="0" data-duration="{DUR}" data-track-index="30" src="assets/voz.mp3" data-volume="1"></audio>
 </div>
 <script>
