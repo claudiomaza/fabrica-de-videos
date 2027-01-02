@@ -140,47 +140,92 @@
    {
     "plano": "P1",
     "protagonista": "#brocaIni",
-    "guion": "La broca detuvo el pozo de Kola a doce kilómetros bajo la corteza"
+    "guion": "La broca detuvo el pozo de Kola a doce kilómetros bajo la corteza",
+    "accion": {
+     "verbo": "bajar",
+     "objeto": "#brocaIniFig",
+     "magnitud": "80px + giro 180deg en su escena"
+    }
    },
    {
     "plano": "P2",
     "protagonista": "#torreG",
-    "guion": "Todo empezó en Rusia en mil novecientos setenta"
+    "guion": "Todo empezó en Rusia en mil novecientos setenta",
+    "accion": {
+     "verbo": "aparecer",
+     "objeto": "#torreG",
+     "magnitud": "entrada en S2, visible >2s"
+    }
    },
    {
     "plano": "P3",
     "protagonista": "#sensorG",
-    "guion": "Los científicos querían saber qué hay ahí abajo"
+    "guion": "Los científicos querían saber qué hay ahí abajo",
+    "accion": {
+     "verbo": "aparecer",
+     "objeto": "#sensorG",
+     "magnitud": "entrada con 'saber'"
+    }
    },
    {
     "plano": "P4",
     "protagonista": "#grietaG",
-    "guion": "A doce kilómetros apareció agua entre las grietas de la roca"
+    "guion": "A doce kilómetros apareció agua entre las grietas de la roca",
+    "accion": {
+     "verbo": "dibujarse",
+     "objeto": "#grietaCyan",
+     "magnitud": "strokeDashoffset 900->0 en 1.4s con 'agua'"
+    }
    },
    {
     "plano": "P5",
     "protagonista": "#hornoG",
-    "guion": "Más abajo rondaba los doscientos grados como un horno encendido"
+    "guion": "Más abajo rondaba los doscientos grados como un horno encendido",
+    "accion": {
+     "verbo": "encenderse",
+     "objeto": "#serpentina",
+     "magnitud": "stroke en 'horno'; 200C en 'doscientos'"
+    }
    },
    {
     "plano": "P6",
     "protagonista": "#brocaFinal",
-    "guion": "La broca llegó a los doce mil doscientos sesenta y dos metros"
+    "guion": "La broca llegó a los doce mil doscientos sesenta y dos metros",
+    "accion": {
+     "verbo": "bajar",
+     "objeto": "#brocaFinFig",
+     "magnitud": "80px + giro 180deg en su escena; regla 12262 con 'metros'"
+    }
    },
    {
     "plano": "P7",
     "protagonista": "#everestG",
-    "guion": "El Everest cabría de cabeza en ese pozo y apenas es un tercio del camino"
+    "guion": "El Everest cabría de cabeza en ese pozo y apenas es un tercio del camino",
+    "accion": {
+     "verbo": "aparecer",
+     "objeto": "#everestG",
+     "magnitud": "entrada con 'Everest' + regla"
+    }
    },
    {
     "plano": "P8",
     "protagonista": "#corteG",
-    "guion": "Entonces cómo sabremos qué hay en el manto"
+    "guion": "Entonces cómo sabremos qué hay en el manto",
+    "accion": {
+     "verbo": "aparecer",
+     "objeto": "#corteG",
+     "magnitud": "CORTEZA en S8[0], MANTO con 'manto'"
+    }
    },
    {
     "plano": "P9",
     "protagonista": "#geoFig",
-    "guion": "Geonauta continuará"
+    "guion": "Geonauta continuará",
+    "accion": {
+     "verbo": "aparecer",
+     "objeto": "#geoFig",
+     "magnitud": "entrada con 'Geonauta'"
+    }
    }
   ],
   "fuente_de_verdad": "mapa_v4 > resto del storyboard.json",
@@ -201,6 +246,14 @@
    },
    "voces": "Elena (S1,S2,S6,S8) / Catalina (S3) / Dalia (S4,S5) / Camila (S7) — prosodia por plano",
    "nota": "guion propio sobre el tema Kola, con la secuencia del original (pregunta -> hallazgo de agua -> 200C -> 12262m -> manto -> Geonauta); no copia la voz ni los textos quemados del original"
+  },
+  "beats_objeto": {
+   "#sensorG": 10.029,
+   "#grietaCyan": 14.252,
+   "#serpentina": 19.8,
+   "#rot12262": 24.654,
+   "#everestG": 26.562,
+   "#geoFig": 35.239
   }
  },
  "sync_voz": {
@@ -265,23 +318,23 @@
    "1": {
     "protagonista": "#brocaIni",
     "mundo_y": [
-     740,
-     1060
+     700,
+     1215
     ],
     "cam": [
-     380,
-     430
+     340,
+     390
     ],
     "pantalla_peor_caso": [
      310,
-     680
+     875
     ]
    },
    "2": {
     "protagonista": "#torreG",
     "mundo_y": [
      656,
-     1320
+     1400
     ],
     "cam": [
      300,
@@ -289,37 +342,37 @@
     ],
     "pantalla_peor_caso": [
      316,
-     1020
+     1100
     ]
    },
    "3": {
     "protagonista": "#sensorG",
     "mundo_y": [
-     1500,
-     1880
+     1490,
+     1816
     ],
     "cam": [
-     1150,
-     1200
+     1130,
+     1180
     ],
     "pantalla_peor_caso": [
-     300,
-     730
+     310,
+     686
     ]
    },
    "4": {
     "protagonista": "#grietaG",
     "mundo_y": [
-     2260,
-     2590
+     2245,
+     2574
     ],
     "cam": [
-     1900,
-     1950
+     1880,
+     1930
     ],
     "pantalla_peor_caso": [
-     310,
-     690
+     315,
+     694
     ]
    },
    "5": {
@@ -341,45 +394,45 @@
     "protagonista": "#brocaFinal",
     "mundo_y": [
      3720,
-     4030
+     4110
     ],
     "cam": [
-     3350,
-     3400
+     3320,
+     3370
     ],
     "pantalla_peor_caso": [
-     320,
-     680
+     350,
+     790
     ]
    },
    "7": {
     "protagonista": "#everestG",
     "mundo_y": [
-     3710,
-     4030
+     3800,
+     4120
     ],
     "cam": [
      3350,
      3400
     ],
     "pantalla_peor_caso": [
-     310,
-     680
+     400,
+     770
     ]
    },
    "8": {
     "protagonista": "#corteG",
     "mundo_y": [
-     3940,
-     4020
+     3948,
+     4108
     ],
     "cam": [
      3130,
      3180
     ],
     "pantalla_peor_caso": [
-     760,
-     890
+     768,
+     978
     ]
    },
    "9": {
@@ -398,6 +451,10 @@
     ]
    }
   },
-  "regla": "un protagonista por escena; todo grupo arranca opacity=0 y el JS lo enciende/apaga en sus beats; fondo continuo = capas+varillaje"
+  "regla": "un protagonista por escena; todo grupo arranca opacity=0 y el JS lo enciende/apaga en sus beats; v5: ambiente propio por escena dentro del grupo; fondo continuo solo de transicion"
+ },
+ "gate_autonomo": {
+  "capas": "1 accion declarada (build falla sin ella) | 2 auditoria-visual.py (movimiento medible + congruencia) | 3 informe-visual.md por plano antes de renderizar",
+  "herramienta": "tools/auditoria-visual.py"
  }
 }

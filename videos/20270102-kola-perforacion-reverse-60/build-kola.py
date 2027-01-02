@@ -15,6 +15,13 @@ def esc(n):
     ws=[w for w in WT if w["scene"]==n]
     return (min(w["start"] for w in ws), max(w["start"]+w["dur"] for w in ws))
 S={n:esc(n) for n in range(1,10)}
+# GATE capa 1: cada plano DECLARA su accion (verbo+objeto+magnitud); sin declaracion no compila
+PLANOS = M.get("planos", [])
+req(len(PLANOS) >= 9, "gate: mapa_v4.planos debe tener los 9 planos de v2 (texto P1..P9 con accion)")
+for _pl in PLANOS:
+    _ac = _pl.get("accion") or {}
+    req(bool(_ac.get("verbo") and _ac.get("objeto") and _ac.get("magnitud")),
+        f"gate capa1: {_pl.get('plano')} sin accion declarada (verbo/objeto/magnitud)")
 
 def grain(seed,x0,x1,y0,y1,n,colors,smin=3,smax=8):
     r=random.Random(seed); out=[]
@@ -77,10 +84,10 @@ def mundo_svg():
              f'{wallL1}{wallR1}'
              f'{grain(81,0,250,700,1120,160,["#c98a5a","#b97f4f","#6d4450"])}{grain(82,470,720,700,1120,160,["#c98a5a","#b97f4f","#6d4450"])}'
              f'<circle cx="360" cy="1010" r="150" fill="url(#glowAmbar)"/>'
-             f'<rect x="314" y="700" width="92" height="40" rx="8" fill="#8a97a3"/>'
+             f'<g id="brocaIniFig"><rect x="314" y="700" width="92" height="40" rx="8" fill="#8a97a3"/>'
              f'<path d="M284 740 L436 740 L394 980 L360 1060 L326 980 Z" fill="url(#acero)"/>{stri1}'
              f'<path d="M300 800 Q360 830 420 800" stroke="#3d2c1c" stroke-width="8" fill="none" opacity=".6"/><path d="M312 880 Q360 910 408 880" stroke="#3d2c1c" stroke-width="8" fill="none" opacity=".6"/>'
-             f'<path d="M326 980 L360 1060 L394 980 L376 980 L360 1020 L344 980 Z" fill="#5b6a7a"/></g>')
+             f'<path d="M326 980 L360 1060 L394 980 L376 980 L360 1020 L344 980 Z" fill="#5b6a7a"/></g></g>')
     # S2: superficie al atardecer (cielo, colinas, torre alta en X, caseta, bandera)
     braces="".join(f'<line x1="{292+i*18}" y1="{1400-i*64}" x2="{428-i*18}" y2="{1400-(i+1)*64}" stroke="#c8ccd4" stroke-width="6"/>' for i in range(10))
     braces2="".join(f'<line x1="{428-i*18}" y1="{1400-i*64}" x2="{292+i*18}" y2="{1400-(i+1)*64}" stroke="#c8ccd4" stroke-width="6"/>' for i in range(10))
@@ -141,9 +148,9 @@ def mundo_svg():
              f'{wallL6}{wallR6}'
              f'{grain(85,0,240,3720,4030,120,["#c98a5a","#b97f4f","#6d4450"])}{grain(86,480,720,3720,4030,120,["#c98a5a","#b97f4f","#6d4450"])}'
              f'<circle cx="360" cy="3980" r="120" fill="url(#glowAmbar)" opacity=".7"/>'
-             f'<rect x="314" y="3720" width="92" height="40" rx="8" fill="#8a97a3"/>'
+             f'<g id="brocaFinFig"><rect x="314" y="3720" width="92" height="40" rx="8" fill="#8a97a3"/>'
              f'<path d="M274 3760 L446 3760 L398 3960 L360 4030 L322 3960 Z" fill="url(#acero)"/>{stri6}'
-             f'<path d="M300 3840 Q360 3870 420 3840" stroke="#3d2c1c" stroke-width="8" fill="none" opacity=".6"/></g>')
+             f'<path d="M300 3840 Q360 3870 420 3840" stroke="#3d2c1c" stroke-width="8" fill="none" opacity=".6"/></g></g>')
     # S7: Everest invertido grande facetado sobre estratos (regla HTML a la izquierda da la escala)
     g.append(f'<g id="everestG" opacity="0"><rect x="0" y="3290" width="720" height="1450" fill="#3a2438"/>'
              f'<rect x="0" y="4200" width="720" height="90" fill="#5b3a52"/><rect x="0" y="4410" width="720" height="110" fill="#6d4450"/>'
@@ -229,8 +236,8 @@ html,body{height:100%;background:#241a33;font-family:system-ui,sans-serif}
 
 js=[]
 # camara: desciende por el mundo segun la escena (y del viewport en coords de mundo)
-CAMY = {1:(340,390), 2:(300,340), 3:(1130,1180), 4:(1880,1930), 5:(2600,2650), 6:(3350,3400), 7:(3350,3400), 8:(3130,3180), 9:(3130,3180)}
-BANDAS = {1:("#brocaIni",700,1135),2:("#torreG",656,1400),3:("#sensorG",1490,1816),4:("#grietaG",2245,2574),5:("#hornoG",2960,3420),6:("#brocaFinal",3720,4030),7:("#everestG",3800,4120),8:("#corteG",3948,4108),9:("#geoFig",3498,3978)}
+CAMY = {1:(340,390), 2:(300,340), 3:(1130,1180), 4:(1880,1930), 5:(2600,2650), 6:(3320,3370), 7:(3350,3400), 8:(3130,3180), 9:(3130,3180)}
+BANDAS = {1:("#brocaIni",700,1215),2:("#torreG",656,1400),3:("#sensorG",1490,1816),4:("#grietaG",2245,2574),5:("#hornoG",2960,3420),6:("#brocaFinal",3720,4110),7:("#everestG",3800,4120),8:("#corteG",3948,4108),9:("#geoFig",3498,3978)}
 TABLA = {}
 for _n,(_sel,_y0,_y1) in BANDAS.items():
     _c0,_c1 = CAMY[_n]
@@ -270,6 +277,7 @@ def onoff(sel, t_on, n_off):
     js.append(f'tl.set("{sel}",{{opacity:1}},{t_on:.3f});')
     if n_off<=9: js.append(f'tl.set("{sel}",{{opacity:0}},{S[n_off][0]:.3f});')
 onoff("#brocaIni", S[1][0], 2)
+js.append(f'tl.fromTo("#brocaIniFig",{{y:0,rotation:0,svgOrigin:"360 900"}},{{y:80,rotation:180,svgOrigin:"360 900",duration:{max(S[1][1]-S[1][0],0.01):.3f},ease:"none"}},{S[1][0]:.3f});')
 onoff("#torreG", S[2][0], 3)
 onoff("#sensorG", anchor("saber",3), 4)
 onoff("#grietaG", t_agua, 5)
@@ -282,6 +290,7 @@ js.append('document.querySelectorAll("#serpentina").forEach(function(p){var L=p.
 js.append(f'tl.fromTo("#serpentina",{{strokeDashoffset:(i,el)=>el.getTotalLength()}},{{strokeDashoffset:0,duration:1.6,ease:"none"}},{t_horno:.3f});')
 js.append(f'tl.fromTo("#dato200svg",{{opacity:0}},{{opacity:1,duration:0.5,ease:"power2.out"}},{t_200:.3f});')
 onoff("#brocaFinal", S[6][0], 7)
+js.append(f'tl.fromTo("#brocaFinFig",{{y:0,rotation:0,svgOrigin:"360 3880"}},{{y:80,rotation:180,svgOrigin:"360 3880",duration:{max(S[6][1]-S[6][0],0.01):.3f},ease:"none"}},{S[6][0]:.3f});')
 t_met=anchor("metros",6); t_ev=anchor("Everest",7)
 js.append(f'tl.fromTo("#rot12262",{{opacity:0,y:16}},{{opacity:1,y:0,duration:0.5,ease:"power2.out"}},{t_met:.3f});')
 js.append(f'tl.set("#rot12262",{{opacity:0}},{S[7][0]:.3f});')
@@ -335,8 +344,21 @@ req(not pp.errs and not pp.stack, f"HTML desbalanceado {pp.errs[:3]} pila={pp.st
 (V/"index.html").write_text(html)
 # actualizar mapa con la nueva voz
 SB["guion_propio_v2"]={"escenas":{str(n):" ".join(w["text"] for w in WT if w["scene"]==n) for n in range(1,10)},"voces":"JorgeNeural unica (es-MX), una llamada por escena, silencios solo entre escenas","nota":"v2 vigente; guion_propio_v1 queda como historial y NO se usa"}
+ACCIONES = {"P1":{"verbo":"bajar","objeto":"#brocaIniFig","magnitud":"80px + giro 180deg en su escena"},
+ "P2":{"verbo":"aparecer","objeto":"#torreG","magnitud":"entrada en S2, visible >2s"},
+ "P3":{"verbo":"aparecer","objeto":"#sensorG","magnitud":"entrada con 'saber'"},
+ "P4":{"verbo":"dibujarse","objeto":"#grietaCyan","magnitud":"strokeDashoffset 900->0 en 1.4s con 'agua'"},
+ "P5":{"verbo":"encenderse","objeto":"#serpentina","magnitud":"stroke en 'horno'; 200C en 'doscientos'"},
+ "P6":{"verbo":"bajar","objeto":"#brocaFinFig","magnitud":"80px + giro 180deg en su escena; regla 12262 con 'metros'"},
+ "P7":{"verbo":"aparecer","objeto":"#everestG","magnitud":"entrada con 'Everest' + regla"},
+ "P8":{"verbo":"aparecer","objeto":"#corteG","magnitud":"CORTEZA en S8[0], MANTO con 'manto'"},
+ "P9":{"verbo":"aparecer","objeto":"#geoFig","magnitud":"entrada con 'Geonauta'"}}
+for _pl in M["planos"]: _pl["accion"] = ACCIONES.get(_pl.get("plano"), {})
+M["beats_objeto"] = {"#sensorG": round(anchor("saber",3),3), "#grietaCyan": round(t_agua,3), "#serpentina": round(t_horno,3), "#rot12262": round(t_met,3), "#everestG": round(t_ev,3), "#geoFig": round(t_geo,3)}
+SB["gate_autonomo"] = {"capas":"1 accion declarada (build falla sin ella) | 2 auditoria-visual.py (movimiento medible + congruencia) | 3 informe-visual.md por plano antes de renderizar","herramienta":"tools/auditoria-visual.py"}
 SB["tabla_escena_objeto_v4"]={"fuente":"build-kola.py BANDAS+CAMY verificados en build (pantalla peor-caso dentro de 300..1120)","filas":TABLA,"regla":"un protagonista por escena; todo grupo arranca opacity=0 y el JS lo enciende/apaga en sus beats; v5: ambiente propio por escena dentro del grupo; fondo continuo solo de transicion"}
-M["planos"]=[{"plano":f"P{n}","protagonista":TABLA[str(n)]["protagonista"],"guion":" ".join(w["text"] for w in WT if w["scene"]==n)} for n in range(1,10)]
+_acc_prev={_p.get("plano"):_p.get("accion") for _p in M.get("planos",[])}
+M["planos"]=[{"plano":f"P{n}","protagonista":TABLA[str(n)]["protagonista"],"guion":" ".join(w["text"] for w in WT if w["scene"]==n),"accion":_acc_prev.get(f"P{n}", ACCIONES.get(f"P{n}", {}))} for n in range(1,10)]
 SB["sync_voz"]={"fuente":"assets/wordtimings.json (v2: JorgeNeural una sola voz, escenas cortas 8-15 palabras)",
  "escenas_s":{str(n):[round(S[n][0],3),round(S[n][1],3)] for n in range(1,10)}}
 M["lienzo"]["dur_s"]=DUR; M["lienzo"]["audio"]["dur_s"]=DUR
