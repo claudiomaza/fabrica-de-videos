@@ -155,7 +155,7 @@ planes.append(f'''<section class="plane" id="p4">
   <div class="frase" id="frase4"></div>
 </section>''')
 planes.append(f'''<section class="plane" id="p5">
-  <div class="camWrap" id="cam5">{broca_svg()}<div class="rotulo" id="rot12262" style="left:360px;top:300px">12 262 m</div></div>
+  <div class="camWrap" id="cam5">{broca_svg()}<div class="rotulo" id="rot12262" style="left:360px;top:1030px">12 262 m</div></div>
   <div class="frase" id="frase5"></div>
 </section>''')
 planes.append(f'''<section class="plane" id="p6">
@@ -242,7 +242,7 @@ js.append(f'tl.fromTo("#reglaSvg",{{opacity:0}},{{opacity:1,duration:0.6,ease:"p
 js.append(f'tl.fromTo("#rotEverest",{{opacity:0}},{{opacity:1,duration:0.5,ease:"power2.out"}},{t_tercio+0.4:.3f});')
 # P8 cierre: Geonauta grande con su palabra "Geonauta" (S8)
 t_geo = anchor("Geonauta",8)
-js.append(f'tl.fromTo("#geoMark",{{opacity:0,scale:0.8,letterSpacing:"0.3em"}},{{opacity:1,scale:1,letterSpacing:"0.12em",duration:0.7,ease:"power3.out"}},{t_geo:.3f});')
+js.append(f'tl.fromTo("#geoMark",{{opacity:0,scale:0.8}},{{opacity:1,scale:1,duration:0.7,ease:"power3.out"}},{t_geo:.3f});')
 # cam7 en P8: dibuja el geonauta entrando con "explorador" (S8)
 t_expl = anchor("explorador",8)
 js.append(f'tl.fromTo("#geoFig",{{opacity:0,y:50,scale:0.92,transformOrigin:"50% 100%"}},{{opacity:1,y:0,scale:1,duration:0.8,ease:"back.out(1.5)"}},{t_expl:.3f});')
