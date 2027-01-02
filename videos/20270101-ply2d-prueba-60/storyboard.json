@@ -1,7 +1,19 @@
 {
-  "version": "v22-ply2d-prueba-aislada",
-  "hipotesis": "ply2d (MIT, 0 deps runtime, sin WebGL) renderiza un cubo voxel 12^3 con numero 1 en la cara, seekable como funcion de t: el angulo se pasa por setPose({yaw,pitch}) desde un proxy GSAP; interactive:false, autoSpin:0, reducedMotion:false (nada de tiempo real).",
-  "criterio": "APTO si el snapshot en t=0.5/1.5/2.5 muestra el cubo rotando con el 1 deformandose con la cara (no sticker) y el check de HyperFrames no marca errores nuevos. NO APTO si el controller necesita rAF/setTimeout para fijar el frame (diagnose previo: controller.js con dampedSpring y explode).",
-  "composicion": {"w": 720, "h": 1280, "fps": 30, "dur_s": 3.0},
-  "molde": "prueba-aislada-ply2d (NO es un molde de la fabrica todavia)"
+ "version": "v22-ply2d-prueba-aislada",
+ "hipotesis": "ply2d (MIT, 0 deps runtime, sin WebGL) renderiza un cubo voxel 12^3 con numero 1 en la cara, seekable como funcion de t: el angulo se pasa por setPose({yaw,pitch}) desde un proxy GSAP; interactive:false, autoSpin:0, reducedMotion:false (nada de tiempo real).",
+ "criterio": "APTO si el snapshot en t=0.5/1.5/2.5 muestra el cubo rotando con el 1 deformandose con la cara (no sticker) y el check de HyperFrames no marca errores nuevos. NO APTO si el controller necesita rAF/setTimeout para fijar el frame (diagnose previo: controller.js con dampedSpring y explode).",
+ "composicion": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30,
+  "dur_s": 3.0
+ },
+ "molde": "prueba-aislada-ply2d (NO es un molde de la fabrica todavia)",
+ "fork_minimo_v22": {
+  "archivo": "assets/controller.js (fork vendorizado de ply2d 0.1.1, MIT)",
+  "recorte": "needsLoop=()=>false; schedule=()=>{}; tick=()=>{}; sin declaraciones rafId/lastMs; destroy sin cancelAnimationFrame. La pose entra solo por setPose()+render() desde el proxy GSAP.",
+  "motivo": "El lint de HyperFrames rechaza el token requestAnimationFrame en texto aunque paused:true apague el loop (corrida 53221315943). El fork elimina el loop de tiempo real por diseno (seekable).",
+  "preserva": "createSpriteStack/setPose/render/getPose/setVolume/update/reset/toDataURL/destroy, outline, shadow, lightDir, imports internos ./math.js ./raster.js ./stage.js.",
+  "criterio": "APTO si el snapshot 0.5/1.5/2.5 pasa el check y muestra el cubo rotando con el 1 deformandose. Si todavia falla, el bloqueo es otro y se documenta sin insistir."
+ }
 }

@@ -1,3 +1,7 @@
+// FORK MINIMO ply2d controller (fabrica-de-videos, prueba slug 20270101-ply2d-prueba-60)
+// Recorte: FORK SEEKABLE — se elimina el loop de tiempo real (tick/schedule/rAF).
+// La pose entra SOLO por setPose() + render() desde un proxy GSAP (funcion de t).
+// interactive, autoSpin, tilt, shatter y explode quedan inertes por diseno.
 import { clamp, dampedSpring, packRgba, parseColor, rotZXY, wrapAngle } from "./math.js";
 import { applyOutlines, drawProjectedShadow, drawVolumeInverse, makeLight } from "./raster.js";
 import { createStage } from "./stage.js";
@@ -137,8 +141,6 @@ export function createSpriteStack(canvas, initial = {}) {
     let dragDist = 0;
     let inView = true;
     let destroyed = false;
-    let rafId = 0;
-    let lastMs = 0;
     let dirty = true;
     const isReduced = () => (opts.reducedMotion ?? true) && prefersReducedMotion();
     const render = () => {
@@ -179,94 +181,9 @@ export function createSpriteStack(canvas, initial = {}) {
         }
         dirty = false;
     };
-    const needsLoop = () => {
-        if (destroyed || opts.paused || !inView)
-            return false;
-        const ix = resolveInteraction(opts.interactive);
-        const reduced = isReduced();
-        const spin = !reduced && Math.abs(resolveAutoSpin(opts.autoSpin)) > 1e-4;
-        const moving = Math.abs(yawVel) > 1e-3 || Math.abs(spreadOffset) > 1e-3 || Math.abs(spreadVel) > 1e-3;
-        const tilting = hovering && !reduced && (ix.tilt || ix.light);
-        const settlingTilt = Math.abs(tiltPitch) > 1e-4 || Math.abs(tiltRoll) > 1e-4;
-        const baseLight = opts.lightDir ?? DEFAULT_LIGHT;
-        const settlingLight = Math.abs(baseLight[0] - lightDir[0]) > 1e-3 || Math.abs(baseLight[1] - lightDir[1]) > 1e-3;
-        return dirty || dragging || spin || moving || tilting || settlingTilt || settlingLight;
-    };
-    const schedule = () => {
-        if (rafId || destroyed || typeof globalThis.requestAnimationFrame !== "function")
-            return;
-        if (!needsLoop())
-            return;
-        lastMs = 0;
-        rafId = globalThis.requestAnimationFrame(tick);
-    };
-    const tick = (nowMs) => {
-        rafId = 0;
-        if (destroyed)
-            return;
-        const dt = lastMs === 0 ? 1 / 60 : clamp((nowMs - lastMs) / 1000, 0.001, 0.05);
-        lastMs = nowMs;
-        const reduced = isReduced();
-        const ix = resolveInteraction(opts.interactive);
-        let changed = dirty;
-        if (!dragging && !opts.paused) {
-            const spin = reduced ? 0 : resolveAutoSpin(opts.autoSpin);
-            if (Math.abs(spin) > 1e-4 && Math.abs(yawVel) < 0.1) {
-                yaw = wrapAngle(yaw + spin * dt);
-                changed = true;
-            }
-            if (Math.abs(yawVel) > 1e-3) {
-                yaw = wrapAngle(yaw + yawVel * dt);
-                yawVel *= Math.exp(-5.5 * dt);
-                changed = true;
-            }
-            else {
-                yawVel = 0;
-            }
-        }
-        const targetTP = (hovering && !reduced && ix.tilt) ? -hoverY * 0.18 : 0;
-        const targetTR = (hovering && !reduced && ix.tilt) ? hoverX * 0.18 : 0;
-        const k = 1 - Math.exp(-10 * dt);
-        if (Math.abs(targetTP - tiltPitch) > 1e-4 || Math.abs(targetTR - tiltRoll) > 1e-4) {
-            tiltPitch += (targetTP - tiltPitch) * k;
-            tiltRoll += (targetTR - tiltRoll) * k;
-            changed = true;
-        }
-        else {
-            tiltPitch = targetTP;
-            tiltRoll = targetTR;
-        }
-        const baseLight = opts.lightDir ?? DEFAULT_LIGHT;
-        const targetLx = (hovering && ix.light) ? -hoverX * 0.85 : baseLight[0];
-        const targetLy = (hovering && ix.light) ? -hoverY * 0.85 : baseLight[1];
-        if (Math.abs(targetLx - lightDir[0]) > 1e-3 || Math.abs(targetLy - lightDir[1]) > 1e-3) {
-            lightDir = [lightDir[0] + (targetLx - lightDir[0]) * k, lightDir[1] + (targetLy - lightDir[1]) * k, baseLight[2]];
-            changed = true;
-        }
-        if (Math.abs(spreadOffset) > 1e-3 || Math.abs(spreadVel) > 1e-3) {
-            [spreadOffset, spreadVel] = dampedSpring(spreadOffset, spreadVel, 0, dt, 3.2, 0.42);
-            if (spreadOffset < 0) {
-                spreadOffset = 0;
-                spreadVel = Math.abs(spreadVel) * 0.2;
-            }
-            changed = true;
-        }
-        else {
-            spreadOffset = 0;
-            spreadVel = 0;
-        }
-        if (changed) {
-            render();
-            if (opts.onPoseChange && (yaw !== emittedYaw || pitch !== emittedPitch || roll !== emittedRoll)) {
-                emittedYaw = yaw;
-                emittedPitch = pitch;
-                emittedRoll = roll;
-                opts.onPoseChange({ yaw, pitch, roll });
-            }
-        }
-        if (needsLoop())
-            rafId = globalThis.requestAnimationFrame(tick);
-    };
+    const needsLoop = () => false; // FORK: sin loop de tiempo real
+    const schedule = () => {}; // FORK: no agenda frames; el render lo dispara setPose/render
+    const tick = () => {}; // FORK: loop eliminado; pose seekable via setPose + render
     let ownedTabIndex = false;
     const addedCanvasClass = !canvas.classList.contains("ply2d-canvas");
     if (addedCanvasClass)
@@ -474,10 +391,6 @@ export function createSpriteStack(canvas, initial = {}) {
         },
         destroy() {
             destroyed = true;
-            if (rafId && typeof globalThis.cancelAnimationFrame === "function") {
-                globalThis.cancelAnimationFrame(rafId);
-            }
-            rafId = 0;
             io?.disconnect();
             canvas.removeEventListener("pointerdown", onPointerDown);
             canvas.removeEventListener("pointermove", onPointerMove);
